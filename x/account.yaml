@@ -1,4 +1,4 @@
-# GENERATED from chanmeng-social-ledger@01d45d411f41 by export-public. Do not edit.
+# GENERATED from chanmeng-social-ledger@03f3091fbece by export-public. Do not edit.
 # =============================================================================
 # X account register — @chanmeng666
 # =============================================================================
@@ -20,22 +20,22 @@ account:
   handle: "@chanmeng666"
   id: "1872396440271777792"
   url: https://x.com/chanmeng666
-  asOf: "2026-11-13"
+  asOf: "2026-11-30"
   joined: "2024-12-26"
   verified: false            # no X Premium: 280-character posts, no analytics page
   displayName: "Chan Meng — AI Agent Architect"
-  bio: "Floor plans as code. ArchLang (archlang.uk): .arch → dimensioned plan + 3D. ArchCanvas is the AI agent on top."
+  bio: "I build AI products and the checks that keep them honest. ArchLang (archlang.uk): floor plans as code. ArchCanvas (archcanvas.uk): AI architectural designer."   # v4, applied by hand 2026-11-19 (x-profile.md); synced 2026-11-30
   location: "Auckland, New Zealand"
-  website: https://chanmeng.org/
+  website: https://chanmeng.org/?ref=x   # ?ref=x since 2026-11-19 (STATE.md, Visit attribution); synced 2026-11-30
   header: x/header/x-header.png      # uploaded 2026-07-19
   avatar: profile photo              # replaced on X around 2026-10-05
   pinned: "2121084644208869652"      # ArchLang, floor plans as code, with the plan-to-3D film; pinned 2026-11-13 (replaced the 2026-10-07 intro thread)
   counts:
-    followers: 15             # historical maximum; never lower it
-    following: 91
-    posts: 155                # X's own count: every post, reply and quote
-    mediaPosts: 38
-    likesGiven: 84
+    followers: 18             # historical maximum; never lower it
+    following: 106
+    posts: 198                # X's own count: every post, reply and quote
+    mediaPosts: 53
+    likesGiven: 206
 
 # -----------------------------------------------------------------------------
 # How the account has been run so far (facts from x/posts.yaml › summary;

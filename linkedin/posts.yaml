@@ -1,4 +1,4 @@
-# GENERATED from chanmeng-social-ledger@01d45d411f41 by export-public. Do not edit.
+# GENERATED from chanmeng-social-ledger@03f3091fbece by export-public. Do not edit.
 # =============================================================================
 # LinkedIn post register — linkedin.com/in/chanmeng666
 # =============================================================================
@@ -35,23 +35,23 @@
 # =============================================================================
 
 account: linkedin.com/in/chanmeng666
-asOf: "2026-11-13"
+asOf: "2026-11-30"
 source: linkedin.com web client, signed in as chanmeng666; her activity feed read with the linkedin-sync capture snippet
 summary:
-  posts: 303
+  posts: 318
   reposts: 34
-  byKind: { post: 262, reshare: 41 }
+  byKind: { post: 275, reshare: 43 }
   firstPost: "2023-12-12"
-  lastPost: "2026-11-13"
-  daysSinceLastPost: 0
-  cadence: { last30Days: 14, last90Days: 30, last365Days: 86 }
-  engagement: { reactions: 2828, comments: 337, reposts: 60, medianReactions: 4, postsWithComments: 132 }
-  length: { medianChars: 624, longestChars: 2495 }
+  lastPost: "2026-11-28"
+  daysSinceLastPost: 2
+  cadence: { last30Days: 26, last90Days: 41, last365Days: 98 }
+  engagement: { reactions: 3478, comments: 389, reposts: 89, medianReactions: 4, postsWithComments: 138 }
+  length: { medianChars: 628, longestChars: 2495 }
   byFormat:
-    article: { posts: 106, reactions: 448, comments: 55, medianReactions: 3 }
-    image: { posts: 101, reactions: 1417, comments: 137, medianReactions: 6 }
-    text: { posts: 45, reactions: 355, comments: 42, medianReactions: 6 }
-    video: { posts: 39, reactions: 240, comments: 36, medianReactions: 5 }
+    image: { posts: 107, reactions: 2009, comments: 173, medianReactions: 6 }
+    article: { posts: 107, reactions: 452, comments: 55, medianReactions: 3 }
+    text: { posts: 48, reactions: 371, comments: 49, medianReactions: 6 }
+    video: { posts: 44, reactions: 278, comments: 45, medianReactions: 6 }
     celebration: { posts: 9, reactions: 347, comments: 67, medianReactions: 8 }
     entity: { posts: 2, reactions: 18, comments: 0, medianReactions: 9 }
     document: { posts: 1, reactions: 3, comments: 0, medianReactions: 3 }
@@ -59,13 +59,13 @@ summary:
     "2023": { posts: 1, reactions: 0, comments: 0, medianReactions: 0 }
     "2024": { posts: 103, reactions: 201, comments: 58, medianReactions: 1 }
     "2025": { posts: 122, reactions: 1703, comments: 175, medianReactions: 7 }
-    "2026": { posts: 77, reactions: 924, comments: 104, medianReactions: 9 }
+    "2026": { posts: 92, reactions: 1574, comments: 156, medianReactions: 9 }
   byMonth:
-    2026-11: { posts: 9, reactions: 42, comments: 13 }
-    2026-10: { posts: 11, reactions: 68, comments: 16 }
+    2026-11: { posts: 24, reactions: 689, comments: 63 }
+    2026-10: { posts: 11, reactions: 70, comments: 17 }
     2026-09: { posts: 6, reactions: 76, comments: 10 }
-    2026-08: { posts: 12, reactions: 81, comments: 16 }
-    2026-07: { posts: 9, reactions: 95, comments: 7 }
+    2026-08: { posts: 12, reactions: 82, comments: 16 }
+    2026-07: { posts: 9, reactions: 95, comments: 8 }
     2026-06: { posts: 7, reactions: 83, comments: 6 }
     2026-05: { posts: 3, reactions: 35, comments: 4 }
     2026-04: { posts: 2, reactions: 56, comments: 2 }
@@ -93,31 +93,32 @@ summary:
     2024-06: { posts: 1, reactions: 0, comments: 0 }
     2023-12: { posts: 1, reactions: 0, comments: 0 }
   byTopic:
-    launch: { posts: 75, reactions: 349, comments: 56, medianReactions: 4 }
+    launch: { posts: 75, reactions: 916, comments: 95, medianReactions: 4 }
     writing: { posts: 54, reactions: 237, comments: 21, medianReactions: 3 }
-    build-log: { posts: 41, reactions: 152, comments: 24, medianReactions: 2 }
+    build-log: { posts: 41, reactions: 155, comments: 25, medianReactions: 2 }
     career: { posts: 37, reactions: 867, comments: 114, medianReactions: 11 }
-    community: { posts: 29, reactions: 289, comments: 42, medianReactions: 9 }
+    community: { posts: 29, reactions: 293, comments: 42, medianReactions: 9 }
     event: { posts: 23, reactions: 524, comments: 46, medianReactions: 10 }
     reflection: { posts: 18, reactions: 197, comments: 9, medianReactions: 6 }
+    (untagged): { posts: 15, reactions: 73, comments: 12, medianReactions: 2 }
     other: { posts: 13, reactions: 87, comments: 7, medianReactions: 3 }
-    client-work: { posts: 7, reactions: 98, comments: 11, medianReactions: 6 }
+    client-work: { posts: 7, reactions: 101, comments: 11, medianReactions: 6 }
     boost: { posts: 6, reactions: 28, comments: 7, medianReactions: 5 }
   byProject:
-    (none): { posts: 197, reactions: 1890, comments: 235 }
+    (none): { posts: 207, reactions: 1943, comments: 238 }
     sanicle-ai: { posts: 15, reactions: 114, comments: 8 }
-    google-news-mcp: { posts: 9, reactions: 139, comments: 15 }
-    archlang: { posts: 9, reactions: 47, comments: 18 }
+    archlang: { posts: 13, reactions: 627, comments: 60 }
+    google-news-mcp: { posts: 10, reactions: 152, comments: 21 }
     echook: { posts: 7, reactions: 117, comments: 4 }
     server-google-jobs: { posts: 5, reactions: 57, comments: 8 }
     portfolio-v2: { posts: 5, reactions: 38, comments: 0 }
     ai-programming-teaching-project: { posts: 4, reactions: 55, comments: 5 }
-    archcanvas: { posts: 4, reactions: 16, comments: 2 }
+    archcanvas: { posts: 4, reactions: 16, comments: 3 }
     library-os: { posts: 3, reactions: 92, comments: 4 }
-    eatropolis-website: { posts: 3, reactions: 15, comments: 4 }
+    eatropolis-website: { posts: 3, reactions: 16, comments: 4 }
     femtracker-agent: { posts: 2, reactions: 100, comments: 8 }
     she-sharp: { posts: 2, reactions: 77, comments: 6 }
-    a11y-loop: { posts: 2, reactions: 17, comments: 8 }
+    a11y-loop: { posts: 2, reactions: 18, comments: 8 }
     gradient-svg-generator: { posts: 2, reactions: 12, comments: 2 }
     chan-meng-personal-brand-logo: { posts: 2, reactions: 11, comments: 3 }
     wellness-agent: { posts: 2, reactions: 10, comments: 0 }
@@ -127,13 +128,13 @@ summary:
     corde-mobile-application: { posts: 1, reactions: 8, comments: 2 }
     sanicle-platform: { posts: 1, reactions: 6, comments: 0 }
     free-period-website: { posts: 1, reactions: 4, comments: 0 }
+    tam-ai-ti: { posts: 1, reactions: 3, comments: 1 }
     femtech-weekend-website: { posts: 1, reactions: 3, comments: 1 }
     emoji-story-generator: { posts: 1, reactions: 2, comments: 1 }
     linkedin-jobs-search: { posts: 1, reactions: 2, comments: 0 }
     readme-profile-generator: { posts: 1, reactions: 2, comments: 2 }
     interactive-story-generator: { posts: 1, reactions: 2, comments: 1 }
     biosecurity: { posts: 1, reactions: 2, comments: 1 }
-    tam-ai-ti: { posts: 1, reactions: 1, comments: 1 }
     ai-image-generator: { posts: 1, reactions: 1, comments: 0 }
     english-redefine: { posts: 1, reactions: 1, comments: 0 }
     chinese-redefine: { posts: 1, reactions: 1, comments: 0 }
@@ -150,18 +151,19 @@ summary:
     journey-of-reincarnation: { posts: 1, reactions: 0, comments: 0 }
     mnist-handwritten-digit-recognition-project: { posts: 1, reactions: 0, comments: 0 }
     agrihire-solutions: { posts: 1, reactions: 0, comments: 0 }
-  topHashtags: { "#OpenSource": 58, "#AI": 51, "#SoftwareEngineering": 47, "#Innovation": 40, "#WebDevelopment": 39, "#TechCommunity": 34, "#WomenInTech": 32, "#SoftwareDevelopment": 32, "#ArtificialIntelligence": 27, "#TechInnovation": 24, "#BuildInPublic": 23, "#DeveloperTools": 23, "#NextJS": 22, "#MachineLearning": 19, "#HealthTech": 18, "#AIAgents": 16, "#Programming": 16, "#FemTech": 15, "#TypeScript": 15, "#AIEngineering": 14, "#WomensHealth": 14, "#TechForGood": 14, "#GitHub": 14, "#FullStack": 14, "#NewZealand": 11 }
-  topMentions: { Sanicle: 17, She Sharp: 8, Omopeju Afanu: 7, Gabby H PMP. MBA. SSM.: 7, TechNest Community: 6, Abiodun Oyedele: 6, FemTech Weekend: 4, Ikenna Anasieze: 4, Google: 4, FreePeriod: 4, Chaste Christopher Inegbedion: 4, Auckland University of Technology: 3, Kwame Essuman: 3, Cameron Boyer: 3, Swayam Dhir: 3, Suno: 3, Claude: 3, Anthropic: 3, Amazon Web Services (AWS): 3, Forward with Her 她行 Mentorship: 3 }
+  topHashtags: { "#OpenSource": 61, "#AI": 53, "#SoftwareEngineering": 47, "#Innovation": 40, "#WebDevelopment": 39, "#TechCommunity": 34, "#WomenInTech": 32, "#SoftwareDevelopment": 32, "#ArtificialIntelligence": 27, "#DeveloperTools": 24, "#TechInnovation": 24, "#BuildInPublic": 23, "#NextJS": 22, "#MachineLearning": 19, "#HealthTech": 18, "#AIAgents": 17, "#TypeScript": 16, "#AIEngineering": 16, "#Programming": 16, "#FemTech": 15, "#WomensHealth": 14, "#TechForGood": 14, "#GitHub": 14, "#FullStack": 14, "#NewZealand": 12 }
+  topMentions: { Sanicle: 17, TechNest Community: 8, She Sharp: 8, Abiodun Oyedele: 7, Omopeju Afanu: 7, Gabby H PMP. MBA. SSM.: 7, FemTech Weekend: 4, Ikenna Anasieze: 4, Google: 4, FreePeriod: 4, Chaste Christopher Inegbedion: 4, Auckland University of Technology: 3, Kwame Essuman: 3, Cameron Boyer: 3, Swayam Dhir: 3, Suno: 3, Claude: 3, Anthropic: 3, Amazon Web Services (AWS): 3, Forward with Her 她行 Mentorship: 3 }
   resharedAuthors:
+    TechNest Community: 4
     ArchCanvas: 4
-    TechNest Community: 3
+    Chan Meng: 2
     Abiodun Oyedele: 2
     Chen Lu: 2
     She Sharp: 2
     FemTech Weekend: 2
     Armand Bentigan: 1
     Marriane Bentigan: 1
-    Yi Han: 1
+    Harry Han: 1
     Giulia Paggiola, PhD: 1
     Ikenna Anasieze: 1
     Alexandra Belyanina: 1
@@ -172,9 +174,9 @@ summary:
     Len Estioko: 1
     Swayam Dhir: 1
     Mark Yoneda: 1
-    Vector Limited: 1
   repostedAuthors: { She Sharp: 6, Zhu Yihan: 4, Chaste Christopher Inegbedion: 4, Saba Gecgil: 3, FemTech Weekend: 3, Maaike Steinebach: 2, Gabrielle Hurst: 2, ArchCanvas: 1, Janhvi Dandekar: 1, Bee Keng Koh: 1, Peter Mangin: 1, Ji Ruan: 1, Lucas Grossi: 1, Naomi Teng: 1, Manthan Patel: 1, Lincoln University (NZ): 1, 🌏 Gary C Tate: 1 }
   topByReactions:
+    - {id: "7526138748724580352", posted: "2026-11-11", format: image, reactions: 578, comments: 40, reposts: 29, opens: In June I open-sourced a language for writing floor plans as code.}
     - {id: "7386517264885346304", posted: "2025-10-22", format: celebration, reactions: 121, comments: 26, reposts: 0, opens: I’m happy to share that I’m starting a new position as Software Developer at Aotearoa Inf…}
     - {id: "7310868737073508352", posted: "2025-03-27", format: celebration, reactions: 121, comments: 30, reposts: 1, opens: I’m happy to share that I’m starting a new position as Senior AI/ML Infrastructure Engine…}
     - {id: "7442856760534589440", posted: "2026-03-26", format: image, reactions: 97, comments: 9, reposts: 0, opens: "Yesterday, I had the privilege of serving as a Panel Speaker at the HER WAKA programme \"A…"}
@@ -184,23 +186,37 @@ summary:
     - {id: "7356576185729863680", posted: "2025-07-31", format: image, reactions: 58, comments: 1, reposts: 1, opens: "I’m feeling so energized after having the privilege of volunteering at THRIVE: YOUR CAREE…"}
     - {id: "7407299030684209152", posted: "2025-12-18", format: image, reactions: 57, comments: 6, reposts: 1, opens: "🌟 2025 Reflection: Building Tech, Connecting People"}
     - {id: "7401485089123336192", posted: "2025-12-02", format: image, reactions: 57, comments: 1, reposts: 0, opens: I’m proud to announce that I’ve received my Certificate of Completion for the AWS She Bui…}
-    - {id: "7366803467073437697", posted: "2025-08-29", format: image, reactions: 54, comments: 7, reposts: 0, opens: Fantastic evening at Google I/O Extended Auckland 2025! 🚀}
   flagged: []
 posts:
-  - {id: "7526950702426800130", posted: "2026-11-13", kind: post, format: video, reactions: 0, comments: 1, reposts: 0, chars: 1392, projectIds: [archlang], topic: launch, opens: The first script for this film had a line in it that was false.}
-  - {id: "7526900465461035008", posted: "2026-11-13", kind: post, format: image, images: 3, reactions: 0, comments: 1, reposts: 0, chars: 840, projectIds: [archlang], topic: build-log, opens: "I ran my floor-plan checker on de_dust2. It failed on rule one: the building has no front door."}
-  - {id: "7526806854367346690", posted: "2026-11-13", kind: post, format: image, images: 5, reactions: 1, comments: 1, reposts: 0, chars: 356, projectIds: [archlang], topic: community, opens: "This week, people I've never met started using Archlang. As a solo developer, messages like these make the la…"}
-  - {id: "7526138748724580352", posted: "2026-11-11", kind: post, format: image, images: 5, reactions: 20, comments: 5, reposts: 1, chars: 1440, projectIds: [archlang], topic: launch, opens: In June I open-sourced a language for writing floor plans as code.}
+  - {id: "7532045116195139584", posted: "2026-11-28", kind: post, format: article, reactions: 4, comments: 0, reposts: 0, chars: 1529, projectIds: [archlang], opens: "🏗️ An independent test of AI floor plan skills just picked ArchLang as the one that draws a real, measured p…"}
+  - {id: "7531904045222137856", posted: "2026-11-27", kind: post, format: image, reactions: 0, comments: 0, reposts: 0, chars: 1214, opens: "At 10:31pm, Helen replies to the test newsletter: thanks, she has checked, it looks good. Make sure the links…"}
+  - {id: "7531903106876354560", posted: "2026-11-27", kind: post, format: image, reactions: 0, comments: 0, reposts: 0, chars: 1206, opens: "In February, Helen tells the whole team the rule: miss three meetings and, unfortunately, you are removed. Sh…"}
+  - {id: "7531487306688446464", posted: "2026-11-26", kind: post, format: image, reactions: 2, comments: 0, reposts: 0, chars: 1008, opens: Jo can't staff the registration desk. Her nephew is getting married that week.}
+  - {id: "7531486030558957569", posted: "2026-11-26", kind: post, format: image, reactions: 1, comments: 0, reposts: 0, chars: 863, opens: "Midday, and Helen posts in the website channel. The donate button is broken. She tried it on her phone. A spo…"}
+  - {id: "7531200624135319552", posted: "2026-11-25", kind: post, format: video, reactions: 2, comments: 1, reposts: 0, chars: 513, projectIds: [archlang], opens: "A made-up chat: someone draws the house their dad grew up in, from memory, and puts the bathroom in the wrong…"}
+  - {id: "7530858431931543552", posted: "2026-11-24", kind: post, format: image, reactions: 13, comments: 0, reposts: 0, chars: 238, opens: "Britpop was the soundtrack to my high school years. Three years of growing up with British music, with Suede,…"}
+  - {id: "7530394890854289408", posted: "2026-11-23", kind: post, format: text, reactions: 13, comments: 6, reposts: 0, chars: 1339, projectIds: [google-news-mcp], opens: Anthropic released the Model Context Protocol on 25 November 2024. Thirty-five days later I made the first co…}
+  - {id: "7529323546968276993", posted: "2026-11-20", kind: post, format: video, reactions: 12, comments: 0, reposts: 0, chars: 263, opens: This is my performance review video (which is actually a video birthday card 😉) from the previous cohort of …}
+  - {id: "7529319912209698817", posted: "2026-11-20", kind: reshare, format: text, reactions: 1, comments: 0, reposts: 0, chars: 410, opens: I’m honored to have been invited once again to join the TechNest Community Mentorship Program as an AI mentor…}
+  - {id: "7528587442149572609", posted: "2026-11-18", kind: post, format: video, reactions: 6, comments: 1, reposts: 0, chars: 313, opens: This is the platform I built for my AI and programming courses.}
+  - {id: "7528584755450167296", posted: "2026-11-18", kind: post, format: video, reactions: 1, comments: 2, reposts: 0, chars: 583, projectIds: [archlang], opens: "A 2.8 m sofa, a 3.2 m lounge, and a friend who says \"so it fits!\""}
+  - {id: "7528333292262273024", posted: "2026-11-17", kind: reshare, format: text, reactions: 1, comments: 0, reposts: 0, chars: 295, projectIds: [archlang], opens: I did not expect this one to travel the way it did.}
+  - {id: "7528330529054556160", posted: "2026-11-17", kind: post, format: video, reactions: 5, comments: 1, reposts: 0, chars: 852, opens: Field crews do not get to choose where the signal is.}
+  - {id: "7527180054900965377", posted: "2026-11-14", kind: post, format: image, reactions: 12, comments: 1, reposts: 0, chars: 1542, opens: I've noticed something about myself recently.}
+  - {id: "7526950702426800130", posted: "2026-11-13", kind: post, format: video, reactions: 6, comments: 1, reposts: 0, chars: 1392, projectIds: [archlang], topic: launch, opens: The first script for this film had a line in it that was false.}
+  - {id: "7526900465461035008", posted: "2026-11-13", kind: post, format: image, images: 3, reactions: 3, comments: 1, reposts: 0, chars: 840, projectIds: [archlang], topic: build-log, opens: "I ran my floor-plan checker on de_dust2. It failed on rule one: the building has no front door."}
+  - {id: "7526806854367346690", posted: "2026-11-13", kind: post, format: image, images: 5, reactions: 4, comments: 1, reposts: 1, chars: 356, projectIds: [archlang], topic: community, opens: "This week, people I've never met started using Archlang. As a solo developer, messages like these make the la…"}
+  - {id: "7526138748724580352", posted: "2026-11-11", kind: post, format: image, images: 5, reactions: 578, comments: 40, reposts: 29, chars: 1440, projectIds: [archlang], topic: launch, opens: In June I open-sourced a language for writing floor plans as code.}
   - {id: "7525770122607640576", posted: "2026-11-10", kind: post, format: article, reactions: 4, comments: 0, reposts: 0, chars: 515, topic: career, opens: "I was a guest on Women of the Island (小岛的女人们), a Chinese-language podcast about women living in New Zealand."}
-  - {id: "7525711912052080640", posted: "2026-11-10", kind: post, format: video, reactions: 1, comments: 1, reposts: 0, chars: 300, projectIds: [tam-ai-ti], topic: client-work, opens: Tam-AI-Ti is an AI financial wellness coach grounded in Te Whare Tapa Whā. It is bilingual in te reo Māori an…}
-  - {id: "7523672378460217344", posted: "2026-11-04", kind: post, format: video, reactions: 6, comments: 2, reposts: 0, chars: 756, projectIds: [archlang], topic: build-log, opens: "A \"3 bedroom\" flat where bedroom 3 is 4.6 m², has no window, and is the only way to the bathroom."}
-  - {id: "7522604250691129344", posted: "2026-11-01", kind: post, format: video, reactions: 1, comments: 1, reposts: 0, chars: 1083, projectIds: [archlang], topic: launch, opens: "The day ArchLang went live in ChatGPT, its third starter prompt failed."}
+  - {id: "7525711912052080640", posted: "2026-11-10", kind: post, format: video, reactions: 3, comments: 1, reposts: 0, chars: 300, projectIds: [tam-ai-ti], topic: client-work, opens: Tam-AI-Ti is an AI financial wellness coach grounded in Te Whare Tapa Whā. It is bilingual in te reo Māori an…}
+  - {id: "7523672378460217344", posted: "2026-11-04", kind: post, format: video, reactions: 6, comments: 3, reposts: 0, chars: 756, projectIds: [archlang], topic: build-log, opens: "A \"3 bedroom\" flat where bedroom 3 is 4.6 m², has no window, and is the only way to the bathroom."}
+  - {id: "7522604250691129344", posted: "2026-11-01", kind: post, format: video, reactions: 3, comments: 3, reposts: 0, chars: 1083, projectIds: [archlang], topic: launch, opens: "The day ArchLang went live in ChatGPT, its third starter prompt failed."}
   - {id: "7522517947337228288", posted: "2026-11-01", kind: post, format: video, reactions: 9, comments: 1, reposts: 0, chars: 463, projectIds: [echook], topic: launch, opens: "One minute on echook, my open-source hooks plugin for Claude Code, Cursor and Codex CLI."}
   - {id: "7522122813948825600", posted: "2026-10-31", kind: reshare, format: text, reactions: 0, comments: 0, reposts: 0, chars: 114, projectIds: [archcanvas], topic: launch, opens: "The honest line is the one on the drawing: two to three minutes, not fifteen."}
-  - {id: "7522120495622770688", posted: "2026-10-31", kind: post, format: video, reactions: 8, comments: 2, reposts: 0, chars: 511, projectIds: [eatropolis-website], topic: client-work, opens: "Eatropolis was on 10 October: one day at Shed 10 on Queens Wharf, with more than 30 award-winning chefs."}
-  - {id: "7519520020922552320", posted: "2026-10-24", kind: post, format: video, reactions: 14, comments: 6, reposts: 0, chars: 148, projectIds: [archlang], topic: launch, opens: "Attention developers, homeowners, and professional architects! I'm currently working full steam ahead on the …"}
+  - {id: "7522120495622770688", posted: "2026-10-31", kind: post, format: video, reactions: 9, comments: 2, reposts: 0, chars: 511, projectIds: [eatropolis-website], topic: client-work, opens: "Eatropolis was on 10 October: one day at Shed 10 on Queens Wharf, with more than 30 award-winning chefs."}
+  - {id: "7519520020922552320", posted: "2026-10-24", kind: post, format: video, reactions: 14, comments: 7, reposts: 0, chars: 148, projectIds: [archlang], topic: launch, opens: "Attention developers, homeowners, and professional architects! I'm currently working full steam ahead on the …"}
   - {id: "7518257065660919809", posted: "2026-10-20", kind: post, format: video, reactions: 3, comments: 0, reposts: 0, chars: 152, topic: other, opens: This is my showreel. The film itself is painted in code. Every frame is a pure function of time. 😆}
-  - {id: "7518202494695493632", posted: "2026-10-20", kind: post, format: video, reactions: 5, comments: 4, reposts: 0, chars: 1030, projectIds: [a11y-loop], topic: launch, opens: Building a more accessible web shouldn’t be an afterthought.}
+  - {id: "7518202494695493632", posted: "2026-10-20", kind: post, format: video, reactions: 6, comments: 4, reposts: 0, chars: 1030, projectIds: [a11y-loop], topic: launch, opens: Building a more accessible web shouldn’t be an afterthought.}
   - {id: "7515646639659909120", posted: "2026-10-13", kind: post, format: image, reactions: 4, comments: 0, reposts: 0, chars: 1577, topic: reflection, opens: Code is becoming the cache of the agent.}
   - {id: "7515322657056301056", posted: "2026-10-12", kind: post, format: image, images: 2, reactions: 4, comments: 1, reposts: 0, chars: 739, projectIds: [archcanvas], topic: launch, opens: I described the home I grew up in.}
   - {id: "7515301852113072128", posted: "2026-10-12", kind: post, format: image, reactions: 4, comments: 1, reposts: 0, chars: 1438, projectIds: [archlang], topic: build-log, opens: "Someone I've never met labelled a room Łazienka, Polish for bathroom."}
@@ -214,7 +230,7 @@ posts:
   - {id: "7507678365529800704", posted: "2026-09-21", kind: reshare, format: text, reactions: 3, comments: 0, reposts: 0, chars: 349, projectIds: [archcanvas], topic: launch, opens: "I built ArchCanvas, and then I built this film of it the same way: in code."}
   - {id: "7501902112193286144", posted: "2026-09-05", kind: reshare, format: text, reactions: 10, comments: 2, reposts: 0, chars: 580, topic: community, opens: "As CTO of FemTech Weekend, I wasn't in Shanghai this time — but reading Giulia Paggiola, PhD's account of mee…"}
   - {id: "7498173179320893441", posted: "2026-08-26", kind: reshare, format: text, reactions: 1, comments: 0, reposts: 0, chars: 496, projectIds: [archlang], topic: build-log, opens: I picked the West Wing because of one wall.}
-  - {id: "7498156672327159808", posted: "2026-08-26", kind: reshare, format: text, reactions: 6, comments: 1, reposts: 1, chars: 381, topic: community, opens: "My mentee Ikenna Anasieze built myicare.app — it turns dense medical jargon into plain English, so patients c…"}
+  - {id: "7498156672327159808", posted: "2026-08-26", kind: reshare, format: text, reactions: 7, comments: 1, reposts: 1, chars: 381, topic: community, opens: "My mentee Ikenna Anasieze built myicare.app — it turns dense medical jargon into plain English, so patients c…"}
   - {id: "7497800624919666688", posted: "2026-08-25", kind: reshare, format: text, reactions: 6, comments: 0, reposts: 0, chars: 704, topic: community, opens: Alexandra Belyanina shared her notes from our Shanghai conference — here's what I keep coming back to.}
   - {id: "7496099970475790336", posted: "2026-08-20", kind: reshare, format: text, reactions: 9, comments: 1, reposts: 0, chars: 341, topic: community, opens: I taught the AI track for TechNest Community Cohort 3. Abiodun Oyedele was in that room. 🫶}
   - {id: "7493271878015393792", posted: "2026-08-12", kind: post, format: article, reactions: 11, comments: 0, reposts: 0, chars: 1587, projectIds: [ai-programming-teaching-project], topic: community, opens: "🙏 A day and a half, a night in between, 12 pitches, 72+ participants. I mentored at the Aotearoa AI Hackatho…"}
@@ -231,7 +247,7 @@ posts:
   - {id: "7487380964181061632", posted: "2026-07-27", kind: post, format: article, reactions: 9, comments: 1, reposts: 0, chars: 907, topic: writing, opens: 📬 I just relaunched my weekly newsletter — Chan's AI Weekly.}
   - {id: "7486214801002676224", posted: "2026-07-24", kind: reshare, format: text, reactions: 8, comments: 1, reposts: 0, chars: 217, topic: community, opens: Thank you for actively participating in my AI course and using the knowledge and skills I taught to develop a…}
   - {id: "7486213408095330304", posted: "2026-07-24", kind: reshare, format: text, reactions: 20, comments: 0, reposts: 0, chars: 367, projectIds: [she-sharp], topic: client-work, opens: "I used Fable 5 to build a brand-new design system for She Sharp, and now it’s more professional, scalable, an…"}
-  - {id: "7485688875881967616", posted: "2026-07-23", kind: reshare, format: text, reactions: 9, comments: 1, reposts: 0, chars: 213, projectIds: [archcanvas], topic: launch, opens: I've been building this quietly for a few weeks. ArchCanvas is my attempt at an AI floor plan you can actuall…}
+  - {id: "7485688875881967616", posted: "2026-07-23", kind: reshare, format: text, reactions: 9, comments: 2, reposts: 0, chars: 213, projectIds: [archcanvas], topic: launch, opens: I've been building this quietly for a few weeks. ArchCanvas is my attempt at an AI floor plan you can actuall…}
   - {id: "7484241264863924224", posted: "2026-07-19", kind: post, format: article, reactions: 2, comments: 0, reposts: 0, chars: 2255, topic: build-log, opens: 🔍 Suno's public "trending" API has been serving the same 49 songs since September 2024. Nobody noticed for 2…}
   - {id: "7478282932139376640", posted: "2026-07-02", kind: reshare, format: text, reactions: 10, comments: 0, reposts: 0, chars: 556, projectIds: [echook], topic: event, opens: Thank you thecolab.ai for hosting such a fantastic event—I look forward to seeing you at the next one! 😘}
   - {id: "7477681618078347264", posted: "2026-06-30", kind: reshare, format: text, reactions: 10, comments: 0, reposts: 0, chars: 264, topic: event, opens: "This year, I’ll continue to serve as a technical mentor for the AI Hackathon, and I’ll be available around th…"}

@@ -1,4 +1,4 @@
-# GENERATED from chanmeng-social-ledger@03f3091fbece by export-public. Do not edit.
+# GENERATED from chanmeng-social-ledger@f6132c2d5f47 by export-public. Do not edit.
 # =============================================================================
 # LinkedIn posts in full — 2026
 # =============================================================================
@@ -25,8 +25,10 @@ posts:
     kind: post
     format: article
     lang: English
+    topic: career
     projectIds:
       - archlang
+    note: MeltFlex AI's independent test of Claude floor plan skills picked ArchLang; links the write-up and the repo; twin of X 2126292105509442046
     metrics: { reactions: 4, comments: 0, reposts: 0 }
     reactionTypes: { LIKE: 4 }
     media:
@@ -78,6 +80,8 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
+    note: Workplace story 4 of 5 (signed, then blamed); names and details changed
     metrics: { reactions: 0, comments: 0, reposts: 0 }
     media:
       - type: image
@@ -113,6 +117,8 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
+    note: Workplace story 3 of 5 (the rule that moves); names and details changed
     metrics: { reactions: 0, comments: 0, reposts: 0 }
     media:
       - type: image
@@ -150,6 +156,8 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
+    note: Workplace story 2 of 5 (a place made a threat); names and details changed
     metrics: { reactions: 2, comments: 0, reposts: 0 }
     reactionTypes: { LIKE: 2 }
     media:
@@ -184,6 +192,8 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
+    note: Workplace story 1 of 5 (the donate button); names and details changed
     metrics: { reactions: 1, comments: 0, reposts: 0 }
     reactionTypes: { LIKE: 1 }
     media:
@@ -216,8 +226,10 @@ posts:
     kind: post
     format: video
     lang: English
+    topic: build-log
     projectIds:
       - archlang
+    note: "Chat video: Dad's childhood home, two ArchLang plans one line apart; twin of X 2125437381390324144"
     metrics: { reactions: 2, comments: 1, reposts: 0 }
     reactionTypes: { LIKE: 2 }
     media:
@@ -244,6 +256,8 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
+    note: Britpop and the Robbie Williams show in Auckland
     metrics: { reactions: 13, comments: 0, reposts: 0 }
     reactionTypes: { LIKE: 13 }
     media:
@@ -262,8 +276,10 @@ posts:
     kind: post
     format: text
     lang: English
+    topic: build-log
     projectIds:
       - google-news-mcp
+    note: Almost two years of the Google News MCP server, with the one thing she would do differently
     metrics: { reactions: 13, comments: 6, reposts: 0 }
     reactionTypes: { LIKE: 12, INTEREST: 1 }
     hashtags:
@@ -296,6 +312,8 @@ posts:
     kind: post
     format: video
     lang: English
+    topic: community
+    note: "TechNest Community Mentor Program: the video from the previous cohort"
     metrics: { reactions: 12, comments: 0, reposts: 0 }
     reactionTypes: { LIKE: 10, PRAISE: 1, EMPATHY: 1 }
     media:
@@ -314,6 +332,8 @@ posts:
     kind: reshare
     format: text
     lang: English
+    topic: community
+    note: Reshare of TechNest Community's cohort 4 call; she is invited back as an AI mentor
     metrics: { reactions: 1, comments: 0, reposts: 0 }
     reactionTypes: { PRAISE: 1 }
     original:
@@ -334,6 +354,9 @@ posts:
     kind: post
     format: video
     lang: English
+    topic: community
+    projectIds:
+      - ai-programming-teaching-project
     metrics: { reactions: 6, comments: 1, reposts: 0 }
     reactionTypes: { LIKE: 6 }
     media:
@@ -362,8 +385,10 @@ posts:
     kind: post
     format: video
     lang: English
+    topic: build-log
     projectIds:
       - archlang
+    note: "Chat video: a 2.8 m sofa in a 3.2 m lounge; twin of X 2123705650853425610"
     metrics: { reactions: 1, comments: 2, reposts: 0 }
     reactionTypes: { LIKE: 1 }
     media:
@@ -390,8 +415,10 @@ posts:
     kind: reshare
     format: text
     lang: English
+    topic: community
     projectIds:
       - archlang
+    note: Reshare of her own 2026-11-11 ArchLang post (7526138748724580352) with a thank-you
     metrics: { reactions: 1, comments: 0, reposts: 0 }
     reactionTypes: { PRAISE: 1 }
     original:
@@ -413,6 +440,10 @@ posts:
     kind: post
     format: video
     lang: English
+    topic: client-work
+    projectIds:
+      - corde-mobile-application
+    note: The one-minute CORDE Mobile film
     metrics: { reactions: 5, comments: 1, reposts: 0 }
     reactionTypes: { LIKE: 4, EMPATHY: 1 }
     media:
@@ -443,6 +474,7 @@ posts:
     kind: post
     format: image
     lang: English
+    topic: reflection
     metrics: { reactions: 12, comments: 1, reposts: 0 }
     reactionTypes: { LIKE: 10, PRAISE: 1, INTEREST: 1 }
     media:

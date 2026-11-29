@@ -1,4 +1,4 @@
-# GENERATED from chanmeng-social-ledger@03f3091fbece by export-public. Do not edit.
+# GENERATED from chanmeng-social-ledger@f6132c2d5f47 by export-public. Do not edit.
 # =============================================================================
 # X post register — @chanmeng666
 # =============================================================================
@@ -50,19 +50,22 @@ summary:
     2026-07: { posts: 25, threadsStarted: 4, views: 388 }
     2025-08: { posts: 1, threadsStarted: 1, views: 41 }
   byProject:
-    archlang: { threads: 73, posts: 100, views: 2391 }
-    (none): { threads: 39, posts: 69, views: 2832 }
+    archlang: { threads: 84, posts: 114, views: 2920 }
+    (none): { threads: 24, posts: 47, views: 1635 }
     archcanvas: { threads: 6, posts: 13, views: 270 }
     sunostats: { threads: 2, posts: 17, views: 235 }
     archlang-showcase: { threads: 2, posts: 9, views: 166 }
     echook: { threads: 2, posts: 3, views: 80 }
+    a11y-loop: { threads: 1, posts: 2, views: 418 }
+    corde-mobile-application: { threads: 1, posts: 2, views: 103 }
+    google-news-mcp: { threads: 1, posts: 2, views: 90 }
+    ai-programming-teaching-project: { threads: 1, posts: 2, views: 57 }
     tam-ai-ti: { threads: 1, posts: 2, views: 50 }
     eatropolis-website: { threads: 1, posts: 2, views: 44 }
   byPillar:
-    P1: { threads: 2, posts: 10, views: 236 }
-    P4: { threads: 17, posts: 42, views: 1241 }
-    none: { threads: 76, posts: 101, views: 2153 }
-    (untagged): { threads: 27, posts: 45, views: 2119 }
+    P1: { threads: 3, posts: 12, views: 326 }
+    P4: { threads: 23, posts: 53, views: 2096 }
+    none: { threads: 96, posts: 133, views: 3327 }
   topByRootViews:
     - id: "2124964439401378016"
       posted: "2026-11-24"
@@ -90,6 +93,12 @@ summary:
       rootViews: 142
       opens: Small account, lots of late nights. Comments like this are why I keep building ArchLang i…
   flagged:
+    - id: "2123705650853425610"
+      flags:
+        - "The playground link is the long #z= form, and posts use /s/<id> short links since 2026-11-25 (X cannot edit the post)"
+    - id: "2122812662237339964"
+      flags:
+        - "The playground link is the long #z= form, and posts use /s/<id> short links since 2026-11-25 (X cannot edit the post)"
     - id: "2080283210576245002"
       flags:
         - Seismophone is off every visitor-facing surface and pending archive (docs/STATE.md); this thread links seismophone.chanmeng.org three times.
@@ -102,6 +111,11 @@ threads:
     url: https://x.com/chanmeng666/status/2126292105509442046
     kind: post
     posted: "2026-11-28"
+    topic: product
+    projectIds:
+      - archlang
+    pillar: P4
+    summary: Points to MeltFlex AI's independent test of Claude floor plan skills, which picked ArchLang as the one that draws a measured plan after its validator caught a door hitting the bathtub; links the write-up.
     totals: { posts: 1, rootViews: 32, views: 32, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2126292105509442046"
@@ -119,6 +133,9 @@ threads:
     url: https://x.com/chanmeng666/status/2126267286088794208
     kind: quote
     posted: "2026-11-27"
+    topic: community
+    pillar: none
+    summary: Quote of @AjayHadiya6's post, joking that LinkedIn's 200 connection requests a week are easier than gaining followers on X.
     totals: { posts: 1, rootViews: 60, views: 60, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2126267286088794208"
@@ -130,6 +147,9 @@ threads:
     url: https://x.com/chanmeng666/status/2126138614799327444
     kind: post
     posted: "2026-11-27"
+    topic: personal
+    pillar: none
+    summary: "Workplace story 4 of 5, with an image: a manager who checked and approved a newsletter test the night before blames the senders for its wrong subject line. Names are stand-ins."
     totals: { posts: 1, rootViews: 24, views: 24, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2126138614799327444"
@@ -152,6 +172,9 @@ threads:
     url: https://x.com/chanmeng666/status/2126137912681168911
     kind: post
     posted: "2026-11-27"
+    topic: personal
+    pillar: none
+    summary: "Workplace story 3 of 5, with an image: an attendance rule that gains a word when it is applied to a new member, who leaves the next day. Names are stand-ins."
     totals: { posts: 1, rootViews: 15, views: 15, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2126137912681168911"
@@ -176,6 +199,9 @@ threads:
     url: https://x.com/chanmeng666/status/2125721780988076506
     kind: post
     posted: "2026-11-26"
+    topic: personal
+    pillar: none
+    summary: "Workplace story 2 of 5, with an image: a member who misses an event for a family wedding is told that is fine and, in the same message, that her place is in question. Names are stand-ins."
     totals: { posts: 1, rootViews: 25, views: 25, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125721780988076506"
@@ -196,6 +222,9 @@ threads:
     url: https://x.com/chanmeng666/status/2125720502211887558
     kind: post
     posted: "2026-11-26"
+    topic: personal
+    pillar: none
+    summary: "Workplace story 1 of 5, with an image: a volunteer who asks for steps to reproduce a broken donate button is threatened with losing the website. Names are stand-ins."
     totals: { posts: 1, rootViews: 19, views: 19, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125720502211887558"
@@ -218,6 +247,9 @@ threads:
     url: https://x.com/chanmeng666/status/2125559393005777372
     kind: post
     posted: "2026-11-26"
+    topic: personal
+    pillar: none
+    summary: Seeing Drax Project open for Robbie Williams at Eden Park, with a link to one of their live videos.
     totals: { posts: 1, rootViews: 98, views: 98, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125559393005777372"
@@ -240,6 +272,11 @@ threads:
     inReplyTo:
       user: rtu_jgtp
       url: https://x.com/rtu_jgtp/status/2125339433163473356
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to rtu_jgtp: contractors build from dimensioned plans, sections and details that someone qualified draws and checks, not from a render; names ArchLang as hers and says it is not a contractor set."
     totals: { posts: 1, rootViews: 21, views: 21, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125488304204259696"
@@ -253,6 +290,11 @@ threads:
     url: https://x.com/chanmeng666/status/2125437381390324144
     kind: thread
     posted: "2026-11-25"
+    topic: product
+    projectIds:
+      - archlang
+    pillar: P4
+    summary: "A chat video about drawing Dad's childhood home from memory: two real ArchLang plans that differ by one line, the bathroom door; the reply links the corrected plan in the playground and the source."
     totals: { posts: 2, rootViews: 100, views: 121, likes: 1, replies: 2, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125437381390324144"
@@ -281,6 +323,9 @@ threads:
     url: https://x.com/chanmeng666/status/2125143095373406536
     kind: post
     posted: "2026-11-24"
+    topic: personal
+    pillar: none
+    summary: "A short concert video from the night of the Robbie Williams show in Auckland: the one song she knew the words to."
     totals: { posts: 1, rootViews: 115, views: 115, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125143095373406536"
@@ -297,6 +342,9 @@ threads:
     url: https://x.com/chanmeng666/status/2125092417745616977
     kind: post
     posted: "2026-11-24"
+    topic: personal
+    pillar: none
+    summary: Britpop as the soundtrack of her high school years, posted with a photo from Robbie Williams' BRITPOP World Tour in Auckland.
     totals: { posts: 1, rootViews: 242, views: 242, likes: 2, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125092417745616977"
@@ -315,6 +363,11 @@ threads:
     url: https://x.com/chanmeng666/status/2124964439401378016
     kind: thread
     posted: "2026-11-24"
+    topic: product-film
+    projectIds:
+      - a11y-loop
+    pillar: P4
+    summary: "The 64-second a11y-loop film: the agent plans for accessibility, writes the UI, audits the rendered page in a real browser, fixes and audits again, then says what it could not check; the reply links the repo and npm."
     totals: { posts: 2, rootViews: 382, views: 418, likes: 3, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2124964439401378016"
@@ -339,6 +392,11 @@ threads:
     url: https://x.com/chanmeng666/status/2124629877907480974
     kind: thread
     posted: "2026-11-23"
+    topic: product
+    projectIds:
+      - google-news-mcp
+    pillar: P1
+    summary: "The Google News MCP server almost two years on: started 35 days after MCP launched, 1.0.0 on npm on 1 January 2025, its stars, downloads and DataCamp listing, and now in maintenance; the reply links the repo."
     totals: { posts: 2, rootViews: 69, views: 90, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2124629877907480974"
@@ -358,6 +416,9 @@ threads:
     url: https://x.com/chanmeng666/status/2124073710432948574
     kind: post
     posted: "2026-11-21"
+    topic: personal
+    pillar: none
+    summary: A joking question, with two photos, about whether to go and see someone she has never heard of.
     totals: { posts: 1, rootViews: 22, views: 22, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2124073710432948574"
@@ -377,6 +438,9 @@ threads:
     url: https://x.com/chanmeng666/status/2123754619361013774
     kind: thread
     posted: "2026-11-21"
+    topic: personal
+    pillar: none
+    summary: "Six posts on how her patience and taste have changed: reinstalling Terraria and feeling only annoyance, and how she now sees JJ Lin and Perfume."
     totals: { posts: 6, rootViews: 60, views: 130, likes: 0, replies: 5, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2123754619361013774"
@@ -421,6 +485,13 @@ threads:
     url: https://x.com/chanmeng666/status/2123705650853425610
     kind: thread
     posted: "2026-11-20"
+    topic: product
+    projectIds:
+      - archlang
+    pillar: P4
+    summary: "A chat video about a 2.8 m sofa in a 3.2 m lounge: the real ArchLang plan warns that the walk to the bedroom squeezes to 300 mm until the sofa turns along the wall; the reply links the plan in the playground and the source."
+    flags:
+      - "The playground link is the long #z= form, and posts use /s/<id> short links since 2026-11-25 (X cannot edit the post)"
     totals: { posts: 2, rootViews: 75, views: 90, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 1 }
     posts:
       - id: "2123705650853425610"
@@ -449,6 +520,9 @@ threads:
     url: https://x.com/chanmeng666/status/2123278924406997084
     kind: thread
     posted: "2026-11-19"
+    topic: intro
+    pillar: none
+    summary: "Intro thread v4, three posts and one image: who Chan is, the five things she builds with links, what the feed is for and what work she is open to; posted unpinned."
     totals: { posts: 3, rootViews: 74, views: 128, likes: 1, replies: 2, reposts: 1, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2123278924406997084"
@@ -503,6 +577,11 @@ threads:
     url: https://x.com/chanmeng666/status/2123195844564578317
     kind: thread
     posted: "2026-11-19"
+    topic: product-film
+    projectIds:
+      - ai-programming-teaching-project
+    pillar: P4
+    summary: "A 30-second film of the open-source site she teaches AI and programming from: bilingual, cohort versions side by side, an AI assistant that answers from the course; the reply links the site and the source."
     totals: { posts: 2, rootViews: 49, views: 57, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2123195844564578317"
@@ -534,6 +613,11 @@ threads:
     inReplyTo:
       user: _RichardLang
       url: https://x.com/_RichardLang/status/2122321712221913228
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to Richard Lang: once a plan is geometry, doors in walls, reachability and areas are cheap to check, but whether it is a good plan is not; names ArchLang as hers."
     totals: { posts: 1, rootViews: 21, views: 21, likes: 0, replies: 2, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122990260468502745"
@@ -552,6 +636,11 @@ threads:
     inReplyTo:
       user: GrandpaCodes
       url: https://x.com/GrandpaCodes/status/2121454943672369608
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Short thank-you reply to Gerhard (GrandpaCodes): a plan that looks right is easy, sizes that add up are the hard part."
     totals: { posts: 1, rootViews: 18, views: 18, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122989892774842567"
@@ -565,6 +654,9 @@ threads:
     url: https://x.com/chanmeng666/status/2122877529942032542
     kind: thread
     posted: "2026-11-18"
+    topic: community
+    pillar: none
+    summary: "Five-post quote of levelsio's post: Simenon wrote about 60 days a year, creative payoffs are lumpy, the firehouse rhythm, and procrastination as a mismatch with the work's schedule."
     totals: { posts: 5, rootViews: 22, views: 44, likes: 1, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122877529942032542"
@@ -611,6 +703,13 @@ threads:
     url: https://x.com/chanmeng666/status/2122812662237339964
     kind: thread
     posted: "2026-11-18"
+    topic: product
+    projectIds:
+      - archlang
+    pillar: P4
+    summary: "A model given the ArchLang spec and a flat brief without the compiler: draft 1 refused, draft 2 compiled with 12 warnings that it then fixed (two images); the reply links draft 2 in the playground and says the warnings are advisory."
+    flags:
+      - "The playground link is the long #z= form, and posts use /s/<id> short links since 2026-11-25 (X cannot edit the post)"
     totals: { posts: 2, rootViews: 114, views: 137, likes: 1, replies: 2, reposts: 0, quotes: 0, bookmarks: 1 }
     posts:
       - id: "2122812662237339964"
@@ -636,6 +735,11 @@ threads:
     url: https://x.com/chanmeng666/status/2122564807962583072
     kind: thread
     posted: "2026-11-17"
+    topic: product-film
+    projectIds:
+      - corde-mobile-application
+    pillar: none
+    summary: "The one-minute CORDE Mobile film: an offline-first React Native app for CORDE's field crews in Canterbury, her university industry-placement capstone; the reply links the film and the films page."
     totals: { posts: 2, rootViews: 86, views: 103, likes: 0, replies: 3, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122564807962583072"
@@ -667,6 +771,11 @@ threads:
     inReplyTo:
       user: GrandpaCodes
       url: https://x.com/GrandpaCodes/status/2120812502493573163
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to Gerhard (GrandpaCodes): changing one outer dimension rewrites only that number, so a plan with fixed coordinates can stop compiling; nothing auto-adjusts, and Repair furniture only moves pieces out of walls and doors."
     totals: { posts: 1, rootViews: 26, views: 26, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122194882856997006"
@@ -683,6 +792,11 @@ threads:
     inReplyTo:
       user: LewisValeLV
       url: https://x.com/LewisValeLV/status/2121886381660119122
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to Lewis Vale: ArchLang has no separate note for a design reason; an element locked by id makes archlang impact --lock fail if an edit moves it, and the reason can sit in a comment beside it."
     totals: { posts: 1, rootViews: 23, views: 23, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2122184481998078338"
@@ -698,6 +812,11 @@ threads:
     inReplyTo:
       user: LewisValeLV
       url: https://x.com/LewisValeLV/status/2121162601417810064
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to Lewis Vale: note only the changes that affect coordination, one line each, so the few reasons people need later are not buried."
     totals: { posts: 1, rootViews: 25, views: 25, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2121740774916206968"
@@ -713,6 +832,11 @@ threads:
     inReplyTo:
       user: GrandpaCodes
       url: https://x.com/GrandpaCodes/status/2121104675109806362
+    topic: community
+    projectIds:
+      - archlang
+    pillar: none
+    summary: "Reply to Gerhard (GrandpaCodes) on local models: ArchLang ships a grammar file for valid plan syntax and a CC0 set of synthetic repair examples; no local-model result seen yet; links the agents page."
     totals: { posts: 1, rootViews: 15, views: 15, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2121557325886423502"

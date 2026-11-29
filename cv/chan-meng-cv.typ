@@ -11,8 +11,7 @@
 #import "sections/header.typ": header
 #import "sections/projects.typ": introduction, projects
 #import "sections/experience.typ": experience
-#import "sections/sidebar.typ": sidebar, sidebar-no-education, education, endorsements
-#import "sections/footer.typ": footer
+#import "sections/sidebar.typ": sidebar, sidebar-no-education, education
 
 // ── PDF metadata (GEO surface) ────────────────────────────────────────────────
 #set document(
@@ -94,7 +93,7 @@
   align: (left + top, left + top),
 
   // ─ LEFT COLUMN — narrative
-  //   Order: introduction → experience → projects → endorsements.
+  //   Order: introduction → experience → projects.
   //   Education moved to RIGHT column (after the L1 plain-English layer was
   //   added to projects/experience, LEFT became heavier than RIGHT; rebalanced
   //   by putting Education at the foot of the sidebar instead).
@@ -102,7 +101,6 @@
     introduction()
     experience()
     projects()
-    endorsements()
   },
 
   // ─ RIGHT COLUMN — value statements + stack + credentials + recognition + education

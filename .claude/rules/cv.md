@@ -24,8 +24,8 @@ These also carry titles and dates; **no gate covers them yet** (audit 2026-10-16
 - A bare `~` in markup is a non-breaking space, so `~85%` loses its tilde. Write `\~85%`. Audit with `rg '~\d' cv/**/*.typ` (`cv/TYPST_PITFALLS.md:90-95`).
 
 ## Build and site sync
-- `pwsh cv/build.ps1` (needs typst) builds the two-page CV, the extended CV and the ATS resume. It is not part of `npm run build`.
-- The ATS PDF in `cv/exports/` is the default upload, the `.docx` the fallback, the `.txt` for paste-in fields. `cv/exports/` is never web-served and nothing in it is copied to the site.
+- `pwsh cv/build.ps1` (needs typst) builds the two-page CV, the extended CV, the ATS resume and every role variant in `cv/variants/`. It is not part of `npm run build`.
+- Which CV is sent where is decided only in `cv/catalog.yaml`: the designed CV for people, a role variant from `cv/variants/` for a portal, the ATS resume when no variant fits or a portal needs `.docx` / `.txt`. Never add a selection table anywhere else. `cv/exports/` is never web-served and nothing in it is copied to the site.
 - **A rebuild is not finished until the site is synced** (`cv/README.md:11-26`):
   1. Copy only `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf` to `D:/github_repository/2d-portfolio/public/`.
   2. In the same commit, bump `PREVIEW_V` in that repo's `src/app/cv/page.tsx`. Without the bump Cloudflare serves the old CV for hours and it looks fine.

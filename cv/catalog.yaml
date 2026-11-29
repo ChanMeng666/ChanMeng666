@@ -1,0 +1,124 @@
+# Which CV to send — the one place that decides it.
+#
+# Read this file before attaching or uploading a CV anywhere. Any other
+# document that names a CV file (the job-search repo's runbook and
+# profile.json, cv/README.md, cv/variants/README.md) points here and must not
+# keep its own table. `npm run check:cv-catalog` fails when a file listed here
+# is missing, has the wrong page count, or when a CV source exists that this
+# file does not list.
+#
+# HOW TO CHOOSE (do the steps in order; stop at the first that applies):
+#
+#   1. CHANNEL. A person will read it directly (email, LinkedIn message, a
+#      referral handing it to a hiring manager, a networking follow-up):
+#      send `designed`. Everything uploaded to a portal or ATS: go to step 2.
+#   2. FORMAT. The portal refuses PDF, asks for Word, or says it could not
+#      read the file: `ats` as .docx. A plain-text "paste your resume" box:
+#      `ats` as .txt. Only `ats` has those formats. Otherwise go to step 3.
+#   3. ROLE. Read the job TITLE first, then what most of the listed
+#      responsibilities are. Pick the first variant whose `match` fits; when
+#      none fits, or two fit equally, send `ats`.
+#
+# AFTER SENDING: record the id (e.g. `applied-ai`) in the application's
+# `resume` field and keep a copy of the exact file sent, as the job-search
+# repo's apply runbook says. Never send `extended` to a portal, and never edit
+# a PDF by hand: change the .typ and rebuild (`pwsh cv/build.ps1`). Some
+# portals show the uploaded filename to recruiters: upload a copy named
+# `Chan-Meng-Resume.pdf` (or .docx) and keep the in-repo names.
+#
+# Positioning behind the variants: product & full-stack AI engineer with
+# founder experience, no seniority word in any headline (job-search repo,
+# dec-034 and dec-035). Removed on 2026-11-29: `product-owner-web` (product-owner
+# roles are not targeted) and `star` (same target as `product-engineer`). Both
+# are in git history.
+
+default: ats
+
+cvs:
+  - id: ats
+    file: cv/exports/chan-meng-cv-ats.pdf
+    alt: { docx: cv/exports/chan-meng-cv-ats.docx, txt: cv/exports/chan-meng-cv-ats.txt }
+    source: cv/chan-meng-cv-ats.typ
+    pages: 2
+    headline: "AI Agent Architect | Full-stack Engineer | AI Tooling Engineer"
+    channel: portal
+    match: >-
+      The fallback. Roles no variant below fits, roles two variants fit
+      equally, and any portal that needs Word or plain text. The only CV with
+      .docx and .txt exports and the full parser gate
+      (`python cv/verify-ats-exports.py`).
+
+  - id: product-engineer
+    file: cv/variants/exports/chan-meng-cv-product-engineer.pdf
+    source: cv/variants/product-engineer.typ
+    pages: 2
+    headline: "Product & Full-stack AI Engineer | TypeScript, React, Next.js | Founder Experience"
+    channel: portal
+    match: >-
+      Product engineer, full-stack engineer, software engineer, backend web
+      engineer; founding engineer or early-stage product engineer roles
+      (including overseas remote) that are not customer-facing.
+
+  - id: applied-ai
+    file: cv/variants/exports/chan-meng-cv-applied-ai.pdf
+    source: cv/variants/applied-ai.typ
+    pages: 2
+    headline: "Applied AI & Full-stack Engineer | LLM Applications, Agents, MCP | Founder Experience"
+    channel: portal
+    match: >-
+      AI engineer, LLM / GenAI engineer, agent or MCP engineer, AI product
+      engineer: most responsibilities are building features on language
+      models (RAG, agents, evaluation, tool use). Not ML research or model
+      training roles.
+
+  - id: solutions-fde
+    file: cv/variants/exports/chan-meng-cv-solutions-fde.pdf
+    source: cv/variants/solutions-fde.typ
+    pages: 2
+    headline: "Forward-Deployed & Founding Product Engineer | AI Agents, Full-stack | Customer-facing Delivery"
+    channel: portal
+    match: >-
+      Forward-deployed engineer, solutions engineer, implementation or AI
+      deployment engineer, and founding roles where the engineer works with
+      customers directly.
+
+  - id: platform
+    file: cv/variants/exports/chan-meng-cv-platform.pdf
+    source: cv/variants/platform.typ
+    pages: 2
+    headline: "Platform Engineer | Go, Kubernetes (GKE), Google Cloud, CI/CD | Software Delivery"
+    channel: portal
+    match: >-
+      Platform, DevOps, SRE, infrastructure or cloud engineer roles that
+      still write software; backend roles centred on Go, Kubernetes or
+      cloud infrastructure.
+
+  - id: frontend-platform
+    file: cv/variants/exports/chan-meng-cv-frontend-platform.pdf
+    source: cv/variants/frontend-platform.typ
+    pages: 2
+    headline: "Frontend & Full-stack Engineer | React, Next.js, TypeScript | Web Accessibility (WCAG 2.2)"
+    channel: portal
+    match: >-
+      Frontend, UI or design-system engineer; web accessibility roles.
+
+  - id: designed
+    file: public/chan-meng-cv.pdf
+    source: cv/chan-meng-cv.typ
+    pages: 2
+    headline: "AI Agent Architect · Full-stack Engineer · AI Tooling Engineer"
+    channel: person
+    match: >-
+      Anything a person reads directly: email, LinkedIn messages, referrals,
+      networking. Also the public CV at chanmeng.org/cv and the README's
+      Resume pill. Two columns with a photo, so never the portal upload.
+
+  - id: extended
+    file: public/chan-meng-cv-extended.pdf
+    source: cv/chan-meng-cv-extended.typ
+    pages: 22
+    headline: "Extended CV (long-form portfolio)"
+    channel: none
+    match: >-
+      Not sent with applications. Only when someone asks for a portfolio or
+      the long version; it lives at chanmeng.org/cv.

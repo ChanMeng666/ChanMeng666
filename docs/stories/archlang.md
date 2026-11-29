@@ -61,7 +61,7 @@ plan is a separate, explicit command.
 
 - **Language**: 15 element kinds plus a fixture catalogue; `let`, functions, loops, imports
   and components, all expanded at compile time, so output is byte-for-byte deterministic.
-- **Diagnostics**: 139 stable codes (92 errors, 47 warnings), each with a span and a
+- **Diagnostics**: 279 stable codes (170 errors, 109 warnings, as of 1.69.0), each with a span and a
   machine-applicable fix where one exists.
 - **Analysis**: 8 lint-rule modules for architectural soundness, a circulation analysis
   of how a person walks the plan, a repair pass, intent scoring against a written brief.
@@ -121,7 +121,7 @@ plan is a separate, explicit command.
   with a confidence tier, and `arch fix` applies only the provably safe tier by default,
   in a bounded loop that rolls back any pass that raises the error count. Text fixes and
   geometric repair stay two separate commands.
-- **Result**: 139 stable diagnostic codes, each with a span and a fix where one exists.
+- **Result**: 279 stable diagnostic codes (as of 1.69.0), each with a span and a fix where one exists.
   The same suggestions appear as quick-fixes in the language server. An agent can go
   from a failed compile to a corrected file without translating prose into edits.
 - **Engineer's angle**: the fix applier is a piece table ported from rustfix. A
@@ -308,10 +308,10 @@ plan is a separate, explicit command.
 
 | Figure | Source |
 |---|---|
-| v1.43.0, 62 published npm versions through 2026-10-14 | `23-projects-oss-more.yaml` › archlang › metrics |
+| v1.69.0, 91 published npm versions through 2026-11-28 | `23-projects-oss-more.yaml` › archlang › metrics |
 | 12,882 passing tests across 445 test files (measured 2026-11-02) | same |
-| 139 diagnostic codes: 92 errors, 47 warnings | same |
-| 27 architecture decision records | same |
+| 279 diagnostic codes: 170 errors, 109 warnings (1.69.0, read 2026-11-29) | same |
+| 35 architecture decision records (2026-11-29) | same |
 | 15 element kinds (read from the registry 2026-10-15), 5 export formats, 8 lint-rule modules | same |
 | About 20 CLI subcommands, all with `--json` and exit codes 0/1/2/3 | same |
 | 1,600-row open dataset of example plans | `10-career.yaml` › ArchCanvas › impactDelivered |

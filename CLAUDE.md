@@ -121,9 +121,11 @@ Area rules, loaded by path:
 
 ## CVs
 
-`pwsh cv/build.ps1` (needs typst) builds the two-page CV, the 22-page extended
-CV and the ATS resume. Rules: `cv/README.md`, `cv/TYPST_PITFALLS.md`,
-`.claude/rules/cv.md`.
+**Which CV to send for a job is decided only in `cv/catalog.yaml`** (eight
+CVs, the steps that pick one from a job description; `npm run check:cv-catalog`).
+`pwsh cv/build.ps1` (needs typst) builds all of them: the two-page CV, the
+22-page extended CV, the ATS resume and the role variants. Rules: `cv/README.md`,
+`cv/TYPST_PITFALLS.md`, `.claude/rules/cv.md`.
 
 **A rebuild is not finished until the site is synced.** Copy
 `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf` (only those) to

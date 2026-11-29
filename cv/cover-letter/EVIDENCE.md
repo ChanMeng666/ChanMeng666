@@ -106,8 +106,8 @@ one it is evidence.
 - 211 of 220 non-merge commits on the bilingual teaching platform that serves
   five cohort versions side by side. — `work[technest]`
 - Invented ArchLang — a hand-written compiler with a lexer, recursive-descent
-  parser and zero runtime dependencies, 139 diagnostic codes each carrying a byte
-  span and a machine-applicable fix — then built the commercial product on top
+  parser and zero runtime dependencies, 279 diagnostic codes (as of 1.69.0) each
+  carrying a byte span and a machine-applicable fix where one exists — then built the commercial product on top
   of it. — `projects[archlang]`, `projects[archcanvas]`
 
 ## Theme D — privacy, compliance, and reversibility

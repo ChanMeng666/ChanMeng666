@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 166 | always: the schema, hard rules and workflow |
-| `docs/STATE.md` | 130 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 568 | to see what changed recently; append an entry after a change |
+| `CLAUDE.md` | 168 | always: the schema, hard rules and workflow |
+| `docs/STATE.md` | 131 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 583 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -24,7 +24,7 @@ against `schema/profile.schema.json`. Find an entry with
 | Shard | Lines | Top-level keys (entries) | Purpose |
 |---|---|---|---|
 | `data/profile/00-basics.yaml` | 157 | basics (14 keys), builderTools (3) | BASICS — identity, summary, social profiles, builder tools … |
-| `data/profile/10-career.yaml` | 2851 | work (13), volunteer (4), education (3) | CAREER — work roles, volunteer roles, education … |
+| `data/profile/10-career.yaml` | 2854 | work (13), volunteer (4), education (3) | CAREER — work roles, volunteer roles, education … |
 | `data/profile/20-projects-flagship.yaml` | 1398 | projects (4) | PROJECTS 1/4 — flagship band … |
 | `data/profile/21-projects-oss-primary.yaml` | 1198 | projects (7) | PROJECTS 2/4 — open source, primary band (visible in README table) … |
 | `data/profile/22-projects-oss-webapps.yaml` | 1496 | projects (15) | PROJECTS 3/4 — open source, collapsible: web applications … |
@@ -47,7 +47,7 @@ Other knowledge files:
 |---|---|---|
 | `data/brand.yaml` | 733 | Chan Meng's personal visual + verbal design system. |
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
-| `docs/ecosystem/lineage.yaml` | 1043 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
+| `docs/ecosystem/lineage.yaml` | 1045 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 464 | ChanMeng666 Brand System Schema … |
 | `schema/profile.schema.json` | 1468 | ChanMeng666 Profile Data Schema … |
 
@@ -55,12 +55,12 @@ Other knowledge files:
 
 | Doc | Lines | Purpose | Read when |
 |---|---|---|---|
-| `cv/README.md` | 158 | cv/ — Chan Meng's Typst-sourced CV | building a CV or changing any CV copy |
+| `cv/README.md` | 162 | cv/ — Chan Meng's Typst-sourced CV | building a CV or changing any CV copy |
 | `cv/TYPST_PITFALLS.md` | 143 | Typst Layout Pitfalls — CV | editing any .typ file under cv/ |
 | `cv/cover-letter/EVIDENCE.md` | 212 | Evidence bank | choosing source-attributed claims for a cover letter |
 | `cv/cover-letter/README.md` | 22 | cv/cover-letter/ — the cover-letter kit | writing a cover letter |
 | `cv/cover-letter/TEMPLATE.md` | 91 | Cover-letter template — five moves | drafting a cover letter (the five-move skeleton) |
-| `cv/exports/README.md` | 26 | cv/exports/ — manual-upload deliverables | uploading a CV to a job portal, or touching cv/exports/ |
+| `cv/exports/README.md` | 17 | cv/exports/ — manual-upload deliverables | uploading a CV to a job portal, or touching cv/exports/ |
 | `distribution/README.md` | 65 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
 | `docs/animated-svg-cards.md` | 415 | Animated SVG project cards: a field guide | making or changing a README project card |
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
@@ -89,7 +89,7 @@ Other knowledge files:
 | `docs/stories/tam-ai-ti.md` | 374 | Story. Tam-AI-Ti: Sole developer (full-stack, AI, deployment and maintenance) | preparing an interview or cover letter about this project |
 | `linkedin/README.md` | 96 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
 | `media-kit/README.md` | 18 | Speaker & Media Kit | rebuilding the speaker and media kit PDF |
-| `scripts/README.md` | 68 | scripts/ | finding which script does what, and how to run it |
+| `scripts/README.md` | 69 | scripts/ | finding which script does what, and how to run it |
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
 | `x/README.md` | 84 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 533 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
@@ -202,10 +202,11 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | npm script | Runs |
 |---|---|
 | `audit` | `node scripts/audit-assets.mjs` |
-| `check` | `npm run validate && npm run lint:kb -- --strict-provenance && npm run check:twin && npm run check:wikilinks && npm run check:freshness && npm run check:cv && npm run check:ats && npm run check:copy && npm run check:export && npm run check:suno && npm run build && npm run audit` |
+| `check` | `npm run validate && npm run lint:kb -- --strict-provenance && npm run check:twin && npm run check:wikilinks && npm run check:freshness && npm run check:cv && npm run check:cv-catalog && npm run check:ats && npm run check:copy && npm run check:export && npm run check:suno && npm run build && npm run audit` |
 | `check:ats` | `node cv/build-ats-exports.mjs cv/chan-meng-cv-ats.typ --check` |
 | `check:copy` | `node scripts/check-copy.mjs` |
 | `check:cv` | `node scripts/check-cv-sync.mjs` |
+| `check:cv-catalog` | `node scripts/check-cv-catalog.mjs` |
 | `check:distribution` | `node scripts/build-distribution.mjs --check` |
 | `check:ecosystem` | `node scripts/check-ecosystem.mjs` |
 | `check:export` | `node scripts/check-export.mjs` |
@@ -263,6 +264,7 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `scripts/capture-suno.mjs` | Capture Chan's two Suno accounts as Suno's public API shows them, into … | npm |
 | `scripts/capture-youtube.mjs` | Read what the YouTube channel publicly shows and write youtube/videos.yaml. | npm |
 | `scripts/check-copy.mjs` | Career-copy linter — the prose gate. | npm |
+| `scripts/check-cv-catalog.mjs` | Gate for cv/catalog.yaml, the one file that says which CV to send. | npm |
 | `scripts/check-cv-sync.mjs` | CV anchor-fact drift guard. | npm |
 | `scripts/check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional local-only lineage.private.yaml overlay). | npm |
 | `scripts/check-export.mjs` | Check:export - verifies the generated public registers. | npm |

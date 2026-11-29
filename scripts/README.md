@@ -37,6 +37,7 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `capture-suno.mjs` | Capture Chan's two Suno accounts as Suno's public API shows them, into … | `npm run capture:suno` | npm |
 | `capture-youtube.mjs` | Read what the YouTube channel publicly shows and write youtube/videos.yaml. | `npm run capture:youtube` | npm |
 | `check-copy.mjs` | Career-copy linter — the prose gate. | `npm run check:copy` | npm |
+| `check-cv-catalog.mjs` | Gate for cv/catalog.yaml, the one file that says which CV to send. | `npm run check:cv-catalog` | npm |
 | `check-cv-sync.mjs` | CV anchor-fact drift guard. | `npm run check:cv` | npm |
 | `check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional local-only lineage.private.yaml overlay). | `npm run validate`, `npm run check:ecosystem` | npm |
 | `check-export.mjs` | Check:export - verifies the generated public registers. | `npm run check:export` | npm |

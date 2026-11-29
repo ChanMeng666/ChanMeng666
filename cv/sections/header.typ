@@ -54,13 +54,18 @@
       )[AI Agent Architect · Full-stack Engineer · AI Tooling Engineer]
       linebreak()
       v(1pt)
-      text(
-        size: size-meta,
-        fill: muted,
-        style: "italic",
-      )[« Subtraction for life, addition for thought. »]
+      // HIGHLIGHT (OfferHunter resume method, 2026-11-29): the one checkable
+      // claim a reader should keep, under the role line and before the stats.
+      // The Introduction stays service-led and names no project, so this line
+      // is the only place on page 1's top half that names the flagship. Keep
+      // it one claim; do not restate it in the Introduction.
+      // The motto line that sat here ("Subtraction for life, addition for
+      // thought.") was removed the same day (Chan, 2026-11-29): with the
+      // highlight in place it was a second slogan competing for the same
+      // glance. The motto stays on the brand surfaces and the extended CV.
+      text(size: size-meta, fill: ink)[Invented #link("https://archlang.uk/")[ArchLang], an open-source floor-plan compiler, and built the AI design agent ArchCanvas on it as sole engineer.]
       linebreak()
-      v(4pt)
+      v(5pt)
       // ── Social-proof stat row — the six metrics merged into FOUR source-
       //    grouped pills (LinkedIn · Newsletter · GitHub · CopilotKit) so the
       //    header reads concise; every number is preserved + bold-accented. ──

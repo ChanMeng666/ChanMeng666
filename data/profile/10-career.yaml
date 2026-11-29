@@ -115,8 +115,8 @@ work:
         **ArchLang — an original programming language, published and
         maintained.** Published on npm
         (`@chanmeng666/archlang`); a hand-written, zero-runtime-dependency
-        TypeScript compiler whose error system carries 139 stable diagnostic
-        codes (92 errors, 47 warnings), each pointing at the exact span of
+        TypeScript compiler whose error system carries 279 stable diagnostic
+        codes (170 errors, 109 warnings, as of 1.69.0), each pointing at the exact span of
         source it refers to; and its design decisions written down as
         architecture decision records. Around the compiler I shipped a CLI, a
         language server with a VS Code extension, a browser playground, a docs
@@ -141,6 +141,9 @@ work:
         preview with GLB export, select-to-act editing, parametric sliders, a
         review mode, DXF and PDF export, share links, a design a stranger
         can start before signing up, and Stripe credit packs with idempotent refunds.
+        Since 2026-11-23 every generation records the catalogued diagnostic
+        codes it hit, and those records choose ArchLang's next fixes: the
+        product is the language's test bench.
 
         **Where it stands.** Live at archcanvas.uk with real payments wired,
         and maintained; since November 2026 new development has centred on
@@ -178,7 +181,7 @@ work:
       Founder and sole engineer of ArchCanvas (archcanvas.uk), an AI design
       agent that turns a plain-English brief into a dimensioned floor plan,
       then lets you refine it by talking. Invented ArchLang, an
-      open-source floor-plan language (published on npm, 139 diagnostic codes),
+      open-source floor-plan language (published on npm, 279 diagnostic codes),
       when drawing plans as pictures proved impossible to check —
       so every plan ArchCanvas draws can be compiled, checked and edited
       exactly.

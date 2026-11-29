@@ -74,7 +74,7 @@
   // that would split one fact across two files and make a bare `typst compile`
   // produce a different PDF. cv/build-ats-exports.mjs PARSES this line and
   // reuses it for the .docx core properties, so it stays one fact in one file.
-  date: datetime(year: 2026, month: 11, day: 19),
+  date: datetime(year: 2026, month: 11, day: 29),
   // NO keywords: on purpose. The 70-term list in chan-meng-cv.typ is plainly
   // legible in `pdfinfo` and reads as keyword stuffing to an AI screener —
   // the same class of anti-pattern cv/README.md already bans. Everything that
@@ -173,14 +173,20 @@
 // ═══ SUMMARY ═════════════════════════════════════════════════════════════════
 // "Introduction" is not in any parser's section lexicon; "Professional Summary"
 // is. Same rule drives every heading in this file.
+// Shape from the OfferHunter resume method (2026-11-29): line 1 is the
+// highlight, one checkable claim; the paragraph under it is the intro, past
+// work, then the direction. The "five concurrent roles" line was dropped in
+// the same pass: cv/variants/README.md already records it as a credibility
+// cost, and the dated entries below say it without the boast.
 = PROFESSIONAL SUMMARY
 
-AI and full-stack engineer who builds AI products and the checks that keep them
-honest, with MCP servers, sub-agents, and agent skills shipped to production
-behind paying customers, private health data, and regulated work. Has run five
-concurrent engineering and CTO-level roles across four countries through 2026.
-Works AI-native by default, directing coding agents and building on the Claude
-Agent SDK.
+Invented ArchLang, an open-source floor-plan compiler (279 diagnostic codes), and built the AI design agent ArchCanvas on it as sole engineer.
+
+Also led She Sharp's rebuild onto a platform the charity owns and owned GAVIGO's
+Intelligence Layer, with MCP servers, sub-agents, and agent skills shipped to
+production behind paying customers, private health data, and regulated work.
+Now wants to bring that end-to-end ownership to a team shipping AI products,
+working AI-native on the Claude Agent SDK.
 
 // ═══ SKILLS ══════════════════════════════════════════════════════════════════
 // The designed CV splits this across three custom-named sidebar sections
@@ -248,7 +254,7 @@ Agent SDK.
   location: "Auckland, New Zealand",
   arrangement: "Remote",
   bullets: (
-    [Build an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (62 npm releases, 139 diagnostic codes), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
+    [Build an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (91 npm releases, 279 diagnostic codes), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
   ),
 )
 

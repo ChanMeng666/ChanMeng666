@@ -96,6 +96,16 @@ try {
     Assert-Generated cv/exports/chan-meng-cv-ats.docx "cv/build-ats-exports.mjs" 4096
     Assert-Generated cv/exports/chan-meng-cv-ats.txt  "cv/build-ats-exports.mjs" 4096
 
+    # The role variants listed in cv/catalog.yaml. Built here, not by hand, so
+    # an upload never picks up a PDF older than its source; `npm run
+    # check:cv-catalog` then checks every file and page count.
+    foreach ($v in Get-ChildItem cv/variants/*.typ) {
+        $out = "cv/variants/exports/chan-meng-cv-$($v.BaseName).pdf"
+        Write-Host "→ Compiling cv/variants/$($v.Name) → $out"
+        typst compile --root . --font-path cv/fonts $v.FullName $out
+        Assert-Compiled $out "cv/variants/$($v.Name)"
+    }
+
     Write-Host "→ Emitting public/cv-llms.txt + public/cv.jsonld (npm run build:cv-geo)"
     # Delegated to the npm script so there is ONE code path: `npm run build`
     # runs the same command, and CI (ubuntu, no pwsh) gates the committed

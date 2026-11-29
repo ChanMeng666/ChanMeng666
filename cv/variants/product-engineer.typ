@@ -139,7 +139,7 @@
 
 Product and full-stack AI engineer with founder experience, shipping AI
 features inside products people use: ArchCanvas, an AI design agent founded and
-built solo on the open-source ArchLang compiler (62 npm releases); She Sharp's
+built solo on the open-source ArchLang compiler (91 npm releases); She Sharp's
 membership and events platform as one of two developers (251 merged pull
 requests); and open-source MCP tooling with 129 GitHub stars. TypeScript, React
 and Next.js on Postgres, with tests, CI and pull-request review as the guardrail;
@@ -175,7 +175,7 @@ used to owning a product end to end with a founder at an early-stage startup.
   location: "Auckland, New Zealand",
   arrangement: "Remote",
   bullets: (
-    [Scope: solo founder and engineer; live with payments and maintained. Building an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (62 npm releases, 139 diagnostic codes), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
+    [Scope: solo founder and engineer; live with payments and maintained. Building an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (91 npm releases, 279 diagnostic codes), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
   ),
 )
 

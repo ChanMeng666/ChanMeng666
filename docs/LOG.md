@@ -566,3 +566,18 @@ docs/ecosystem/lineage.yaml, docs/ecosystem/archlang-context.md
 
 ## [2026-11-27] fix | archlang-context.md is generated again: the hand edits of 2026-11-23/24 moved into lineage.yaml (two data-for edges, the archcanvas pin) and the generator (priorities, release date from the archlang CHANGELOG, editor-extension note); four film checkouts recorded as not cloned
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
+
+## [2026-11-29] add | STAR resume variant (OfferHunter method): highlight + intro summary, four lead roles as Background / My responsibilities / Action / Result; base ATS summary rewritten to highlight + intro and the "five concurrent roles" line dropped; designed CV header gains a one-line highlight
+cv/variants/star.typ, cv/variants/README.md, cv/chan-meng-cv-ats.typ, cv/sections/header.typ
+
+## [2026-11-29] change | ArchLang figures refreshed from the published 1.69.0 package: 279 diagnostic codes (170 errors, 109 warnings), 91 npm versions, 35 ADRs; ArchCanvas narrative gains the diagnostics-to-compiler feedback loop (since 2026-11-23)
+data/profile/23-projects-oss-more.yaml, data/profile/10-career.yaml, data/profile/70-linkedin.yaml, cv/sections/experience.typ, cv/chan-meng-cv-ats.typ, cv/variants/*.typ, cv/cover-letter/EVIDENCE.md, docs/stories/archlang.md, docs/stories/narrative.md, docs/STATE.md
+
+## [2026-11-29] decide | Designed two-page CV: the motto line leaves the header now that the highlight line is there; the CV keeps its own form (two columns, outcome-first summaries) rather than OfferHunter's labelled STAR, which lives in the ATS STAR variant
+cv/sections/header.typ, cv/sections/experience.typ
+
+## [2026-11-29] decide | One rule for which CV to send: `cv/catalog.yaml` (eight CVs; channel, then format, then role), gated by `npm run check:cv-catalog`; `build.ps1` now builds every role variant
+cv/catalog.yaml, scripts/check-cv-catalog.mjs, package.json, cv/build.ps1, cv/README.md, cv/exports/README.md, cv/variants/README.md, CLAUDE.md, .claude/rules/cv.md
+
+## [2026-11-29] remove | CV variants `product-owner-web` (product-owner roles not targeted) and `star` (same target as `product-engineer`); unused `cv/assets/thumbs/`, the no-op `footer.typ` and `recognition.typ` stubs and the empty `endorsements()` section
+cv/variants/, cv/assets/thumbs/, cv/sections/, cv/chan-meng-cv.typ

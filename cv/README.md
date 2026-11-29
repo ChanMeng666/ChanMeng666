@@ -1,5 +1,9 @@
 # cv/ — Chan Meng's Typst-sourced CV
 
+**Sending a CV? Read [`catalog.yaml`](./catalog.yaml) first.** It lists every
+CV, what each is for and the steps that pick one for a job description; no
+other file decides it. `npm run check:cv-catalog` keeps it true.
+
 `pwsh cv/build.ps1` builds everything; read the script for inputs and outputs.
 It does not check its own prerequisites: Typst 0.14+ and Node.js 22+ on PATH,
 and `npm ci` done. `cv/verify-ats-exports.py` also needs poppler on PATH

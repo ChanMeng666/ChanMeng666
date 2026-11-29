@@ -122,6 +122,7 @@ values already used for repos of the same role; she is not asked to sort them. `
 | LinkedIn, by hand | Chan: delete the two podcast entries under Publications (Decoding the Future, Future Turing) |
 | LinkedIn, by hand | Chan: update the FemTech China award description (`70-linkedin.yaml:1667` and `:1673`): the challenge name in the first sentence and the last sentence |
 | LinkedIn, by hand | Chan: the live FreePeriod experience bullet still says "FemTech Weekend Challenge"; change it to FemTech China's Women's Health Technology Challenge, as in `70-linkedin.yaml:486` |
+| LinkedIn, by hand | Chan: in the ArchCanvas experience entry, change "with 139 diagnostic codes" to "with 279 diagnostic codes" (ArchLang 1.69.0, read from the published package 2026-11-29; the text is in `70-linkedin.yaml`) |
 | LinkedIn Featured video slot | The slot in `70-linkedin.yaml` stays a held-open placeholder. `chan-meng-motion-intro` is not for it (Chan, 2026-10-31): that film is shown on YouTube and chanmeng.org/films |
 | Delete each listing fork once its PR is merged or closed | The PRs. Nine forks still wait (eight for ArchLang, one for a11y-loop); Chan, 2026-11-17: keep waiting, no deadline. `awesome-mcp-servers` deleted 2026-11-17 after its PRs merged |
 | CSW 69 wording | Chan: the blog article says one IBM representative, but `awards[un-csw69-speaker-2025]` says "representatives". Its source may be the WeChat original, which scripts cannot read |

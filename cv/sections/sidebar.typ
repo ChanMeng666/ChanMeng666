@@ -237,12 +237,6 @@
   list.item[*UN Women FemTech Hackathon — Outstanding Performer* — FemTech Weekend, Beijing (Mar 2025).]
 }, gap: 4pt)
 
-// ─── 7. Endorsements — removed ──────────────────────────────────────────────
-// Testimonial quote dropped in this iteration to make room for the wider
-// inter-bullet / inter-entry spacing the user requested. Most professional
-// CVs do not carry testimonials; full quote remains available in
-// data/profile/50-references.yaml for reference-check stages.
-#let endorsements() = []
 
 // ─── Assemble entire right column ────────────────────────────────────────────
 // Order: value statements (HR-facing) → core toolset → stack → credentials →

@@ -125,7 +125,7 @@ designer model writes ArchLang, and a ship gate compiles, repairs and lints
 every candidate before anything is saved or charged; the loop is bounded on
 calls, tokens, wall-clock time and per-call timeout, and a founder-run offline
 benchmark passed 26 of 26 briefs. ArchLang is a zero-dependency TypeScript
-compiler: hand-written recursive-descent parser with error recovery, 139 stable
+compiler: hand-written recursive-descent parser with error recovery, 279 stable
 diagnostic codes with span-level fixes, count-based resource budgets, and exact
 arithmetic where a verdict turns on a tie. At GAVIGO I wrote the Go
 orchestrator (WebSocket hub, scorer, rules engine, warm-pool manager driving

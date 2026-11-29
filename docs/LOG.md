@@ -581,3 +581,6 @@ cv/catalog.yaml, scripts/check-cv-catalog.mjs, package.json, cv/build.ps1, cv/RE
 
 ## [2026-11-29] remove | CV variants `product-owner-web` (product-owner roles not targeted) and `star` (same target as `product-engineer`); unused `cv/assets/thumbs/`, the no-op `footer.typ` and `recognition.typ` stubs and the empty `endorsements()` section
 cv/variants/, cv/assets/thumbs/, cv/sections/, cv/chan-meng-cv.typ
+
+## [2026-11-30] change | LinkedIn followers raised from 6,735 to 7,246 (live profile, register sync 2026-11-30) under the historical-maximum rule: shard, two-page CV header, brand-system page; CVs rebuilt and synced to chanmeng.org (CV PDFs, llms.txt and cv-llms.txt follower lines)
+data/profile/00-basics.yaml, cv/sections/header.typ, templates/brand-system.html.hbs

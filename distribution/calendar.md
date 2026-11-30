@@ -20,7 +20,58 @@ A post made after those dates is not known here until its register is synced.
 
 ## Not yet published and not scheduled here
 
-Nothing: every film is published or scheduled on every platform it is meant for.
+- ArchLang, the tutorial: YouTube
+- ArchLang, the tutorial promo: YouTube
+- ArchLang, the tutorial promo: YouTube Shorts
+- ArchLang, the tutorial promo: LinkedIn (personal)
+- ArchLang, the tutorial promo: X
+- A floor plan in ChatGPT whose numbers hold: YouTube Shorts
+- A floor plan in ChatGPT whose numbers hold: LinkedIn (personal)
+- A floor plan in ChatGPT whose numbers hold: X
+- Add ArchLang to Claude in 4 steps: YouTube Shorts
+- Add ArchLang to Claude in 4 steps: LinkedIn (personal)
+- Add ArchLang to Claude in 4 steps: X
+- Claude Code: from a brief to a checked plan: YouTube Shorts
+- Claude Code: from a brief to a checked plan: LinkedIn (personal)
+- Claude Code: from a brief to a checked plan: X
+- Change one room, keep the rest: YouTube Shorts
+- Change one room, keep the rest: LinkedIn (personal)
+- Change one room, keep the rest: X
+- VS Code: the plan tells you what is wrong: YouTube Shorts
+- VS Code: the plan tells you what is wrong: LinkedIn (personal)
+- VS Code: the plan tells you what is wrong: X
+- Something to hand your drafter: YouTube Shorts
+- Something to hand your drafter: LinkedIn (personal)
+- Something to hand your drafter: X
+- A plan in a link: YouTube Shorts
+- A plan in a link: LinkedIn (personal)
+- A plan in a link: X
+- A floor plan in the pull request: YouTube Shorts
+- A floor plan in the pull request: LinkedIn (personal)
+- A floor plan in the pull request: X
+- ArchCanvas, the tutorial: YouTube
+- ArchCanvas, the tutorial promo: YouTube
+- ArchCanvas, the tutorial promo: YouTube Shorts
+- ArchCanvas, the tutorial promo: LinkedIn (personal)
+- ArchCanvas, the tutorial promo: X
+- Your brief, ticked off: YouTube Shorts
+- Your brief, ticked off: LinkedIn (personal)
+- Your brief, ticked off: X
+- One wall, not the whole house: YouTube Shorts
+- One wall, not the whole house: LinkedIn (personal)
+- One wall, not the whole house: X
+- See it before you decide: YouTube Shorts
+- See it before you decide: LinkedIn (personal)
+- See it before you decide: X
+- The link for the builder: YouTube Shorts
+- The link for the builder: LinkedIn (personal)
+- The link for the builder: X
+- No account, on your phone: YouTube Shorts
+- No account, on your phone: LinkedIn (personal)
+- No account, on your phone: X
+- Windows only where windows can be: YouTube Shorts
+- Windows only where windows can be: LinkedIn (personal)
+- Windows only where windows can be: X
 
 ## Where each film stands
 
@@ -52,6 +103,24 @@ Nothing: every film is published or scheduled on every platform it is meant for.
 | ArchLang explainer film | published 2026-11-07 | published 2026-11-07 | published | — | — | — |
 | ArchLang: The drawing stands up | published 2026-11-07 | published 2026-11-07 | published | — | — | — |
 | ArchLang narrated demo | published 2026-11-06 | — | published | — | — | — |
+| ArchLang, the tutorial | **to do** | — | — | — | — | — |
+| ArchLang, the tutorial promo | **to do** | **to do** | — | **to do** | **to do** | — |
+| A floor plan in ChatGPT whose numbers hold | — | **to do** | — | **to do** | **to do** | — |
+| Add ArchLang to Claude in 4 steps | — | **to do** | — | **to do** | **to do** | — |
+| Claude Code: from a brief to a checked plan | — | **to do** | — | **to do** | **to do** | — |
+| Change one room, keep the rest | — | **to do** | — | **to do** | **to do** | — |
+| VS Code: the plan tells you what is wrong | — | **to do** | — | **to do** | **to do** | — |
+| Something to hand your drafter | — | **to do** | — | **to do** | **to do** | — |
+| A plan in a link | — | **to do** | — | **to do** | **to do** | — |
+| A floor plan in the pull request | — | **to do** | — | **to do** | **to do** | — |
+| ArchCanvas, the tutorial | **to do** | — | — | — | — | — |
+| ArchCanvas, the tutorial promo | **to do** | **to do** | — | **to do** | **to do** | — |
+| Your brief, ticked off | — | **to do** | — | **to do** | **to do** | — |
+| One wall, not the whole house | — | **to do** | — | **to do** | **to do** | — |
+| See it before you decide | — | **to do** | — | **to do** | **to do** | — |
+| The link for the builder | — | **to do** | — | **to do** | **to do** | — |
+| No account, on your phone | — | **to do** | — | **to do** | **to do** | — |
+| Windows only where windows can be | — | **to do** | — | **to do** | **to do** | — |
 | GenLAB Career Academy, how it works | — | — | — | — | — | — |
 | She Sharp × Les Mills, “No Pain, All Gain” | published 2026-10-06 | — | published | — | — | — |
 | TechNest Community turns two, a message from its AI instructor | published 2026-11-02 | — | published | published 2026-11-20 | — | — |

@@ -421,4 +421,32 @@ playlists:
 # is on this channel, in the Product films playlist.", the sign-off line and a
 # Links block that starts with the full film. Since 2026-10-17 every Short
 # is in the Product shorts playlist.
-pendingUpload: []
+# 2026-12-01 (Chan): twenty uploads approved, all public, uploaded by Chan by hand and filled
+# in by Claude (title, description, playlist; youtube/README.md § Publishing a draft). Not
+# uploaded yet. `film` is the 46-films.yaml id; its youtubeId (16:9) or shortYoutubeId (Short)
+# is added there after upload, and the row moves to `videos`. `staged` is under
+# distribution/_staging/; `master` is the release asset (docs/film-masters.md). Two playlists
+# are to be created: "ArchLang & ArchCanvas tutorials" (the tutorials) and "How-to shorts"
+# (the scenario Shorts); promos go to Product films and Product shorts. Thumbnails and
+# subtitles are staged beside each video.
+pendingUpload:
+  - { film: archlang-tutorial, kind: film, cut: "17:14, 16:9", staged: 19-archlang-guide/youtube/01-archlang-tutorial-16x9.mp4, master: "film-archlang-guide masters-2026-12 › long.mp4 (+ long.srt, long.chapters.txt)", playlist: "ArchLang & ArchCanvas tutorials" }
+  - { film: archlang-tutorial-promo, kind: film, cut: "100 s, 16:9", staged: 19-archlang-guide/youtube/02-archlang-promo-16x9.mp4, master: "film-archlang-guide masters-2026-12 › Promo-16x9.mp4 (+ .srt)", playlist: "Product films" }
+  - { film: archlang-tutorial-promo, kind: short, cut: "100 s, 9:16", staged: 19-archlang-guide/youtube/03-archlang-promo-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › Promo-9x16.mp4 (+ .srt)", playlist: "Product shorts" }
+  - { film: archlang-how-to-chatgpt, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/04-archlang-S1-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S1-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-claude, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/05-archlang-S2-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S2-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-claude-code, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/06-archlang-S3-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S3-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-change-one-room, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/07-archlang-S4-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S4-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-vs-code, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/08-archlang-S5-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S5-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-hand-to-drafter, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/09-archlang-S6-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S6-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-plan-in-a-link, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/10-archlang-S7-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S7-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archlang-how-to-pull-request, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/11-archlang-S8-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S8-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-tutorial, kind: film, cut: "6:22, 16:9", staged: 20-archcanvas-guide/youtube/01-archcanvas-tutorial-16x9.mp4, master: "film-archcanvas-guide masters-2026-12 › long.mp4 (+ long.srt)", playlist: "ArchLang & ArchCanvas tutorials" }
+  - { film: archcanvas-tutorial-promo, kind: film, cut: "96 s, 16:9", staged: 20-archcanvas-guide/youtube/02-archcanvas-promo-16x9.mp4, master: "film-archcanvas-guide masters-2026-12 › Promo-16x9.mp4 (+ .srt)", playlist: "Product films" }
+  - { film: archcanvas-tutorial-promo, kind: short, cut: "96 s, 9:16", staged: 20-archcanvas-guide/youtube/03-archcanvas-promo-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › Promo-9x16.mp4 (+ .srt)", playlist: "Product shorts" }
+  - { film: archcanvas-how-to-brief-ticked-off, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/04-archcanvas-S1-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S1-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-how-to-one-wall, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/05-archcanvas-S2-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S2-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-how-to-see-it-first, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/06-archcanvas-S3-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S3-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-how-to-link-for-builder, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/07-archcanvas-S4-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S4-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-how-to-no-account-phone, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/08-archcanvas-S5-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S5-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+  - { film: archcanvas-how-to-windows, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/09-archcanvas-S6-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S6-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }

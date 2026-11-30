@@ -52,6 +52,24 @@ filmCollections:
     projectId: archcanvas
     summary: Six 21 to 29 second shorts, one product feature each, cut from the same session on the live product as the 92-second film and reusing its on-screen copy word for word. Each exists in 16:9 and 9:16.
 
+  # The two how-to series (2026-12): one usage scenario per short, cut from the
+  # tutorial films below. Private repos, not linked (docs/STATE.md "Film repos").
+  - id: archlang-how-to-shorts
+    kind: series
+    title: ArchLang how-to shorts
+    repo: ChanMeng666/film-archlang-guide
+    repoPublic: false
+    projectId: archlang
+    summary: Eight 60 to 71 second shorts, one usage scenario each, cut from the ArchLang tutorial film. Each opens on a problem people describe in their own words and shows the way through it in one AI tool or editor. Each exists in 16:9 and 9:16.
+
+  - id: archcanvas-how-to-shorts
+    kind: series
+    title: ArchCanvas how-to shorts
+    repo: ChanMeng666/film-archcanvas-guide
+    repoPublic: false
+    projectId: archcanvas
+    summary: Six 35 to 43 second shorts, one usage scenario each, cut from the ArchCanvas tutorial film and its designs made in the live product. Each exists in 16:9 and 9:16.
+
   - id: october-rain-february-line
     kind: songs
     title: "October Rain · February Line"
@@ -490,6 +508,92 @@ films:
     youtubeId: HVRRvgif8cQ
     media: { poster: /media/films/archlang-demo-287s.jpg, mp4: /media/films/archlang-demo-287s.mp4 }
     onFilmsPage: true
+
+  # ── Tutorials, their promos and how-to shorts (2026-12) ─────────────────────
+  # Chan, 2026-12-01: additional films; the film each product shows does not
+  # change (productFilms), so none is primary. All go to YouTube, public, as
+  # uploaded by Chan by hand (youtube/channel.yaml pendingUpload); youtubeId and
+  # shortYoutubeId are added after upload. No site media exists yet, so none is
+  # on chanmeng.org/films. Both repos are private: never link them.
+  - id: archlang-tutorial
+    kind: product-film
+    primary: false
+    title: "ArchLang, the tutorial"
+    for: ArchLang
+    projectId: archlang
+    repo: ChanMeng666/film-archlang-guide
+    repoPublic: false
+    date: "2026-12"
+    seconds: 1034.1
+    cuts: ["17 min 14 s", "16:9", "17 chapters, narrated, subtitles"]
+    madeWith: "Remotion, coded reenactments of each tool, real archlang 1.69.0 output, ElevenLabs voice-over in Chan's cloned voice, ElevenLabs music and sound effects"
+    summary: A narrated tutorial for people with no technical background, in 17 chapters. What ArchLang is and why, then how to use it inside the AI tools people already have, step by step, in the ChatGPT app, the playground, the Claude connector, the Claude Code plugin, Codex, Cursor and other MCP agents. Then the VS Code extension, the command line and its exports, the 3D preview, the library, web component and GitHub Action, and where it stops. Every third-party interface is a coded reenactment labelled on screen; every drawing, check and export is real output of the published packages.
+    onFilmsPage: false
+    notShownReason: "no chanmeng.org media made for it; on YouTube once Chan has uploaded it (2026-12-01)"
+
+  - id: archlang-tutorial-promo
+    kind: product-film
+    primary: false
+    title: "ArchLang, the tutorial promo"
+    for: ArchLang
+    projectId: archlang
+    repo: ChanMeng666/film-archlang-guide
+    repoPublic: false
+    date: "2026-12"
+    seconds: 100
+    cuts: ["100 s", "30 s", "16:9 + 9:16"]
+    madeWith: "Remotion, coded reenactments of each tool, real archlang 1.69.0 output, ElevenLabs voice-over in Chan's cloned voice, ElevenLabs music and sound effects"
+    summary: The tutorial's promo, cut from its chapters, in 100 and 30 second versions. It shows ArchLang inside the tools people already use and points to the full tutorial.
+    onFilmsPage: false
+    notShownReason: "no chanmeng.org media made for it; on YouTube once Chan has uploaded it (2026-12-01)"
+
+  - { id: archlang-how-to-chatgpt, kind: product-film, collection: archlang-how-to-shorts, order: 1, title: "A floor plan in ChatGPT whose numbers hold", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 68.1, cuts: ["68 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-claude, kind: product-film, collection: archlang-how-to-shorts, order: 2, title: "Add ArchLang to Claude in 4 steps", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 69.9, cuts: ["70 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-claude-code, kind: product-film, collection: archlang-how-to-shorts, order: 3, title: "Claude Code: from a brief to a checked plan", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 63.4, cuts: ["63 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-change-one-room, kind: product-film, collection: archlang-how-to-shorts, order: 4, title: "Change one room, keep the rest", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 70.5, cuts: ["70 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-vs-code, kind: product-film, collection: archlang-how-to-shorts, order: 5, title: "VS Code: the plan tells you what is wrong", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 68.1, cuts: ["68 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-hand-to-drafter, kind: product-film, collection: archlang-how-to-shorts, order: 6, title: "Something to hand your drafter", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 67, cuts: ["67 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-plan-in-a-link, kind: product-film, collection: archlang-how-to-shorts, order: 7, title: "A plan in a link", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 60, cuts: ["60 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archlang-how-to-pull-request, kind: product-film, collection: archlang-how-to-shorts, order: 8, title: "A floor plan in the pull request", for: ArchLang, projectId: archlang, repo: ChanMeng666/film-archlang-guide, repoPublic: false, date: "2026-12", seconds: 71.2, cuts: ["71 s", "16:9 + 9:16"], madeWith: "Remotion, real archlang 1.69.0 output", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+
+  - id: archcanvas-tutorial
+    kind: product-film
+    primary: false
+    title: "ArchCanvas, the tutorial"
+    for: ArchCanvas
+    projectId: archcanvas
+    repo: ChanMeng666/film-archcanvas-guide
+    repoPublic: false
+    date: "2026-12"
+    seconds: 382.5
+    cuts: ["6 min 22 s", "16:9", "12 chapters, narrated, subtitles"]
+    madeWith: "Remotion, coded replica of the product interface, real designs made in the live product, ElevenLabs voice-over in Chan's cloned voice, ElevenLabs music and sound effects"
+    summary: A narrated tutorial for people with no technical background, in 12 chapters, on the live product as it was on 2026-11-30. Saying what you want, watching it draft, reading the result, the 3D preview, keeping a design, changing one thing, handing it over and where it stops. Three designs and four edits were made in the live product for the film, and it shows what happened, the real waits included and an edit that moved more than was asked. The interface is a coded replica mirrored from the product's own code.
+    onFilmsPage: false
+    notShownReason: "no chanmeng.org media made for it; on YouTube once Chan has uploaded it (2026-12-01)"
+
+  - id: archcanvas-tutorial-promo
+    kind: product-film
+    primary: false
+    title: "ArchCanvas, the tutorial promo"
+    for: ArchCanvas
+    projectId: archcanvas
+    repo: ChanMeng666/film-archcanvas-guide
+    repoPublic: false
+    date: "2026-12"
+    seconds: 96.1
+    cuts: ["96 s", "30 s", "16:9 + 9:16"]
+    madeWith: "Remotion, coded replica of the product interface, real designs made in the live product, ElevenLabs voice-over in Chan's cloned voice, ElevenLabs music and sound effects"
+    summary: The tutorial's promo, cut from its chapters, in 96 and 30 second versions. From a sentence to a dimensioned, checked plan and its 3D preview, and a pointer to the full tutorial.
+    onFilmsPage: false
+    notShownReason: "no chanmeng.org media made for it; on YouTube once Chan has uploaded it (2026-12-01)"
+
+  - { id: archcanvas-how-to-brief-ticked-off, kind: product-film, collection: archcanvas-how-to-shorts, order: 1, title: "Your brief, ticked off", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 35.6, cuts: ["36 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archcanvas-how-to-one-wall, kind: product-film, collection: archcanvas-how-to-shorts, order: 2, title: "One wall, not the whole house", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 35, cuts: ["35 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archcanvas-how-to-see-it-first, kind: product-film, collection: archcanvas-how-to-shorts, order: 3, title: "See it before you decide", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 38.7, cuts: ["39 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archcanvas-how-to-link-for-builder, kind: product-film, collection: archcanvas-how-to-shorts, order: 4, title: "The link for the builder", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 40.6, cuts: ["41 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archcanvas-how-to-no-account-phone, kind: product-film, collection: archcanvas-how-to-shorts, order: 5, title: "No account, on your phone", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 43.3, cuts: ["43 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
+  - { id: archcanvas-how-to-windows, kind: product-film, collection: archcanvas-how-to-shorts, order: 6, title: "Windows only where windows can be", for: ArchCanvas, projectId: archcanvas, repo: ChanMeng666/film-archcanvas-guide, repoPublic: false, date: "2026-12", seconds: 36.6, cuts: ["37 s", "16:9 + 9:16"], madeWith: "Remotion, coded replica, a real design", onFilmsPage: false, notShownReason: "no chanmeng.org media made for it; a YouTube Short once Chan has uploaded it (2026-12-01)" }
 
   # NOT SHOWN (Chan, 2026-10-12), with its project: no media, no YouTube id, never onFilmsPage or primary, no productFilms row, no film-wall tile. See show:.
   - id: genlab-how-it-works

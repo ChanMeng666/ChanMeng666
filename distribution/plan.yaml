@@ -102,6 +102,65 @@ overrides:
   - film: she-sharp-lesmills-promo
     remove: [linkedin, x]
     note: "Chan left the She Sharp team; no marketing mentions it from 2026-11-10 (Chan). Its LinkedIn and X rows were taken off the calendar that day"
+  # The tutorial films, their promos and the how-to shorts (Chan, 2026-12-01). All are
+  # off chanmeng.org/films (no site media yet), so the not-shown rule matches them; these
+  # rows add what Chan decided: every one goes to YouTube, public, uploaded by her by hand
+  # (youtube/channel.yaml pendingUpload). The 30 s promos and the 16:9 shorts are for
+  # LinkedIn and X; their dates are in chanmeng-marketing/calendar.yaml.
+  - film: archlang-tutorial
+    add: [youtube]
+    note: "The 17:14 tutorial, 16:9, playlist ArchLang & ArchCanvas tutorials (Chan, 2026-12-01)"
+  - film: archcanvas-tutorial
+    add: [youtube]
+    note: "The 6:22 tutorial, 16:9, playlist ArchLang & ArchCanvas tutorials (Chan, 2026-12-01)"
+  - film: archlang-tutorial-promo
+    add: [youtube, youtube-short, linkedin, x]
+    note: "YouTube: the 100 s cut in 16:9 (Product films) and in 9:16 as a Short (Product shorts). LinkedIn and X: the 30 s cut (Chan, 2026-12-01)"
+  - film: archcanvas-tutorial-promo
+    add: [youtube, youtube-short, linkedin, x]
+    note: "YouTube: the 96 s cut in 16:9 (Product films) and in 9:16 as a Short (Product shorts). LinkedIn and X: the 30 s cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-chatgpt
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-claude
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-claude-code
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-change-one-room
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-vs-code
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-hand-to-drafter
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-plan-in-a-link
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archlang-how-to-pull-request
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-brief-ticked-off
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-one-wall
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-see-it-first
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-link-for-builder
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-no-account-phone
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
+  - film: archcanvas-how-to-windows
+    add: [youtube-short, linkedin, x]
+    note: "YouTube: the 9:16 cut as a Short, playlist How-to shorts. LinkedIn and X: the 16:9 cut (Chan, 2026-12-01)"
 
 # Social posts that already carry a film. `post` is the id in the platform's
 # register; `via` says how the film appears in the post.
@@ -265,3 +324,147 @@ assets:
   archcanvas-promo/s3-it-opens-in-real-cad-16x9.mp4: film-archcanvas-hero-and-shorts/renders/s3-it-opens-in-real-cad-16x9.mp4
   archcanvas-promo/s4-tweaks-16x9.mp4: film-archcanvas-hero-and-shorts/renders/s4-tweaks-16x9.mp4
   archcanvas-promo/s5-grounded-rendering-16x9.mp4: film-archcanvas-hero-and-shorts/renders/s5-grounded-rendering-16x9.mp4
+  # Registered 2026-12-01: the tutorial packages, staged by hand for the YouTube uploads and the
+  # LinkedIn and X posts (youtube/, social/, subtitles/, thumbnails/), each checked byte-size-equal
+  # to its masters-2026-12 release asset (docs/film-masters.md). Registered so stage:distribution keeps them.
+  19-archlang-guide/social/archlang-Promo-16x9.mp4: film-archlang-guide/out/Promo-16x9.mp4
+  19-archlang-guide/social/archlang-Promo-9x16.mp4: film-archlang-guide/out/Promo-9x16.mp4
+  19-archlang-guide/social/archlang-Promo30-16x9.mp4: film-archlang-guide/out/Promo30-16x9.mp4
+  19-archlang-guide/social/archlang-Promo30-9x16.mp4: film-archlang-guide/out/Promo30-9x16.mp4
+  19-archlang-guide/social/archlang-S1-16x9.mp4: film-archlang-guide/out/S1-16x9.mp4
+  19-archlang-guide/social/archlang-S2-16x9.mp4: film-archlang-guide/out/S2-16x9.mp4
+  19-archlang-guide/social/archlang-S3-16x9.mp4: film-archlang-guide/out/S3-16x9.mp4
+  19-archlang-guide/social/archlang-S4-16x9.mp4: film-archlang-guide/out/S4-16x9.mp4
+  19-archlang-guide/social/archlang-S5-16x9.mp4: film-archlang-guide/out/S5-16x9.mp4
+  19-archlang-guide/social/archlang-S6-16x9.mp4: film-archlang-guide/out/S6-16x9.mp4
+  19-archlang-guide/social/archlang-S7-16x9.mp4: film-archlang-guide/out/S7-16x9.mp4
+  19-archlang-guide/social/archlang-S8-16x9.mp4: film-archlang-guide/out/S8-16x9.mp4
+  19-archlang-guide/subtitles/Promo-16x9.srt: film-archlang-guide/out/Promo-16x9.srt
+  19-archlang-guide/subtitles/Promo-9x16.srt: film-archlang-guide/out/Promo-9x16.srt
+  19-archlang-guide/subtitles/Promo30-16x9.srt: film-archlang-guide/out/Promo30-16x9.srt
+  19-archlang-guide/subtitles/Promo30-9x16.srt: film-archlang-guide/out/Promo30-9x16.srt
+  19-archlang-guide/subtitles/S1-16x9.srt: film-archlang-guide/out/S1-16x9.srt
+  19-archlang-guide/subtitles/S1-9x16.srt: film-archlang-guide/out/S1-9x16.srt
+  19-archlang-guide/subtitles/S2-16x9.srt: film-archlang-guide/out/S2-16x9.srt
+  19-archlang-guide/subtitles/S2-9x16.srt: film-archlang-guide/out/S2-9x16.srt
+  19-archlang-guide/subtitles/S3-16x9.srt: film-archlang-guide/out/S3-16x9.srt
+  19-archlang-guide/subtitles/S3-9x16.srt: film-archlang-guide/out/S3-9x16.srt
+  19-archlang-guide/subtitles/S4-16x9.srt: film-archlang-guide/out/S4-16x9.srt
+  19-archlang-guide/subtitles/S4-9x16.srt: film-archlang-guide/out/S4-9x16.srt
+  19-archlang-guide/subtitles/S5-16x9.srt: film-archlang-guide/out/S5-16x9.srt
+  19-archlang-guide/subtitles/S5-9x16.srt: film-archlang-guide/out/S5-9x16.srt
+  19-archlang-guide/subtitles/S6-16x9.srt: film-archlang-guide/out/S6-16x9.srt
+  19-archlang-guide/subtitles/S6-9x16.srt: film-archlang-guide/out/S6-9x16.srt
+  19-archlang-guide/subtitles/S7-16x9.srt: film-archlang-guide/out/S7-16x9.srt
+  19-archlang-guide/subtitles/S7-9x16.srt: film-archlang-guide/out/S7-9x16.srt
+  19-archlang-guide/subtitles/S8-16x9.srt: film-archlang-guide/out/S8-16x9.srt
+  19-archlang-guide/subtitles/S8-9x16.srt: film-archlang-guide/out/S8-9x16.srt
+  19-archlang-guide/subtitles/long.chapters.txt: film-archlang-guide/out/long.chapters.txt
+  19-archlang-guide/subtitles/long.srt: film-archlang-guide/out/long.srt
+  19-archlang-guide/thumbnails/Promo-16x9.png: film-archlang-guide/out/posters/Promo-16x9.png
+  19-archlang-guide/thumbnails/Promo-9x16.png: film-archlang-guide/out/posters/Promo-9x16.png
+  19-archlang-guide/thumbnails/Promo-thumb-1280x720.png: film-archlang-guide/out/posters/Promo-thumb-1280x720.png
+  19-archlang-guide/thumbnails/Promo30-16x9.png: film-archlang-guide/out/posters/Promo30-16x9.png
+  19-archlang-guide/thumbnails/Promo30-9x16.png: film-archlang-guide/out/posters/Promo30-9x16.png
+  19-archlang-guide/thumbnails/Promo30-thumb-1280x720.png: film-archlang-guide/out/posters/Promo30-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S1-16x9.png: film-archlang-guide/out/posters/S1-16x9.png
+  19-archlang-guide/thumbnails/S1-9x16.png: film-archlang-guide/out/posters/S1-9x16.png
+  19-archlang-guide/thumbnails/S1-thumb-1280x720.png: film-archlang-guide/out/posters/S1-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S2-16x9.png: film-archlang-guide/out/posters/S2-16x9.png
+  19-archlang-guide/thumbnails/S2-9x16.png: film-archlang-guide/out/posters/S2-9x16.png
+  19-archlang-guide/thumbnails/S2-thumb-1280x720.png: film-archlang-guide/out/posters/S2-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S3-16x9.png: film-archlang-guide/out/posters/S3-16x9.png
+  19-archlang-guide/thumbnails/S3-9x16.png: film-archlang-guide/out/posters/S3-9x16.png
+  19-archlang-guide/thumbnails/S3-thumb-1280x720.png: film-archlang-guide/out/posters/S3-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S4-16x9.png: film-archlang-guide/out/posters/S4-16x9.png
+  19-archlang-guide/thumbnails/S4-9x16.png: film-archlang-guide/out/posters/S4-9x16.png
+  19-archlang-guide/thumbnails/S4-thumb-1280x720.png: film-archlang-guide/out/posters/S4-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S5-16x9.png: film-archlang-guide/out/posters/S5-16x9.png
+  19-archlang-guide/thumbnails/S5-9x16.png: film-archlang-guide/out/posters/S5-9x16.png
+  19-archlang-guide/thumbnails/S5-thumb-1280x720.png: film-archlang-guide/out/posters/S5-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S6-16x9.png: film-archlang-guide/out/posters/S6-16x9.png
+  19-archlang-guide/thumbnails/S6-9x16.png: film-archlang-guide/out/posters/S6-9x16.png
+  19-archlang-guide/thumbnails/S6-thumb-1280x720.png: film-archlang-guide/out/posters/S6-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S7-16x9.png: film-archlang-guide/out/posters/S7-16x9.png
+  19-archlang-guide/thumbnails/S7-9x16.png: film-archlang-guide/out/posters/S7-9x16.png
+  19-archlang-guide/thumbnails/S7-thumb-1280x720.png: film-archlang-guide/out/posters/S7-thumb-1280x720.png
+  19-archlang-guide/thumbnails/S8-16x9.png: film-archlang-guide/out/posters/S8-16x9.png
+  19-archlang-guide/thumbnails/S8-9x16.png: film-archlang-guide/out/posters/S8-9x16.png
+  19-archlang-guide/thumbnails/S8-thumb-1280x720.png: film-archlang-guide/out/posters/S8-thumb-1280x720.png
+  19-archlang-guide/thumbnails/long-16x9.png: film-archlang-guide/out/posters/long-16x9.png
+  19-archlang-guide/thumbnails/long-9x16.png: film-archlang-guide/out/posters/long-9x16.png
+  19-archlang-guide/thumbnails/long-thumb-1280x720.png: film-archlang-guide/out/posters/long-thumb-1280x720.png
+  19-archlang-guide/youtube/01-archlang-tutorial-16x9.mp4: film-archlang-guide/out/long.mp4
+  19-archlang-guide/youtube/02-archlang-promo-16x9.mp4: film-archlang-guide/out/Promo-16x9.mp4
+  19-archlang-guide/youtube/03-archlang-promo-SHORT-9x16.mp4: film-archlang-guide/out/Promo-9x16.mp4
+  19-archlang-guide/youtube/04-archlang-S1-SHORT-9x16.mp4: film-archlang-guide/out/S1-9x16.mp4
+  19-archlang-guide/youtube/05-archlang-S2-SHORT-9x16.mp4: film-archlang-guide/out/S2-9x16.mp4
+  19-archlang-guide/youtube/06-archlang-S3-SHORT-9x16.mp4: film-archlang-guide/out/S3-9x16.mp4
+  19-archlang-guide/youtube/07-archlang-S4-SHORT-9x16.mp4: film-archlang-guide/out/S4-9x16.mp4
+  19-archlang-guide/youtube/08-archlang-S5-SHORT-9x16.mp4: film-archlang-guide/out/S5-9x16.mp4
+  19-archlang-guide/youtube/09-archlang-S6-SHORT-9x16.mp4: film-archlang-guide/out/S6-9x16.mp4
+  19-archlang-guide/youtube/10-archlang-S7-SHORT-9x16.mp4: film-archlang-guide/out/S7-9x16.mp4
+  19-archlang-guide/youtube/11-archlang-S8-SHORT-9x16.mp4: film-archlang-guide/out/S8-9x16.mp4
+  20-archcanvas-guide/social/archcanvas-Promo-16x9.mp4: film-archcanvas-guide/out/Promo-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-Promo-9x16.mp4: film-archcanvas-guide/out/Promo-9x16.mp4
+  20-archcanvas-guide/social/archcanvas-Promo30-16x9.mp4: film-archcanvas-guide/out/Promo30-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-Promo30-9x16.mp4: film-archcanvas-guide/out/Promo30-9x16.mp4
+  20-archcanvas-guide/social/archcanvas-S1-16x9.mp4: film-archcanvas-guide/out/S1-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-S2-16x9.mp4: film-archcanvas-guide/out/S2-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-S3-16x9.mp4: film-archcanvas-guide/out/S3-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-S4-16x9.mp4: film-archcanvas-guide/out/S4-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-S5-16x9.mp4: film-archcanvas-guide/out/S5-16x9.mp4
+  20-archcanvas-guide/social/archcanvas-S6-16x9.mp4: film-archcanvas-guide/out/S6-16x9.mp4
+  20-archcanvas-guide/subtitles/Promo-16x9.srt: film-archcanvas-guide/out/Promo-16x9.srt
+  20-archcanvas-guide/subtitles/Promo-9x16.srt: film-archcanvas-guide/out/Promo-9x16.srt
+  20-archcanvas-guide/subtitles/Promo30-16x9.srt: film-archcanvas-guide/out/Promo30-16x9.srt
+  20-archcanvas-guide/subtitles/Promo30-9x16.srt: film-archcanvas-guide/out/Promo30-9x16.srt
+  20-archcanvas-guide/subtitles/S1-16x9.srt: film-archcanvas-guide/out/S1-16x9.srt
+  20-archcanvas-guide/subtitles/S1-9x16.srt: film-archcanvas-guide/out/S1-9x16.srt
+  20-archcanvas-guide/subtitles/S2-16x9.srt: film-archcanvas-guide/out/S2-16x9.srt
+  20-archcanvas-guide/subtitles/S2-9x16.srt: film-archcanvas-guide/out/S2-9x16.srt
+  20-archcanvas-guide/subtitles/S3-16x9.srt: film-archcanvas-guide/out/S3-16x9.srt
+  20-archcanvas-guide/subtitles/S3-9x16.srt: film-archcanvas-guide/out/S3-9x16.srt
+  20-archcanvas-guide/subtitles/S4-16x9.srt: film-archcanvas-guide/out/S4-16x9.srt
+  20-archcanvas-guide/subtitles/S4-9x16.srt: film-archcanvas-guide/out/S4-9x16.srt
+  20-archcanvas-guide/subtitles/S5-16x9.srt: film-archcanvas-guide/out/S5-16x9.srt
+  20-archcanvas-guide/subtitles/S5-9x16.srt: film-archcanvas-guide/out/S5-9x16.srt
+  20-archcanvas-guide/subtitles/S6-16x9.srt: film-archcanvas-guide/out/S6-16x9.srt
+  20-archcanvas-guide/subtitles/S6-9x16.srt: film-archcanvas-guide/out/S6-9x16.srt
+  20-archcanvas-guide/subtitles/long.srt: film-archcanvas-guide/out/long.srt
+  20-archcanvas-guide/thumbnails/Promo-16x9.png: film-archcanvas-guide/out/posters/Promo-16x9.png
+  20-archcanvas-guide/thumbnails/Promo-9x16.png: film-archcanvas-guide/out/posters/Promo-9x16.png
+  20-archcanvas-guide/thumbnails/Promo-thumb-1280x720.png: film-archcanvas-guide/out/posters/Promo-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/Promo30-16x9.png: film-archcanvas-guide/out/posters/Promo30-16x9.png
+  20-archcanvas-guide/thumbnails/Promo30-9x16.png: film-archcanvas-guide/out/posters/Promo30-9x16.png
+  20-archcanvas-guide/thumbnails/Promo30-thumb-1280x720.png: film-archcanvas-guide/out/posters/Promo30-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S1-16x9.png: film-archcanvas-guide/out/posters/S1-16x9.png
+  20-archcanvas-guide/thumbnails/S1-9x16.png: film-archcanvas-guide/out/posters/S1-9x16.png
+  20-archcanvas-guide/thumbnails/S1-thumb-1280x720.png: film-archcanvas-guide/out/posters/S1-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S2-16x9.png: film-archcanvas-guide/out/posters/S2-16x9.png
+  20-archcanvas-guide/thumbnails/S2-9x16.png: film-archcanvas-guide/out/posters/S2-9x16.png
+  20-archcanvas-guide/thumbnails/S2-thumb-1280x720.png: film-archcanvas-guide/out/posters/S2-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S3-16x9.png: film-archcanvas-guide/out/posters/S3-16x9.png
+  20-archcanvas-guide/thumbnails/S3-9x16.png: film-archcanvas-guide/out/posters/S3-9x16.png
+  20-archcanvas-guide/thumbnails/S3-thumb-1280x720.png: film-archcanvas-guide/out/posters/S3-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S4-16x9.png: film-archcanvas-guide/out/posters/S4-16x9.png
+  20-archcanvas-guide/thumbnails/S4-9x16.png: film-archcanvas-guide/out/posters/S4-9x16.png
+  20-archcanvas-guide/thumbnails/S4-thumb-1280x720.png: film-archcanvas-guide/out/posters/S4-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S5-16x9.png: film-archcanvas-guide/out/posters/S5-16x9.png
+  20-archcanvas-guide/thumbnails/S5-9x16.png: film-archcanvas-guide/out/posters/S5-9x16.png
+  20-archcanvas-guide/thumbnails/S5-thumb-1280x720.png: film-archcanvas-guide/out/posters/S5-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/S6-16x9.png: film-archcanvas-guide/out/posters/S6-16x9.png
+  20-archcanvas-guide/thumbnails/S6-9x16.png: film-archcanvas-guide/out/posters/S6-9x16.png
+  20-archcanvas-guide/thumbnails/S6-thumb-1280x720.png: film-archcanvas-guide/out/posters/S6-thumb-1280x720.png
+  20-archcanvas-guide/thumbnails/long-16x9.png: film-archcanvas-guide/out/posters/long-16x9.png
+  20-archcanvas-guide/thumbnails/long-9x16.png: film-archcanvas-guide/out/posters/long-9x16.png
+  20-archcanvas-guide/thumbnails/long-thumb-1280x720.png: film-archcanvas-guide/out/posters/long-thumb-1280x720.png
+  20-archcanvas-guide/youtube/01-archcanvas-tutorial-16x9.mp4: film-archcanvas-guide/out/long.mp4
+  20-archcanvas-guide/youtube/02-archcanvas-promo-16x9.mp4: film-archcanvas-guide/out/Promo-16x9.mp4
+  20-archcanvas-guide/youtube/03-archcanvas-promo-SHORT-9x16.mp4: film-archcanvas-guide/out/Promo-9x16.mp4
+  20-archcanvas-guide/youtube/04-archcanvas-S1-SHORT-9x16.mp4: film-archcanvas-guide/out/S1-9x16.mp4
+  20-archcanvas-guide/youtube/05-archcanvas-S2-SHORT-9x16.mp4: film-archcanvas-guide/out/S2-9x16.mp4
+  20-archcanvas-guide/youtube/06-archcanvas-S3-SHORT-9x16.mp4: film-archcanvas-guide/out/S3-9x16.mp4
+  20-archcanvas-guide/youtube/07-archcanvas-S4-SHORT-9x16.mp4: film-archcanvas-guide/out/S4-9x16.mp4
+  20-archcanvas-guide/youtube/08-archcanvas-S5-SHORT-9x16.mp4: film-archcanvas-guide/out/S5-9x16.mp4
+  20-archcanvas-guide/youtube/09-archcanvas-S6-SHORT-9x16.mp4: film-archcanvas-guide/out/S6-9x16.mp4

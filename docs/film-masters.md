@@ -174,6 +174,158 @@ Stills (`*-social`, `*-clean`, three aspects) are in the same release.
 
 Poster, thumbnail and `SHA256SUMS.txt` are in the same release.
 
+## ChanMeng666/film-archlang-guide (private)
+
+The ArchLang tutorial (`long.mp4`, 17:14, with `long.srt` and YouTube chapter marks in `long.chapters.txt`), shorts S1 to S8 and the promos (`Promo-*` 100 s, `Promo30-*` 30 s), each in 16:9 and 9:16 with its subtitles, posters and a 1280×720 thumbnail. Film ids in `46-films.yaml`: `archlang-tutorial`, `archlang-tutorial-promo`, `archlang-how-to-*` (S1 to S8 in `order`). The release holds 77 assets: these 76 and `SHA256SUMS.txt`. Each file was checked byte-size-equal to the render in `out/` on 2026-12-01; `out/` is gitignored in the repo.
+
+| Rendered to | MB | On GitHub |
+|---|---|---|
+| `out/posters/long-16x9.png` | 0 | release `masters-2026-12` › `long-16x9.png` |
+| `out/posters/long-9x16.png` | 0 | release `masters-2026-12` › `long-9x16.png` |
+| `out/posters/long-thumb-1280x720.png` | 0 | release `masters-2026-12` › `long-thumb-1280x720.png` |
+| `out/long.chapters.txt` | 0 | release `masters-2026-12` › `long.chapters.txt` |
+| `out/long.mp4` | 114 | release `masters-2026-12` › `long.mp4` |
+| `out/long.srt` | 0 | release `masters-2026-12` › `long.srt` |
+| `out/Promo-16x9.mp4` | 14 | release `masters-2026-12` › `Promo-16x9.mp4` |
+| `out/posters/Promo-16x9.png` | 0 | release `masters-2026-12` › `Promo-16x9.png` |
+| `out/Promo-16x9.srt` | 0 | release `masters-2026-12` › `Promo-16x9.srt` |
+| `out/Promo-9x16.mp4` | 11 | release `masters-2026-12` › `Promo-9x16.mp4` |
+| `out/posters/Promo-9x16.png` | 0 | release `masters-2026-12` › `Promo-9x16.png` |
+| `out/Promo-9x16.srt` | 0 | release `masters-2026-12` › `Promo-9x16.srt` |
+| `out/posters/Promo-thumb-1280x720.png` | 0 | release `masters-2026-12` › `Promo-thumb-1280x720.png` |
+| `out/Promo30-16x9.mp4` | 5 | release `masters-2026-12` › `Promo30-16x9.mp4` |
+| `out/posters/Promo30-16x9.png` | 0 | release `masters-2026-12` › `Promo30-16x9.png` |
+| `out/Promo30-16x9.srt` | 0 | release `masters-2026-12` › `Promo30-16x9.srt` |
+| `out/Promo30-9x16.mp4` | 3 | release `masters-2026-12` › `Promo30-9x16.mp4` |
+| `out/posters/Promo30-9x16.png` | 0 | release `masters-2026-12` › `Promo30-9x16.png` |
+| `out/Promo30-9x16.srt` | 0 | release `masters-2026-12` › `Promo30-9x16.srt` |
+| `out/posters/Promo30-thumb-1280x720.png` | 0 | release `masters-2026-12` › `Promo30-thumb-1280x720.png` |
+| `out/S1-16x9.mp4` | 8 | release `masters-2026-12` › `S1-16x9.mp4` |
+| `out/posters/S1-16x9.png` | 0 | release `masters-2026-12` › `S1-16x9.png` |
+| `out/S1-16x9.srt` | 0 | release `masters-2026-12` › `S1-16x9.srt` |
+| `out/S1-9x16.mp4` | 7 | release `masters-2026-12` › `S1-9x16.mp4` |
+| `out/posters/S1-9x16.png` | 0 | release `masters-2026-12` › `S1-9x16.png` |
+| `out/S1-9x16.srt` | 0 | release `masters-2026-12` › `S1-9x16.srt` |
+| `out/posters/S1-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S1-thumb-1280x720.png` |
+| `out/S2-16x9.mp4` | 5 | release `masters-2026-12` › `S2-16x9.mp4` |
+| `out/posters/S2-16x9.png` | 0 | release `masters-2026-12` › `S2-16x9.png` |
+| `out/S2-16x9.srt` | 0 | release `masters-2026-12` › `S2-16x9.srt` |
+| `out/S2-9x16.mp4` | 5 | release `masters-2026-12` › `S2-9x16.mp4` |
+| `out/posters/S2-9x16.png` | 0 | release `masters-2026-12` › `S2-9x16.png` |
+| `out/S2-9x16.srt` | 0 | release `masters-2026-12` › `S2-9x16.srt` |
+| `out/posters/S2-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S2-thumb-1280x720.png` |
+| `out/S3-16x9.mp4` | 6 | release `masters-2026-12` › `S3-16x9.mp4` |
+| `out/posters/S3-16x9.png` | 0 | release `masters-2026-12` › `S3-16x9.png` |
+| `out/S3-16x9.srt` | 0 | release `masters-2026-12` › `S3-16x9.srt` |
+| `out/S3-9x16.mp4` | 6 | release `masters-2026-12` › `S3-9x16.mp4` |
+| `out/posters/S3-9x16.png` | 0 | release `masters-2026-12` › `S3-9x16.png` |
+| `out/S3-9x16.srt` | 0 | release `masters-2026-12` › `S3-9x16.srt` |
+| `out/posters/S3-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S3-thumb-1280x720.png` |
+| `out/S4-16x9.mp4` | 5 | release `masters-2026-12` › `S4-16x9.mp4` |
+| `out/posters/S4-16x9.png` | 0 | release `masters-2026-12` › `S4-16x9.png` |
+| `out/S4-16x9.srt` | 0 | release `masters-2026-12` › `S4-16x9.srt` |
+| `out/S4-9x16.mp4` | 5 | release `masters-2026-12` › `S4-9x16.mp4` |
+| `out/posters/S4-9x16.png` | 0 | release `masters-2026-12` › `S4-9x16.png` |
+| `out/S4-9x16.srt` | 0 | release `masters-2026-12` › `S4-9x16.srt` |
+| `out/posters/S4-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S4-thumb-1280x720.png` |
+| `out/S5-16x9.mp4` | 16 | release `masters-2026-12` › `S5-16x9.mp4` |
+| `out/posters/S5-16x9.png` | 0 | release `masters-2026-12` › `S5-16x9.png` |
+| `out/S5-16x9.srt` | 0 | release `masters-2026-12` › `S5-16x9.srt` |
+| `out/S5-9x16.mp4` | 13 | release `masters-2026-12` › `S5-9x16.mp4` |
+| `out/posters/S5-9x16.png` | 0 | release `masters-2026-12` › `S5-9x16.png` |
+| `out/S5-9x16.srt` | 0 | release `masters-2026-12` › `S5-9x16.srt` |
+| `out/posters/S5-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S5-thumb-1280x720.png` |
+| `out/S6-16x9.mp4` | 6 | release `masters-2026-12` › `S6-16x9.mp4` |
+| `out/posters/S6-16x9.png` | 0 | release `masters-2026-12` › `S6-16x9.png` |
+| `out/S6-16x9.srt` | 0 | release `masters-2026-12` › `S6-16x9.srt` |
+| `out/S6-9x16.mp4` | 5 | release `masters-2026-12` › `S6-9x16.mp4` |
+| `out/posters/S6-9x16.png` | 0 | release `masters-2026-12` › `S6-9x16.png` |
+| `out/S6-9x16.srt` | 0 | release `masters-2026-12` › `S6-9x16.srt` |
+| `out/posters/S6-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S6-thumb-1280x720.png` |
+| `out/S7-16x9.mp4` | 11 | release `masters-2026-12` › `S7-16x9.mp4` |
+| `out/posters/S7-16x9.png` | 0 | release `masters-2026-12` › `S7-16x9.png` |
+| `out/S7-16x9.srt` | 0 | release `masters-2026-12` › `S7-16x9.srt` |
+| `out/S7-9x16.mp4` | 7 | release `masters-2026-12` › `S7-9x16.mp4` |
+| `out/posters/S7-9x16.png` | 0 | release `masters-2026-12` › `S7-9x16.png` |
+| `out/S7-9x16.srt` | 0 | release `masters-2026-12` › `S7-9x16.srt` |
+| `out/posters/S7-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S7-thumb-1280x720.png` |
+| `out/S8-16x9.mp4` | 13 | release `masters-2026-12` › `S8-16x9.mp4` |
+| `out/posters/S8-16x9.png` | 0 | release `masters-2026-12` › `S8-16x9.png` |
+| `out/S8-16x9.srt` | 0 | release `masters-2026-12` › `S8-16x9.srt` |
+| `out/S8-9x16.mp4` | 10 | release `masters-2026-12` › `S8-9x16.mp4` |
+| `out/posters/S8-9x16.png` | 0 | release `masters-2026-12` › `S8-9x16.png` |
+| `out/S8-9x16.srt` | 0 | release `masters-2026-12` › `S8-9x16.srt` |
+| `out/posters/S8-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S8-thumb-1280x720.png` |
+
+
+## ChanMeng666/film-archcanvas-guide (private)
+
+The ArchCanvas tutorial (`long.mp4`, 6:22, with `long.srt`), shorts S1 to S6 and the promos (`Promo-*` 96 s, `Promo30-*` 30 s), each in 16:9 and 9:16 with its subtitles, posters and a 1280×720 thumbnail. Film ids in `46-films.yaml`: `archcanvas-tutorial`, `archcanvas-tutorial-promo`, `archcanvas-how-to-*` (S1 to S6 in `order`). The release holds 62 assets: these 61 and `SHA256SUMS.txt`. Each file was checked byte-size-equal to the render in `out/` on 2026-12-01; `out/` is gitignored in the repo.
+
+| Rendered to | MB | On GitHub |
+|---|---|---|
+| `out/posters/long-16x9.png` | 0 | release `masters-2026-12` › `long-16x9.png` |
+| `out/posters/long-9x16.png` | 0 | release `masters-2026-12` › `long-9x16.png` |
+| `out/posters/long-thumb-1280x720.png` | 0 | release `masters-2026-12` › `long-thumb-1280x720.png` |
+| `out/long.mp4` | 43 | release `masters-2026-12` › `long.mp4` |
+| `out/long.srt` | 0 | release `masters-2026-12` › `long.srt` |
+| `out/Promo-16x9.mp4` | 10 | release `masters-2026-12` › `Promo-16x9.mp4` |
+| `out/posters/Promo-16x9.png` | 0 | release `masters-2026-12` › `Promo-16x9.png` |
+| `out/Promo-16x9.srt` | 0 | release `masters-2026-12` › `Promo-16x9.srt` |
+| `out/Promo-9x16.mp4` | 10 | release `masters-2026-12` › `Promo-9x16.mp4` |
+| `out/posters/Promo-9x16.png` | 0 | release `masters-2026-12` › `Promo-9x16.png` |
+| `out/Promo-9x16.srt` | 0 | release `masters-2026-12` › `Promo-9x16.srt` |
+| `out/posters/Promo-thumb-1280x720.png` | 0 | release `masters-2026-12` › `Promo-thumb-1280x720.png` |
+| `out/Promo30-16x9.mp4` | 5 | release `masters-2026-12` › `Promo30-16x9.mp4` |
+| `out/posters/Promo30-16x9.png` | 0 | release `masters-2026-12` › `Promo30-16x9.png` |
+| `out/Promo30-16x9.srt` | 0 | release `masters-2026-12` › `Promo30-16x9.srt` |
+| `out/Promo30-9x16.mp4` | 5 | release `masters-2026-12` › `Promo30-9x16.mp4` |
+| `out/posters/Promo30-9x16.png` | 0 | release `masters-2026-12` › `Promo30-9x16.png` |
+| `out/Promo30-9x16.srt` | 0 | release `masters-2026-12` › `Promo30-9x16.srt` |
+| `out/posters/Promo30-thumb-1280x720.png` | 0 | release `masters-2026-12` › `Promo30-thumb-1280x720.png` |
+| `out/S1-16x9.mp4` | 3 | release `masters-2026-12` › `S1-16x9.mp4` |
+| `out/posters/S1-16x9.png` | 0 | release `masters-2026-12` › `S1-16x9.png` |
+| `out/S1-16x9.srt` | 0 | release `masters-2026-12` › `S1-16x9.srt` |
+| `out/S1-9x16.mp4` | 2 | release `masters-2026-12` › `S1-9x16.mp4` |
+| `out/posters/S1-9x16.png` | 0 | release `masters-2026-12` › `S1-9x16.png` |
+| `out/S1-9x16.srt` | 0 | release `masters-2026-12` › `S1-9x16.srt` |
+| `out/posters/S1-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S1-thumb-1280x720.png` |
+| `out/S2-16x9.mp4` | 6 | release `masters-2026-12` › `S2-16x9.mp4` |
+| `out/posters/S2-16x9.png` | 0 | release `masters-2026-12` › `S2-16x9.png` |
+| `out/S2-16x9.srt` | 0 | release `masters-2026-12` › `S2-16x9.srt` |
+| `out/S2-9x16.mp4` | 5 | release `masters-2026-12` › `S2-9x16.mp4` |
+| `out/posters/S2-9x16.png` | 0 | release `masters-2026-12` › `S2-9x16.png` |
+| `out/S2-9x16.srt` | 0 | release `masters-2026-12` › `S2-9x16.srt` |
+| `out/posters/S2-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S2-thumb-1280x720.png` |
+| `out/S3-16x9.mp4` | 4 | release `masters-2026-12` › `S3-16x9.mp4` |
+| `out/posters/S3-16x9.png` | 0 | release `masters-2026-12` › `S3-16x9.png` |
+| `out/S3-16x9.srt` | 0 | release `masters-2026-12` › `S3-16x9.srt` |
+| `out/S3-9x16.mp4` | 4 | release `masters-2026-12` › `S3-9x16.mp4` |
+| `out/posters/S3-9x16.png` | 0 | release `masters-2026-12` › `S3-9x16.png` |
+| `out/S3-9x16.srt` | 0 | release `masters-2026-12` › `S3-9x16.srt` |
+| `out/posters/S3-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S3-thumb-1280x720.png` |
+| `out/S4-16x9.mp4` | 3 | release `masters-2026-12` › `S4-16x9.mp4` |
+| `out/posters/S4-16x9.png` | 0 | release `masters-2026-12` › `S4-16x9.png` |
+| `out/S4-16x9.srt` | 0 | release `masters-2026-12` › `S4-16x9.srt` |
+| `out/S4-9x16.mp4` | 3 | release `masters-2026-12` › `S4-9x16.mp4` |
+| `out/posters/S4-9x16.png` | 0 | release `masters-2026-12` › `S4-9x16.png` |
+| `out/S4-9x16.srt` | 0 | release `masters-2026-12` › `S4-9x16.srt` |
+| `out/posters/S4-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S4-thumb-1280x720.png` |
+| `out/S5-16x9.mp4` | 2 | release `masters-2026-12` › `S5-16x9.mp4` |
+| `out/posters/S5-16x9.png` | 0 | release `masters-2026-12` › `S5-16x9.png` |
+| `out/S5-16x9.srt` | 0 | release `masters-2026-12` › `S5-16x9.srt` |
+| `out/S5-9x16.mp4` | 3 | release `masters-2026-12` › `S5-9x16.mp4` |
+| `out/posters/S5-9x16.png` | 0 | release `masters-2026-12` › `S5-9x16.png` |
+| `out/S5-9x16.srt` | 0 | release `masters-2026-12` › `S5-9x16.srt` |
+| `out/posters/S5-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S5-thumb-1280x720.png` |
+| `out/S6-16x9.mp4` | 3 | release `masters-2026-12` › `S6-16x9.mp4` |
+| `out/posters/S6-16x9.png` | 0 | release `masters-2026-12` › `S6-16x9.png` |
+| `out/S6-16x9.srt` | 0 | release `masters-2026-12` › `S6-16x9.srt` |
+| `out/S6-9x16.mp4` | 3 | release `masters-2026-12` › `S6-9x16.mp4` |
+| `out/posters/S6-9x16.png` | 0 | release `masters-2026-12` › `S6-9x16.png` |
+| `out/S6-9x16.srt` | 0 | release `masters-2026-12` › `S6-9x16.srt` |
+| `out/posters/S6-thumb-1280x720.png` | 0 | release `masters-2026-12` › `S6-thumb-1280x720.png` |
+
 ## ChanMeng666/film-chan-meng-intro (public)
 
 | Rendered to | MB | On GitHub |

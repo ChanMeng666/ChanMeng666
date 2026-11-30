@@ -7,23 +7,23 @@ registersAsOf:
   linkedin: '2026-12-01'
   linkedin-page: '2026-12-01'
 summary:
-  films: 73
+  films: 91
   complete: 72
   cells:
     published: 185
     planned: 2
-    gap: 0
+    gap: 52
     skipped: 0
-    not-planned: 251
+    not-planned: 307
   byPlatform:
     youtube:
       published: 72
       planned: 0
-      gap: 0
+      gap: 4
     youtube-short:
       published: 11
       planned: 0
-      gap: 0
+      gap: 16
     site:
       published: 72
       planned: 0
@@ -31,16 +31,120 @@ summary:
     linkedin:
       published: 16
       planned: 1
-      gap: 0
+      gap: 16
     x:
       published: 13
       planned: 1
-      gap: 0
+      gap: 16
     linkedin-page:
       published: 1
       planned: 0
       gap: 0
-gaps: []
+gaps:
+  - film: archlang-tutorial
+    platform: youtube
+  - film: archlang-tutorial-promo
+    platform: youtube
+  - film: archlang-tutorial-promo
+    platform: youtube-short
+  - film: archlang-tutorial-promo
+    platform: linkedin
+  - film: archlang-tutorial-promo
+    platform: x
+  - film: archlang-how-to-chatgpt
+    platform: youtube-short
+  - film: archlang-how-to-chatgpt
+    platform: linkedin
+  - film: archlang-how-to-chatgpt
+    platform: x
+  - film: archlang-how-to-claude
+    platform: youtube-short
+  - film: archlang-how-to-claude
+    platform: linkedin
+  - film: archlang-how-to-claude
+    platform: x
+  - film: archlang-how-to-claude-code
+    platform: youtube-short
+  - film: archlang-how-to-claude-code
+    platform: linkedin
+  - film: archlang-how-to-claude-code
+    platform: x
+  - film: archlang-how-to-change-one-room
+    platform: youtube-short
+  - film: archlang-how-to-change-one-room
+    platform: linkedin
+  - film: archlang-how-to-change-one-room
+    platform: x
+  - film: archlang-how-to-vs-code
+    platform: youtube-short
+  - film: archlang-how-to-vs-code
+    platform: linkedin
+  - film: archlang-how-to-vs-code
+    platform: x
+  - film: archlang-how-to-hand-to-drafter
+    platform: youtube-short
+  - film: archlang-how-to-hand-to-drafter
+    platform: linkedin
+  - film: archlang-how-to-hand-to-drafter
+    platform: x
+  - film: archlang-how-to-plan-in-a-link
+    platform: youtube-short
+  - film: archlang-how-to-plan-in-a-link
+    platform: linkedin
+  - film: archlang-how-to-plan-in-a-link
+    platform: x
+  - film: archlang-how-to-pull-request
+    platform: youtube-short
+  - film: archlang-how-to-pull-request
+    platform: linkedin
+  - film: archlang-how-to-pull-request
+    platform: x
+  - film: archcanvas-tutorial
+    platform: youtube
+  - film: archcanvas-tutorial-promo
+    platform: youtube
+  - film: archcanvas-tutorial-promo
+    platform: youtube-short
+  - film: archcanvas-tutorial-promo
+    platform: linkedin
+  - film: archcanvas-tutorial-promo
+    platform: x
+  - film: archcanvas-how-to-brief-ticked-off
+    platform: youtube-short
+  - film: archcanvas-how-to-brief-ticked-off
+    platform: linkedin
+  - film: archcanvas-how-to-brief-ticked-off
+    platform: x
+  - film: archcanvas-how-to-one-wall
+    platform: youtube-short
+  - film: archcanvas-how-to-one-wall
+    platform: linkedin
+  - film: archcanvas-how-to-one-wall
+    platform: x
+  - film: archcanvas-how-to-see-it-first
+    platform: youtube-short
+  - film: archcanvas-how-to-see-it-first
+    platform: linkedin
+  - film: archcanvas-how-to-see-it-first
+    platform: x
+  - film: archcanvas-how-to-link-for-builder
+    platform: youtube-short
+  - film: archcanvas-how-to-link-for-builder
+    platform: linkedin
+  - film: archcanvas-how-to-link-for-builder
+    platform: x
+  - film: archcanvas-how-to-no-account-phone
+    platform: youtube-short
+  - film: archcanvas-how-to-no-account-phone
+    platform: linkedin
+  - film: archcanvas-how-to-no-account-phone
+    platform: x
+  - film: archcanvas-how-to-windows
+    platform: youtube-short
+  - film: archcanvas-how-to-windows
+    platform: linkedin
+  - film: archcanvas-how-to-windows
+    platform: x
 films:
   - film: archcanvas-studio-film
     title: ArchCanvas studio film
@@ -1098,6 +1202,366 @@ films:
         state: not-planned
     reason: The ArchLang narrated demo is public on YouTube and on chanmeng.org/films since 2026-11-07 (Chan, docs/STATE.md); not a product film, and no LinkedIn or X post has been decided for it
     complete: true
+  - film: archlang-tutorial
+    title: ArchLang, the tutorial
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: gap
+      youtube-short:
+        state: not-planned
+      site:
+        state: not-planned
+      linkedin:
+        state: not-planned
+      x:
+        state: not-planned
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-tutorial-promo
+    title: ArchLang, the tutorial promo
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: gap
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-chatgpt
+    title: A floor plan in ChatGPT whose numbers hold
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-claude
+    title: Add ArchLang to Claude in 4 steps
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-claude-code
+    title: 'Claude Code: from a brief to a checked plan'
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-change-one-room
+    title: Change one room, keep the rest
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-vs-code
+    title: 'VS Code: the plan tells you what is wrong'
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-hand-to-drafter
+    title: Something to hand your drafter
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-plan-in-a-link
+    title: A plan in a link
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archlang-how-to-pull-request
+    title: A floor plan in the pull request
+    kind: product-film
+    for: ArchLang
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-tutorial
+    title: ArchCanvas, the tutorial
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: gap
+      youtube-short:
+        state: not-planned
+      site:
+        state: not-planned
+      linkedin:
+        state: not-planned
+      x:
+        state: not-planned
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-tutorial-promo
+    title: ArchCanvas, the tutorial promo
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: gap
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-brief-ticked-off
+    title: Your brief, ticked off
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-one-wall
+    title: One wall, not the whole house
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-see-it-first
+    title: See it before you decide
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-link-for-builder
+    title: The link for the builder
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-no-account-phone
+    title: No account, on your phone
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
+  - film: archcanvas-how-to-windows
+    title: Windows only where windows can be
+    kind: product-film
+    for: ArchCanvas
+    policy: not-shown
+    platforms:
+      youtube:
+        state: not-planned
+      youtube-short:
+        state: gap
+      site:
+        state: not-planned
+      linkedin:
+        state: gap
+      x:
+        state: gap
+      linkedin-page:
+        state: not-planned
+    reason: 'Recorded, shown nowhere (docs/STATE.md): the project is not public, or the film was not made as a promo'
+    complete: false
   - film: genlab-how-it-works
     title: GenLAB Career Academy, how it works
     kind: product-film

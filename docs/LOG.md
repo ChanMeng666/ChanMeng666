@@ -590,3 +590,6 @@ docs/STATE.md, x/, linkedin/, export-manifest.json
 
 ## [2026-12-01] change | LinkedIn followers raised from 7,246 to 7,265 (live profile, register sync 2026-12-01) under the historical-maximum rule: shard, two-page CV header, brand-system page; CVs rebuilt and synced to chanmeng.org (CV PDFs, llms.txt and cv-llms.txt follower lines)
 data/profile/00-basics.yaml, cv/sections/header.typ, templates/brand-system.html.hbs
+
+## [2026-12-01] change | X and LinkedIn registers re-published from the ledger (`d321c92`, tags `fa422a7`; 3 X threads tagged: workplace story 5 and two 2026-11-30 replies); Short `J0tIUXGjzd8` ("Drawing Dad's childhood home from memory", ArchLang chat-story, 2026-11-25) registered in channel.yaml (public 120 -> 121) and videos.yaml recaptured
+youtube/channel.yaml, youtube/videos.yaml, x/, linkedin/, export-manifest.json

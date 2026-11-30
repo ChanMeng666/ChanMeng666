@@ -76,7 +76,7 @@ channel:
 counts:
   asOf: "2026-10-09"
   total: 340               # 332 on the Videos tab (Studio's visibility filters) plus the 8 public Shorts
-  public: 120              # 85 videos + 35 Shorts (2026-11-23: +1 podcast cut, +5 Shorts of the Liwa Gu episode), all in `videos` below
+  public: 121              # 85 videos + 36 Shorts (2026-11-23: +1 podcast cut, +5 Shorts of the Liwa Gu episode; 2026-12-01: +1 ArchLang chat-story Short), all in `videos` below
   unlisted: 60             # +1 uploaded 2026-10-12, seen in Studio 2026-10-19; -1 when the ArchLang demo went public, 2026-11-07 (channel.private.yaml)
   private: 236             # 180 of them are raw screen recordings titled by timestamp
   # 2026-10-17: the public count was read again, signed out: 73 (65 videos
@@ -95,6 +95,11 @@ counts:
 # lives on YouTube, the wording rules in youtube/README.md.
 # -----------------------------------------------------------------------------
 videos:
+  # Registered 2026-12-01 (Chan: add it), read signed out with yt-dlp the same day: an
+  # ArchLang chat-story Short (chanmeng-chat-story-video), like dPNgGUzUA0U; the same
+  # video was posted on X on 2026-11-25 (thread 2125437381390324144). Its description
+  # links the plan as a playground short link. In none of the 9 public playlists.
+  - { id: J0tIUXGjzd8, kind: short, published: "2026-11-25", duration: "1:25", title: "Drawing Dad's childhood home from memory", projectId: archlang, playlists: [], described: true, note: "chat-story video; published 16:55 NZDT; in no public playlist" }
   # Chan Meng × Liwa Gu, 「闲暇之余，灵光一闪」 (2026-11-23): a conversation recorded on
   # Google Meet on 2026-11-19, directed and post-produced entirely by AI (Claude
   # Code with the chanmeng-video-podcast-editor skill, hence the projectId),

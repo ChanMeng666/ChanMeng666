@@ -587,3 +587,6 @@ data/profile/00-basics.yaml, cv/sections/header.typ, templates/brand-system.html
 
 ## [2026-11-30] change | X and LinkedIn registers re-published from the ledger (`c59e2ce`, tags `7f39358`; 27 X threads and 16 LinkedIn posts tagged); the LinkedIn pause note in STATE corrected. `npm run reviewed` was not run for the follower change above: one metric row changed and no section was re-read
 docs/STATE.md, x/, linkedin/, export-manifest.json
+
+## [2026-12-01] change | LinkedIn followers raised from 7,246 to 7,265 (live profile, register sync 2026-12-01) under the historical-maximum rule: shard, two-page CV header, brand-system page; CVs rebuilt and synced to chanmeng.org (CV PDFs, llms.txt and cv-llms.txt follower lines)
+data/profile/00-basics.yaml, cv/sections/header.typ, templates/brand-system.html.hbs

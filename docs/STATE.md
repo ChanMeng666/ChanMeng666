@@ -1,6 +1,6 @@
 # Current state and standing decisions
 
-**As of 2026-11-19.** What Chan has decided, so nobody re-asks her or re-argues a
+**As of 2026-11-19** (the platform-register rows revised 2026-11-30). What Chan has decided, so nobody re-asks her or re-argues a
 settled point. Decisions and pointers only: facts live in `data/profile/`, repo
 topology in `docs/ecosystem/lineage.yaml`, procedures in
 `docs/operations/README.md`. When this file disagrees with one of those, this
@@ -83,7 +83,7 @@ LinkedIn copy.
 |---|---|---|
 | YouTube | `youtube/channel.yaml` (+ gitignored `channel.private.yaml`); published titles and descriptions in `youtube/videos.yaml` | Hand, after each change in Studio; then `npm run capture:youtube` |
 | X | `x/account.yaml`, then `x/posts.yaml` (`summary` first); generated | `x-sync` skill, in the private repo `chanmeng-social-ledger`; its gated `publish-export` writes these files |
-| LinkedIn profile | `linkedin/account.yaml`, `linkedin/posts.yaml`; full text in `posts/<year>.yaml`; generated | `linkedin-sync` skill, same repo and publish (paused until 2026-12-01: ledger repo `docs/LINKEDIN-LIMITS.md`) |
+| LinkedIn profile | `linkedin/account.yaml`, `linkedin/posts.yaml`; full text in `posts/<year>.yaml`; generated | `linkedin-sync` skill, same repo and publish (the read pause was lifted early on 2026-11-24; at most one own-posts capture a week: ledger repo `docs/LINKEDIN-LIMITS.md`) |
 | LinkedIn, ArchCanvas page | `linkedin/company/archcanvas/`; generated | `linkedin-sync` skill, same repo and publish |
 | Suno (two accounts) | `suno/accounts.yaml`, `suno/songs.yaml`; lyrics in `suno/words.yaml` | `suno-sync` skill |
 
@@ -100,7 +100,7 @@ Current figures are in each register's `summary`, not here.
   separate decision. The two accounts are one catalogue. The register puts no
   song on any surface.
 - The LinkedIn profile copy is a separate matter: `data/profile/70-linkedin.yaml`.
-- Applied live by hand on 2026-11-19 (copy rulings of that day): YouTube channel description, "Portfolio & CV" link (`?ref=youtube`), contact email, banner, the descriptions of `RiL7m159I7w` and `-RsnZLNrKf0`, the titles of `rUZAiXgt9JY` and `3GrW5o63p5I`; LinkedIn headline, About, website link (`?ref=linkedin`), Services overview (496 characters), CORDE experience title, Lincoln "Activities and societies" line and cover image; X website link (`?ref=x`) and header image. Later the same day (Chan, 2026-11-19) the X bio was replaced with the v4 text in `x/x-profile.md`, and the three-post v4 intro thread in `x/x-pinned-tweet.md` was posted (root `2123278924406997084`) and deliberately left unpinned: the ArchLang post `2121084644208869652` stays pinned, and the v3 intro thread stays on the timeline. `x/account.yaml` and `x/posts.yaml` show both from the next `x-sync`.
+- Applied live by hand on 2026-11-19 (copy rulings of that day): YouTube channel description, "Portfolio & CV" link (`?ref=youtube`), contact email, banner, the descriptions of `RiL7m159I7w` and `-RsnZLNrKf0`, the titles of `rUZAiXgt9JY` and `3GrW5o63p5I`; LinkedIn headline, About, website link (`?ref=linkedin`), Services overview (496 characters), CORDE experience title, Lincoln "Activities and societies" line and cover image; X website link (`?ref=x`) and header image. Later the same day (Chan, 2026-11-19) the X bio was replaced with the v4 text in `x/x-profile.md`, and the three-post v4 intro thread in `x/x-pinned-tweet.md` was posted (root `2123278924406997084`) and deliberately left unpinned: the ArchLang post `2121084644208869652` stays pinned, and the v3 intro thread stays on the timeline. `x/account.yaml` shows the bio since the register publish of 2026-11-30 (`c59e2ce`).
 
 ## Lineage judgement fields
 

@@ -8,11 +8,11 @@ registersAsOf:
   linkedin-page: '2026-11-30'
 summary:
   films: 73
-  complete: 68
+  complete: 71
   cells:
-    published: 179
+    published: 184
     planned: 4
-    gap: 5
+    gap: 0
     skipped: 0
     not-planned: 250
   byPlatform:
@@ -29,28 +29,18 @@ summary:
       planned: 0
       gap: 0
     linkedin:
+      published: 15
+      planned: 2
+      gap: 0
+    x:
       published: 13
       planned: 2
-      gap: 2
-    x:
-      published: 10
-      planned: 2
-      gap: 3
+      gap: 0
     linkedin-page:
       published: 1
       planned: 0
       gap: 0
-gaps:
-  - film: a11y-loop-launch-film
-    platform: x
-  - film: corde-mobile-film
-    platform: linkedin
-  - film: corde-mobile-film
-    platform: x
-  - film: ai-programming-school-film
-    platform: linkedin
-  - film: ai-programming-school-film
-    platform: x
+gaps: []
 films:
   - film: archcanvas-studio-film
     title: ArchCanvas studio film
@@ -384,10 +374,21 @@ films:
               reposts: 0
             note: Posted on 2026-10-20, ahead of its 2026-11-12 slot; links in the first comment
       x:
-        state: gap
+        state: published
+        posts:
+          - post: '2124964439401378016'
+            via: youtube-link
+            cut: 64 s, 16:9
+            date: '2026-11-24'
+            url: https://x.com/chanmeng666/status/2124964439401378016
+            counts:
+              views: 382
+              likes: 3
+              replies: 4
+            note: Posted on 2026-11-24 as a YouTube link; added here at the monthly review of 2026-12-01
       linkedin-page:
         state: not-planned
-    complete: false
+    complete: true
   - film: gavigo-ire-film
     title: GAVIGO IRE product film
     kind: product-film
@@ -448,12 +449,34 @@ films:
         state: published
         url: https://chanmeng.org/films
       linkedin:
-        state: gap
+        state: published
+        posts:
+          - post: '7528330529054556160'
+            via: native-video
+            cut: 60 s, 16:9
+            date: '2026-11-17'
+            url: https://www.linkedin.com/posts/chanmeng666_reactnative-offlinefirst-mobiledevelopment-activity-7528330529054556160-lFPs
+            counts:
+              reactions: 5
+              comments: 1
+              reposts: 0
+            note: Added here at the monthly review of 2026-12-01
       x:
-        state: gap
+        state: published
+        posts:
+          - post: '2122564807962583072'
+            via: native-video
+            cut: 30 s, 16:9
+            date: '2026-11-17'
+            url: https://x.com/chanmeng666/status/2122564807962583072
+            counts:
+              views: 86
+              likes: 0
+              replies: 3
+            note: Added here at the monthly review of 2026-12-01
       linkedin-page:
         state: not-planned
-    complete: false
+    complete: true
   - film: she-sharp-film
     title: She Sharp product film
     kind: product-film
@@ -612,12 +635,34 @@ films:
         state: published
         url: https://chanmeng.org/films
       linkedin:
-        state: gap
+        state: published
+        posts:
+          - post: '7528587442149572609'
+            via: native-video
+            cut: 60 s, 16:9
+            date: '2026-11-18'
+            url: https://www.linkedin.com/posts/chanmeng666_aieducation-teachingtech-opensource-activity-7528587442149572609-acba
+            counts:
+              reactions: 6
+              comments: 1
+              reposts: 0
+            note: Added here at the monthly review of 2026-12-01
       x:
-        state: gap
+        state: published
+        posts:
+          - post: '2123195844564578317'
+            via: native-video
+            cut: 30 s, 16:9
+            date: '2026-11-19'
+            url: https://x.com/chanmeng666/status/2123195844564578317
+            counts:
+              views: 49
+              likes: 0
+              replies: 1
+            note: Added here at the monthly review of 2026-12-01
       linkedin-page:
         state: not-planned
-    complete: false
+    complete: true
   - film: archcanvas-hero-film
     title: ArchCanvas, the 92-second film
     kind: product-film

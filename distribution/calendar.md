@@ -27,11 +27,7 @@ A post made after those dates is not known here until its register is synced.
 
 ## Not yet published and not scheduled here
 
-- a11y-loop launch film: X
-- CORDE Mobile product film: LinkedIn (personal)
-- CORDE Mobile product film: X
-- AI programming school product film: LinkedIn (personal)
-- AI programming school product film: X
+Nothing: every film is published or scheduled on every platform it is meant for.
 
 ## Where each film stands
 
@@ -42,13 +38,13 @@ A post made after those dates is not known here until its register is synced.
 | ArchLang in ChatGPT film | published 2026-11-01 | — | published | published 2026-11-01 | published 2026-11-01 | — |
 | ArchLang film | published 2026-10-06 | — | published | — | — | — |
 | echook film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-01 | published 2026-11-01 | — |
-| a11y-loop launch film | published 2026-10-20 | — | published | published 2026-10-20 | **to do** | — |
+| a11y-loop launch film | published 2026-10-20 | — | published | published 2026-10-20 | published 2026-11-24 | — |
 | GAVIGO IRE product film | published 2026-10-06 | published 2026-10-07 | published | planned 2026-12-15 | planned 2026-12-15 | — |
-| CORDE Mobile product film | published 2026-10-06 | published 2026-10-07 | published | **to do** | **to do** | — |
+| CORDE Mobile product film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-17 | published 2026-11-17 | — |
 | She Sharp product film | published 2026-10-06 | published 2026-10-07 | published | — | — | — |
 | Tam-AI-Ti product film | published 2026-10-06 | published 2026-10-06 | published | published 2026-11-10 | published 2026-11-10 | — |
 | Eatropolis website film | published 2026-10-06 | published 2026-10-07 | published | published 2026-10-31 | published 2026-10-31 | — |
-| AI programming school product film | published 2026-10-06 | published 2026-10-07 | published | **to do** | **to do** | — |
+| AI programming school product film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-18 | published 2026-11-19 | — |
 | ArchCanvas, the 92-second film | published 2026-10-19 | — | published | — | — | — |
 | Talk to your plan | published 2026-10-19 | — | published | — | — | — |
 | The check | published 2026-10-19 | — | published | — | — | — |

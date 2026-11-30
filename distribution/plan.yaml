@@ -90,6 +90,9 @@ overrides:
   - film: a11y-loop-launch-film
     remove: [youtube-short]
     note: "One cut, 64 s, 16:9: no Short. The a11y-loop film on show since 2026-10-20 (Chan); the 2:59 narrated film is now its earlier version, on /films"
+  - film: technest-anniversary-message
+    remove: [x]
+    note: "LinkedIn only (Chan, 2026-12-01: not going to X). Posted on LinkedIn 2026-11-20"
   - film: chan-meng-motion-intro
     remove: [linkedin, x]
     note: "Shown on YouTube and chanmeng.org/films only (Chan, 2026-10-31)"
@@ -152,7 +155,6 @@ posted:
 #   draft:  file under chanmeng-marketing/drafts/ and the key inside it
 # GENERATED from chanmeng-marketing/calendar.yaml (node scripts/cal.mjs export). Do not edit dates here.
 schedule:
-  - {date: '2026-12-03', film: technest-anniversary-message, platform: x, cut: '92 s, 9:16', asset: 12-technest-anniversary/technest-anniversary-split.mp4, draft: null, status: draft}
   - {date: '2026-12-15', film: gavigo-ire-film, platform: linkedin, cut: '60 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4, draft: gavigo-ire-film.yaml#linkedin, status: draft}
   - {date: '2026-12-15', film: gavigo-ire-film, platform: x, cut: '30 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4, draft: gavigo-ire-film.yaml#x, status: draft}
 

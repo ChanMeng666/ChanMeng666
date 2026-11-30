@@ -6,16 +6,10 @@ What to post, where, on which day. Chan posts by hand; nothing here is posted fo
 How to run it with Claude Code, and what each column means: [README.md](./README.md).
 Where every film stands on every platform: [status.yaml](./status.yaml).
 
-Plan as of 2026-10-12. Registers read: YouTube 2026-11-23, X 2026-11-30, LinkedIn 2026-11-30, ArchCanvas page 2026-11-30.
+Plan as of 2026-10-12. Registers read: YouTube 2026-11-30, X 2026-12-01, LinkedIn 2026-12-01, ArchCanvas page 2026-12-01.
 A post made after those dates is not known here until its register is synced.
 
 ## The schedule
-
-### Week of 2026-11-30
-
-| Date | Day | Film | Platform | Cut | File to upload | Draft | Status |
-|---|---|---|---|---|---|---|---|
-| 2026-12-03 | Thursday | TechNest Community turns two, a message from its AI instructor | X | 92 s, 9:16 | `_staging/12-technest-anniversary/technest-anniversary-split.mp4` |  | draft |
 
 ### Week of 2026-12-14
 
@@ -60,7 +54,7 @@ Nothing: every film is published or scheduled on every platform it is meant for.
 | ArchLang narrated demo | published 2026-11-06 | — | published | — | — | — |
 | GenLAB Career Academy, how it works | — | — | — | — | — | — |
 | She Sharp × Les Mills, “No Pain, All Gain” | published 2026-10-06 | — | published | — | — | — |
-| TechNest Community turns two, a message from its AI instructor | published 2026-11-02 | — | published | published 2026-11-20 | planned 2026-12-03 | — |
+| TechNest Community turns two, a message from its AI instructor | published 2026-11-02 | — | published | published 2026-11-20 | — | — |
 | Chan Meng, 64-second video business card | published 2026-09-29 | — | published | published 2026-09-29 | published 2026-09-29 | — |
 | Chan Meng monkey, brand sting | published 2026-09-29 | — | published | published 2026-09-29 | published 2026-09-29 | — |
 | Chan Meng, showreel | published 2026-10-09 | — | published | published 2026-10-20 | published 2026-10-20 | — |

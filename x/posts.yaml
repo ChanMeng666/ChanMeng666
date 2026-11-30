@@ -1,4 +1,4 @@
-# GENERATED from chanmeng-social-ledger@f6132c2d5f47 by export-public. Do not edit.
+# GENERATED from chanmeng-social-ledger@22aea514556d by export-public. Do not edit.
 # =============================================================================
 # X post register — @chanmeng666
 # =============================================================================
@@ -31,32 +31,33 @@
 # =============================================================================
 
 account: "@chanmeng666"
-asOf: "2026-11-30"
+asOf: "2026-12-01"
 source: x.com web client, signed in as @chanmeng666; read with the x-sync capture snippet
 summary:
-  posts: 198
-  threads: 122
-  byKind: { thread: 30, post: 19, quote: 5, reply: 68 }
+  posts: 204
+  threads: 125
+  byKind: { thread: 31, post: 19, quote: 5, reply: 70 }
   firstPost: "2025-08-10"
-  lastPost: "2026-11-28"
-  daysSinceLastPost: 2
-  engagement: { views: 5749, likes: 70, replies: 129, reposts: 2, quotes: 0, bookmarks: 4, repliesFromOthers: 58 }
-  media: { postsWithMedia: 47, photos: 42, videos: 18, withAltText: 1 }
+  lastPost: "2026-12-01"
+  daysSinceLastPost: 0
+  engagement: { views: 5802, likes: 71, replies: 133, reposts: 2, quotes: 0, bookmarks: 4, repliesFromOthers: 59 }
+  media: { postsWithMedia: 48, photos: 43, videos: 18, withAltText: 2 }
   byMonth:
-    2026-11: { posts: 109, threadsStarted: 78, views: 3936 }
-    2026-10: { posts: 48, threadsStarted: 30, views: 978 }
+    2026-12: { posts: 4, threadsStarted: 1, views: 11 }
+    2026-11: { posts: 111, threadsStarted: 80, views: 3973 }
+    2026-10: { posts: 48, threadsStarted: 30, views: 980 }
     2026-09: { posts: 9, threadsStarted: 8, views: 296 }
-    2026-08: { posts: 6, threadsStarted: 1, views: 110 }
-    2026-07: { posts: 25, threadsStarted: 4, views: 388 }
-    2025-08: { posts: 1, threadsStarted: 1, views: 41 }
+    2026-08: { posts: 6, threadsStarted: 1, views: 111 }
+    2026-07: { posts: 25, threadsStarted: 4, views: 389 }
+    2025-08: { posts: 1, threadsStarted: 1, views: 42 }
   byProject:
-    archlang: { threads: 84, posts: 114, views: 2920 }
-    (none): { threads: 24, posts: 47, views: 1635 }
+    archlang: { threads: 84, posts: 114, views: 2932 }
+    (none): { threads: 27, posts: 53, views: 1673 }
     archcanvas: { threads: 6, posts: 13, views: 270 }
-    sunostats: { threads: 2, posts: 17, views: 235 }
-    archlang-showcase: { threads: 2, posts: 9, views: 166 }
+    sunostats: { threads: 2, posts: 17, views: 236 }
+    archlang-showcase: { threads: 2, posts: 9, views: 167 }
     echook: { threads: 2, posts: 3, views: 80 }
-    a11y-loop: { threads: 1, posts: 2, views: 418 }
+    a11y-loop: { threads: 1, posts: 2, views: 420 }
     corde-mobile-application: { threads: 1, posts: 2, views: 103 }
     google-news-mcp: { threads: 1, posts: 2, views: 90 }
     ai-programming-teaching-project: { threads: 1, posts: 2, views: 57 }
@@ -64,23 +65,24 @@ summary:
     eatropolis-website: { threads: 1, posts: 2, views: 44 }
   byPillar:
     P1: { threads: 3, posts: 12, views: 326 }
-    P4: { threads: 23, posts: 53, views: 2096 }
-    none: { threads: 96, posts: 133, views: 3327 }
+    P4: { threads: 23, posts: 53, views: 2102 }
+    none: { threads: 96, posts: 133, views: 3343 }
+    (untagged): { threads: 3, posts: 6, views: 31 }
   topByRootViews:
     - id: "2124964439401378016"
       posted: "2026-11-24"
       kind: thread
-      rootViews: 382
+      rootViews: 383
       opens: "a11y-loop, one full loop in 64 seconds: the agent plans for accessibility, writes the UI,…"
     - id: "2125092417745616977"
       posted: "2026-11-24"
       kind: post
-      rootViews: 242
+      rootViews: 246
       opens: Britpop was the soundtrack to my high school years. Three years of growing up with Britis…
     - id: "2121084644208869652"
       posted: "2026-11-13"
       kind: post
-      rootViews: 192
+      rootViews: 194
       opens: ArchLang — floor plans as code.
     - id: "2120373822725689786"
       posted: "2026-11-11"
@@ -107,6 +109,76 @@ summary:
         - Seismophone is off every visitor-facing surface and pending archive (docs/STATE.md); this thread still links seismophone.chanmeng.org.
         - The first post links a Medium article; Medium was retired as a publishing surface on 2026-07-20.
 threads:
+  - id: "2127518127865155628"
+    url: https://x.com/chanmeng666/status/2127518127865155628
+    kind: thread
+    posted: "2026-12-01"
+    totals: { posts: 4, rootViews: 4, views: 11, likes: 0, replies: 3, reposts: 0, quotes: 0, bookmarks: 0 }
+    posts:
+      - id: "2127518127865155628"
+        at: "2026-11-30T21:40:23.000Z"
+        text: |-
+          Four days after Helen said she'd put someone else in charge of the website, Pip posted that they were leaving. Workload. Handover on Sunday.
+
+          That night, in private: the notice period is three months. She was disappointed. That was not the impression she had of Pip.
+        media:
+          - type: photo
+            size: 1600x900
+            alt: A hand-drawn cartoon, wide format, of a black monkey in front of a wall of rows of tally marks under the title "On record". The monkey holds a sponge on a long arm and has wiped a blank patch in the tally marks. The bottom row of marks is orange. An open envelope lies on the floor.
+            src: https://pbs.twimg.com/media/HYZ2OB9a8AAt4eN.jpg
+        metrics: { views: 4, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+      - id: "2127518130465644914"
+        at: "2026-11-30T21:40:24.000Z"
+        text: |-
+          Pip did not reply.
+
+          12:35am, an email. She had written, heard nothing, and then learned Pip had stepped down. Please don't take feedback personally. As adults, let's talk. Please don't be a stranger.
+
+          The threat from the channel was not in it.
+        metrics: { views: 3, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+      - id: "2127518132621426754"
+        at: "2026-11-30T21:40:24.000Z"
+        text: |-
+          That afternoon Tess phoned Helen. Helen did not mention a handover. She wanted to know why Pip had left, because she could not reach Pip.
+
+          When someone leaves, do not rewrite the reason. The threat you made in public is still on the record.
+        metrics: { views: 3, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+      - id: "2127518134974521847"
+        at: "2026-11-30T21:40:25.000Z"
+        text: "The longer read, Ten Signs of an Unqualified Manager, and How to Leave Early: https://chanmeng.org/blog/ten-signs-of-an-unqualified-manager"
+        links:
+          - https://chanmeng.org/blog/ten-signs-of-an-unqualified-manager
+        metrics: { views: 1, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+  - id: "2127312146723733848"
+    url: https://x.com/chanmeng666/status/2127312146723733848
+    kind: reply
+    posted: "2026-11-30"
+    inReplyTo:
+      user: Tserawho
+      url: https://x.com/Tserawho/status/2127047321762324576
+    totals: { posts: 1, rootViews: 12, views: 12, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+    posts:
+      - id: "2127312146723733848"
+        at: "2026-11-30T08:01:53.000Z"
+        text: Haven't seen one that auto-fixes reliably. The setups that hold up have the model list every clash first, then fix one at a time against a rule for who moves (duct, pipe or sprinkler), with you approving each. Most fixes are routing decisions, not geometry.
+        mentions:
+          - Tserawho
+        metrics: { views: 12, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+  - id: "2127303754500227360"
+    url: https://x.com/chanmeng666/status/2127303754500227360
+    kind: reply
+    posted: "2026-11-30"
+    inReplyTo:
+      user: stemonte
+      url: https://x.com/stemonte/status/2126638562015674540
+    totals: { posts: 1, rootViews: 8, views: 8, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    posts:
+      - id: "2127303754500227360"
+        at: "2026-11-30T07:28:33.000Z"
+        text: "Before the €15k order, one boring check: every door, wardrobe and drawer opening fully with the furniture in place, and roughly 80 to 90 cm to walk past the bed. A render rarely shows that. (I build ArchLang: floor plans as text, with a checker for door clearances.)"
+        mentions:
+          - stemonte
+        metrics: { views: 8, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2126292105509442046"
     url: https://x.com/chanmeng666/status/2126292105509442046
     kind: post
@@ -116,7 +188,7 @@ threads:
       - archlang
     pillar: P4
     summary: Points to MeltFlex AI's independent test of Claude floor plan skills, which picked ArchLang as the one that draws a measured plan after its validator caught a door hitting the bathtub; links the write-up.
-    totals: { posts: 1, rootViews: 32, views: 32, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 33, views: 33, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2126292105509442046"
         at: "2026-11-27T12:28:37.000Z"
@@ -128,7 +200,7 @@ threads:
           https://www.meltflexai.com/blog/claude-floor-plan-skill
         links:
           - https://www.meltflexai.com/blog/claude-floor-plan-skill
-        metrics: { views: 32, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 33, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2126267286088794208"
     url: https://x.com/chanmeng666/status/2126267286088794208
     kind: quote
@@ -250,7 +322,7 @@ threads:
     topic: personal
     pillar: none
     summary: Seeing Drax Project open for Robbie Williams at Eden Park, with a link to one of their live videos.
-    totals: { posts: 1, rootViews: 98, views: 98, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 100, views: 100, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125559393005777372"
         at: "2026-11-25T11:57:04.000Z"
@@ -264,7 +336,7 @@ threads:
           - https://youtu.be/SbJIw4_b5Z0?si=V_3iK1sHVTPobJXk
         mentions:
           - YouTube
-        metrics: { views: 98, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 100, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2125488304204259696"
     url: https://x.com/chanmeng666/status/2125488304204259696
     kind: reply
@@ -277,7 +349,7 @@ threads:
       - archlang
     pillar: none
     summary: "Reply to rtu_jgtp: contractors build from dimensioned plans, sections and details that someone qualified draws and checks, not from a render; names ArchLang as hers and says it is not a contractor set."
-    totals: { posts: 1, rootViews: 21, views: 21, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 24, views: 24, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125488304204259696"
         at: "2026-11-25T07:14:36.000Z"
@@ -285,7 +357,7 @@ threads:
         mentions:
           - rtu_jgtp
           - Nyxera0x
-        metrics: { views: 21, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 24, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2125437381390324144"
     url: https://x.com/chanmeng666/status/2125437381390324144
     kind: thread
@@ -345,7 +417,7 @@ threads:
     topic: personal
     pillar: none
     summary: Britpop as the soundtrack of her high school years, posted with a photo from Robbie Williams' BRITPOP World Tour in Auckland.
-    totals: { posts: 1, rootViews: 242, views: 242, likes: 2, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 246, views: 246, likes: 2, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2125092417745616977"
         at: "2026-11-24T05:01:29.000Z"
@@ -358,7 +430,7 @@ threads:
             size: 2048x1536
             alt: null
             src: https://pbs.twimg.com/media/HX3YSdbakAE5AjQ.jpg
-        metrics: { views: 242, likes: 2, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 246, likes: 2, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2124964439401378016"
     url: https://x.com/chanmeng666/status/2124964439401378016
     kind: thread
@@ -368,7 +440,7 @@ threads:
       - a11y-loop
     pillar: P4
     summary: "The 64-second a11y-loop film: the agent plans for accessibility, writes the UI, audits the rendered page in a real browser, fixes and audits again, then says what it could not check; the reply links the repo and npm."
-    totals: { posts: 2, rootViews: 382, views: 418, likes: 3, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 2, rootViews: 383, views: 420, likes: 3, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2124964439401378016"
         at: "2026-11-23T20:32:56.000Z"
@@ -378,7 +450,7 @@ threads:
           https://youtu.be/Qg5QCE_V0Pg
         links:
           - https://youtu.be/Qg5QCE_V0Pg
-        metrics: { views: 382, likes: 3, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 383, likes: 3, replies: 4, reposts: 0, quotes: 0, bookmarks: 0 }
       - id: "2124964644603465858"
         at: "2026-11-23T20:33:45.000Z"
         text: |-
@@ -387,7 +459,7 @@ threads:
         links:
           - https://github.com/ChanMeng666/a11y-loop
           - https://www.npmjs.com/package/a11y-loop
-        metrics: { views: 36, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 37, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2124629877907480974"
     url: https://x.com/chanmeng666/status/2124629877907480974
     kind: thread
@@ -903,14 +975,14 @@ threads:
       - archlang
     pillar: none
     summary: "Follow-up reply to Bogdan Burlacu: ids written in the source stay stable across edits; DXF uses NCS-style layers but is not a certified NCS map; a 100,000 sf warehouse not tried."
-    totals: { posts: 1, rootViews: 12, views: 12, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 13, views: 13, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2121111673427657175"
         at: "2026-11-13T05:23:25.000Z"
         text: "Ids you write (id=) stay as written when you edit elsewhere; compiler-assigned ids are numbered per kind, so name what another system must track. DXF: mm units, NCS-style layers (A-WALL-EXTR, A-DOOR), not a certified NCS map. A 100,000 sf warehouse: not tried."
         mentions:
           - BogdanBurlacu
-        metrics: { views: 12, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 13, likes: 1, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2121084644208869652"
     url: https://x.com/chanmeng666/status/2121084644208869652
     kind: post
@@ -921,7 +993,7 @@ threads:
       - archlang
     pillar: P4
     summary: "The pinned post from 2026-11-13: ArchLang as floor plans as code, with the plan-to-3D film, linking archlang.uk and the npm package."
-    totals: { posts: 1, rootViews: 192, views: 192, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 194, views: 194, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2121084644208869652"
         at: "2026-11-13T03:36:01.000Z"
@@ -940,7 +1012,7 @@ threads:
             seconds: 197
             alt: null
             src: https://pbs.twimg.com/amplify_video_thumb/2121084551506333696/img/gl8UdmPpsZKklIQk.jpg
-        metrics: { views: 192, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 194, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2121039570355601543"
     url: https://x.com/chanmeng666/status/2121039570355601543
     kind: quote
@@ -1931,7 +2003,7 @@ threads:
       - archlang
     pillar: none
     summary: "Reply on asking AI for a house plan: give it a room list, have it write the plan as text, check one thing at a time; names ArchLang as hers."
-    totals: { posts: 1, rootViews: 19, views: 19, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 20, views: 20, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2117768968555634972"
         at: "2026-11-04T00:00:43.000Z"
@@ -1941,7 +2013,7 @@ threads:
         mentions:
           - realdanbaum
           - nicbstme
-        metrics: { views: 19, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 20, likes: 1, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2117519270167126101"
     url: https://x.com/chanmeng666/status/2117519270167126101
     kind: reply
@@ -1954,7 +2026,7 @@ threads:
       - archlang
     pillar: none
     summary: "Reply on an AI plan with redlines: the closed door and the label with no desk are checkable before a person looks; names ArchLang as hers."
-    totals: { posts: 1, rootViews: 9, views: 9, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 10, views: 10, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2117519270167126101"
         at: "2026-11-03T07:28:30.000Z"
@@ -1963,7 +2035,7 @@ threads:
           - https://archlang.uk
         mentions:
           - aiparabellum
-        metrics: { views: 9, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 10, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2117507744483934546"
     url: https://x.com/chanmeng666/status/2117507744483934546
     kind: reply
@@ -2328,7 +2400,7 @@ threads:
       - archlang
     pillar: none
     summary: Reply on a to-scale floor-plan tool, offering ArchLang as an editable text form of the plan, with disclosure.
-    totals: { posts: 1, rootViews: 8, views: 8, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 9, views: 9, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2115061704497541515"
         at: "2026-10-27T12:43:00.000Z"
@@ -2337,7 +2409,7 @@ threads:
           - https://playground.archlang.uk
         mentions:
           - jnnywlth
-        metrics: { views: 8, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 9, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2115061592681562608"
     url: https://x.com/chanmeng666/status/2115061592681562608
     kind: reply
@@ -2350,7 +2422,7 @@ threads:
       - archlang
     pillar: none
     summary: "Reply on verifying an AI-made PDF plan: ask for the plan as text first so a check is a diff, with ArchLang disclosed."
-    totals: { posts: 1, rootViews: 22, views: 22, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 23, views: 23, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2115061592681562608"
         at: "2026-10-27T12:42:34.000Z"
@@ -2359,7 +2431,7 @@ threads:
           - https://archlang.uk
         mentions:
           - glade1579857
-        metrics: { views: 22, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 23, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2114689824624124336"
     url: https://x.com/chanmeng666/status/2114689824624124336
     kind: reply
@@ -3186,7 +3258,7 @@ threads:
       - archlang-showcase
     pillar: P4
     summary: "The Oval Office drawn in ArchLang: one arc clause in a wall, how cw and ccw decide which way it bows, windows placed by arc length, the measured area, and a plain note that it is an illustration and not a survey."
-    totals: { posts: 6, rootViews: 45, views: 110, likes: 0, replies: 5, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 6, rootViews: 46, views: 111, likes: 0, replies: 5, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2092400754896388447"
         at: "2026-08-25T23:56:29.000Z"
@@ -3209,7 +3281,7 @@ threads:
             size: 1600x1130
             alt: null
             src: https://pbs.twimg.com/media/HQmzQKIawAAnSQ7.jpg
-        metrics: { views: 45, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 46, likes: 0, replies: 1, reposts: 0, quotes: 0, bookmarks: 0 }
       - id: "2092400758360789190"
         at: "2026-08-25T23:56:30.000Z"
         text: "The wall contributes exactly two arc commands to the SVG: A 7450 and A 7150 — the outer and inner face of the same wall, at R plus and minus half its 300 mm thickness. Native arcs in SVG and DXF alike: the bow never facets, at any zoom."
@@ -3266,7 +3338,7 @@ threads:
     summary: "Suno model census: the frozen 2024 trending list against the live Staff Picks shelf, by model version and creation method, with the caveat that a curated shelf is not all of Suno."
     flags:
       - Seismophone is off every visitor-facing surface and pending archive (docs/STATE.md); this thread links seismophone.chanmeng.org three times.
-    totals: { posts: 7, rootViews: 37, views: 93, likes: 0, replies: 6, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 7, rootViews: 37, views: 94, likes: 0, replies: 6, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "2080283210576245002"
         at: "2026-07-23T13:25:41.000Z"
@@ -3308,7 +3380,7 @@ threads:
         links:
           - https://seismophone.chanmeng.org/observatory/the-model-census
           - https://seismophone.chanmeng.org/charts
-        metrics: { views: 10, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 11, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
   - id: "2080238510431457596"
     url: https://x.com/chanmeng666/status/2080238510431457596
     kind: post
@@ -3608,7 +3680,7 @@ threads:
     topic: bug-report
     pillar: none
     summary: Reply to Napkin AI reporting that its sign-in page was failing, with the console errors. The account's only post before July 2026.
-    totals: { posts: 1, rootViews: 41, views: 41, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+    totals: { posts: 1, rootViews: 42, views: 42, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
     posts:
       - id: "1954495551300653488"
         at: "2025-08-10T10:50:26.000Z"
@@ -3617,4 +3689,4 @@ threads:
           - https://app.napkin.ai/signin
         mentions:
           - napkin_ai
-        metrics: { views: 41, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }
+        metrics: { views: 42, likes: 0, replies: 0, reposts: 0, quotes: 0, bookmarks: 0 }

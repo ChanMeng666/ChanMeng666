@@ -103,6 +103,7 @@ overrides:
 # Social posts that already carry a film. `post` is the id in the platform's
 # register; `via` says how the film appears in the post.
 posted:
+  - { film: technest-anniversary-message, platform: linkedin, post: "7529323546968276993", via: native-video, cut: "92 s, 9:16", note: "Posted 2026-11-20; found at the 2026-12-01 check" }
   - { film: a11y-loop-launch-film, platform: x, post: "2124964439401378016", via: youtube-link, cut: "64 s, 16:9", note: "Posted on 2026-11-24 as a YouTube link; added here at the monthly review of 2026-12-01" }
   - { film: ai-programming-school-film, platform: linkedin, post: "7528587442149572609", via: native-video, cut: "60 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
   - { film: ai-programming-school-film, platform: x, post: "2123195844564578317", via: native-video, cut: "30 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
@@ -151,7 +152,6 @@ posted:
 #   draft:  file under chanmeng-marketing/drafts/ and the key inside it
 # GENERATED from chanmeng-marketing/calendar.yaml (node scripts/cal.mjs export). Do not edit dates here.
 schedule:
-  - {date: '2026-12-03', film: technest-anniversary-message, platform: linkedin, cut: '92 s, 9:16', asset: 12-technest-anniversary/technest-anniversary-split.mp4, draft: null, status: draft}
   - {date: '2026-12-03', film: technest-anniversary-message, platform: x, cut: '92 s, 9:16', asset: 12-technest-anniversary/technest-anniversary-split.mp4, draft: null, status: draft}
   - {date: '2026-12-15', film: gavigo-ire-film, platform: linkedin, cut: '60 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4, draft: gavigo-ire-film.yaml#linkedin, status: draft}
   - {date: '2026-12-15', film: gavigo-ire-film, platform: x, cut: '30 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4, draft: gavigo-ire-film.yaml#x, status: draft}

@@ -10,8 +10,8 @@ summary:
   films: 73
   complete: 71
   cells:
-    published: 184
-    planned: 4
+    published: 185
+    planned: 3
     gap: 0
     skipped: 0
     not-planned: 250
@@ -29,8 +29,8 @@ summary:
       planned: 0
       gap: 0
     linkedin:
-      published: 15
-      planned: 2
+      published: 16
+      planned: 1
       gap: 0
     x:
       published: 13
@@ -1162,10 +1162,18 @@ films:
         state: published
         url: https://chanmeng.org/films
       linkedin:
-        state: planned
-        date: '2026-12-03'
-        status: draft
-        cut: 92 s, 9:16
+        state: published
+        posts:
+          - post: '7529323546968276993'
+            via: native-video
+            cut: 92 s, 9:16
+            date: '2026-11-20'
+            url: https://www.linkedin.com/posts/chanmeng666_this-is-my-performance-review-video-which-activity-7529323546968276993-X4LX
+            counts:
+              reactions: 12
+              comments: 0
+              reposts: 0
+            note: Posted 2026-11-20; found at the 2026-12-01 check
       x:
         state: planned
         date: '2026-12-03'

@@ -15,7 +15,6 @@ A post made after those dates is not known here until its register is synced.
 
 | Date | Day | Film | Platform | Cut | File to upload | Draft | Status |
 |---|---|---|---|---|---|---|---|
-| 2026-12-03 | Thursday | TechNest Community turns two, a message from its AI instructor | LinkedIn (personal) | 92 s, 9:16 | `_staging/12-technest-anniversary/technest-anniversary-split.mp4` |  | draft |
 | 2026-12-03 | Thursday | TechNest Community turns two, a message from its AI instructor | X | 92 s, 9:16 | `_staging/12-technest-anniversary/technest-anniversary-split.mp4` |  | draft |
 
 ### Week of 2026-12-14
@@ -61,7 +60,7 @@ Nothing: every film is published or scheduled on every platform it is meant for.
 | ArchLang narrated demo | published 2026-11-06 | — | published | — | — | — |
 | GenLAB Career Academy, how it works | — | — | — | — | — | — |
 | She Sharp × Les Mills, “No Pain, All Gain” | published 2026-10-06 | — | published | — | — | — |
-| TechNest Community turns two, a message from its AI instructor | published 2026-11-02 | — | published | planned 2026-12-03 | planned 2026-12-03 | — |
+| TechNest Community turns two, a message from its AI instructor | published 2026-11-02 | — | published | published 2026-11-20 | planned 2026-12-03 | — |
 | Chan Meng, 64-second video business card | published 2026-09-29 | — | published | published 2026-09-29 | published 2026-09-29 | — |
 | Chan Meng monkey, brand sting | published 2026-09-29 | — | published | published 2026-09-29 | published 2026-09-29 | — |
 | Chan Meng, showreel | published 2026-10-09 | — | published | published 2026-10-20 | published 2026-10-20 | — |

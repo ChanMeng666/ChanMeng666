@@ -635,7 +635,7 @@ signatures:
     type: "states"
     transition: "duration.base (200ms) · easing.standard for color/border; duration.fast (120ms) for transform"
     hover:
-      button: "every button (orange, ink, panel) fades to 75% opacity; nothing moves"
+      button: "on paper or panel, a button (orange, ink, panel) fades to 75% opacity; on a coloured ground it changes fill instead (ink deepens to oxblood, a tinted button darkens one step), because a faded button lets the ground through; nothing moves"
       navLink: "label goes from ink 80% to ink on a 5% ink wash"
       textLink: "standalone: the underline goes from ink 25% to ink 100%, the trailing arrow steps 3px right; inline: ink text with an orange 2px underline"
       smallTitle: "an orange 2px underline appears; the text stays ink"

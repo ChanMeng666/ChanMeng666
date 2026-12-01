@@ -28,7 +28,7 @@ channel:
   handle: "@ChanMeng666"
   id: UCNfqqzosj2J6bBRVgz7qbJQ
   url: https://www.youtube.com/@ChanMeng666
-  asOf: "2026-11-23"
+  asOf: "2026-12-01"
   subscribers: 48          # historical maximum; never lower it (48 read on the watch page, 2026-11-23)
   # Applied in Studio by hand on 2026-11-19 and read back on the public channel
   # (capture:youtube, About page): the description's and the "Portfolio & CV"
@@ -76,7 +76,7 @@ channel:
 counts:
   asOf: "2026-10-09"
   total: 340               # 332 on the Videos tab (Studio's visibility filters) plus the 8 public Shorts
-  public: 121              # 85 videos + 36 Shorts (2026-11-23: +1 podcast cut, +5 Shorts of the Liwa Gu episode; 2026-12-01: +1 ArchLang chat-story Short), all in `videos` below
+  public: 141              # 89 videos + 52 Shorts (2026-11-23: +1 podcast cut, +5 Shorts of the Liwa Gu episode; 2026-12-01: +1 ArchLang chat-story Short, then +20 guide films: 4 videos and 16 Shorts), all in `videos` below
   unlisted: 60             # +1 uploaded 2026-10-12, seen in Studio 2026-10-19; -1 when the ArchLang demo went public, 2026-11-07 (channel.private.yaml)
   private: 236             # 180 of them are raw screen recordings titled by timestamp
   # 2026-10-17: the public count was read again, signed out: 73 (65 videos
@@ -95,6 +95,38 @@ counts:
 # lives on YouTube, the wording rules in youtube/README.md.
 # -----------------------------------------------------------------------------
 videos:
+  # Registered 2026-12-01 (Chan: twenty uploads approved, public): the ArchLang and
+  # ArchCanvas guide films, uploaded by Chan by hand and filled in by Claude
+  # (title, description, playlist; youtube/README.md § Publishing a draft), published
+  # through Chan's Chrome the same day. Per film: category Science & Technology,
+  # altered or synthetic content Yes (cloned voice, labelled reenactments), made for
+  # kids No, an English (US) caption track, thumbnails on the 16:9 ones. Titles and
+  # durations follow the text Chan approved (archcanvas-growth marketing/content/posts/
+  # 2026-12-film-guides-youtube.yaml); the film each id belongs to (46-films.yaml ids): the
+  # two tutorials, each product's promo (16:9 film and 9:16 Short, one films[] row),
+  # eight ArchLang and six ArchCanvas how-to Shorts (one row each, Short id only).
+  # Two playlists are new ("ArchLang & ArchCanvas tutorials", "How-to shorts");
+  # the promos went to Product films and Product shorts. Public count 121 -> 141.
+  - { id: 29oJ8GRLVBQ, kind: film, published: "2026-12-01", duration: "17:14", title: "ArchLang, step by step — floor plans with ChatGPT, Claude, Cursor and VS Code | Tutorial", projectId: archlang, playlists: ["ArchLang & ArchCanvas tutorials"], described: true, note: "the 17-minute tutorial, 17 chapters; English subtitles" }
+  - { id: erlNtouCZXg, kind: film, published: "2026-12-01", duration: "1:40", title: "ArchLang in five steps — describe it, draw it, check it, change one thing, send it | Product film", projectId: archlang, playlists: [Product films], described: true, note: "promo cut from the tutorial 29oJ8GRLVBQ; English subtitles" }
+  - { id: z6Kc3prlEfs, kind: short, published: "2026-12-01", duration: "1:40", title: "ArchLang in five steps — describe it, draw it, check it, change one thing, send it #Shorts", projectId: archlang, playlists: [Product shorts], described: true, note: "9:16 cut of erlNtouCZXg" }
+  - { id: 9nUoWuqPvv0, kind: short, published: "2026-12-01", duration: "1:08", title: "ArchLang in ChatGPT — a floor plan whose numbers hold #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 04 of the tutorial 29oJ8GRLVBQ" }
+  - { id: "7m-QpH7iEQw", kind: short, published: "2026-12-01", duration: "1:10", title: "ArchLang in Claude — add the connector in four steps, then fix what the check finds #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 06 of the tutorial 29oJ8GRLVBQ" }
+  - { id: "kI-h-yyYeMM", kind: short, published: "2026-12-01", duration: "1:03", title: "ArchLang in Claude Code — from a brief to a checked floor plan #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 08 of the tutorial 29oJ8GRLVBQ" }
+  - { id: oAfcrjiukwk, kind: short, published: "2026-12-01", duration: "1:10", title: "ArchLang — change one room, keep the rest #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 08 of the tutorial 29oJ8GRLVBQ" }
+  - { id: "_JfYRbvLZhQ", kind: short, published: "2026-12-01", duration: "1:08", title: "ArchLang in VS Code — the plan tells you what is wrong #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 12 of the tutorial 29oJ8GRLVBQ" }
+  - { id: vv8xkqXvfjA, kind: short, published: "2026-12-01", duration: "1:07", title: "ArchLang — something to hand your drafter: a PDF, a DXF and a review sheet #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 13 of the tutorial 29oJ8GRLVBQ" }
+  - { id: sZGY3gulPn0, kind: short, published: "2026-12-01", duration: "1:00", title: "ArchLang — a floor plan in a link: no account, nothing to install #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapter 05 of the tutorial 29oJ8GRLVBQ" }
+  - { id: J6pYQgJK18g, kind: short, published: "2026-12-01", duration: "1:11", title: "ArchLang in Cursor — a floor plan in the pull request #Shorts", projectId: archlang, playlists: ["How-to shorts"], described: true, note: "how-to Short, from chapters 07 and 10 of the tutorial 29oJ8GRLVBQ" }
+  - { id: "_At6moURvmg", kind: film, published: "2026-12-01", duration: "6:22", title: "ArchCanvas, step by step — from a brief to a dimensioned floor plan you can hand over | Tutorial", projectId: archcanvas, playlists: ["ArchLang & ArchCanvas tutorials"], described: true, note: "the 6-minute tutorial, 12 chapters; English subtitles" }
+  - { id: KnYuJg0srq0, kind: film, published: "2026-12-01", duration: "1:36", title: "ArchCanvas in six steps — from a few sentences to a floor plan you can hand over | Product film", projectId: archcanvas, playlists: [Product films], described: true, note: "promo cut from the tutorial _At6moURvmg; English subtitles" }
+  - { id: kt9njC67fiM, kind: short, published: "2026-12-01", duration: "1:36", title: "ArchCanvas in six steps — from a few sentences to a floor plan you can hand over #Shorts", projectId: archcanvas, playlists: [Product shorts], described: true, note: "9:16 cut of KnYuJg0srq0" }
+  - { id: iaUMrFhkV0Q, kind: short, published: "2026-12-01", duration: "0:36", title: "ArchCanvas — your brief, ticked off: what was met and what was not #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, from step 3 of the tutorial _At6moURvmg" }
+  - { id: vdT3WNdodrA, kind: short, published: "2026-12-01", duration: "0:35", title: "ArchCanvas — ask for one change, then see what moved #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, from step 6 of the tutorial _At6moURvmg" }
+  - { id: bxdiQVVNbkU, kind: short, published: "2026-12-01", duration: "0:39", title: "ArchCanvas — look at your plan from every side in the 3D preview #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, from step 4 of the tutorial _At6moURvmg" }
+  - { id: Tm54gsjZ_To, kind: short, published: "2026-12-01", duration: "0:41", title: "ArchCanvas — the DXF and the link for your builder #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, from step 7 of the tutorial _At6moURvmg" }
+  - { id: WKe5ThaOEeg, kind: short, published: "2026-12-01", duration: "0:43", title: "ArchCanvas — start a floor plan on your phone, before you sign up #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, from step 1 of the tutorial _At6moURvmg" }
+  - { id: PDnJHn1O8CY, kind: short, published: "2026-12-01", duration: "0:37", title: "ArchCanvas — windows only where windows can be, on a two-storey plan #Shorts", projectId: archcanvas, playlists: ["How-to shorts"], described: true, note: "how-to Short, made for the tutorial _At6moURvmg" }
   # Registered 2026-12-01 (Chan: add it), read signed out with yt-dlp the same day: an
   # ArchLang chat-story Short (chanmeng-chat-story-video), like dPNgGUzUA0U; the same
   # video was posted on X on 2026-11-25 (thread 2125437381390324144). Its description
@@ -334,7 +366,7 @@ playlists:
   - title: Product films
     id: PLSvppR4RMlF0
     onHomeTab: true
-    videos: [Qg5QCE_V0Pg, rUZAiXgt9JY, HIjLTA7HS64, Yf25U5uysho, RiL7m159I7w, qoTYuK0Xdsk, 43vcdxFDbTg, RBcGF6X4esY, rJb7A_Ljmrs, AdelJ4bezwo, DKCzZCQTQgA, j2_JCEs8Ucw, MB4eGPWtgNo, KuCYju-jY0w, rwcbV4FpHho]
+    videos: [Qg5QCE_V0Pg, rUZAiXgt9JY, HIjLTA7HS64, Yf25U5uysho, RiL7m159I7w, qoTYuK0Xdsk, 43vcdxFDbTg, RBcGF6X4esY, rJb7A_Ljmrs, AdelJ4bezwo, DKCzZCQTQgA, j2_JCEs8Ucw, MB4eGPWtgNo, KuCYju-jY0w, rwcbV4FpHho, erlNtouCZXg, KnYuJg0srq0]
     # The last three (2026-10-19) are the earlier and alternative films of
     # ArchCanvas and echook; the primary film of each product stays first.
     # The a11y-loop launch film (2026-10-20) sits at the top of the playlist;
@@ -343,6 +375,15 @@ playlists:
     # (newest first), so the newest film leads it; the videos list above is the
     # 2026-10-20 reading. ArchLang, from plan to 3D (oCg3tBTlVvI), the film
     # ArchLang shows since that day, is first.
+    # 2026-12-01: the sort was changed from "Date published (newest)" to Manual,
+    # so that the two guide promos (ArchLang in five steps, erlNtouCZXg; ArchCanvas
+    # in six steps, KnYuJg0srq0) sit at the bottom and do not displace the films on
+    # show: under the date sort the newest would lead. oCg3tBTlVvI stays first and
+    # the existing order is unchanged; the videos list above is the 2026-12-01
+    # reading of that manual order (the older entries were last read on 2026-10-20,
+    # so their order is as recorded there). The playlist also holds "preview zh
+    # master" (pM5Fn5uQocM), which was already there; it is not in the register
+    # and was not changed.
   - title: "Demos & walkthroughs"
     id: PLXEw5x660aDc
     onHomeTab: true
@@ -382,7 +423,10 @@ playlists:
     onHomeTab: false   # the home tab already has its own Short videos row
     # The vertical cuts of the product films. The four ArchCanvas cuts of
     # 2026-11-03 sit at the top (their order among themselves not re-read).
-    videos: [WSWiYRATxZw, fRkM-ggKCSU, KLOgsdmeIOI, H_XkqGZRkt0, M3mGpMDDO9I, PXR3I_47At4, zrxlw5Kh3vI, zf2mAMVHoT0, k7xBJ6DXMnc, OUgDbZG6-Hg, 3GrW5o63p5I, lKPR3rNw7Ng]
+    # 2026-12-01: z6Kc3prlEfs (ArchLang in five steps) and kt9njC67fiM (ArchCanvas
+    # in six steps), the 9:16 cuts of the two guide promos, were added; their
+    # position in the playlist was not read, so they are listed at the end.
+    videos: [WSWiYRATxZw, fRkM-ggKCSU, KLOgsdmeIOI, H_XkqGZRkt0, M3mGpMDDO9I, PXR3I_47At4, zrxlw5Kh3vI, zf2mAMVHoT0, k7xBJ6DXMnc, OUgDbZG6-Hg, 3GrW5o63p5I, lKPR3rNw7Ng, z6Kc3prlEfs, kt9njC67fiM]
   - title: ArchCanvas feature shorts
     id: PLXWXSlesO_IM
     onHomeTab: false
@@ -407,6 +451,21 @@ playlists:
     # 2026-11-23: KKmqu4ZYKoo (Liwa Gu episode) added; read signed out, it is first.
     videos: [KKmqu4ZYKoo, V56z9t2dOUs, zSQQZ4j3W8A]
 
+  # The two below were created on 2026-12-01 (Claude, at Chan's request), public,
+  # sort Manual, for the ArchLang and ArchCanvas guide films.
+  - title: "ArchLang & ArchCanvas tutorials"
+    id: PLVHScy4Am-J4
+    onHomeTab: false
+    # The two full tutorials: ArchLang first (29oJ8GRLVBQ), then ArchCanvas
+    # (_At6moURvmg). Their promos are in Product films and Product shorts.
+    videos: [29oJ8GRLVBQ, _At6moURvmg]
+  - title: "How-to shorts"
+    id: PLCST_9JboKb0
+    onHomeTab: false
+    # The fourteen scenario Shorts, one task each, in seq order: ArchLang S1 to S8
+    # (the 19-04 to 19-11 uploads), then ArchCanvas S1 to S6 (20-04 to 20-09).
+    videos: [9nUoWuqPvv0, "7m-QpH7iEQw", "kI-h-yyYeMM", oAfcrjiukwk, _JfYRbvLZhQ, vv8xkqXvfjA, sZGY3gulPn0, J6pYQgJK18g, iaUMrFhkV0Q, vdT3WNdodrA, bxdiQVVNbkU, Tm54gsjZ_To, WKe5ThaOEeg, PDnJHn1O8CY]
+
 # Nothing is waiting to be uploaded (checked against 46-films.yaml and the film
 # folders on 2026-10-10): all fourteen music videos and every product's film
 # on show are on the channel. Every product with a vertical cut has its Short
@@ -421,32 +480,7 @@ playlists:
 # is on this channel, in the Product films playlist.", the sign-off line and a
 # Links block that starts with the full film. Since 2026-10-17 every Short
 # is in the Product shorts playlist.
-# 2026-12-01 (Chan): twenty uploads approved, all public, uploaded by Chan by hand and filled
-# in by Claude (title, description, playlist; youtube/README.md § Publishing a draft). Not
-# uploaded yet. `film` is the 46-films.yaml id; its youtubeId (16:9) or shortYoutubeId (Short)
-# is added there after upload, and the row moves to `videos`. `staged` is under
-# distribution/_staging/; `master` is the release asset (docs/film-masters.md). Two playlists
-# are to be created: "ArchLang & ArchCanvas tutorials" (the tutorials) and "How-to shorts"
-# (the scenario Shorts); promos go to Product films and Product shorts. Thumbnails and
-# subtitles are staged beside each video.
-pendingUpload:
-  - { film: archlang-tutorial, kind: film, cut: "17:14, 16:9", staged: 19-archlang-guide/youtube/01-archlang-tutorial-16x9.mp4, master: "film-archlang-guide masters-2026-12 › long.mp4 (+ long.srt, long.chapters.txt)", playlist: "ArchLang & ArchCanvas tutorials" }
-  - { film: archlang-tutorial-promo, kind: film, cut: "100 s, 16:9", staged: 19-archlang-guide/youtube/02-archlang-promo-16x9.mp4, master: "film-archlang-guide masters-2026-12 › Promo-16x9.mp4 (+ .srt)", playlist: "Product films" }
-  - { film: archlang-tutorial-promo, kind: short, cut: "100 s, 9:16", staged: 19-archlang-guide/youtube/03-archlang-promo-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › Promo-9x16.mp4 (+ .srt)", playlist: "Product shorts" }
-  - { film: archlang-how-to-chatgpt, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/04-archlang-S1-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S1-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-claude, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/05-archlang-S2-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S2-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-claude-code, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/06-archlang-S3-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S3-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-change-one-room, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/07-archlang-S4-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S4-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-vs-code, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/08-archlang-S5-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S5-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-hand-to-drafter, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/09-archlang-S6-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S6-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-plan-in-a-link, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/10-archlang-S7-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S7-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archlang-how-to-pull-request, kind: short, cut: "9:16", staged: 19-archlang-guide/youtube/11-archlang-S8-SHORT-9x16.mp4, master: "film-archlang-guide masters-2026-12 › S8-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-tutorial, kind: film, cut: "6:22, 16:9", staged: 20-archcanvas-guide/youtube/01-archcanvas-tutorial-16x9.mp4, master: "film-archcanvas-guide masters-2026-12 › long.mp4 (+ long.srt)", playlist: "ArchLang & ArchCanvas tutorials" }
-  - { film: archcanvas-tutorial-promo, kind: film, cut: "96 s, 16:9", staged: 20-archcanvas-guide/youtube/02-archcanvas-promo-16x9.mp4, master: "film-archcanvas-guide masters-2026-12 › Promo-16x9.mp4 (+ .srt)", playlist: "Product films" }
-  - { film: archcanvas-tutorial-promo, kind: short, cut: "96 s, 9:16", staged: 20-archcanvas-guide/youtube/03-archcanvas-promo-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › Promo-9x16.mp4 (+ .srt)", playlist: "Product shorts" }
-  - { film: archcanvas-how-to-brief-ticked-off, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/04-archcanvas-S1-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S1-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-how-to-one-wall, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/05-archcanvas-S2-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S2-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-how-to-see-it-first, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/06-archcanvas-S3-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S3-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-how-to-link-for-builder, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/07-archcanvas-S4-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S4-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-how-to-no-account-phone, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/08-archcanvas-S5-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S5-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
-  - { film: archcanvas-how-to-windows, kind: short, cut: "9:16", staged: 20-archcanvas-guide/youtube/09-archcanvas-S6-SHORT-9x16.mp4, master: "film-archcanvas-guide masters-2026-12 › S6-9x16.mp4 (+ .srt)", playlist: "How-to shorts" }
+# 2026-12-01 (Chan): twenty uploads approved, uploaded by Chan by hand, filled in by
+# Claude and published; all twenty are registered in `videos` above (their film ids and
+# youtubeId or shortYoutubeId are in 46-films.yaml). Nothing is waiting to be uploaded.
+pendingUpload: []

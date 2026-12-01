@@ -9,11 +9,160 @@
 # be one day behind the Auckland date in channel.yaml. `views` never goes down.
 # =============================================================================
 
-asOf: '2026-11-30'
+asOf: '2026-12-01'
 counts:
-  videos: 85
-  shorts: 36
+  videos: 89
+  shorts: 52
 videos:
+  - id: KnYuJg0srq0
+    tab: videos
+    title: ArchCanvas in six steps — from a few sentences to a floor plan you can hand over | Product film
+    uploadedUtc: '2026-12-01'
+    seconds: 96
+    views: 1
+    links:
+      - https://archcanvas.uk/
+      - https://youtu.be/_At6moURvmg
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      ArchCanvas is an AI architectural designer for homes. It turns a few plain sentences into one floor plan with real dimensions.
+
+      People tell me the picture lies about size, and that after one change they cannot tell what moved. This film shows ArchCanvas in six steps. Describe your home: the plot, the rooms, rough sizes, and what sits next to what. Watch it draft; a first design usually takes 2 to 3 minutes. Read the plan: drawn to scale, 7 rooms and 96 m² in the note, your brief ticked off with 12 of 14 met, and what it could not deliver written down. See it in a 3D preview built from the same plan. Change one thing by saying it or clicking a room, and a dashed outline of the old plan shows what moved. Then hand it over as a PDF, a DXF for your draftsman, or a read-only link your builder can open in any browser. A concept plan to take to a professional, not a permit set.
+
+      It is cut from the step-by-step tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The plan, numbers and checklist are from a design made in the live product on 2026-11-30; the studio around them is a coded replica built from the product's own components, and the wait is sped up with a label on screen. The voice-over is my own voice, made with an ElevenLabs voice clone, and English subtitles are available. Music and sound effects were generated with ElevenLabs.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      ArchCanvas: https://archcanvas.uk/
+      The full tutorial: https://youtu.be/_At6moURvmg
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: erlNtouCZXg
+    tab: videos
+    title: ArchLang in five steps — describe it, draw it, check it, change one thing, send it | Product film
+    uploadedUtc: '2026-12-01'
+    seconds: 100
+    views: 0
+    links:
+      - https://archlang.uk/
+      - https://playground.archlang.uk
+      - https://github.com/ChanMeng666/archlang
+      - https://youtu.be/29oJ8GRLVBQ
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      ArchLang is a language for floor plans. Your AI writes the plan as a short text, and ArchLang draws it exactly, with every room's area and a list of what is wrong. It is free and open source (MIT), and it is the compiler engine behind ArchCanvas.
+
+      People tell me the sizes are wrong, and that one change redraws the whole plan. This film shows how to use ArchLang in five steps. Describe your home to your AI, in ChatGPT or Claude, with nothing to install. It draws the plan with every size as written: this house comes to 140 m². It checks the plan and says what is wrong: a café comes back with 9 warnings, and Claude fixes them until the list is clean. Change one thing and lock the rest: a bathroom 200 mm wider, and everything locked held. Then send a link that opens on a phone, download a PDF or a DXF for your drafter, or open a 3D preview. It also works in Claude Code, Codex, Cursor and VS Code. These are concept plans, not permit drawings, and the checks are advice.
+
+      It is cut from the step-by-step tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. Every plan, number and warning on screen is real output of @chanmeng666/archlang 1.69.0; the ChatGPT and Claude windows are coded reenactments, labelled on screen, and their waits are cut with a card that states the real time. The voice-over is my own voice, made with an ElevenLabs voice clone, and English subtitles are available. Music and sound effects were generated with ElevenLabs.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang and ArchCanvas are my own products.
+
+      Links
+      ArchLang: https://archlang.uk/
+      Playground: https://playground.archlang.uk
+      Source: https://github.com/ChanMeng666/archlang
+      The full tutorial: https://youtu.be/29oJ8GRLVBQ
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: _At6moURvmg
+    tab: videos
+    title: ArchCanvas, step by step — from a brief to a dimensioned floor plan you can hand over | Tutorial
+    uploadedUtc: '2026-12-01'
+    seconds: 383
+    views: 1
+    links:
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      ArchCanvas is an AI architectural designer for homes. You describe the home you want in a few plain sentences, and it drafts one floor plan with real dimensions, checks that every room can be reached through a door, and states every area. You change it by saying what to change or by clicking a room, and you hand it over as a PDF, a DXF or a read-only link.
+
+      This tutorial is for people with no technical background. It walks through the product in seven steps: write a brief, watch it draft (a first design usually takes 2 to 3 minutes; this one took 1 min 50 s), read the plan with the Designer's note and your brief ticked off, see it in the 3D preview, keep it, change one thing, and hand it over. It also says what costs a credit and where it stops: a concept plan to take to a professional, not a permit set. It is not checked against building codes or regulations. Room access and areas are measured; everything else it says is advice.
+
+      Every plan, note, checklist, export and 3D preview on screen comes from designs made in the live product on 2026-11-30, from invented briefs. The studio around them is a coded replica built from the product's own components, and three parts that were not seen live (the first design without an account, keeping a design, and the phone layout) are built from that code. The film shows the product as it behaved that day, including where it fell short: one typed edit moved more than the one wall it asked for, and the outline shows each wall that moved. Waits are sped up, with a label on screen that gives the real time. The voice-over is my own voice, made with an ElevenLabs voice clone, and English subtitles are available. Music and sound effects were generated with ElevenLabs.
+
+      Chapters
+      0:00 01 · Cold open
+      0:18 02 · What ArchCanvas is
+      0:48 03 · Step 1: say what you want
+      1:36 04 · Step 2: watch it draft
+      2:08 05 · Step 3: read the result
+      2:50 06 · Step 4: see it stand up
+      3:21 07 · Step 5: keep it
+      3:52 08 · Step 6: change one thing
+      4:45 09 · Step 7: hand it over
+      5:27 10 · Credits, plainly
+      5:47 11 · Where it stops
+      6:10 12 · Start here
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: 29oJ8GRLVBQ
+    tab: videos
+    title: ArchLang, step by step — floor plans with ChatGPT, Claude, Cursor and VS Code | Tutorial
+    uploadedUtc: '2026-12-01'
+    seconds: 1034
+    views: 0
+    links:
+      - https://archlang.uk/
+      - https://playground.archlang.uk
+      - https://github.com/ChanMeng666/archlang
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      ArchLang is a language for floor plans. You describe a home in words, your AI writes it down as a short text, and ArchLang draws that text exactly, tells you the size of every room, and says what is wrong with it. It is free and open source (MIT), and it is the compiler engine behind ArchCanvas.
+
+      This tutorial is for people who have never opened a terminal. It shows, step by step, how to use ArchLang inside the AI tools you already have: the ArchLang app in ChatGPT, the playground in a browser with no account, a connector in Claude, the plugin and skills in Claude Code, Codex, Cursor and other MCP clients, the VS Code extension, and the command line with its PDF, PNG and DXF exports and a 3D preview. Four made-up people carry it: Ana, planning a house on her own plot; Tomás, an architecture student; Priya, a developer; and Gareth, a builder. The last chapters say where it stops. These are concept plans, not permit drawings. The checks are advice. ArchLang does not read images: your AI does, and the compiler catches what does not add up. The 3D is a preview.
+
+      Every drawing, area, warning, export and 3D frame on screen is real output of the published packages, @chanmeng666/archlang 1.69.0 and @chanmeng666/archlang-3d 0.10.0. Every third-party interface (ChatGPT, Claude, Claude Code, Codex, Cursor, VS Code, the terminal and the browser) is a coded reenactment built in Remotion and labelled on screen "Reenactment · real compiler output"; none of it is a screen recording. Waits for an AI's answer are cut with a time-skip card that states the real time. The voice-over is my own voice, made with an ElevenLabs voice clone, and English subtitles are available. Music and sound effects were generated with ElevenLabs. The tools in this film appear by name only; their owners did not make or endorse it.
+
+      Chapters
+      0:00 01 · Cold open
+      0:24 02 · What ArchLang is
+      1:28 03 · Pick your door
+      1:54 04 · ChatGPT
+      3:27 05 · Playground
+      4:48 06 · Claude
+      6:41 07 · Two words
+      7:05 08 · Claude Code
+      9:21 09 · Codex
+      10:13 10 · Cursor
+      11:23 11 · Any other agent
+      11:43 12 · VS Code extension
+      12:55 13 · Command line and exports
+      14:45 14 · 3D preview
+      15:24 15 · For people who build software
+      16:09 16 · Where it stops
+      16:55 17 · Start here
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang and ArchCanvas are my own products.
+
+      Links
+      ArchLang: https://archlang.uk/
+      Playground: https://playground.archlang.uk
+      Source: https://github.com/ChanMeng666/archlang
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
   - id: KKmqu4ZYKoo
     tab: videos
     title: '闲暇之余，灵光一闪: Chan Meng × Liwa Gu on AI Editing, Hackathons & Glue Code | Fully AI-Edited'
@@ -2623,6 +2772,432 @@ videos:
 
       Links
       Portfolio and CV: https://chanmeng.org
+      GitHub: https://github.com/ChanMeng666
+  - id: PDnJHn1O8CY
+    tab: shorts
+    title: 'ArchCanvas — windows only where windows can be, on a two-storey plan #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 37
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      Three of his walls belong to the neighbours. So the brief says it once: no windows on the north, south or west. Every window sits on the road side or the light well, and each floor gets its own plan, joined by the stairs.
+
+      A scenario made for the ArchCanvas tutorials on this channel (the full tutorial is in the ArchLang & ArchCanvas tutorials playlist). The two-storey plan is from a design made in the live product on 2026-11-30, from an invented brief; the studio is a coded replica of it. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial: https://youtu.be/_At6moURvmg
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: WKe5ThaOEeg
+    tab: shorts
+    title: 'ArchCanvas — start a floor plan on your phone, before you sign up #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 43
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg?t=48
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      No account for the first design. She writes her brief on her phone, in her own words, and presses Design my plan. A first design usually takes 2 to 3 minutes, and she can close the page while the work carries on. She has not signed up for anything; an account comes in only when she wants to edit, download or share.
+
+      A scene from the ArchCanvas tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The phone screens are a coded replica built from the product's own layout, not filmed on a phone, and the plan in them is the design made live for the tutorial on 2026-11-30. The wait is sped up with a label. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial (step 1): https://youtu.be/_At6moURvmg?t=48
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: Tm54gsjZ_To
+    tab: shorts
+    title: 'ArchCanvas — the DXF and the link for your builder #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 41
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg?t=285
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      Your builder needs a plan with the sizes on it. Export a DXF, the file a draftsman opens in a drawing program; it says on it: concept plan, not for construction. Then press Share and Create link: anyone with the link can view a read-only copy, with no account, in any browser. A concept plan to take to a professional, not a permit set.
+
+      A scene from the ArchCanvas tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The plan and the export are from a design made in the live product on 2026-11-30; the studio and the browser are a coded replica. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial (step 7): https://youtu.be/_At6moURvmg?t=285
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: bxdiQVVNbkU
+    tab: shorts
+    title: 'ArchCanvas — look at your plan from every side in the 3D preview #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 39
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg?t=170
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      Before you pay anyone, look at it from every side. Switch from Plan to 3D preview: the first time, it builds itself in the order it was drawn. Turn it, look from above, or stand inside a room at eye level. It stays a preview, with flat colours and no pitched roofs, sections or elevations; back on the plan, every size you saw is written on the drawing.
+
+      A scene from the ArchCanvas tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The plan and the 3D preview are from a design made in the live product on 2026-11-30, shown with the product's own viewer code; the studio is a coded replica of it. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial (step 4): https://youtu.be/_At6moURvmg?t=170
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: vdT3WNdodrA
+    tab: shorts
+    title: 'ArchCanvas — ask for one change, then see what moved #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 35
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg?t=232
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      Ask for one change, then check what moved. Say it in the bar at the bottom; a short while later the new version fades in, and a dashed violet outline of the old plan shows what moved. Press Compare to bring the old outline back at any time. In the run filmed here, the edit moved more than the one wall it asked for, and the outline is how you see that.
+
+      A scene from the ArchCanvas tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The plans are from a design made in the live product on 2026-11-30; the studio is a coded replica of it, and the wait is sped up with a label. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial (step 6): https://youtu.be/_At6moURvmg?t=232
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: iaUMrFhkV0Q
+    tab: shorts
+    title: 'ArchCanvas — your brief, ticked off: what was met and what was not #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 36
+    views: 0
+    links:
+      - https://youtu.be/_At6moURvmg?t=128
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      A careful brief deserves a careful answer. After a first design (usually 2 to 3 minutes), each thing you asked for is marked met or not: here 16 of 17 are met, and what it could not deliver is written down, not hidden. Insights holds every line of your brief, with every room's area.
+
+      A scene from the ArchCanvas tutorial on this channel, in the ArchLang & ArchCanvas tutorials playlist. The plan and its checklist are from a design made in the live product on 2026-11-30; the studio is a coded replica of it, and the wait is sped up with a label. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full tutorial (step 3): https://youtu.be/_At6moURvmg?t=128
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: kt9njC67fiM
+    tab: shorts
+    title: 'ArchCanvas in six steps — from a few sentences to a floor plan you can hand over #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 96
+    views: 0
+    links:
+      - https://youtu.be/KnYuJg0srq0
+      - https://archcanvas.uk/
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      The vertical cut of ArchCanvas in six steps: describe your home, watch it draft, read the plan, see it in a 3D preview, change one thing and see what moved, and hand it over as a PDF, a DXF or a read-only link. A concept plan to take to a professional, not a permit set. The 16:9 film is on this channel, in the Product films playlist. The plan and its numbers are from a design made in the live product; the studio is a coded replica of it, and the wait is sped up with a label. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      ArchCanvas is an AI architectural designer for homes. It turns a few plain sentences into one floor plan with real dimensions.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchCanvas is my own product.
+
+      Links
+      The full film: https://youtu.be/KnYuJg0srq0
+      ArchCanvas: https://archcanvas.uk/
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: J6pYQgJK18g
+    tab: shorts
+    title: 'ArchLang in Cursor — a floor plan in the pull request #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 71
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=613
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "The agent didn't know what the language could do." Priya's company keeps its house plans in a repository. In Cursor she adds the ArchLang server in a small settings file and asks for a 2-bedroom version of type C, keeping the outside walls and the plumbing core where they are. Strict validation passes, the new file differs from type C in 12 lines, and the agent puts the room schedule in the pull request so the reviewer sees every area.
+
+      From chapters 07 and 10 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. Cursor is a coded reenactment, labelled on screen; the plans, the diff and the schedule are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=613
+      ArchLang (the setup lines for each agent): https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: sZGY3gulPn0
+    tab: shorts
+    title: 'ArchLang — a floor plan in a link: no account, nothing to install #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 60
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=207
+      - https://playground.archlang.uk
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "I don't want to learn CAD for this." Gareth is a builder, and a client has texted him a link. It opens the ArchLang playground: a web page, no account, nothing to install. He tries a wider front door, one number, and the door is the one thing that moves. On a laptop there is more: a gallery of 35 example plans, the text beside the drawing, sliders for named sizes, and an export to a picture, a PDF, a DXF or a 3D file.
+
+      From chapter 05 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. The phone and the browser are coded reenactments, labelled on screen; the plans are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=207
+      Playground: https://playground.archlang.uk
+      ArchLang: https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: vv8xkqXvfjA
+    tab: shorts
+    title: 'ArchLang — something to hand your drafter: a PDF, a DXF and a review sheet #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 67
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=775
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "Something I can show my builder." Ana wants to send her plan to a drafter, who draws the permit set. One command line fetches ArchLang and runs it. Finish, as a dry run, lists what it would add (dimensions, a room schedule, a legend and a title block) and deletes nothing. Then the exports: a PDF to print, a PNG to paste, a DXF for CAD. The review sheet rings and numbers each warning, and the walking-routes overlay marks the narrowest point. A concept plan: dimensioned, consistent, exportable, and not a stamped permit set.
+
+      From chapter 13 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. The terminal is a coded reenactment, labelled on screen; the files are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=775
+      ArchLang (every command here): https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: _JfYRbvLZhQ
+    tab: shorts
+    title: 'ArchLang in VS Code — the plan tells you what is wrong #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 68
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=703
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "Is this even to scale?" Tomás edits the plan's text himself in VS Code. He installs the ArchLang extension from the Extensions view, with no account, and types a door between two rooms that do not share a wall. A squiggle appears, the Problems panel names the error, and hover explains it. The extension has no drawing panel of its own: an arch block in a Markdown note shows the compiled plan in the preview, and a broken one shows its error.
+
+      From chapter 12 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. VS Code is a coded reenactment, labelled on screen; the errors and the plan are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=703
+      ArchLang: https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: oAfcrjiukwk
+    tab: shorts
+    title: 'ArchLang — change one room, keep the rest #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 71
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=425
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "I asked for one change and it redrew the whole thing." In ArchLang a plan is a text, so a change is an edit to that text. Make the family bathroom 200 mm wider and keep everything else: the agent locks every room it should not touch and runs impact, which reports what moved, what held and what broke. Here 2 rooms changed, 28 locked elements held, and no new warnings appeared. Had a locked room moved, impact would have failed and said so. The same text gives the same drawing, byte for byte.
+
+      From chapter 08 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. The terminal is a coded reenactment, labelled on screen; the drawings and the impact report are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=425
+      ArchLang (the guide to editing one room): https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: kI-h-yyYeMM
+    tab: shorts
+    title: 'ArchLang in Claude Code — from a brief to a checked floor plan #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 63
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=425
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      The loop a coding agent runs with ArchLang. Priya gives Claude Code a brief, and a skill runs the loop: read the spec, write the plan, compile it, describe the rooms and areas to compare with the brief, validate in strict mode, then finish the sheet with dimensions, a title, a schedule and a legend. When a room name is mistyped, the compiler stops, points at the letters, and suggests the name it expected.
+
+      From chapter 08 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. The terminal is a coded reenactment, labelled on screen; every message in it is real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=425
+      ArchLang (the install lines): https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: 7m-QpH7iEQw
+    tab: shorts
+    title: 'ArchLang in Claude — add the connector in four steps, then fix what the check finds #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 70
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=288
+      - https://archlang.uk/
+      - https://playground.archlang.uk
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "You have to walk through the bathroom to get to the bedroom." A connector lets Claude use an outside tool; this one reaches the ArchLang compiler. Add it in four steps, then give Claude a brief: a small café in a narrow unit. The check finds 9 warnings, one of them a door with something in its way. Claude fixes them, checks again, and the list comes back clean. Clean means the advisory checks found nothing more.
+
+      From chapter 06 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. Claude is a coded reenactment, labelled on screen; the plan and the warnings are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=288
+      ArchLang (the server address and the steps): https://archlang.uk/
+      Playground: https://playground.archlang.uk
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: 9nUoWuqPvv0
+    tab: shorts
+    title: 'ArchLang in ChatGPT — a floor plan whose numbers hold #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 68
+    views: 0
+    links:
+      - https://youtu.be/29oJ8GRLVBQ?t=114
+      - https://archlang.uk/
+      - https://playground.archlang.uk
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      "It looks right, but the sizes are wrong." Ana is planning a house on her own plot. She opens the ArchLang app in ChatGPT, types her brief, and gets a plan with every room's area. Then she asks whether a bedroom is really the size she asked for: it is 3.4 x 3.4 m between wall centres and 3.25 x 3.25 m inside the walls, read from the plan's own text. Nothing to install.
+
+      From chapter 04 of ArchLang, step by step; the full tutorial is on this channel, in the ArchLang & ArchCanvas tutorials playlist. ChatGPT is a coded reenactment, labelled on screen; the plan and its numbers are real output of ArchLang 1.69.0. The voice-over is my own voice, made with an ElevenLabs voice clone.
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang is my own product.
+
+      Links
+      The full tutorial (this chapter): https://youtu.be/29oJ8GRLVBQ?t=114
+      ArchLang (the ChatGPT link is here): https://archlang.uk/
+      Playground: https://playground.archlang.uk
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
+      GitHub: https://github.com/ChanMeng666
+  - id: z6Kc3prlEfs
+    tab: shorts
+    title: 'ArchLang in five steps — describe it, draw it, check it, change one thing, send it #Shorts'
+    uploadedUtc: '2026-12-01'
+    seconds: 100
+    views: 0
+    links:
+      - https://youtu.be/erlNtouCZXg
+      - https://playground.archlang.uk
+      - https://archlang.uk/
+      - https://github.com/ChanMeng666/archlang
+      - https://chanmeng.org/films
+      - https://chanmeng.org/?ref=youtube
+      - https://github.com/ChanMeng666
+    description: |-
+      The vertical cut of ArchLang in five steps. Describe your home to your AI, it draws the plan with every size as written, it checks the plan and says what is wrong, you change one thing and lock the rest, and you send a link, a PDF or a DXF. Concept plans, not permit drawings; the checks are advice. The 16:9 film is on this channel, in the Product films playlist. The voice-over is my own voice, made with an ElevenLabs voice clone; the interfaces are labelled reenactments around real compiler output.
+
+      ArchLang is a language for floor plans. Your AI writes the plan as a short text, and ArchLang draws it exactly. It is free and open source (MIT).
+
+      I'm Chan Meng, an AI agent architect and full-stack engineer in Auckland, New Zealand. ArchLang and ArchCanvas are my own products.
+
+      Links
+      The full film: https://youtu.be/erlNtouCZXg
+      Playground: https://playground.archlang.uk
+      ArchLang: https://archlang.uk/
+      Source: https://github.com/ChanMeng666/archlang
+      More films: https://chanmeng.org/films
+      Portfolio and CV: https://chanmeng.org/?ref=youtube
       GitHub: https://github.com/ChanMeng666
   - id: J0tIUXGjzd8
     tab: shorts

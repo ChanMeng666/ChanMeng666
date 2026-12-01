@@ -66,8 +66,8 @@ function Assert-Compiled($path, $src) {
 
 try {
     Write-Host "→ Compiling cv/chan-meng-cv.typ → public/chan-meng-cv.pdf"
-    # --font-path vendors the OFL brand fonts (Bebas Neue, DM Sans, JetBrains
-    # Mono) from cv/fonts so the PDF renders deterministically on any machine /
+    # --font-path vendors the OFL brand fonts (Geist, Geist Mono; Anton and
+    # DM Sans kept for older builds) from cv/fonts so the PDF renders deterministically on any machine /
     # CI, independent of what's installed in the OS font book.
     typst compile --root . --font-path cv/fonts cv/chan-meng-cv.typ public/chan-meng-cv.pdf
     Assert-Compiled public/chan-meng-cv.pdf cv/chan-meng-cv.typ

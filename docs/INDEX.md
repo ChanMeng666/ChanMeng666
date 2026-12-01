@@ -11,8 +11,8 @@ else (L2) is opened on demand, when its "read when" matches the task.
 | File | Lines | Read when |
 |---|---|---|
 | `CLAUDE.md` | 168 | always: the schema, hard rules and workflow |
-| `docs/STATE.md` | 131 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 601 | to see what changed recently; append an entry after a change |
+| `docs/STATE.md` | 132 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 607 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -45,10 +45,10 @@ Other knowledge files:
 
 | File | Lines | Purpose |
 |---|---|---|
-| `data/brand.yaml` | 733 | Chan Meng's personal visual + verbal design system. |
+| `data/brand.yaml` | 847 | Chan Meng's personal visual + verbal design system. |
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
 | `docs/ecosystem/lineage.yaml` | 1058 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
-| `schema/brand.schema.json` | 464 | ChanMeng666 Brand System Schema … |
+| `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
 | `schema/profile.schema.json` | 1468 | ChanMeng666 Profile Data Schema … |
 
 ## Guidance docs
@@ -66,7 +66,7 @@ Other knowledge files:
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
 | `docs/answers/README.md` | 64 | Filed answers | — |
 | `docs/answers/TEMPLATE.md` | 25 | The question, shortened to a title | — |
-| `docs/brand/DESIGN.md` | 367 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
+| `docs/brand/DESIGN.md` | 397 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
 | `docs/ecosystem/README.md` | 65 | Repo lineage (ecosystem map) | a repo is created, archived, renamed, transferred or deleted; editing lineage.yaml |
 | `docs/ecosystem/archlang-context.md` | 231 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
 | `docs/film-masters.md` | 501 | Film masters: where each one lives | — |

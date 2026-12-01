@@ -24,7 +24,7 @@ Sources are `file:line` as of 2026-10-16.
 - Card rules about what shows beside a card on the README: `.claude/rules/projects.md`.
 
 ## Banners and pills (`public/readme/`, from `scripts/readme-art/`)
-- Each one is listed in `data/brand.yaml › signatures.readmeArt` and drawn in this profile's Caldera system (`scripts/readme-art/kit.mjs:1-4`).
+- Each one is listed in `data/brand.yaml › signatures.readmeArt` and drawn in this profile's Atelier system, brand v3 (`scripts/readme-art/kit.mjs:1-4`).
 - A pill's label must be the exact text the README shows. `scripts/build.mjs` fails when a pill it needs has no file: add the label to `readmeArt.pills` and run `npm run build:art` (`data/brand.yaml:521-523`).
 
 ## Both GitHub canvases

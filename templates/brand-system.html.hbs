@@ -5,810 +5,435 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chan Meng — Brand System</title>
   <link rel="icon" type="image/svg+xml" href="brands/chan-monkey-logo-black.svg">
-  <meta name="description" content="Personal visual + verbal design system for Chan Meng — a faithful Caldera clone: warm basalt concrete, heavy mixed-case Anton display, flat risograph color blocks. Generated from data/brand.yaml.">
+  <meta name="description" content="Atelier, Chan Meng's personal design system: warm paper under a drafting grid, Geist Bold display, one signal orange and three tonal duos. Generated from data/brand.yaml.">
   <link rel="stylesheet" href="../dist/brand/tokens.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
-      /* Dot-grid texture (signatures.dotGrid) — grey printed dot field
-         on the basalt canvas, matching caldera.xyz; cards float over it. */
+      /* Drafting grid (signatures.draftingGrid): faint ink lines on paper. */
       background-color: var(--color-canvas-page);
-      background-image: radial-gradient(color-mix(in srgb, var(--color-ink-primary) 13%, transparent) 2px, transparent 2.2px);
-      background-size: 20px 20px;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--color-ink-primary) 4.5%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--color-ink-primary) 4.5%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--color-ink-primary);
       font-family: var(--font-body-sans);
       font-size: var(--text-body-size);
       line-height: var(--text-body-line-height);
-      font-weight: var(--text-body-weight);
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-    a { color: var(--color-ink-primary); }
-    .container {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: var(--container-padding-mobile);
-    }
-    @media (min-width: 768px) {
-      .container { padding: var(--container-padding-desktop); }
-    }
+    :root { --easing-reveal: cubic-bezier(.21, .88, .38, 1); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding-mobile); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--container-padding-desktop); } }
 
-    /* ── Display / headings — Anton, heavy compact grotesque, MIXED case ─────── */
-    .eyebrow {
-      font-family: var(--font-body-sans);
-      font-size: var(--text-eyebrow-size);
-      line-height: var(--text-eyebrow-line-height);
-      letter-spacing: var(--text-eyebrow-tracking);
-      font-weight: var(--text-eyebrow-weight);
-      text-transform: var(--text-eyebrow-transform);
-      color: var(--color-ink-primary);
-      margin: 0 0 var(--space-2);
-    }
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 28px; height: 6px;
-      background: var(--color-accent-primary);
-      margin-right: 10px;
-      vertical-align: middle;
-    }
-    h1.display {
-      font-family: var(--font-display);
-      font-size: var(--text-display-size);
-      line-height: var(--text-display-line-height);
-      letter-spacing: var(--text-display-tracking);
-      font-weight: var(--text-display-weight);
-      color: var(--color-ink-strong);
-      margin: 0;
-    }
-    h2.section {
-      font-family: var(--font-display);
-      font-size: var(--text-display-lg-size);
-      line-height: var(--text-display-lg-line-height);
-      letter-spacing: var(--text-display-lg-tracking);
-      font-weight: 400;
-      color: var(--color-ink-strong);
-      margin: var(--rhythm-section-large) 0 var(--space-3);
-      padding-bottom: var(--space-2);
-      border-bottom: 4px solid var(--color-accent-primary);
-    }
-    .lead {
-      font-family: var(--font-body-sans);
-      font-size: var(--text-body-lead-size);
-      line-height: var(--text-body-lead-line-height);
-      color: var(--color-ink-primary);
-      max-width: 64ch;
-      margin: var(--space-2) 0 0;
-    }
-    .meta { font-family: var(--font-body-sans); font-size: var(--text-meta-size); color: var(--color-ink-primary); }
-    .mono { font-family: var(--font-mono); font-size: var(--text-mono-size); color: var(--color-ink-primary); }
-
-    /* ── Floating pill nav (detached from page edges) ──────────────────────── */
-    .navwrap { display: flex; justify-content: center; padding-top: var(--space-3); }
+    /* ── Nav capsule ─────────────────────────────────────────────────────── */
+    /* Frosted glass (signatures.navCapsule): warm paper at 50% under a 20px
+       blur, so the page shows through softened as it scrolls beneath. The
+       current section is an ink thumb that slides between entries. */
     .nav {
-      display: flex; align-items: center; gap: var(--space-3);
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: min(920px, calc(100vw - 32px));
+      display: flex; align-items: center; gap: 8px;
       background: var(--color-canvas-surface);
-      border-radius: var(--radius-pill);
-      padding: 8px 8px 8px 18px;
+      border-radius: var(--radius-nav);
+      padding: 8px 8px 8px 14px;
+      transition: box-shadow var(--duration-slow) var(--easing-standard);
     }
-    .nav .mark { width: 26px; height: 26px; display: block; }
-    .nav .vrule { align-self: center; height: 20px; border-left: 2px dotted var(--color-ink-primary); opacity: 0.5; }
-    .nav .links { display: flex; gap: var(--space-2); }
-    .nav .links a { font-size: var(--text-meta-size); text-decoration: none; font-weight: 500; padding: 6px 8px; }
-    .nav .cta {
-      background: var(--color-surface-accent); color: var(--color-ink-strong);
-      border-radius: var(--radius-pill); padding: 8px 16px;
-      font-size: var(--text-meta-size); font-weight: 700; text-decoration: none;
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .nav { background: rgba(237, 235, 232, .5); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
     }
-    @media (max-width: 640px) { .nav .links { display: none; } }
+    .nav.scrolled { box-shadow: var(--shadow-float); }
+    .nav img { width: 28px; height: 28px; }
+    .nav .links { position: relative; display: flex; gap: 2px; margin-left: 12px; flex: 1; }
+    .nav .links a { position: relative; z-index: 1; text-decoration: none; font-weight: 500; font-size: 14px; padding: 9px 12px; border-radius: var(--radius-button); color: color-mix(in srgb, var(--color-ink-primary) 80%, transparent); white-space: nowrap; transition: color .45s var(--easing-reveal), background-color var(--duration-fast) var(--easing-standard); }
+    .nav .links a:hover { color: var(--color-ink-primary); background: color-mix(in srgb, var(--color-ink-primary) 5%, transparent); }
+    .nav .links a.on, .nav .links a.on:hover { color: var(--color-on-ink); background: transparent; }
+    .nav .thumb { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--radius-button); background: var(--color-surface-ink); opacity: 0; transition: transform .45s var(--easing-reveal), width .45s var(--easing-reveal), opacity var(--duration-base) var(--easing-standard); }
+    .nav .thumb.on { opacity: 1; }
+    @media (max-width: 640px) { .nav .links { display: none; } .nav { justify-content: space-between; } }
 
-    /* ── Hero — asymmetric: headline left, gradient band panel right ───────── */
-    .hero { display: grid; grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-6) 0 var(--rhythm-section-large); align-items: center; }
-    @media (min-width: 900px) { .hero { grid-template-columns: 42% 1fr; } }
-    .hero .panel { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
-    .hero .cta-row { display: flex; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; }
+    /* ── Type ────────────────────────────────────────────────────────────── */
+    .display-xl, .display-lg, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; }
+    .display-xl { font-size: clamp(48px, 9vw, var(--text-display-xl-size)); line-height: var(--text-display-xl-line-height); letter-spacing: var(--text-display-xl-tracking); }
+    .display-lg { font-size: clamp(36px, 6vw, var(--text-display-lg-size)); line-height: var(--text-display-lg-line-height); letter-spacing: var(--text-display-lg-tracking); }
+    h2 { font-size: var(--text-h2-size); line-height: var(--text-h2-line-height); letter-spacing: var(--text-h2-tracking); }
+    h3 { font-size: var(--text-h3-size); line-height: var(--text-h3-line-height); letter-spacing: var(--text-h3-tracking); }
+    .stop { color: var(--color-accent-primary); }
+    .lead { font-size: var(--text-body-lead-size); line-height: var(--text-body-lead-line-height); color: var(--color-ink-muted); margin: 16px 0 0; }
+    .muted { color: var(--color-ink-muted); }
+    .mono { font-family: var(--font-mono); font-size: var(--text-mono-size); }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: var(--text-eyebrow-size); letter-spacing: var(--text-eyebrow-tracking);
+      text-transform: uppercase; color: var(--color-ink-muted); display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+    }
+    .eyebrow::before { content: ""; width: 12px; height: 2px; background: var(--color-accent-primary); }
+    .orange { color: var(--color-accent-display); }
 
-    /* ── Buttons — one flat pill system ─────────────────────────────────────────
-          Hierarchy by FILL, not size: orange = primary · solid ink hairline =
-          secondary · dotted ink edge = tertiary/structural · ash fill = quiet ·
-          circle = icon-only. Labels are DM Sans. The orange fill always carries an
-          INK label (#070607 on orange = 6:1, AA-pass). Caldera's own button uses a
-          CREAM label (~3.2:1) which fails AA — a deliberate, documented deviation.
-          Flat: depth is a colour shift + a 1px press, never a shadow. All buttons
-          share one height via a 1.5px (transparent-by-default) border + the global
-          transition. */
-    .btn-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin: var(--space-2) 0 var(--space-3); }
-    .comp-title { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: 0.02em; color: var(--color-ink-strong); margin: var(--rhythm-section, 32px) 0 var(--space-1); }
+    /* ── Buttons ─────────────────────────────────────────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-family: var(--font-body-sans); font-weight: 500; font-size: 16px; line-height: 1;
-      padding: 12px 24px; border: 1.5px solid transparent; border-radius: var(--radius-pill);
-      cursor: pointer; text-decoration: none; white-space: nowrap;
-      color: var(--color-ink-primary); background: transparent;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 0; cursor: pointer;
+      font: 500 16px/1 var(--font-body-sans); padding: 14px 18px; border-radius: var(--radius-button);
+      transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-fast) var(--easing-standard);
     }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    /* Primary — solid orange, ink label */
-    .btn-primary { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); font-weight: 700; }
-    /* Secondary — transparent with a solid ink hairline */
-    .btn-ghost, .btn-secondary { background: transparent; border-color: var(--color-edge-pill); color: var(--color-ink-primary); }
-    /* Tertiary / structural — a dotted ink edge (signatures.dottedEdge) */
-    .btn-dotted { background: transparent; border: 2px dotted var(--color-edge-pill); color: var(--color-ink-primary); padding: 10.5px 22.5px; }
-    /* Quiet — ash fill, no visible edge (low-emphasis, e.g. nav) */
-    .btn-quiet, .btn-nav { background: var(--color-canvas-surface); border-color: var(--color-canvas-surface); color: var(--color-ink-primary); }
-    /* Icon-only — a circle. Ash by default; --accent is orange w/ ink glyph. */
-    .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--color-canvas-surface); border-color: var(--color-canvas-surface); color: var(--color-ink-primary); }
-    .btn-icon svg { width: 20px; height: 20px; }
-    .btn-icon.btn-icon--accent { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Sizes — md is the base */
-    .btn-sm { padding: 8px 16px; font-size: 14px; }
-    .btn-lg { padding: 16px 34px; font-size: 18px; }
-    .btn-icon.btn-sm { width: 36px; height: 36px; padding: 0; }
-    .btn-icon.btn-sm svg { width: 16px; height: 16px; }
-    .btn-icon.btn-lg { width: 56px; height: 56px; padding: 0; }
-    .btn-icon.btn-lg svg { width: 26px; height: 26px; }
-    /* Disabled — flattened, non-interactive */
-    .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .btn:hover { opacity: .75; }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
+    .btn-primary { background: var(--color-surface-accent); color: var(--color-on-accent); }
+    .btn-ink { background: var(--color-surface-ink); color: var(--color-on-ink); }
+    .btn-quiet { background: var(--color-canvas-surface); color: var(--color-ink-primary); }
+    .btn-sm { font-size: 14px; padding: 9px 14px; }
+    /* Text link: the rule under it goes from ink 25% to ink, the arrow steps on. */
+    .link { font-weight: 500; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; padding-bottom: 3px;
+      box-shadow: inset 0 -1px color-mix(in srgb, var(--color-ink-primary) 25%, transparent);
+      transition: box-shadow var(--duration-base) var(--easing-standard); }
+    .link .arr { display: inline-block; transition: transform var(--duration-base) var(--easing-reveal); }
+    .link:hover { box-shadow: inset 0 -1px var(--color-ink-primary); }
+    .link:hover .arr { transform: translateX(3px); }
 
-    /* ── Connected stat cards (signatures.connectedCards) — faithful caldera.xyz
-          CREAM cards (never orange) with a black-ink number and an orange CIRCULAR
-          icon badge top-left, joined by CREAM "dog-bone" SVG connectors that merge
-          into the cards: full-width flares at each card edge pinched to a thin waist
-          where the grey basalt canvas bites through (smooth radius-8 fillets). The
-          connector <path> is copied verbatim from caldera.xyz. The bones PERSIST at
-          every breakpoint (verified live): 4-across (vertical bones) → 2×2 (a centre
-          cross-junction: vertical bones top+bottom pairs, horizontal bones left+right
-          pairs) → single column (a horizontal bone between every stacked pair). */
-    .stat-connected { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: var(--space-3) 0; }
-    .stat-connected .card {
-      position: relative; border-radius: var(--radius-card); min-height: 232px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .stat-connected .stat { font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: 0.01em; color: var(--color-ink-strong); margin: 0; }
-    .stat-connected .stat-label { margin-top: 6px; color: var(--color-ink-primary); opacity: 0.85; }
-    /* orange circular icon badge — the card's only accent (matches Caldera) */
-    .badge-icon {
-      width: 64px; height: 64px; border-radius: 50%; flex: none;
-      background: var(--color-surface-accent); color: var(--color-on-accent);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 28px; line-height: 1;
-    }
-    .badge-icon svg { width: 30px; height: 30px; display: block; }
-    /* connectors: cream SVG bones, identical fill to the cards (currentColor).
-       Every visibility rule is qualified by :nth-child so all share one specificity
-       (0,4,0) — the LATER (smaller-viewport) media block then wins by source order,
-       no !important needed. The bones PERSIST at every breakpoint (Caldera does the
-       same): they only re-orient as the grid reflows. */
-    .stat-connected .conn { position: absolute; color: var(--color-canvas-surface); z-index: 1; pointer-events: none; display: none; }
-    .stat-connected .conn path { fill: currentColor; }
-    .stat-connected .conn-r { top: 50%; left: 100%; transform: translateY(-50%); width: 16px; height: 141px; }  /* vertical bone — fills a column gap */
-    .stat-connected .conn-b { left: 50%; top: 100%; transform: translateX(-50%); width: 141px; height: 16px; } /* horizontal bone — fills a row gap */
-    /* desktop · 4-in-a-row → vertical bones after cards 1·2·3 */
-    .stat-connected .card:nth-child(1) .conn-r,
-    .stat-connected .card:nth-child(2) .conn-r,
-    .stat-connected .card:nth-child(3) .conn-r { display: block; }
-    /* tablet · 2×2 with a CENTRE CROSS-JUNCTION (verified on caldera.xyz @ ~880px):
-       vertical bones link the top pair (1→2) & bottom pair (3→4); horizontal bones
-       link the left pair (1→3) & right pair (2→4) — four bones round the centre. */
-    @media (max-width: 900px) {
-      .stat-connected { grid-template-columns: repeat(2, 1fr); }
-      .stat-connected .card:nth-child(1) .conn-r { display: block; }
-      .stat-connected .card:nth-child(2) .conn-r { display: none; }   /* 2 & 3 are no longer side-by-side */
-      .stat-connected .card:nth-child(3) .conn-r { display: block; }
-      .stat-connected .card:nth-child(1) .conn-b { display: block; }
-      .stat-connected .card:nth-child(2) .conn-b { display: block; }
-    }
-    /* mobile · single column → a horizontal bone between every stacked pair (1·2·3) */
-    @media (max-width: 560px) {
-      .stat-connected { grid-template-columns: 1fr; }
-      .stat-connected .card:nth-child(1) .conn-r,
-      .stat-connected .card:nth-child(3) .conn-r { display: none; }
-      .stat-connected .card:nth-child(1) .conn-b,
-      .stat-connected .card:nth-child(2) .conn-b,
-      .stat-connected .card:nth-child(3) .conn-b { display: block; }
-    }
+    /* ── Word reveal (signatures.wordReveal) ─────────────────────────────── */
+    .reveal .w { display: inline-block; }
+    .js .reveal:not(.in) .w { opacity: 0; transform: translateY(.6em); }
+    .js .reveal:not(.in) .stop { opacity: 0; }
+    .reveal.in .w { animation: rv-move .9s var(--easing-reveal) both, rv-fade .6s var(--easing-reveal) both, rv-tint 1s var(--easing-reveal) both; animation-delay: calc(var(--i) * .12s); }
+    @keyframes rv-move { from { transform: translateY(.6em); } to { transform: none; } }
+    @keyframes rv-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rv-tint { from { color: var(--color-accent-display); } }
+    .reveal .stop { display: inline-block; transform-origin: 50% 90%; }
+    .reveal.in .stop { animation: rv-land .5s var(--easing-entrance) both; animation-delay: calc(var(--n, 1) * .12s + .35s); }
+    @keyframes rv-land { from { transform: scale(2.2); opacity: 0; } to { transform: none; opacity: 1; } }
 
-    /* ── Ecosystem accordion — active item is a solid CREAM card; inactive items
-          are dotted-outline ghost rows (signatures.dottedEdge). Caldera's real
-          active/inactive pattern — there is no orange "active" card. ──────────── */
-    .accordion { display: grid; gap: 12px; margin: var(--space-3) 0; }
-    .accordion .item-active { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--space-4); }
-    .accordion .item-active h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: 0.02em; color: var(--color-ink-strong); margin: 0 0 var(--space-1); }
-    .accordion .item-active p { margin: 0; color: var(--color-ink-primary); max-width: 52ch; }
-    .accordion .item-ghost {
-      background: transparent; border: 2px dotted var(--color-edge-pill); border-radius: var(--radius-card);
-      padding: var(--space-3) var(--space-4); font-family: var(--font-display); font-size: 28px;
-      letter-spacing: 0.02em; color: var(--color-ink-strong);
-      transition: border-color var(--duration-base) var(--easing-standard), background var(--duration-base) var(--easing-standard);
-    }
-    .accordion .item-ghost:hover { background: var(--color-canvas-surface); border-color: var(--color-ink-primary); }
+    /* ── Selection handles (signatures.selectionHandles) ────────────────── */
+    .sel { position: relative; }
+    .sel > .h { position: absolute; width: 10px; height: 10px; background: var(--hc, var(--color-accent-primary)); transition: transform .9s var(--easing-reveal), opacity .6s var(--easing-reveal); }
+    .sel > .h:nth-of-type(1) { left: -5px; top: -5px; --dx: -22px; --dy: -22px; }
+    .sel > .h:nth-of-type(2) { right: -5px; top: -5px; --dx: 22px; --dy: -22px; }
+    .sel > .h:nth-of-type(3) { left: -5px; bottom: -5px; --dx: -22px; --dy: 22px; }
+    .sel > .h:nth-of-type(4) { right: -5px; bottom: -5px; --dx: 22px; --dy: 22px; }
+    .js .sel:not(.in) > .h { transform: translate(var(--dx), var(--dy)); opacity: 0; }
 
-    /* ── Carousel controls — circular buttons w/ the reference arrow SVGs ───── */
-    .carousel-ctrls { display: inline-flex; align-items: center; gap: var(--space-2); border: 2px dotted var(--color-edge-pill); border-radius: var(--radius-pill); padding: 6px 10px; }
-    .carousel-ctrls button {
-      width: 40px; height: 40px; border-radius: 50%; border: none;
-      background: var(--color-canvas-surface); cursor: pointer; padding: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: background var(--duration-base) var(--easing-standard);
+    /* ── Hero ────────────────────────────────────────────────────────────── */
+    .hero { text-align: center; padding: 96px 0 48px; }
+    .hero .actions { display: flex; gap: var(--rhythm-element-gap); justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+    .stage {
+      position: relative; margin: 56px auto 0; max-width: 900px; aspect-ratio: 16/8;
+      background: var(--color-canvas-surface); border-radius: var(--radius-card); overflow: hidden;
+      display: grid; place-items: center;
     }
-    .carousel-ctrls button img { width: 28px; height: 28px; display: block; transition: filter var(--duration-base) var(--easing-standard); }
-    .carousel-ctrls .sep { border-left: 2px dotted var(--color-ink-primary); align-self: stretch; opacity: 0.45; }
-    /* hover → orange button, arrow inverts to white */
-    .carousel-ctrls button:hover { background: var(--color-surface-accent); }
-    .carousel-ctrls button:hover img { filter: invert(1) brightness(2); }
-
-    /* ── Newsletter pill input + circular arrow ────────────────────────────── */
-    .signup { background: var(--color-surface-decor); color: var(--color-on-accent); border-radius: var(--radius-card); padding: var(--space-6); margin: var(--space-3) 0; }
-    .signup .field-pill { display: flex; align-items: center; background: transparent; border: 1px solid color-mix(in srgb, var(--color-paper-white, #fff) 60%, transparent); border-radius: var(--radius-input); padding: 6px 6px 6px 20px; max-width: 520px; }
-    .signup .field-pill input { flex: 1; background: transparent; border: none; outline: none; color: var(--color-on-accent); font-family: var(--font-body-sans); font-size: 16px; }
-    .signup .field-pill input::placeholder { color: color-mix(in srgb, var(--color-paper-white, #fff) 70%, transparent); }
-    .signup .field-pill .go { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--color-surface-accent); color: var(--color-ink-strong); cursor: pointer; font-size: 16px; font-weight: 700; }
-
-    /* ── Stat grid — four equal orange cards ───────────────────────────────── */
-    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--rhythm-element-gap, 10px); margin: var(--space-3) 0; }
-    @media (max-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .card-grid { grid-template-columns: 1fr; } }
-    .card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--card-padding, 40px); }
-    .card--accent { background: var(--color-surface-accent); color: var(--color-on-accent); }
-    .card--decor { background: var(--color-surface-decor); color: var(--color-on-accent); }
-    .card .stat-label { font-family: var(--font-body-sans); font-size: 14px; font-weight: 500; }
-    .card .stat { font-family: var(--font-display); font-size: 56px; line-height: 0.94; letter-spacing: 0.02em; margin-top: var(--space-5); }
-    /* AA: small label text on the orange fill is INK (6:1); the big number stays
-       white (large text, 3.3:1 ≥ 3:1). On the violet fill small text stays white (5.9:1). */
-    .card--accent .stat-label { color: var(--color-ink-strong); }
-
-    /* ── Color chips — flat 40px cards ─────────────────────────────────────── */
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: var(--space-2);
-      margin: var(--space-3) 0;
+    .stage::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--color-accent-primary) 70%, transparent); }
+    .stage .plan { width: 72%; opacity: .9; }
+    /* Segmented control (signatures.segmentedControl): dark glass track, a
+       sheet thumb that slides, and the labels drawn twice: paper on the track,
+       ink in a copy clipped to the thumb. Thumb and clip share one transition,
+       so a label is ink exactly where the thumb covers it, mid-slide too. */
+    .seg {
+      position: absolute; top: 32px; left: 50%; transform: translateX(-50%); z-index: 2;
+      padding: 8px; border-radius: var(--radius-nav);
+      background: rgba(3, 3, 3, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
-    .chip { border-radius: var(--radius-card); overflow: hidden; background: var(--color-canvas-surface); }
-    .chip .swatch { height: 96px; width: 100%; }
-    .chip .label { padding: var(--space-2) var(--space-2) var(--space-1); font-family: var(--font-mono); font-size: var(--text-mono-size); }
-    .chip .name { color: var(--color-ink-primary); font-weight: 500; }
-    .chip .hex { color: var(--color-ink-primary); display: block; opacity: 0.7; }
-    .chip .use { font-family: var(--font-body-sans); font-size: 12px; color: var(--color-ink-primary); padding: 0 var(--space-2) var(--space-2); line-height: 1.4; opacity: 0.8; }
-    .chip.semantic .swatch { position: relative; }
-    .chip.semantic .swatch::after {
-      content: attr(data-ref);
-      position: absolute; bottom: 6px; right: 8px;
-      font-family: var(--font-mono); font-size: 10px;
-      color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-    }
+    .seg .row { position: relative; display: flex; }
+    .seg button { position: relative; z-index: 1; font: 500 14px/1 var(--font-body-sans); border: 0; background: transparent; color: color-mix(in srgb, var(--color-canvas-page) 85%, transparent); padding: 11px 16px; border-radius: var(--radius-button); cursor: pointer; white-space: nowrap; }
+    .seg button:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
+    .seg .thumb, .seg .ink { position: absolute; top: 0; bottom: 0; left: 0; pointer-events: none; }
+    .seg .thumb { width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--color-canvas-raised); border-radius: var(--radius-button); }
+    .seg .ink { right: 0; z-index: 2; display: flex; clip-path: inset(0 calc(100% - var(--x, 0px) - var(--w, 0px)) 0 var(--x, 0px) round 12px); }
+    .seg .ink span { font: 500 14px/1 var(--font-body-sans); padding: 11px 16px; color: var(--color-ink-primary); white-space: nowrap; }
+    .seg .thumb, .seg .ink { transition: transform .5s var(--easing-reveal), width .5s var(--easing-reveal), clip-path .5s var(--easing-reveal); }
 
-    /* ── Type specimen ─────────────────────────────────────────────────────── */
-    .specimen { border-radius: var(--radius-card); padding: var(--space-4); margin: var(--space-2) 0; background: var(--color-canvas-surface); }
-    .specimen .label { font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-primary); opacity: 0.7; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-2); }
-    .specimen .preview-display { font-family: var(--font-display); font-size: var(--text-display-size); line-height: var(--text-display-line-height); letter-spacing: var(--text-display-tracking); color: var(--color-ink-strong); }
-    .specimen .preview-h1 { font-family: var(--font-display); font-size: var(--text-display-lg-size); line-height: var(--text-display-lg-line-height); letter-spacing: 0.02em; color: var(--color-ink-strong); }
-    .specimen .preview-body { font-family: var(--font-body-sans); font-size: var(--text-body-size); line-height: var(--text-body-line-height); color: var(--color-ink-primary); }
-    .specimen .preview-mono { font-family: var(--font-mono); font-size: var(--text-mono-size); color: var(--color-ink-primary); }
+    /* ── Sections ────────────────────────────────────────────────────────── */
+    section { padding: 96px 0 0; }
+    .center { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--rhythm-card-padding); }
+    .card.sheet { background: var(--color-canvas-raised); }
+    .tile { width: 32px; height: 32px; border-radius: var(--radius-badge); display: grid; place-items: center; margin-bottom: 24px; }
+    .tile svg { width: 18px; height: 18px; }
 
-    /* ── Blog / content card (color-block thumb + Hazard-Yellow tag) ───────── */
-    .blog-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin: var(--space-3) 0; }
-    @media (min-width: 720px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
-    .blog-card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--space-3); }
-    /* Nested rounded image — smaller radius inside the 40px card (rounded-in-rounded) */
-    .blog-card .thumb { width: 100%; height: auto; display: block; border-radius: var(--radius-card-sm); margin-bottom: var(--space-3); }
-    .tag {
-      display: inline-block; background: var(--color-surface-tag); color: var(--color-ink-strong);
-      font-family: var(--font-body-sans); font-size: 12px; font-weight: 500;
-      padding: 3px 10px; border-radius: var(--radius-tag); margin-bottom: var(--space-2);
-    }
-    .blog-card h3 { font-family: var(--font-display); font-size: var(--text-heading-sm-size, 26px); line-height: 1.1; letter-spacing: 0.02em; font-weight: 400; color: var(--color-ink-strong); margin: 0 0 var(--space-1); }
-    .blog-card .date { font-family: var(--font-body-sans); font-size: 14px; color: var(--color-ink-primary); opacity: 0.7; }
+    /* swatches */
+    .sw { border-radius: var(--radius-card-sm); overflow: hidden; background: var(--color-canvas-raised); }
+    .sw .chip { height: 120px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink-primary) 8%, transparent); }
+    .sw .meta { padding: 14px 16px 16px; }
+    .sw .meta b { display: block; font-weight: 600; }
+    .sw .meta span { font-size: 14px; color: var(--color-ink-muted); }
 
-    /* ── Logo strip — responsive grid (6 → 3×2 → 2×3) with partial-length dotted
-          dividers on BOTH axes (signatures.dottedEdge). ───────────────────────── */
-    .logo-strip {
-      background: var(--color-paper-white, #fff); border-radius: var(--radius-card);
-      display: grid; grid-template-columns: repeat(6, 1fr); margin: var(--space-3) 0; overflow: hidden;
-    }
-    .logo-strip .cell { padding: var(--space-4); display: flex; align-items: center; justify-content: center; position: relative; min-height: 84px; }
-    /* vertical dotted divider (right edge), partial height + horizontal (bottom), partial width */
-    .logo-strip .cell::after {
-      content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      height: 46%; border-right: 2px dotted color-mix(in srgb, var(--color-ink-primary) 32%, transparent);
-    }
-    .logo-strip .cell::before {
-      content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 78%; border-bottom: 2px dotted color-mix(in srgb, var(--color-ink-primary) 32%, transparent);
-      display: none;
-    }
-    .logo-strip .cell:nth-child(6n)::after { display: none; }      /* desktop: no vrule after col 6 */
-    @media (max-width: 900px) {                                    /* tablet: 3 cols × 2 rows */
-      .logo-strip { grid-template-columns: repeat(3, 1fr); }
-      .logo-strip .cell:nth-child(n)::after { display: block; }
-      .logo-strip .cell:nth-child(3n)::after { display: none; }    /* no vrule after col 3, 6 */
-      .logo-strip .cell:nth-child(-n+3)::before { display: block; }/* hrule under row 1 */
-    }
-    @media (max-width: 560px) {                                    /* mobile: 2 cols × 3 rows */
-      .logo-strip { grid-template-columns: repeat(2, 1fr); }
-      .logo-strip .cell:nth-child(n)::after { display: block; }
-      .logo-strip .cell:nth-child(2n)::after { display: none; }    /* no vrule after even cols */
-      .logo-strip .cell:nth-child(n)::before { display: none; }
-      .logo-strip .cell:nth-child(-n+4)::before { display: block; }/* hrule under rows 1 & 2 */
-    }
-    .logo-strip .cell img { max-height: 40px; max-width: 100%; }
+    /* type specimen */
+    .spec { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--color-ink-primary) 10%, transparent); }
+    @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } }
 
-    /* ── Pill input ────────────────────────────────────────────────────────── */
-    .field { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-3) 0; }
-    .field input {
-      background: var(--color-paper-white, #fff); border: 1px solid var(--color-ink-primary);
-      border-radius: var(--radius-input); padding: 12px 20px; font-family: var(--font-body-sans);
-      font-size: 16px; color: var(--color-ink-primary); min-width: 240px;
-    }
-    .field input:focus { outline: none; border-width: 2px; }
+    /* bands */
+    .band { margin-top: 96px; padding: 48px 0; }
+    .band .inner { display: grid; gap: 16px; }
+    @media (min-width: 900px) { .band .inner { grid-template-columns: 5fr 7fr; } }
+    .band-ember { background: var(--color-surface-accent); }
+    .band-ember .bcard { background: var(--color-surface-deep); color: var(--color-on-deep); }
+    .band-ember .bcard h3 { color: var(--color-on-ink); }
+    .band-moss { background: var(--color-surface-moss); }
+    .band-moss .bcard { background: var(--color-surface-glare); color: var(--color-ink-primary); }
+    .bcard { border-radius: var(--radius-card); padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 360px; }
+    .bcard p { margin: 12px 0 0; font-size: 18px; line-height: 1.4; }
+    .bmedia { border-radius: var(--radius-card); background: var(--color-canvas-page); min-height: 360px; display: grid; place-items: center; overflow: hidden; }
 
-    /* ── Spacing ruler ─────────────────────────────────────────────────────── */
-    .ruler { display: grid; gap: var(--space-1); margin: var(--space-2) 0; }
-    .ruler-row { display: grid; grid-template-columns: 90px 60px 1fr; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-mono-size); }
-    .ruler-row .name { color: var(--color-ink-primary); font-weight: 500; }
-    .ruler-row .px { color: var(--color-ink-primary); opacity: 0.7; }
-    .ruler-row .bar { height: 10px; background: var(--color-accent-primary); border-radius: var(--radius-pill); max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink-primary) 8%, transparent); }
+    th { font: 500 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-muted); }
+    td code { font-family: var(--font-mono); font-size: 13px; }
+    .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 8px; box-shadow: inset 0 0 0 1px rgba(3,3,3,.1); }
 
-    /* ── Signature gallery ─────────────────────────────────────────────────── */
-    .sig-gallery { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
-    .sig-card { border-radius: var(--radius-card); padding: var(--space-4); background: var(--color-canvas-surface); }
-    .sig-card h3 { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.02em; font-weight: 400; color: var(--color-ink-strong); margin: 0 0 var(--space-2); }
-    .sig-card .preview { margin: var(--space-2) 0; padding: var(--space-2); background: var(--color-canvas-page); border-radius: var(--radius-card); text-align: center; }
-    .sig-card .preview img { max-width: 100%; height: auto; border-radius: var(--radius-card); }
-    .sig-card .meta { display: flex; gap: var(--space-2); margin-top: var(--space-1); flex-wrap: wrap; }
+    .pills { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .art { border-radius: var(--radius-card-sm); overflow: hidden; }
 
-    /* ── Do / Don't ────────────────────────────────────────────────────────── */
-    .dodont { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin: var(--space-2) 0; }
-    @media (min-width: 640px) { .dodont { grid-template-columns: 1fr 1fr; } }
-    .dodont .pair { padding: var(--space-3); border-radius: var(--radius-card); background: var(--color-canvas-surface); }
-    /* Do vs Don't is carried by the label chip (orange vs ink) — no side accent bar. */
-    .dodont .label { font-family: var(--font-body-sans); font-size: var(--text-eyebrow-size); letter-spacing: var(--text-eyebrow-tracking); text-transform: uppercase; font-weight: 700; margin-bottom: var(--space-1); }
-    /* Orange as a BLOCK (not text): the DO label is an orange chip w/ ink text (AA 6:1). */
-    .dodont .label { display: inline-block; padding: 2px 10px; border-radius: var(--radius-tag); }
-    .dodont .pair.do .label { background: var(--color-surface-accent); color: var(--color-ink-strong); }
-    .dodont .pair.dont .label { background: var(--color-ink-primary); color: var(--color-canvas-page); }
-
-    /* ── Voice ─────────────────────────────────────────────────────────────── */
-    .voice-list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
-    .voice-rule { padding: var(--space-3); background: var(--color-canvas-surface); border-radius: var(--radius-card); }
-    .voice-rule .name { font-weight: 700; color: var(--color-ink-strong); margin-bottom: 4px; }
-    .voice-rule .why { font-size: var(--text-meta-size); color: var(--color-ink-primary); opacity: 0.75; margin-top: 4px; }
-
-    /* ── Footer ────────────────────────────────────────────────────────────── */
-    footer { margin-top: var(--rhythm-section-large); padding: var(--space-4) 0 var(--space-6); border-top: 4px solid var(--color-accent-primary); text-align: center; }
-    footer a { color: var(--color-ink-primary); text-decoration: underline; text-decoration-color: var(--color-accent-primary); text-underline-offset: 3px; }
-
-    /* ═══════════════════════════════════════════════════════════════════════
-       INTERACTION & MOTION — hover / active / focus states.
-       Flat-consistent: depth comes from COLOR shifts + tiny translates, never
-       shadows. Timing/easing from the brand motion tokens. (signatures.interaction)
-       ═══════════════════════════════════════════════════════════════════════ */
-    a, button, input, .btn, .card, .blog-card, .nav .links a, .logo-strip .cell, .badge-icon, .cta {
-      transition: background var(--duration-base) var(--easing-standard),
-                  color var(--duration-base) var(--easing-standard),
-                  border-color var(--duration-base) var(--easing-standard),
-                  transform var(--duration-fast) var(--easing-standard);
-    }
-    /* Keyboard focus — orange focus ring (a11y); no glow on mouse interaction. */
-    a:focus-visible, button:focus-visible, input:focus-visible, .btn:focus-visible {
-      outline: none; box-shadow: var(--shadow-focus-ring);
-    }
-    /* Primary / accent-icon / CTA — darken the orange ~12% on hover. */
-    .btn-primary:hover, .btn-icon--accent:hover, .nav .cta:hover, .signup .field-pill .go:hover {
-      background: color-mix(in srgb, var(--color-surface-accent) 88%, #000);
-      border-color: color-mix(in srgb, var(--color-surface-accent) 88%, #000);
-    }
-    /* Secondary / ghost — inverts to a solid ink fill, label flips to canvas. */
-    .btn-ghost:hover, .btn-secondary:hover { background: var(--color-ink-primary); border-color: var(--color-ink-primary); color: var(--color-canvas-page); }
-    /* Tertiary dotted — fills to a solid orange block with INK label (AA 6:1).
-       (Orange text on the light canvas would only be ~2.6:1 — never do that.) */
-    .btn-dotted:hover { background: var(--color-surface-accent); border-style: solid; border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Quiet — deepen the ash slightly toward ink. */
-    .btn-quiet:hover, .btn-nav:hover { background: color-mix(in srgb, var(--color-canvas-surface) 84%, var(--color-ink-primary)); border-color: color-mix(in srgb, var(--color-canvas-surface) 84%, var(--color-ink-primary)); }
-    /* Ash icon — fills orange, glyph inverts to ink. */
-    .btn-icon:not(.btn-icon--accent):hover { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Every button presses down 1px on active (flat — translate, never a shadow). */
-    .btn:active, .nav .cta:active, .signup .field-pill .go:active { transform: translateY(1px); }
-    /* Demo-only classes so the showcase can render hover / active / focus statically. */
-    .btn-primary.is-hover { background: color-mix(in srgb, var(--color-surface-accent) 88%, #000); border-color: color-mix(in srgb, var(--color-surface-accent) 88%, #000); }
-    .btn-primary.is-active { background: color-mix(in srgb, var(--color-surface-accent) 88%, #000); transform: translateY(1px); }
-    .btn.is-focus { box-shadow: var(--shadow-focus-ring); }
-    /* Nav + footer links — stay ink (AA), gain an orange underline accent on hover. */
-    .nav .links a:hover, footer a:hover { color: var(--color-ink-strong); text-decoration: underline; text-decoration-color: var(--color-accent-primary); text-underline-offset: 4px; }
-    /* Content cards lift slightly (flat — translate, never a shadow). Connected
-       stat cards are NOT lifted — that would tear them off their cream bones. */
-    .blog-card:hover { transform: translateY(-3px); }
-    /* Pill input — the PILL shows focus (its border firms up to white). The bare
-       inner <input> has no radius, so the global orange focus-ring would render as
-       a square-cornered orange box around it — suppress it; the pill is the focus
-       surface. */
-    .signup .field-pill:focus-within { border-color: var(--color-paper-white, #fff); }
-    .signup .field-pill input:focus-visible { box-shadow: none; outline: none; }
-    /* Respect reduced-motion. */
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+    .voice li { margin: 0 0 12px; }
+    /* ── Closing reveal (signatures.closingReveal) ───────────────────────── */
+    footer.end-card { position: relative; z-index: 1; margin-top: 96px; background: var(--color-surface-ink); color: var(--color-on-ink); border-radius: 0 0 var(--radius-card) var(--radius-card); padding: 64px 0 40px; }
+    footer.end-card .mono { color: color-mix(in srgb, var(--color-on-ink) 70%, transparent); }
+    footer.end-card .big { font: 700 clamp(36px, 6vw, 64px)/1 var(--font-display); letter-spacing: -.03em; margin: 0 0 24px; }
+    .curtain { position: relative; height: min(70vh, 560px); clip-path: inset(0); }
+    .curtain .layer { position: fixed; left: 0; right: 0; bottom: 0; height: min(70vh, 560px); background: var(--color-surface-deep); display: grid; place-items: center; }
+    .curtain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .curtain .sel { --hc: var(--color-accent-primary); padding: 28px; }
+    .curtain .mark { width: 96px; height: auto; display: block; color: var(--color-accent-primary); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
 
-<!-- FLOATING PILL NAV -->
-<div class="container">
-  <div class="navwrap">
-    <nav class="nav">
-      <img class="mark" src="../public/brands/chan-monkey-logo-black.svg" alt="Chan Meng monogram">
-      <span class="vrule"></span>
-      <span class="links">
-        <a href="#color">Color</a>
-        <a href="#type">Type</a>
-        <a href="#components">Components</a>
-        <a href="#voice">Voice</a>
-      </span>
-      <span class="vrule"></span>
-      <a class="cta" href="https://chanmeng.org/">Visit Site</a>
-    </nav>
+<nav class="nav" aria-label="Sections">
+  <img src="brands/chan-monkey-logo-black.svg" alt="">
+  <div class="links">
+    <span class="thumb" aria-hidden="true"></span>
+    <a href="#color">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#bands">Bands</a><a href="#readme">README art</a><a href="#voice">Voice</a>
+  </div>
+  <a class="btn btn-ink btn-sm" href="https://chanmeng.org">chanmeng.org</a>
+</nav>
+
+<main class="wrap">
+  <header class="hero" style="padding-top:152px">
+    <p class="eyebrow">Brand system · v{{version}} · Atelier</p>
+    <h1 class="display-xl reveal">{{identity.name}}<span class="stop">.</span></h1>
+    <p class="lead">{{identity.tagline}}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#components">See the components</a>
+      <a class="btn btn-quiet" href="#color">Palette</a>
+    </div>
+    <div class="stage" aria-label="Segmented control demo">
+      <div class="seg" role="group" aria-label="Facets">
+        <div class="row">
+          <span class="thumb" aria-hidden="true"></span>
+          <button aria-pressed="true">Agents</button><button aria-pressed="false">Products</button><button aria-pressed="false">Films</button><button aria-pressed="false">Sound</button>
+          <span class="ink" aria-hidden="true"><span>Agents</span><span>Products</span><span>Films</span><span>Sound</span></span>
+        </div>
+      </div>
+      <div class="sel" style="width:72%;margin-top:48px"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>
+      <svg class="plan" style="width:100%" viewBox="0 0 600 260" fill="none" stroke="var(--color-ink-primary)" stroke-width="1.5" aria-hidden="true">
+        <rect x="40" y="40" width="520" height="190" rx="2"/><path d="M40 120h180M220 40v190M380 40v120M380 160h180M220 160h70M330 160h50"/>
+        <path d="M290 160a40 40 0 0 1 40 0" stroke-dasharray="3 3"/><circle cx="470" cy="100" r="22"/><rect x="80" y="160" width="90" height="40" rx="2"/>
+        <path d="M250 70h100M250 90h70" stroke="var(--color-ink-muted)"/>
+      </svg></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="center">
+      <p class="eyebrow">Identity</p>
+      <h2 class="display-lg reveal">{{identity.philosophy}}</h2>
+      <p class="lead">{{identity.voiceSummary}}</p>
+    </div>
+  </section>
+
+  <section id="color">
+    <div class="center">
+      <h2 class="display-lg orange">A quiet desk, one loud colour.</h2>
+      <p class="lead">Paper, panel and sheet; ink and graphite; signal orange; three tonal duos for bands.</p>
+    </div>
+    <div class="grid g4">
+      {{#each colorRawList}}
+      <div class="sw"><div class="chip" style="background: {{hex}}"></div><div class="meta"><b>{{name}}</b><span class="mono">{{hex}}</span><br><span>{{role}}</span></div></div>
+      {{/each}}
+    </div>
+    <div class="card sheet" style="margin-top:16px; overflow-x:auto">
+      <table>
+        <thead><tr><th>Semantic token</th><th>Raw</th><th>Use</th></tr></thead>
+        <tbody>
+          {{#each colorSemanticList}}
+          <tr><td><code>--color-{{name}}</code></td><td><span class="dot" style="background: {{hex}}"></span><code>{{ref}}</code></td><td class="muted">{{use}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="center">
+      <h2 class="display-lg reveal">One family, three cuts.</h2>
+      <p class="lead">Geist Bold for display, Geist for reading, Geist Mono for labels and data.</p>
+    </div>
+    <div class="card sheet">
+      <div class="spec"><span class="eyebrow">Display XL</span><span class="display-xl">Subtraction<span class="stop">.</span></span></div>
+      <div class="spec"><span class="eyebrow">Display LG</span><span class="display-lg">Agents that ship.</span></div>
+      <div class="spec"><span class="eyebrow">H2</span><h2>Featured work</h2></div>
+      <div class="spec"><span class="eyebrow">H3</span><h3>ArchCanvas</h3></div>
+      <div class="spec"><span class="eyebrow">Lead</span><p class="lead" style="margin:0">{{identity.tagline}}</p></div>
+      <div class="spec"><span class="eyebrow">Body</span><p style="margin:0">{{identity.voiceSummary}}</p></div>
+      <div class="spec"><span class="eyebrow">Mono</span><span class="mono">last updated · {{lastUpdated}} · v{{version}}</span></div>
+    </div>
+  </section>
+
+  <section id="components">
+    <div class="center">
+      <p class="eyebrow">Components</p>
+      <h2 class="display-lg reveal">Calm controls, generous cards.</h2>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="pills" style="justify-content:center">
+        <a class="btn btn-primary" href="#components">Primary</a>
+        <a class="btn btn-ink" href="#components">Ink</a>
+        <a class="btn btn-quiet" style="background:var(--color-canvas-raised)" href="#components">Quiet</a>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card">
+        <div class="tile" style="background:var(--color-surface-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Feature card</h3>
+        <p class="muted">Panel fill, 32px corners, 32px padding. An icon tile in a duo colour, an H3 title, graphite body, a text link.</p>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <div class="tile" style="background:var(--color-surface-moss)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-glare)" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></div>
+        <h3>Second card</h3>
+        <p class="muted">Media may bleed off the bottom edge at 20px corners. The card never lifts or casts a shadow; its image scales 1.02 on hover. Buttons fade to 75% on hover; a link's rule darkens from 25% ink and its arrow steps on.</p>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="bands" class="band band-moss">
+  <div class="wrap inner">
+    <div class="bcard"><h3 style="font-size:32px">Moss band.</h3><p>A chartreuse card on moss, ink text. For a single product or idea.</p></div>
+    <div class="bmedia"><span class="mono muted">product media</span></div>
+  </div>
+</div>
+<div class="band band-ember" style="margin-top:16px">
+  <div class="wrap inner">
+    <div class="bcard"><h3 style="font-size:32px">Ember band.</h3><p>An oxblood card on orange: paper headline, orange body. Never adjacent to another band.</p></div>
+    <div class="bmedia"><span class="mono muted">product media</span></div>
   </div>
 </div>
 
-<div class="container">
-
-  <!-- HERO — asymmetric magazine cover -->
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Personal Brand System</p>
-      <h1 class="display" style="font-size: var(--text-display-xl-size); line-height: var(--text-display-xl-line-height); letter-spacing: var(--text-display-xl-tracking);">{{identity.name}}</h1>
-      <p class="lead">{{identity.tagline}}</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../dist/brand/DESIGN.md">Read the spec</a>
-        <a class="btn btn-dotted" href="#components">Explore the system</a>
-      </div>
-      <p class="mono" style="margin-top: var(--space-3);">v{{version}} · {{lastUpdated}} · Caldera clone</p>
+<main class="wrap">
+  <section id="readme">
+    <div class="center">
+      <p class="eyebrow">README art · {{signatures.readmeArt.dir}}</p>
+      <h2 class="display-lg reveal">The same desk, on GitHub.</h2>
+      <p class="lead">{{signatures.readmeArt.useWhen}} {{pillCount}} pills, drawn by <span class="mono">npm run build:art</span>.</p>
     </div>
-    <img class="panel" src="../{{signatures.readmeArt.dir}}/footerDivider.svg" alt="Chan Meng brand band — display type on Digital Orange with the dither field">
-  </header>
+    <div class="art"><img src="readme/hero.svg" alt="README hero" loading="lazy"></div>
+    <div class="card" style="margin-top:16px"><div class="pills">{{#each pillSamples}}<img src="{{src}}" alt="{{label}}" height="40">{{/each}}</div></div>
+  </section>
 
-  <!-- STAT GRID — interconnected cards (signatures.connectedCards) -->
   <section>
-    <div class="stat-connected">
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        <div><div class="stat">70+</div><div class="stat-label">Open-source projects</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
-        <div><div class="stat">1,098</div><div class="stat-label">Newsletter subscribers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true">in</span>
-        <div><div class="stat">7,265</div><div class="stat-label">LinkedIn followers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21.8 9l-5.2 4.64L18.1 21 12 17.27 5.9 21l1.5-7.36L2.2 9l6.9-.74z"/></svg></span>
-        <div><div class="stat">218</div><div class="stat-label">GitHub followers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- IDENTITY -->
-  <section>
-    <h2 class="section">Identity</h2>
-    <p class="lead"><strong>Philosophy:</strong> <em>{{identity.philosophy}}</em></p>
-    <p class="lead"><strong>Voice in one breath:</strong> {{identity.voiceSummary}}</p>
-  </section>
-
-  <!-- COLOR — RAW -->
-  <section id="color">
-    <h2 class="section">Color · raw palette</h2>
-    <p class="lead">Eight Caldera swatches. Templates never reference these directly — they reference semantic tokens, which point here. One loud orange accent; violet and glare are decorative-only.</p>
-    <div class="chips">
-      {{#each colorRawList}}
-      <div class="chip">
-        <div class="swatch" style="background: {{hex}};"></div>
-        <div class="label">
-          <span class="name">{{name}}</span>
-          <span class="hex">{{hex}}</span>
-        </div>
-        <div class="use">{{role}}</div>
-      </div>
-      {{/each}}
-    </div>
-  </section>
-
-  <!-- COLOR — SEMANTIC -->
-  <section>
-    <h2 class="section">Color · semantic tokens</h2>
-    <p class="lead">The API surface. Templates consume <code class="mono">--color-*</code> tokens; this layer points back into the raw palette.</p>
-    <div class="chips">
-      {{#each colorSemanticList}}
-      <div class="chip semantic">
-        <div class="swatch" style="background: {{hex}};" data-ref="→ {{ref}}"></div>
-        <div class="label">
-          <span class="name">--color-{{name}}</span>
-          <span class="hex">{{hex}}</span>
-        </div>
-        <div class="use">{{use}}</div>
-      </div>
-      {{/each}}
-    </div>
-  </section>
-
-  <!-- TYPOGRAPHY -->
-  <section id="type">
-    <h2 class="section">Typography</h2>
-    <p class="lead">Display is a heavy compact grotesque (Anton — the OFL stand-in for PP Neue Corp Compact Ultrabold) for the name, headings, and stat numbers, set in MIXED case. DM Sans 500 is the body workhorse. Mono is reserved for data signatures.</p>
-
-    <div class="specimen">
-      <div class="label">--text-display-xl · Anton · 189px / 0.02em · mixed case</div>
-      <div class="preview-display" style="font-size: var(--text-display-xl-size); line-height: var(--text-display-xl-line-height);">More Is More.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-display · Anton · 96px / 0.02em</div>
-      <div class="preview-display">Subtraction for life,<br>addition for thought.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-display-lg · Anton · 64px mixed case</div>
-      <div class="preview-h1">Building at the intersection of AI, cultural tech &amp; women's health</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-body · DM Sans 500 · 16px / 9pt</div>
-      <div class="preview-body">I build AI products and the checks that keep them honest. Featured in multiple media interviews for the minimalist lifestyle philosophy — <em>subtraction for life, addition for thought</em>.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-eyebrow · DM Sans 700 uppercase · 0.08em tracking</div>
-      <div class="eyebrow">Editorial eyebrow — the only uppercased label</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-mono · JetBrains Mono 400 · 13px / 8pt</div>
-      <div class="preview-mono">last updated · {{lastUpdated}} · build N · data/brand.yaml v{{version}}</div>
-    </div>
-  </section>
-
-  <!-- COMPONENTS -->
-  <section id="components">
-    <h2 class="section">Components</h2>
-    <p class="lead">Flat, friendly geometry: pill buttons at 800px, cards at 40px, tags at 20px, no shadows. Orange fills carry the primary action; everything else is ash on basalt.</p>
-
-    <!-- BUTTONS — the full pill system -->
-    <h3 class="comp-title">Buttons</h3>
-    <p class="meta" style="margin:0 0 var(--space-1);">Variants — hierarchy by fill: orange primary, ink-hairline secondary, dotted tertiary, ash quiet, and a circular icon button.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#">Primary action</a>
-      <a class="btn btn-ghost" href="#">Secondary</a>
-      <a class="btn btn-dotted" href="#">Tertiary</a>
-      <a class="btn btn-quiet" href="#">Quiet</a>
-      <button class="btn btn-icon btn-icon--accent" type="button" aria-label="Submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="btn btn-icon" type="button" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">Sizes — small · medium (default) · large.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary btn-sm" href="#">Small</a>
-      <a class="btn btn-primary" href="#">Medium</a>
-      <a class="btn btn-primary btn-lg" href="#">Large</a>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">With icons — leading or trailing, inheriting the label colour.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>View the repo</a>
-      <a class="btn btn-ghost" href="#">Read the spec<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">States — default · hover · active · focus · disabled (a colour shift + a 1px press; flat, never a shadow).</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#">Default</a>
-      <a class="btn btn-primary is-hover" href="#">Hover</a>
-      <a class="btn btn-primary is-active" href="#">Active</a>
-      <a class="btn btn-primary is-focus" href="#">Focus</a>
-      <button class="btn btn-primary" type="button" disabled>Disabled</button>
-    </div>
-
-    <div class="field">
-      <input type="text" placeholder="Pill input — fully rounded, 1px ink border">
-    </div>
-
-    <!-- Dotted accordion rows (collapsed) — Caldera's dotted-edge motif -->
-    <div style="display:grid; gap:var(--space-2); max-width:520px; margin:var(--space-3) 0;">
-      <div class="card" style="padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Expanded</span>
-        <p class="meta" style="margin:var(--space-1) 0 0;">Solid ash card — the open accordion panel.</p>
-      </div>
-      <div class="btn-dotted" style="display:block; border-radius:var(--radius-card); padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Collapsed</span>
-      </div>
-      <div class="btn-dotted" style="display:block; border-radius:var(--radius-card); padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Collapsed</span>
-      </div>
-    </div>
-
-    <!-- Blog cards: flat brand color-block thumb + Hazard-Yellow category tag + Anton title -->
-    <div class="blog-grid">
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-accent);"></div>
-        <span class="tag">Announcement</span>
-        <h3>Shipping agentic workflows in production</h3>
-        <span class="date">{{lastUpdated}}</span>
-      </div>
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-decor);"></div>
-        <span class="tag">Open Source</span>
-        <h3>Free tools I built for the community</h3>
-        <span class="date">{{lastUpdated}}</span>
-      </div>
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-glare);"></div>
-        <span class="tag">FemTech</span>
-        <h3>Cultural technology and women's health</h3>
-        <span class="date">{{lastUpdated}}</span>
-      </div>
-    </div>
-
-    <!-- Logo strip: monochrome marks on white, dotted dividers; reflows 6 → 3×2 → 2×3 -->
-    <div class="logo-strip">
-      <div class="cell"><img src="../public/brands/gradient-svg-generator-logo.svg" alt="gradient-svg-generator"></div>
-      <div class="cell"><img src="../public/brands/github-visitor-counter-logo.svg" alt="github-visitor-counter"></div>
-      <div class="cell"><img src="../public/brands/github-readme-suno-cards-logo.svg" alt="github-readme-suno-cards"></div>
-      <div class="cell"><img src="../public/brands/echook-logo.svg" alt="echook"></div>
-      <div class="cell"><img src="../public/brands/sunostats-logo.svg" alt="SunoStats"></div>
-      <div class="cell"><img src="../public/brands/typst-claude-skill-logo.svg" alt="typst-claude-skill"></div>
-    </div>
-
-    <!-- Accordion — active item = solid cream card; inactive = dotted ghost rows -->
-    <div class="accordion">
-      <div class="item-active">
-        <h3>AI &amp; RAG systems</h3>
-        <p>The expanded item is a solid cream card with its description shown; siblings collapse to dotted-outline ghost rows.</p>
-      </div>
-      <div class="item-ghost">Accessibility &amp; inclusive design</div>
-      <div class="item-ghost">Developer tooling</div>
-    </div>
-
-    <!-- Carousel controls — circular dotted-edge arrows -->
-    <div style="display:flex; align-items:center; gap:var(--space-3); margin:var(--space-3) 0;">
-      <span class="meta">Carousel controls</span>
-      <div class="carousel-ctrls">
-        <button aria-label="Previous"><img src="../public/brand/arrow-prev.svg" alt=""></button>
-        <span class="sep"></span>
-        <button aria-label="Next"><img src="../public/brand/arrow-next.svg" alt=""></button>
-      </div>
-    </div>
-
-    <!-- Newsletter signup — violet panel, pill input + circular arrow -->
-    <div class="signup">
-      <h3 style="font-family:var(--font-display); font-size:var(--text-display-lg-size); line-height:0.95; letter-spacing:0.02em; margin:0 0 var(--space-3);">Sign up to follow the build.</h3>
-      <div class="field-pill">
-        <input type="email" placeholder="Type your email here">
-        <button class="go" aria-label="Submit">▸</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPACING -->
-  <section>
-    <h2 class="section">Spacing · 8px base</h2>
-    <p class="lead">Named scale with a 10px element gap and an 80px section rhythm (<code class="mono">--rhythm-section-large</code>).</p>
-    <div class="ruler">
+    <div class="center"><p class="eyebrow">Spacing · 8px base</p></div>
+    <div class="card sheet">
       {{#each spacingList}}
-      <div class="ruler-row">
-        <span class="name">--space-{{name}}</span>
-        <span class="px">{{value}}px</span>
-        <span class="bar" style="width: {{value}}px;"></span>
-      </div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">{{name}}</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:{{value}}px"></span><span class="mono">{{value}}px</span></div>
       {{/each}}
     </div>
   </section>
 
-  <!-- SIGNATURES -->
-  <section>
-    <h2 class="section">Decorative signatures</h2>
-    <p class="lead">All built on assets Chan owns: the README's own banners + pills (files in this repo), the monogram, and the datestamp. External services (shields.io, trophies, wakatime, streaks) are forbidden.</p>
-    <div class="sig-gallery">
-
-      <div class="sig-card">
-        <h3>1. Hero band — heroBand</h3>
-        <p class="meta"><span>File: <code class="mono">{{signatures.heroBand.file}}</code></span></p>
-        <div class="preview">
-          <img src="..{{signatures.heroBand.file}}" alt="Hero band preview" loading="lazy" style="width: 100%;">
-        </div>
-        <p class="meta"><strong>Use:</strong> {{signatures.heroBand.useWhen}}</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>2. Accent eyebrow — goldEyebrow</h3>
-        <div class="preview" style="text-align: left;">
-          <p class="eyebrow">Featured Work</p>
-          <h3 style="font-family: var(--font-display); font-size: var(--text-display-lg-size); letter-spacing: 0.02em; color: var(--color-ink-strong); margin: 0;">Sample display heading</h3>
-        </div>
-        <p class="meta"><strong>Rule:</strong> {{signatures.goldEyebrow.rule}}</p>
-        <p class="meta"><strong>Use:</strong> {{signatures.goldEyebrow.useWhen}}</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>3. Mono datestamp — monoDatestamp</h3>
-        <div class="preview" style="text-align: left;">
-          <span class="mono">last updated · {{lastUpdated}} · build 47</span>
-        </div>
-        <p class="meta"><strong>Use:</strong> {{signatures.monoDatestamp.useWhen}}</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>4. Monogram divider — monogramDivider</h3>
-        <div class="preview">
-          <div style="display: flex; align-items: center; gap: 12px; justify-content: center;">
-            <span style="flex: 1; height: 2px; background: var(--color-ink-primary); opacity: 0.4;"></span>
-            <img src="../public/brands/chan-monkey-logo-black.svg" alt="" style="width: 24px; height: 24px;">
-            <span style="flex: 1; height: 2px; background: var(--color-ink-primary); opacity: 0.4;"></span>
-          </div>
-        </div>
-        <p class="meta"><strong>Use:</strong> {{signatures.monogramDivider.useWhen}}</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>5. README artwork — readmeArt</h3>
-        <div class="preview">
-          <p class="meta">Flat Caldera capsules, one file per label ({{pillCount}} configured)</p>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
-{{#each pillSamples}}            <img src="{{src}}" alt="{{label}}" height="40">
-{{/each}}          </div>
-        </div>
-        <p class="meta"><strong>Use:</strong> {{signatures.readmeArt.useWhen}}</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- VOICE -->
   <section id="voice">
-    <h2 class="section">Voice principles</h2>
-    <div class="voice-list">
+    <div class="center"><p class="eyebrow">Voice</p><h2 class="display-lg reveal">Precise nouns, no hedging.</h2></div>
+    <div class="grid g2">
       {{#each voice.principles}}
-      <div class="voice-rule">
-        <div class="name">{{name}}</div>
-        <div>{{rule}}</div>
-        {{#if why}}<div class="why">— {{why}}</div>{{/if}}
-      </div>
+      <div class="card"><h3>{{name}}</h3><p>{{rule}}</p>{{#if why}}<p class="muted">{{why}}</p>{{/if}}</div>
       {{/each}}
     </div>
-  </section>
-
-  <!-- DO / DON'T -->
-  <section>
-    <h2 class="section">Voice in practice · Do vs Don't</h2>
-    <div class="dodont">
-      <div class="pair do">
-        <div class="label">Do</div>
-        <ul style="margin: 0; padding-left: 1.2em;">
-          {{#each voice.examples.do}}<li>{{this}}</li>{{/each}}
-        </ul>
-      </div>
-      <div class="pair dont">
-        <div class="label">Don't</div>
-        <ul style="margin: 0; padding-left: 1.2em;">
-          {{#each voice.examples.dont}}<li>{{this}}</li>{{/each}}
-        </ul>
-      </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card sheet"><p class="eyebrow">Do</p><ul class="voice">{{#each voice.examples.do}}<li>{{this}}</li>{{/each}}</ul></div>
+      <div class="card sheet"><p class="eyebrow">Don't</p><ul class="voice muted">{{#each voice.examples.dont}}<li>{{this}}</li>{{/each}}</ul></div>
     </div>
   </section>
 
-  <footer>
-    <p class="mono">Generated {{lastUpdated}} from data/brand.yaml v{{version}}</p>
-    <p class="meta"><a href="https://github.com/ChanMeng666/ChanMeng666">Source on GitHub</a> · <a href="../dist/brand/DESIGN.md">DESIGN.md</a> · <a href="../dist/brand/design-tokens.json">design-tokens.json</a> · <a href="../dist/brand/theme.css">theme.css</a></p>
-  </footer>
-
+</main>
+<footer class="end-card">
+  <div class="wrap">
+    <p class="eyebrow" style="color:inherit">The end of the page</p>
+    <p class="big">Thanks for visiting<span class="stop">.</span></p>
+    <p class="mono">last updated · {{lastUpdated}} · brand v{{version}} · generated from data/brand.yaml</p>
+  </div>
+</footer>
+<div class="curtain" aria-hidden="true">
+  <div class="layer">
+    <canvas></canvas>
+    <div class="sel"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>{{{markSvg}}}</div>
+  </div>
 </div>
+
+<script>
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Segmented control: the thumb and the ink copy's clip move together.
+  document.querySelectorAll('.seg .row').forEach((row) => {
+    const btns = [...row.querySelectorAll('button')];
+    const cur = () => btns.find((b) => b.getAttribute('aria-pressed') === 'true');
+    const place = (b) => { row.style.setProperty('--x', b.offsetLeft + 'px'); row.style.setProperty('--w', b.offsetWidth + 'px'); };
+    btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); place(b); }));
+    place(cur());
+    addEventListener('resize', () => place(cur()));
+  });
+
+  // Word reveal: split display lines into words once; play when in view.
+  document.querySelectorAll('.reveal').forEach((el) => {
+    const stop = el.querySelector('.stop');
+    const words = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim().split(/\s+/);
+    el.setAttribute('aria-label', words.join(' ') + (stop ? '.' : ''));
+    el.textContent = '';
+    words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = w; el.append(s, i < words.length - 1 ? ' ' : ''); });
+    if (stop) { el.append(stop); el.style.setProperty('--n', words.length); }
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.35 });
+  document.querySelectorAll('.reveal, .sel').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
+
+  // Nav: the frosted capsule gains its shadow once the page moves; the ink
+  // thumb slides to the section being read.
+  const nav = document.querySelector('.nav');
+  const thumb = nav.querySelector('.thumb');
+  const links = [...nav.querySelectorAll('.links a')];
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const spy = () => {
+    nav.classList.toggle('scrolled', scrollY > 8);
+    let cur = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    thumb.classList.toggle('on', cur >= 0);
+    if (cur >= 0) { const a = links[cur]; thumb.style.width = a.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  // Closing reveal: the v2 ordered dither, kept. Faint orange pixels on
+  // oxblood, thick at the edges, clear round the mark.
+  const cv = document.querySelector('.curtain canvas');
+  const drawDither = () => {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    g.fillStyle = 'rgba(252, 80, 0, .22)';
+    const B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],[3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    const cell = 10, px = 7, cols = Math.ceil(r.width / cell), rows = Math.ceil(r.height / cell);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const v = Math.hypot((x - cols / 2) / (cols / 2), (y - rows / 2) / (rows / 2)) - 0.5;
+      if (v > (B[y % 8][x % 8] + 0.5) / 64) g.fillRect(x * cell + 1.5, y * cell + 1.5, px, px);
+    }
+  };
+  drawDither(); addEventListener('resize', drawDither);
+</script>
 </body>
 </html>

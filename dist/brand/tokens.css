@@ -1,100 +1,109 @@
 /* GENERATED FROM data/brand.yaml — DO NOT EDIT.
  * Regenerate with: npm run build:brand
- * Source of truth: data/brand.yaml v2.2.0
- * Last updated:    2026-10-31
+ * Source of truth: data/brand.yaml v3.0.0
+ * Last updated:    2026-12-01
  */
 
 :root {
   /* Color — raw palette (paint inventory) */
-  --color-raw-basalt-canvas: #E2E2DF;
-  --color-raw-ash-white: #F7F6F2;
-  --color-raw-pure-white: #FFFFFF;
-  --color-raw-abyssal-ink: #070607;
-  --color-raw-pure-black: #000000;
-  --color-raw-digital-orange: #FC5000;
-  --color-raw-cyber-violet: #524AE9;
-  --color-raw-pixel-glare: #F5F28E;
+  --color-raw-paper: #F8F7F2;
+  --color-raw-panel: #F1F1EE;
+  --color-raw-sheet: #FFFFFF;
+  --color-raw-ink: #030303;
+  --color-raw-graphite: #6B6B6B;
+  --color-raw-signal-orange: #FC5000;
+  --color-raw-oxblood: #611018;
+  --color-raw-moss: #5E6220;
+  --color-raw-chartreuse: #E5F14E;
+  --color-raw-sand: #E9DDC3;
 
   /* Color — semantic tokens (templates use these) */
-  --color-canvas-page: var(--color-raw-basalt-canvas);
-  --color-canvas-surface: var(--color-raw-ash-white);
-  --color-surface-accent: var(--color-raw-digital-orange);
-  --color-surface-decor: var(--color-raw-cyber-violet);
-  --color-surface-glare: var(--color-raw-pixel-glare);
-  --color-surface-tag: var(--color-raw-pixel-glare);
-  --color-ink-primary: var(--color-raw-abyssal-ink);
-  --color-ink-strong: var(--color-raw-abyssal-ink);
-  --color-ink-muted: var(--color-raw-abyssal-ink);
-  --color-ink-subtle: var(--color-raw-abyssal-ink);
-  --color-on-accent: var(--color-raw-pure-white);
-  --color-accent-primary: var(--color-raw-digital-orange);
-  --color-accent-editorial: var(--color-raw-digital-orange);
-  --color-surface-pill: var(--color-raw-ash-white);
-  --color-surface-quote: var(--color-raw-ash-white);
-  --color-edge-pill: var(--color-raw-abyssal-ink);
-  --color-rule-hairline: var(--color-raw-abyssal-ink);
+  --color-canvas-page: var(--color-raw-paper);
+  --color-canvas-surface: var(--color-raw-panel);
+  --color-canvas-raised: var(--color-raw-sheet);
+  --color-surface-accent: var(--color-raw-signal-orange);
+  --color-surface-ink: var(--color-raw-ink);
+  --color-surface-deep: var(--color-raw-oxblood);
+  --color-surface-moss: var(--color-raw-moss);
+  --color-surface-glare: var(--color-raw-chartreuse);
+  --color-surface-tag: var(--color-raw-chartreuse);
+  --color-surface-sand: var(--color-raw-sand);
+  --color-ink-primary: var(--color-raw-ink);
+  --color-ink-strong: var(--color-raw-ink);
+  --color-ink-muted: var(--color-raw-graphite);
+  --color-ink-subtle: var(--color-raw-graphite);
+  --color-on-accent: var(--color-raw-ink);
+  --color-on-ink: var(--color-raw-paper);
+  --color-on-deep: var(--color-raw-signal-orange);
+  --color-accent-primary: var(--color-raw-signal-orange);
+  --color-accent-editorial: var(--color-raw-signal-orange);
+  --color-accent-display: var(--color-raw-signal-orange);
+  --color-surface-pill: var(--color-raw-panel);
+  --color-surface-quote: var(--color-raw-panel);
+  --color-edge-pill: var(--color-raw-ink);
+  --color-rule-hairline: var(--color-raw-ink);
 
   /* Typography — font stacks */
-  --font-display: Anton, Oswald, "Bebas Neue", Impact, sans-serif;
-  --font-body-sans: "DM Sans", Inter, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --font-display: Geist, Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-body-sans: Geist, Inter, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
   --font-display-cjk: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
 
   /* Typography — scale */
-  --text-display-xl-size: 189px;
-  --text-display-xl-line-height: 0.94;
-  --text-display-xl-tracking: 0.02em;
-  --text-display-xl-weight: 400;
+  --text-display-xl-size: 88px;
+  --text-display-xl-line-height: 0.97;
+  --text-display-xl-tracking: -0.035em;
+  --text-display-xl-weight: 700;
   --text-display-xl-family: var(--font-display);
-  --text-display-lg-size: 64px;
-  --text-display-lg-line-height: 0.95;
-  --text-display-lg-tracking: 0.02em;
-  --text-display-lg-weight: 400;
-  --text-display-lg-family: var(--font-display);
-  --text-display-size: 96px;
-  --text-display-line-height: 0.94;
-  --text-display-tracking: 0.02em;
-  --text-display-weight: 400;
+  --text-display-size: 72px;
+  --text-display-line-height: 0.97;
+  --text-display-tracking: -0.03em;
+  --text-display-weight: 700;
   --text-display-family: var(--font-display);
-  --text-h-1-size: 56px;
-  --text-h-1-line-height: 0.94;
-  --text-h-1-tracking: 0.02em;
-  --text-h-1-weight: 400;
+  --text-display-lg-size: 56px;
+  --text-display-lg-line-height: 1;
+  --text-display-lg-tracking: -0.025em;
+  --text-display-lg-weight: 700;
+  --text-display-lg-family: var(--font-display);
+  --text-h-1-size: 48px;
+  --text-h-1-line-height: 1;
+  --text-h-1-tracking: -0.02em;
+  --text-h-1-weight: 700;
   --text-h-1-family: var(--font-display);
-  --text-h-2-size: 32px;
-  --text-h-2-line-height: 0.95;
-  --text-h-2-tracking: 0.02em;
-  --text-h-2-weight: 400;
+  --text-h-2-size: 36px;
+  --text-h-2-line-height: 1;
+  --text-h-2-tracking: -0.02em;
+  --text-h-2-weight: 700;
   --text-h-2-family: var(--font-display);
-  --text-h-3-size: 30px;
-  --text-h-3-line-height: 1.11;
-  --text-h-3-tracking: 0;
-  --text-h-3-weight: 500;
-  --text-h-3-family: var(--font-body-sans);
+  --text-h-3-size: 24px;
+  --text-h-3-line-height: 1.1;
+  --text-h-3-tracking: -0.01em;
+  --text-h-3-weight: 700;
+  --text-h-3-family: var(--font-display);
   --text-body-size: 16px;
-  --text-body-line-height: 1.55;
+  --text-body-line-height: 1.5;
   --text-body-tracking: 0;
-  --text-body-weight: 500;
+  --text-body-weight: 400;
   --text-body-family: var(--font-body-sans);
-  --text-body-lead-size: 18px;
-  --text-body-lead-line-height: 1.5;
-  --text-body-lead-tracking: 0;
-  --text-body-lead-weight: 500;
+  --text-body-lead-size: 20px;
+  --text-body-lead-line-height: 1.4;
+  --text-body-lead-tracking: -0.005em;
+  --text-body-lead-weight: 400;
   --text-body-lead-family: var(--font-body-sans);
   --text-meta-size: 14px;
-  --text-meta-line-height: 1.25;
+  --text-meta-line-height: 1.3;
   --text-meta-tracking: 0;
   --text-meta-weight: 500;
   --text-meta-family: var(--font-body-sans);
-  --text-eyebrow-size: 14px;
+  --text-eyebrow-size: 12px;
   --text-eyebrow-line-height: 1.2;
-  --text-eyebrow-tracking: 0.08em;
-  --text-eyebrow-weight: 700;
-  --text-eyebrow-family: var(--font-body-sans);
+  --text-eyebrow-tracking: 0.04em;
+  --text-eyebrow-weight: 500;
+  --text-eyebrow-family: var(--font-mono);
   --text-eyebrow-transform: uppercase;
   --text-mono-size: 13px;
   --text-mono-line-height: 1.5;
-  --text-mono-tracking: 0;
+  --text-mono-tracking: -0.01em;
   --text-mono-weight: 400;
   --text-mono-family: var(--font-mono);
 
@@ -109,15 +118,17 @@
   --space-7: 56px;
   --space-8: 64px;
   --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
   --space-0-5: 4px;
   --space-1-25: 10px;
   --space-1-5: 12px;
   --space-2-5: 20px;
-  --rhythm-section: 40px;
-  --rhythm-section-tight: 24px;
-  --rhythm-section-large: 80px;
-  --rhythm-card-padding: 40px;
-  --rhythm-element-gap: 10px;
+  --rhythm-section: 96px;
+  --rhythm-section-tight: 48px;
+  --rhythm-section-large: 128px;
+  --rhythm-card-padding: 32px;
+  --rhythm-element-gap: 8px;
   --rhythm-paragraph: 16px;
   --rhythm-column-gutter: 24px;
   --rhythm-column-gutter-mobile: 16px;
@@ -125,31 +136,35 @@
   /* Radius */
   --radius-none: 0px;
   --radius-sm: 8px;
-  --radius-badge: 16px;
-  --radius-tag: 20px;
-  --radius-card-sm: 24px;
-  --radius-card: 40px;
-  --radius-default: 40px;
-  --radius-input: 100px;
-  --radius-pill: 800px;
+  --radius-badge: 12px;
+  --radius-button: 12px;
+  --radius-nav: 20px;
+  --radius-tag: 100px;
+  --radius-card-sm: 20px;
+  --radius-card: 32px;
+  --radius-default: 32px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
 
   /* Shadow */
   --shadow-ambient: none;
+  --shadow-float: 0 4px 16px rgba(3, 3, 3, 0.08);
   --shadow-focus-ring: 0 0 0 3px rgba(252, 80, 0, 0.40);
 
   /* Motion */
   --duration-fast: 120ms;
   --duration-base: 200ms;
-  --duration-slow: 360ms;
+  --duration-slow: 400ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
-  --easing-entrance: cubic-bezier(0.0, 0, 0.2, 1);
+  --easing-entrance: cubic-bezier(0.16, 1, 0.3, 1);
   --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --easing-reveal: cubic-bezier(0.21, 0.88, 0.38, 1);
 
   /* Layout */
   --layout-golden-main: 61.8%;
   --layout-golden-side: 38.2%;
   --layout-golden-gutter: 1.4em;
-  --container-max: 1200px;
-  --container-padding-mobile: 24px;
-  --container-padding-desktop: 40px;
+  --container-max: 1120px;
+  --container-padding-mobile: 16px;
+  --container-padding-desktop: 24px;
 }

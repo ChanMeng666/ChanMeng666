@@ -70,7 +70,7 @@
     text(
       weight: "bold",
       size: size-meta,
-      font: sans,          // DM Sans — Anton is too cramped at 8pt; keep labels legible
+      font: sans,          // Geist — keep 8pt labels legible
       fill: primary,
       tracking: 0.06em,
       upper(category),
@@ -93,14 +93,14 @@
 #let inline-label(label) = text(
   weight: "bold",
   size: size-meta,
-  font: sans,          // DM Sans — keep small labels legible
+  font: sans,          // Geist — keep small labels legible
   fill: primary,
   tracking: 0.06em,
   upper(label),
 )
 
 // ─── Section header ──────────────────────────────────────────────────────────
-// Caldera motif: the accent (Digital Orange) is a color BLOCK; the ink is the
+// Atelier motif: the accent (Signal Orange) is a color BLOCK; the ink is the
 // structural RULE. So the section underline is two-tone — a short solid orange
 // lead-block, then a thin ink hairline filling the rest of the width. Reads more
 // intentional than a flat full-width orange line and ties the CV to the brand.
@@ -121,11 +121,11 @@
   // the next page even when it fits.
   block(breakable: false, sticky: sticky, {
     text(
-      font: sans-display,    // Anton — heavy compact-grotesque section headers
-      weight: "regular",     // Anton is intrinsically bold; avoid faux-bold
+      font: sans-display,    // Geist Bold section headers
+      weight: "bold",
       size: size-h2,
       fill: primary,
-      tracking: 0.03em,      // MIXED-case (brand voice) — relaxed tracking, not all-caps
+      tracking: display-tracking, // MIXED-case, set tight
       title,
     )
     v(3.5pt)
@@ -141,7 +141,7 @@
 }
 
 // ─── Accent divider between entries ──────────────────────────────────────────
-// A short, left-aligned DOTTED orange tab — the Caldera dotted-edge motif, sized
+// A short, left-aligned DOTTED orange tab — the v2 dotted-edge motif, sized
 // down for the page. Lighter footprint than a full-width rule and ties the CV to
 // the brand's dotted secondary affordance.
 #let cv-divider() = {

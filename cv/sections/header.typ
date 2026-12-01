@@ -41,9 +41,9 @@
       text(
         font: sans-display,
         size: size-h1,
-        weight: "regular",   // Anton is intrinsically ultra-bold; avoid faux-bold
+        weight: "bold",      // Geist Bold
         fill: primary,
-        tracking: 0.02em,    // Caldera display tracking
+        tracking: -0.03em,   // Atelier display tracking
       )[Chan Meng]
       linebreak()
       v(2pt)

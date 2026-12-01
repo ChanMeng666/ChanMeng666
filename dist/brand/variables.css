@@ -1,61 +1,66 @@
 /* GENERATED FROM data/brand.yaml — DO NOT EDIT.
  * Regenerate with: npm run build:brand
- * Source of truth: data/brand.yaml v2.2.0
- * Last updated:    2026-10-31
+ * Source of truth: data/brand.yaml v3.0.0
+ * Last updated:    2026-12-01
  */
 
 :root {
   /* Colors */
-  --color-basalt-canvas: #e2e2df;
-  --color-ash-white: #f7f6f2;
-  --color-pure-white: #ffffff;
-  --color-abyssal-ink: #070607;
-  --color-pure-black: #000000;
-  --color-digital-orange: #fc5000;
-  --color-cyber-violet: #524ae9;
-  --color-pixel-glare: #f5f28e;
+  --color-paper: #f8f7f2;
+  --color-panel: #f1f1ee;
+  --color-sheet: #ffffff;
+  --color-ink: #030303;
+  --color-graphite: #6b6b6b;
+  --color-signal-orange: #fc5000;
+  --color-oxblood: #611018;
+  --color-moss: #5e6220;
+  --color-chartreuse: #e5f14e;
+  --color-sand: #e9ddc3;
 
   /* Typography — families */
-  --font-display: Anton, Oswald, 'Bebas Neue', Impact, sans-serif;
-  --font-body-sans: 'DM Sans', Inter, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  --font-display: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+  --font-body-sans: Geist, Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
   --font-display-cjk: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
 
   /* Typography — scale */
-  --text-display-xl: 189px;
-  --leading-display-xl: 0.94;
-  --tracking-display-xl: 0.02em;
-  --text-display-lg: 64px;
-  --leading-display-lg: 0.95;
-  --tracking-display-lg: 0.02em;
-  --text-display: 96px;
-  --leading-display: 0.94;
-  --tracking-display: 0.02em;
-  --text-h-1: 56px;
-  --leading-h-1: 0.94;
-  --tracking-h-1: 0.02em;
-  --text-h-2: 32px;
-  --leading-h-2: 0.95;
-  --tracking-h-2: 0.02em;
-  --text-h-3: 30px;
-  --leading-h-3: 1.11;
+  --text-display-xl: 88px;
+  --leading-display-xl: 0.97;
+  --tracking-display-xl: -0.035em;
+  --text-display: 72px;
+  --leading-display: 0.97;
+  --tracking-display: -0.03em;
+  --text-display-lg: 56px;
+  --leading-display-lg: 1;
+  --tracking-display-lg: -0.025em;
+  --text-h-1: 48px;
+  --leading-h-1: 1;
+  --tracking-h-1: -0.02em;
+  --text-h-2: 36px;
+  --leading-h-2: 1;
+  --tracking-h-2: -0.02em;
+  --text-h-3: 24px;
+  --leading-h-3: 1.1;
+  --tracking-h-3: -0.01em;
   --text-body: 16px;
-  --leading-body: 1.55;
-  --text-body-lead: 18px;
-  --leading-body-lead: 1.5;
+  --leading-body: 1.5;
+  --text-body-lead: 20px;
+  --leading-body-lead: 1.4;
+  --tracking-body-lead: -0.005em;
   --text-meta: 14px;
-  --leading-meta: 1.25;
-  --text-eyebrow: 14px;
+  --leading-meta: 1.3;
+  --text-eyebrow: 12px;
   --leading-eyebrow: 1.2;
-  --tracking-eyebrow: 0.08em;
+  --tracking-eyebrow: 0.04em;
   --text-mono: 13px;
   --leading-mono: 1.5;
+  --tracking-mono: -0.01em;
 
   /* Typography — weights */
   --font-weight-400: 400;
   --font-weight-500: 500;
+  --font-weight-600: 600;
   --font-weight-700: 700;
-  --font-weight-900: 900;
 
   /* Spacing */
   --spacing-0: 0px;
@@ -68,33 +73,37 @@
   --spacing-7: 56px;
   --spacing-8: 64px;
   --spacing-10: 80px;
+  --spacing-12: 96px;
+  --spacing-16: 128px;
   --spacing-0-5: 4px;
   --spacing-1-25: 10px;
   --spacing-1-5: 12px;
   --spacing-2-5: 20px;
 
   /* Layout */
-  --page-max-width: 1200px;
-  --section-gap: 40px;
-  --card-padding: 40px;
-  --element-gap: 10px;
+  --page-max-width: 1120px;
+  --section-gap: 96px;
+  --card-padding: 32px;
+  --element-gap: 8px;
 
   /* Border Radius */
   --radius-none: 0px;
   --radius-sm: 8px;
-  --radius-badge: 16px;
-  --radius-tag: 20px;
-  --radius-card-sm: 24px;
-  --radius-card: 40px;
-  --radius-default: 40px;
-  --radius-input: 100px;
-  --radius-pill: 800px;
-  --radius-cards: 40px;
-  --radius-inputs: 100px;
-  --radius-buttons: 800px;
+  --radius-badge: 12px;
+  --radius-button: 12px;
+  --radius-nav: 20px;
+  --radius-tag: 100px;
+  --radius-card-sm: 20px;
+  --radius-card: 32px;
+  --radius-default: 32px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --radius-cards: 32px;
+  --radius-inputs: 12px;
+  --radius-buttons: 12px;
 
   /* Surfaces */
-  --surface-canvas: #e2e2df;
-  --surface-card: #f7f6f2;
+  --surface-canvas: #f8f7f2;
+  --surface-card: #f1f1ee;
   --surface-accent: #fc5000;
 }

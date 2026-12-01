@@ -88,7 +88,7 @@
 // below 1.5cm — past that the margin itself starts reading as a header band.
 
 #set text(
-  font: "DM Sans",   // vendored via --font-path cv/fonts → deterministic on CI
+  font: "Geist",     // vendored via --font-path cv/fonts → deterministic on CI
   size: 10pt,        // the floor: below ~9.5pt, OCR-fallback parsers degrade
   fill: black,       // pure #000000, not the brand ink #070607
   lang: "en",

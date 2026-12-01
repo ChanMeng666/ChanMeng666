@@ -1,7 +1,7 @@
 // Build the README's own artwork (public/readme/*.svg): the hero, the section
 // strips, the footer and the link pills. They replace the banners and pills the
 // README used to fetch from an outside service; these are files in this repo,
-// drawn in the Caldera system and listed in data/brand.yaml › signatures.readmeArt.
+// drawn in the Atelier system and listed in data/brand.yaml › signatures.readmeArt.
 //
 // Same sandbox and method as the project cards (docs/animated-svg-cards.md):
 // outlined glyphs, CSS keyframes, nothing external, the finished frame as the
@@ -15,39 +15,40 @@ import yaml from "js-yaml";
 
 import { loadProfile } from "./lib/load-profile.mjs";
 import { GlyphSet } from "./lib/svg-card/glyphs.mjs";
-import { cover, nameplate, strip } from "./readme-art/banners.mjs";
+import { cover, footer, hero, strip } from "./readme-art/banners.mjs";
 import { films } from "./readme-art/films.mjs";
-import { C, FONTS, slug } from "./readme-art/kit.mjs";
+import { C, FONTS, slug, tightDisplay } from "./readme-art/kit.mjs";
 import { pill } from "./readme-art/pills.mjs";
 import { story } from "./readme-art/story.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..").replace(/\\/g, "/");
-const art = yaml.load(fs.readFileSync(path.join(root, "data", "brand.yaml"), "utf8")).signatures.readmeArt;
+const brand = yaml.load(fs.readFileSync(path.join(root, "data", "brand.yaml"), "utf8"));
+const art = brand.signatures.readmeArt;
 const outDir = path.join(root, art.dir);
 
 // A fresh glyph set per file: each SVG carries only the outlines it uses.
-const glyphs = () => new GlyphSet(Object.fromEntries(Object.entries(FONTS).map(([k, f]) => [k, path.join(root, f)])));
+const glyphs = () => tightDisplay(new GlyphSet(Object.fromEntries(Object.entries(FONTS).map(([k, f]) => [k, path.join(root, f)]))));
 
-const NAMEPLATES = {
-  hero: { h: 300, size: 196, plate: C.ink, ink: C.ash, field: C.ash, dot: C.orange },
-  footer: { h: 240, size: 124, plate: C.orange, ink: C.ink, field: C.ink, dot: C.ash },
-};
-
-// The logo's artwork, recoloured for the ink plate: the cover's signature.
-function mark() {
+// The logo's artwork (a white-on-transparent file), recoloured for its plate.
+function mark(fill) {
   const src = fs.readFileSync(path.join(root, art.cover.mark.replace(/^\//, "")), "utf8");
   const [, w, h] = src.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
   const inner = src.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<!--[\s\S]*?-->/g, "").replace(/>\s+</g, "><").trim();
-  return { w: Number(w), h: Number(h), svg: inner.replace(/#fff(?:fff)?\b/gi, C.ash) };
+  return { w: Number(w), h: Number(h), svg: inner.replace(/#fff(?:fff)?\b/gi, fill) };
 }
 
 const files = [];
 for (const [id, b] of Object.entries(art.banners)) {
-  const svg = b.art === "cover"
-    ? cover({ glyphs: glyphs(), lines: b.text.split(" / "), signature: art.cover.signature, mark: mark(), title: b.text.replace(" / ", " ") })
-    : NAMEPLATES[b.art]
-    ? nameplate({ glyphs: glyphs(), text: b.text, title: b.text, ...NAMEPLATES[b.art] })
-    : strip({ glyphs: glyphs(), text: b.text, motif: b.art });
+  let svg;
+  if (b.art === "hero") {
+    svg = hero({ glyphs: glyphs(), name: b.text, eyebrow: art.hero.eyebrow, tagline: brand.identity.tagline, segments: art.hero.segments, title: `${b.text}. ${art.hero.eyebrow}. ${brand.identity.tagline}` });
+  } else if (b.art === "footer") {
+    svg = footer({ glyphs: glyphs(), text: b.text, mark: mark(C.oxblood), link: "chanmeng.org", title: b.text });
+  } else if (b.art === "cover") {
+    svg = cover({ glyphs: glyphs(), lines: b.text.split(" / "), signature: art.cover.signature, mark: mark(C.chartreuse), title: b.text.replace(" / ", " ") });
+  } else {
+    svg = strip({ glyphs: glyphs(), text: b.text, motif: b.art });
+  }
   files.push([`${id}.svg`, svg]);
 }
 if (art.films) {

@@ -1,181 +1,194 @@
 {
   "color": {
-    "basalt-canvas": {
-      "$value": "#e2e2df",
+    "paper": {
+      "$value": "#f8f7f2",
       "$type": "color",
-      "$description": "Basalt Canvas — page backgrounds, subtle surfaces"
+      "$description": "Page background under the drafting grid"
     },
-    "ash-white": {
-      "$value": "#f7f6f2",
+    "panel": {
+      "$value": "#f1f1ee",
       "$type": "color",
-      "$description": "Ash White — primary card surfaces, button backgrounds"
+      "$description": "Soft cards, quiet buttons, the nav capsule"
     },
-    "pure-white": {
+    "sheet": {
       "$value": "#ffffff",
       "$type": "color",
-      "$description": "Pure White — text/icon fills on dark or orange"
+      "$description": "Lifted sheet: tables, media frames, inputs"
     },
-    "abyssal-ink": {
-      "$value": "#070607",
+    "ink": {
+      "$value": "#030303",
       "$type": "color",
-      "$description": "Abyssal Ink — heading + body text, strong borders"
+      "$description": "Headings, body, the black button, strong rules"
     },
-    "pure-black": {
-      "$value": "#000000",
+    "graphite": {
+      "$value": "#6b6b6b",
       "$type": "color",
-      "$description": "Pure Black — icon strokes, densest border work"
+      "$description": "Subheads, meta, captions"
     },
-    "digital-orange": {
+    "signal-orange": {
       "$value": "#fc5000",
       "$type": "color",
-      "$description": "Digital Orange — primary buttons, feature cards, brand accent"
+      "$description": "Primary fill, accent rules, large headlines"
     },
-    "cyber-violet": {
-      "$value": "#524ae9",
+    "oxblood": {
+      "$value": "#611018",
       "$type": "color",
-      "$description": "Cyber Violet — decorative background shapes only"
+      "$description": "Ember duo: the deep card on an orange band"
     },
-    "pixel-glare": {
-      "$value": "#f5f28e",
+    "moss": {
+      "$value": "#5e6220",
       "$type": "color",
-      "$description": "Pixel Glare — highlight overlays, graphic accents"
+      "$description": "Moss duo: the band"
+    },
+    "chartreuse": {
+      "$value": "#e5f14e",
+      "$type": "color",
+      "$description": "Moss duo: the bright card; highlight, tags"
+    },
+    "sand": {
+      "$value": "#e9ddc3",
+      "$type": "color",
+      "$description": "Warm alternate panel, photo mats"
     }
   },
   "font": {
     "display": {
-      "$value": "Anton",
+      "$value": "Geist",
       "$type": "fontFamily",
-      "$description": "Display, headings, and stat numbers — heavy MIXED-CASE compact grotesque, tight. The magazine-cover voice."
+      "$description": "Display, headings and stat numbers: Geist Bold, mixed case, tight negative tracking, line-height ≈1. The studio-catalogue voice."
     },
     "body-sans": {
-      "$value": "DM Sans",
+      "$value": "Geist",
       "$type": "fontFamily",
-      "$description": "Body, navigation, labels — DM Sans 500, the workhorse."
+      "$description": "Body, navigation, labels: Geist 400 for reading, 500 for UI, 600 for card titles."
     },
     "mono": {
-      "$value": "JetBrains Mono",
+      "$value": "Geist Mono",
       "$type": "fontFamily",
-      "$description": "Data signatures only — datestamps, paths, version numbers. House extension (Caldera has no mono)."
+      "$description": "Eyebrows, datestamps, paths, version numbers, figures in tables."
     },
     "display-cjk": {
       "$value": "Noto Sans SC",
       "$type": "fontFamily",
-      "$description": "Chinese display type in the heaviest weight: film titles, bilibili and Chinese community material. Chinese body text keeps the surface's own face."
+      "$description": "Chinese display type: film titles, bilibili and Chinese community material. Chinese body text keeps the surface's own face."
     }
   },
   "typography": {
     "display-xl": {
       "$value": {
-        "fontFamily": "Anton",
-        "fontSize": "189px",
-        "fontWeight": 400,
-        "lineHeight": 0.94,
-        "letterSpacing": "0.02em"
+        "fontFamily": "Geist",
+        "fontSize": "88px",
+        "fontWeight": 700,
+        "lineHeight": 0.97,
+        "letterSpacing": "-0.035em"
       },
       "$type": "typography",
-      "$description": "Magazine-cover hero headline (web only). Anton, full-width, mixed-case."
-    },
-    "display-lg": {
-      "$value": {
-        "fontFamily": "Anton",
-        "fontSize": "64px",
-        "fontWeight": 400,
-        "lineHeight": 0.95,
-        "letterSpacing": "0.02em"
-      },
-      "$type": "typography",
-      "$description": "Large section / sub-hero headline. Anton, mixed-case."
+      "$description": "Hero headline (web). Geist Bold, mixed case, centred, ends in a full stop."
     },
     "display": {
       "$value": {
-        "fontFamily": "Anton",
-        "fontSize": "96px",
-        "fontWeight": 400,
-        "lineHeight": 0.94,
-        "letterSpacing": "0.02em"
+        "fontFamily": "Geist",
+        "fontSize": "72px",
+        "fontWeight": 700,
+        "lineHeight": 0.97,
+        "letterSpacing": "-0.03em"
       },
       "$type": "typography",
-      "$description": "Hero / page name. Anton compact ultrabold, mixed-case."
+      "$description": "Page name / sub-hero."
+    },
+    "display-lg": {
+      "$value": {
+        "fontFamily": "Geist",
+        "fontSize": "56px",
+        "fontWeight": 700,
+        "lineHeight": 1,
+        "letterSpacing": "-0.025em"
+      },
+      "$type": "typography",
+      "$description": "Centred section headline; may be set in accentDisplay orange."
     },
     "h-1": {
       "$value": {
-        "fontFamily": "Anton",
-        "fontSize": "56px",
-        "fontWeight": 400,
-        "lineHeight": 0.94,
-        "letterSpacing": "0.02em"
+        "fontFamily": "Geist",
+        "fontSize": "48px",
+        "fontWeight": 700,
+        "lineHeight": 1,
+        "letterSpacing": "-0.02em"
       },
       "$type": "typography",
       "$description": "Major headings on long-form surfaces."
     },
     "h-2": {
       "$value": {
-        "fontFamily": "Anton",
-        "fontSize": "32px",
-        "fontWeight": 400,
-        "lineHeight": 0.95,
-        "letterSpacing": "0.02em"
+        "fontFamily": "Geist",
+        "fontSize": "36px",
+        "fontWeight": 700,
+        "lineHeight": 1,
+        "letterSpacing": "-0.02em"
       },
       "$type": "typography",
-      "$description": "Section headers (compact display, uppercased)."
+      "$description": "Section headers."
     },
     "h-3": {
       "$value": {
-        "fontFamily": "DM Sans",
-        "fontSize": "30px",
-        "fontWeight": 500,
-        "lineHeight": 1.11
+        "fontFamily": "Geist",
+        "fontSize": "24px",
+        "fontWeight": 700,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.01em"
       },
       "$type": "typography",
-      "$description": "Entry / card titles. DM Sans medium."
+      "$description": "Card titles."
     },
     "body": {
       "$value": {
-        "fontFamily": "DM Sans",
+        "fontFamily": "Geist",
         "fontSize": "16px",
-        "fontWeight": 500,
-        "lineHeight": 1.55
+        "fontWeight": 400,
+        "lineHeight": 1.5
       },
       "$type": "typography",
-      "$description": "Default body. Never below this size. DM Sans 500."
+      "$description": "Default body. Never below this size on web. Geist 400."
     },
     "body-lead": {
       "$value": {
-        "fontFamily": "DM Sans",
-        "fontSize": "18px",
-        "fontWeight": 500,
-        "lineHeight": 1.5
+        "fontFamily": "Geist",
+        "fontSize": "20px",
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": "-0.005em"
       },
       "$type": "typography",
-      "$description": "Lead paragraphs, hero subhead."
+      "$description": "Hero subhead and lead paragraphs, in graphite."
     },
     "meta": {
       "$value": {
-        "fontFamily": "DM Sans",
+        "fontFamily": "Geist",
         "fontSize": "14px",
         "fontWeight": 500,
-        "lineHeight": 1.25
+        "lineHeight": 1.3
       },
       "$type": "typography",
-      "$description": "Dates, captions, small labels (Caldera body-sm)."
+      "$description": "Nav, buttons, dates, captions."
     },
     "eyebrow": {
       "$value": {
-        "fontFamily": "DM Sans",
-        "fontSize": "14px",
-        "fontWeight": 700,
+        "fontFamily": "Geist Mono",
+        "fontSize": "12px",
+        "fontWeight": 500,
         "lineHeight": 1.2,
-        "letterSpacing": "0.08em"
+        "letterSpacing": "0.04em"
       },
       "$type": "typography",
-      "$description": "Small uppercased label. DM Sans bold."
+      "$description": "Small uppercased label in Geist Mono, with an orange tick before it."
     },
     "mono": {
       "$value": {
-        "fontFamily": "JetBrains Mono",
+        "fontFamily": "Geist Mono",
         "fontSize": "13px",
         "fontWeight": 400,
-        "lineHeight": 1.5
+        "lineHeight": 1.5,
+        "letterSpacing": "-0.01em"
       },
       "$type": "typography",
       "$description": "Datestamps, paths, version numbers."
@@ -232,6 +245,16 @@
       "$type": "dimension",
       "$description": "Spacing 80px"
     },
+    "12": {
+      "$value": "96px",
+      "$type": "dimension",
+      "$description": "Spacing 96px"
+    },
+    "16": {
+      "$value": "128px",
+      "$type": "dimension",
+      "$description": "Spacing 128px"
+    },
     "0-5": {
       "$value": "4px",
       "$type": "dimension",
@@ -265,64 +288,79 @@
       "$description": "Border radius sm"
     },
     "badge": {
-      "$value": "16px",
+      "$value": "12px",
       "$type": "dimension",
       "$description": "Border radius badge"
     },
-    "tag": {
+    "button": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$description": "Border radius button"
+    },
+    "nav": {
       "$value": "20px",
+      "$type": "dimension",
+      "$description": "Border radius nav"
+    },
+    "tag": {
+      "$value": "100px",
       "$type": "dimension",
       "$description": "Border radius tag"
     },
     "card-sm": {
-      "$value": "24px",
+      "$value": "20px",
       "$type": "dimension",
       "$description": "Border radius card-sm"
     },
     "card": {
-      "$value": "40px",
+      "$value": "32px",
       "$type": "dimension",
       "$description": "Border radius card"
     },
     "default": {
-      "$value": "40px",
+      "$value": "32px",
       "$type": "dimension",
       "$description": "Border radius default"
     },
     "input": {
-      "$value": "100px",
+      "$value": "12px",
       "$type": "dimension",
       "$description": "Border radius input"
     },
     "pill": {
-      "$value": "800px",
+      "$value": "999px",
       "$type": "dimension",
       "$description": "Border radius pill"
     }
   },
   "surface": {
-    "basalt-canvas": {
-      "$value": "#e2e2df",
+    "paper": {
+      "$value": "#f8f7f2",
       "$type": "color",
-      "$description": "Surface level 1: page background, subtle dividers"
+      "$description": "Surface level 1: page background"
     },
-    "ash-white": {
-      "$value": "#f7f6f2",
+    "panel": {
+      "$value": "#f1f1ee",
       "$type": "color",
-      "$description": "Surface level 2: card backgrounds, containers"
+      "$description": "Surface level 2: soft cards, quiet buttons"
     },
-    "digital-orange-accent": {
+    "sheet": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$description": "Surface level 3: tables, media frames"
+    },
+    "signal-orange-accent": {
       "$value": "#fc5000",
       "$type": "color",
-      "$description": "Surface level 3: feature cards, primary button fills"
+      "$description": "Accent: primary button fill, ember band"
     }
   },
   "$extensions": {
     "org.chanmeng.brand": {
       "source": "data/brand.yaml",
-      "reference": "Caldera — Pixelated Cyber-Playground",
-      "version": "2.2.0",
-      "generatedAt": "2026-10-31"
+      "reference": "Atelier — studio catalogue (after rayon.design)",
+      "version": "3.0.0",
+      "generatedAt": "2026-12-01"
     }
   }
 }

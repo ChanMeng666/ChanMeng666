@@ -164,7 +164,7 @@
 // card holding a logo panel beside a name / one human line / one plain-technical
 // line / a live link. Two cards per page, vertically distributed with v(1fr)
 // spacers so each page fills top to bottom. `logo-h` scales the logo panel.
-// `client` (optional, content) adds a small violet "For <Org> — <role>" line
+// `client` (optional, content) adds a small olive "For <Org> — <role>" line
 // under the name — set for work built for an organisation, omitted for Chan's
 // own products. `url2`/`linktext2` add an optional second link beside the first.
 #let product-tile(logo, name, human, tech, url, linktext, logo-h: 210pt, logo-w: 200pt, client: none, url2: none, linktext2: none) = block(above: 0pt, below: 0pt, breakable: false,
@@ -176,7 +176,7 @@
           text(weight: "bold", size: 15pt, fill: ink, name))
         if client != none {
           block(above: 0pt, below: 11pt, breakable: false,
-            text(size: size-meta-x, fill: raw-cyber-violet, weight: "bold", client))
+            text(size: size-meta-x, fill: surface-moss, weight: "bold", client))
         }
         block(above: 0pt, below: 8pt, breakable: false, {
           set par(leading: leading-lead-x, justify: false)
@@ -237,7 +237,7 @@
       text(size: size-meta-x, fill: muted)[— #attribution])
   }))
 
-// ─── Chapter opener (big title + optional kicker + clean Caldera rule) ───────
+// ─── Chapter opener (big title + optional kicker + clean Atelier rule) ───────
 // The rule is the brand's two-tone section motif (components.typ::section): a
 // short solid-orange lead block, then a thin ink hairline to the page edge —
 // scaled up for the magazine's big chapter titles. Replaces the old dot-strip
@@ -245,7 +245,7 @@
 #let chapter-opener(number, title, kicker: none) = block(above: 0pt, below: 16pt, breakable: false, {
   text(size: size-kicker-x, weight: "bold", fill: accent, tracking: 0.14em)[#upper("Chapter " + number)]
   v(6pt)
-  text(font: sans-display, weight: "regular", size: size-chapter-x, fill: primary, tracking: 0.02em, title)
+  text(font: sans-display, weight: "bold", size: size-chapter-x, fill: primary, tracking: -0.03em, title)
   v(11pt)
   grid(
     columns: (54pt, 1fr),

@@ -1,53 +1,63 @@
 # Chan Meng — Style Reference
-> Caldera clone — risograph zine on warm concrete
+> Atelier — a studio catalogue on warm paper
 
 **Theme:** light
 
-Chan Meng's personal brand is a faithful clone of the Caldera system: a warm basalt-grey concrete canvas is the backdrop for flat risograph color-block forms (Digital Orange → Cyber Violet) and a heavy, mixed-case, tightly tracked compact-grotesque display face (Anton). Cards and buttons use generous rounded corners for a friendly, almost toy-like solidity. The atmosphere is editorial yet bold — color is rationed for impact, hierarchy comes from solid color blocks and type weight, and the system stays flat (no shadows, no elevation gradients).
+Chan Meng's brand reads like the catalogue of a calm design studio. Warm paper (`#f8f7f2`) under a faint drafting grid, soft panel cards (`#f1f1ee`) with generous 32px corners, and near-black ink with a graphite second voice. One signal orange (`#fc5000`) carries the primary action and may set a large centred headline. Full-bleed tonal bands (ember, moss, sand) carry the loudest feature moments. One grotesk family does everything: Geist Bold with tight negative tracking for display, Geist for reading, Geist Mono for eyebrows and data. Flat, except the one float shadow under a floating nav.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Basalt Canvas | `#e2e2df` | `--color-basalt-canvas` | Page backgrounds, subtle surfaces |
-| Ash White | `#f7f6f2` | `--color-ash-white` | Primary card surfaces, button backgrounds |
-| Pure White | `#ffffff` | `--color-pure-white` | Text/icon fills on dark or orange |
-| Abyssal Ink | `#070607` | `--color-abyssal-ink` | Heading + body text, strong borders |
-| Pure Black | `#000000` | `--color-pure-black` | Icon strokes, densest border work |
-| Digital Orange | `#fc5000` | `--color-digital-orange` | Primary buttons, feature cards, brand accent |
-| Cyber Violet | `#524ae9` | `--color-cyber-violet` | Decorative background shapes only |
-| Pixel Glare | `#f5f28e` | `--color-pixel-glare` | Highlight overlays, graphic accents |
+| Paper | `#f8f7f2` | `--color-paper` | Page background under the drafting grid |
+| Panel | `#f1f1ee` | `--color-panel` | Soft cards, quiet buttons, the nav capsule |
+| Sheet | `#ffffff` | `--color-sheet` | Lifted sheet: tables, media frames, inputs |
+| Ink | `#030303` | `--color-ink` | Headings, body, the black button, strong rules |
+| Graphite | `#6b6b6b` | `--color-graphite` | Subheads, meta, captions |
+| Signal Orange | `#fc5000` | `--color-signal-orange` | Primary fill, accent rules, large headlines |
+| Oxblood | `#611018` | `--color-oxblood` | Ember duo: the deep card on an orange band |
+| Moss | `#5e6220` | `--color-moss` | Moss duo: the band |
+| Chartreuse | `#e5f14e` | `--color-chartreuse` | Moss duo: the bright card; highlight, tags |
+| Sand | `#e9ddc3` | `--color-sand` | Warm alternate panel, photo mats |
+
+### Tonal duos
+
+| Duo | Band | Card | Headline | Body |
+|---|---|---|---|---|
+| Ember | `#fc5000` | `#611018` | `#f8f7f2` | `#fc5000` |
+| Moss | `#5e6220` | `#e5f14e` | `#030303` | `#030303` |
+| Sand | `#e9ddc3` | `#ffffff` | `#030303` | `#6b6b6b` |
 
 ## Tokens — Typography
 
-### Anton — `--font-display`
-- **Weights:** 400
-- **Role:** Display, headings, and stat numbers — heavy MIXED-CASE compact grotesque, tight. The magazine-cover voice.
-- **Note:** Anton is OFL (Google Fonts) and the closest free match to the commercial PP Neue Corp Compact Ultrabold — heavy, condensed, mixed-case. Oswald 700 / Bebas Neue are deeper fallbacks. Single weight (400) renders intrinsically ultra-bold; never faux-bold.
+### Geist Bold — `--font-display`
+- **Role:** Display, headings and stat numbers: Geist Bold, mixed case, tight negative tracking, line-height ≈1. The studio-catalogue voice.
+- **Note:** Geist is OFL (Vercel × basement.studio); static TTFs vendored in cv/fonts from the geist npm package 1.9.2. The free stand-in for KMR Waldenburg, the face rayon.design uses.
 
-### DM Sans — `--font-body-sans`
-- **Weights:** 400, 500, 700
-- **Role:** Body, navigation, labels — DM Sans 500, the workhorse.
+### Geist — `--font-body-sans`
+- **Weights:** 400, 500, 600
+- **Role:** Body, navigation, labels: Geist 400 for reading, 500 for UI, 600 for card titles.
+
+### Geist Mono — `--font-mono`
+- **Role:** Eyebrows, datestamps, paths, version numbers, figures in tables.
 
 ### Type Scale
 
-| Role | Size | Line Height | Letter Spacing | Token |
-|------|------|-------------|----------------|-------|
-| display-xl | 189px | 0.94 | 0.02em | `--text-display-xl` |
-| display-lg | 64px | 0.95 | 0.02em | `--text-display-lg` |
-| display | 96px | 0.94 | 0.02em | `--text-display` |
-| h-1 | 56px | 0.94 | 0.02em | `--text-h-1` |
-| h-2 | 32px | 0.95 | 0.02em | `--text-h-2` |
-| h-3 | 30px | 1.11 | — | `--text-h-3` |
-| body | 16px | 1.55 | — | `--text-body` |
-| body-lead | 18px | 1.5 | — | `--text-body-lead` |
-| meta | 14px | 1.25 | — | `--text-meta` |
-| eyebrow | 14px | 1.2 | 0.08em | `--text-eyebrow` |
-| mono | 13px | 1.5 | — | `--text-mono` |
+| Role | Size | Weight | Line Height | Letter Spacing | Token |
+|------|------|--------|-------------|----------------|-------|
+| display-xl | 88px | 700 | 0.97 | -0.035em | `--text-display-xl` |
+| display | 72px | 700 | 0.97 | -0.03em | `--text-display` |
+| display-lg | 56px | 700 | 1 | -0.025em | `--text-display-lg` |
+| h-1 | 48px | 700 | 1 | -0.02em | `--text-h-1` |
+| h-2 | 36px | 700 | 1 | -0.02em | `--text-h-2` |
+| h-3 | 24px | 700 | 1.1 | -0.01em | `--text-h-3` |
+| body | 16px | 400 | 1.5 | — | `--text-body` |
+| body-lead | 20px | 400 | 1.4 | -0.005em | `--text-body-lead` |
+| meta | 14px | 500 | 1.3 | — | `--text-meta` |
+| eyebrow | 12px | 500 | 1.2 | 0.04em | `--text-eyebrow` |
+| mono | 13px | 400 | 1.5 | -0.01em | `--text-mono` |
 
 ## Tokens — Spacing & Shapes
-
-**Density:** comfortable
 
 ### Spacing Scale
 
@@ -63,6 +73,8 @@ Chan Meng's personal brand is a faithful clone of the Caldera system: a warm bas
 | 7 | 56px | `--spacing-7` |
 | 8 | 64px | `--spacing-8` |
 | 10 | 80px | `--spacing-10` |
+| 12 | 96px | `--spacing-12` |
+| 16 | 128px | `--spacing-16` |
 | 0.5 | 4px | `--spacing-0-5` |
 | 1.25 | 10px | `--spacing-1-25` |
 | 1.5 | 12px | `--spacing-1-5` |
@@ -74,118 +86,107 @@ Chan Meng's personal brand is a faithful clone of the Caldera system: a warm bas
 |---------|-------|
 | none | 0px |
 | sm | 8px |
-| badge | 16px |
-| tag | 20px |
-| cardSm | 24px |
-| card | 40px |
-| default | 40px |
-| input | 100px |
-| pill | 800px |
+| badge | 12px |
+| button | 12px |
+| nav | 20px |
+| tag | 100px |
+| cardSm | 20px |
+| card | 32px |
+| default | 32px |
+| input | 12px |
+| pill | 999px |
 
 ### Layout
 
-- **Page max-width:** 1200px
-- **Section gap:** 40px
-- **Card padding:** 40px
-- **Element gap:** 10px
+- **Content max-width:** 1120px; bands run full-bleed with a 24px inset
+- **Section gap:** 96px
+- **Card padding:** 32px
+- **Alignment:** hero and section headlines are centred; body copy in cards is left-aligned
 
 ## Components
 
-### Primary Action Button
-Filled button: `Digital Orange (#fc5000)` background, `Pure White (#ffffff)` text (DM Sans 500), `800px` border-radius for a full pill, compact 12px/24px padding.
+### Floating nav capsule
+A `Panel` capsule, 20px radius, centred at content width, 16px below the top. Mark at left, links in Geist 500 14px, the black button at right. Gains `--shadow-float` (`0 4px 16px rgba(3, 3, 3, 0.08)`) once the page scrolls.
 
-### Ghost Button
-Transparent background, `Abyssal Ink (#070607)` border and text (DM Sans 500), `800px` border-radius — a minimal pill outline.
+### Buttons
+Rounded rectangles, 12px radius, Geist 500. Hierarchy by fill:
+- **Primary** — `Signal Orange` fill, **ink** label (6.17:1). One per view.
+- **Ink** — `Ink` fill, paper label. The nav CTA and secondary-strong actions.
+- **Quiet** — `Panel` fill, ink label, no edge.
+- **Text link** — ink with a 1px underline and a trailing →; the underline thickens on hover.
 
-### Feature / Stats Card — Accent
-`Digital Orange (#fc5000)` background, `40px` radius, 40px padding. Numbers in `Pure White` using the display face; labels in DM Sans.
+Sizes: sm (8×14, 14px) · md (12×18, 16px) · lg (14×20, 18px).
 
-### Content Card — Ash
-`Ash White (#f7f6f2)` background, `40px` radius, 40px padding, ink text. No shadow.
+### Hero
+Centred. Display XL headline in ink ending in a full stop, a Body Lead line in graphite, then Primary + Quiet buttons side by side, then the showcase: a 32px panel frame holding real product UI, with the segmented control floating over its top edge.
 
-### Button System
-One flat pill system — hierarchy by **fill, not size**. Every variant shares the `--radius-pill` (800px) shape, a DM Sans label, and a 1.5px (transparent-by-default) border so heights line up. Flat: a state is a colour shift + a 1px press, never a shadow.
+### Segmented control
+A track of ink at 55% (999px radius, 6px inset) holding paper-85% labels; the active label sits on a `Sheet` thumb with an ink label and a leading glyph. The thumb slides on `--easing-standard`.
 
-- **Primary** — solid `Digital Orange` fill, **ink** label (weight 700). The orange fill ALWAYS carries an `Abyssal Ink` label (#070607 → 6:1 AA). Caldera's own button uses a cream label (~3.2:1, which fails AA) — a deliberate, documented deviation for accessibility.
-- **Secondary** — transparent with a solid `Abyssal Ink` hairline (1.5px).
-- **Tertiary** — a **2px DOTTED** ink edge (signatures.dottedEdge); also used for collapsed accordion rows + carousel controls.
-- **Quiet** — `Ash White` fill, no visible edge; low-emphasis (e.g. nav).
-- **Icon** — a circle (44px; `sm` 36 / `lg` 56). Ash by default; `--accent` is orange with an ink glyph.
+### Section headline
+Centred Display Lg. May be set in `accentDisplay` orange (≥32px bold only, 3.1:1 on paper), with a two-line graphite lead under it.
 
-Sizes: `sm` (8×16, 14px) · md (12×24, 16px — default) · `lg` (16×34, 18px). Disabled: 40% opacity, non-interactive. Any button may carry a leading/trailing inline SVG that inherits the label colour.
+### Feature card
+`Panel` fill, 32px radius, 32px padding. A 32px icon tile (12px radius, duo colours) top-left, an H3 title, graphite body, a "Learn more →" text link, and media bleeding off the bottom edge at 20px radius.
 
-### Connected Stat Cards
-A row of **CREAM** (`40px`) metric cards — a black-`Abyssal Ink` number plus an orange CIRCULAR icon badge top-left — JOINED into one unit by a **cream "dog-bone" connector** (identical fill to the cards) that flares to full width at each card edge and pinches to a thin waist where the grey `Basalt Canvas` bites through (two smooth radius-8 concave fillets; SVG `<path>` copied verbatim from caldera.xyz — use the path alone, NO centre `<rect>`, which would protrude as a square sliver). Never fill these cards orange — orange lives only in the badge. The bones PERSIST at every breakpoint (verified on the live site): row + vertical bones → 2×2 **centre cross-junction** (vertical bones link the top + bottom pairs, horizontal bones link the left + right pairs) → single column with a horizontal bone between every stacked pair. The interlocking-metric motif — reserve for a tight row of closely-related stats.
+### Tonal band
+A full-bleed band in one duo with one card inside it (ember: oxblood card on orange, paper headline, orange body; moss: chartreuse card on moss, ink text). At most two bands per page, never adjacent.
 
-### Dot-Grid Background
-A grey dot field under most sections: a CSS radial-gradient tile of `Abyssal Ink` dots (~2px, ~13% opacity, ~20px spacing) over the `Basalt Canvas`, matching the live caldera.xyz ground. The printed paper that cards float on — never run it at full strength behind body text.
-
-### Circular Icon Badge
-`Digital Orange` **circle** (50% radius, ~64px) with a white glyph centred — Caldera's stat / channel mark, anchored top-left of a card. (Caldera uses a full circle, not a squircle.)
-
-### Nested Thumbnail Card
-A `40px` ash card with 40px padding holding an inset image at the smaller `--radius-card-sm` (24px) — the rounded-image-inside-rounded-card nesting. Cards stay cream; the active/inactive split is a solid cream card vs. dotted-outline ghost rows (an accordion), **not** an orange fill.
-
-### Pill Input + Arrow
-`Paper White` (or transparent on a colored panel) field, 1px ink border, `--radius-input` (100px) full pill, with a circular submit button (▸) seated at the right end. No focus glow — the border thickens to 2px on focus.
+### Eyebrow
+Geist Mono 12px uppercase in graphite with a 12×2px orange tick before it.
 
 ## Interaction & States
 
-Flat-consistent: every state change is a **color shift or a tiny translate — never a shadow**. Transitions use the motion tokens (`--duration-base` 200ms / `--easing-standard` for color & border; `--duration-fast` 120ms for transform).
-
-| Element | Hover | Active / Selected | Focus (keyboard) |
+| Element | Hover | Active | Focus (keyboard) |
 |---|---|---|---|
-| Primary · accent-icon · CTA | darken orange ~12% toward ink | `translateY(1px)` press | orange focus ring |
-| Secondary (ink hairline) | invert to a solid ink fill, label → canvas | `translateY(1px)` | orange focus ring |
-| Tertiary (dotted) | edge solidifies to an orange fill + ink label | `translateY(1px)` | orange focus ring |
-| Quiet (ash) | ash deepens toward ink | `translateY(1px)` | orange focus ring |
-| Ash icon button | fills orange, glyph inverts to ink | `translateY(1px)` | orange focus ring |
-| Nav / footer link | label → ink + orange underline | — | orange focus ring |
-| Content card | lift 3px (`translateY`) | — | — |
-| Connected stat card | no lift (would tear it off its cream bone) | — | — |
-| Accordion item | ghost row firms to a cream fill + ink border | selected = solid cream card, description expands | — |
-| Carousel arrow | button fills orange, ink arrow inverts to white | — | orange focus ring |
-| Pill input | — | — | border thickens to 2px (no glow) |
+| Primary | orange deepens ~8% toward oxblood | scale(0.98) | orange focus ring |
+| Ink button | ink lifts to 85% | scale(0.98) | orange focus ring |
+| Quiet button | panel deepens 6% toward ink | scale(0.98) | orange focus ring |
+| Nav link | ink 80% → ink | — | orange focus ring |
+| Text link | underline 1px → 2px | — | orange focus ring |
+| Feature card | inner media scales 1.02; the card never moves | — | — |
 
-The focus ring is `--shadow-focus-ring` (`0 0 0 3px rgba(252, 80, 0, 0.40)`). All motion is disabled under `prefers-reduced-motion: reduce`.
+Transitions: `--duration-base` 200ms on `--easing-standard`. The focus ring is `--shadow-focus-ring` (`0 0 0 3px rgba(252, 80, 0, 0.40)`). All motion is disabled under `prefers-reduced-motion: reduce`.
 
 ## Accessibility — WCAG 2.2 Level AA
 
 - Body / small text must clear 4.5:1; large text (≥24px, or ≥18.66px bold) and UI/graphics must clear 3:1.
-- Small text on the Digital Orange fill is Abyssal Ink (#070607 on #FC5000 = 6.06:1). Pure White on orange is 3.34:1 — use it ONLY for large/bold stat numbers.
-- Small text on the Cyber Violet fill is Pure White (#FFFFFF on #524AE9 = 5.97:1); never ink (ink on violet is only 3.4:1).
-- Digital Orange is NEVER a text colour on a light surface (≤2.7:1) — only a block fill, a rule, or an underline/border accent.
-- Keyboard focus is always visible via the orange focus ring (shadow.focusRing); state is never conveyed by colour alone (border-style, fill, and underline carry it too).
+- Graphite (#6B6B6B) clears 4.97:1 on paper, 4.71:1 on panel and 5.33:1 on sheet: it may carry any text size there, never on sand or a band.
+- The label on an orange fill is ink (#030303 on #FC5000 = 6.17:1), never white.
+- Orange as text: only a headline of 32px bold or larger on paper (3.11:1), or large type on oxblood (3.94:1). Never body, links or labels.
+- Paper on oxblood is 12.27:1; ink on chartreuse is 16.72:1; ink on sand is 15.32:1.
+- Keyboard focus is always visible via the orange focus ring (shadow.focusRing); state is never conveyed by colour alone.
 - Honour prefers-reduced-motion: reduce — disable transitions and animation.
 - A film stays within motion.film.flash on its rendered master: no more than 3 general flashes a second over 25% of the frame (WCAG 2.3.1).
 
 ## Do's and Don'ts
 
 ### Do
-- Use `Digital Orange (#fc5000)` as the exclusive fill for primary CTAs and key feature cards.
-- Apply the display face (Anton) to the name, all headings, and stat numbers in MIXED case, with 0.02em tracking.
-- Use `Basalt Canvas (#e2e2df)` as the page background so accent colors pop.
-- Keep pill buttons at `800px` and cards at `40px` for consistent friendly geometry.
-- Render text in `Abyssal Ink (#070607)` on ash / basalt surfaces.
+- Centre the hero and section headlines; end hero lines with a full stop.
+- Set display type in Geist Bold with negative tracking (−0.02em to −0.035em) and line-height ≈1.
+- Use graphite (`#6b6b6b`) for every subhead and caption, so ink is saved for what is read first.
+- Keep buttons at 12px and cards at 32px.
+- Lay the drafting grid under the page, never inside a card.
 
 ### Don't
-- Don't use pure white as a page background — reserve it for text on dark/orange fills.
-- Don't use `Cyber Violet (#524ae9)` as a text or UI color — it is decorative-only.
-- Don't put `Digital Orange` as small body or link text on light — it fails contrast; links are ink.
-- Don't introduce shadows or elevation gradients — the system is flat.
-- Don't use generic sans for headlines — the compact ultrabold face is the brand signature.
+- Don't use pure white as a page background — it is the `Sheet` for tables and frames.
+- Don't set orange text below 32px bold, and never on links or labels.
+- Don't put white text on orange: the label on orange is ink.
+- Don't add shadows beyond the one float under the nav or a menu.
+- Don't mix duos inside one band, or run two bands back to back.
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 1 | Basalt Canvas | `#e2e2df` | Base page background |
-| 2 | Ash White | `#f7f6f2` | Card backgrounds, containers |
-| 3 | Digital Orange | `#fc5000` | Feature cards, primary button fills |
+| 1 | Paper | `#f8f7f2` | Page background |
+| 2 | Panel | `#f1f1ee` | Cards, quiet buttons, nav |
+| 3 | Sheet | `#ffffff` | Tables, media frames, inputs |
+| Accent | Signal Orange | `#fc5000` | Primary button, ember band |
 
 ## Imagery
 
-Functional and abstract, with a risograph print feel. Color is rationed: flat blocks of Digital Orange (#FC5000), with Cyber Violet (#524AE9) and Pixel Glare kept strictly decorative. Product screenshots and logos render as monochrome ink outlines or white fills inside ash-white cards — let the UI be protagonist. Flat and printed, never glossy; depth comes from surface color shifts, not shadows. Real assets over stock.
+A studio catalogue: real product UI and real photographs, framed on sheet or panel with 20–32px corners, sitting on warm paper. Colour is rationed: one signal orange, and a tonal duo only where a band carries a feature. Line drawings (plans, sections, the ArchLang output) are ink on paper. Flat and printed, never glossy; the only shadow floats a nav or a menu. Real assets over stock.
 
 ## Quick Start
 
@@ -194,62 +195,67 @@ Functional and abstract, with a risograph print feel. Color is rationed: flat bl
 ```css
 /* GENERATED FROM data/brand.yaml — DO NOT EDIT.
  * Regenerate with: npm run build:brand
- * Source of truth: data/brand.yaml v2.2.0
- * Last updated:    2026-10-31
+ * Source of truth: data/brand.yaml v3.0.0
+ * Last updated:    2026-12-01
  */
 
 :root {
   /* Colors */
-  --color-basalt-canvas: #e2e2df;
-  --color-ash-white: #f7f6f2;
-  --color-pure-white: #ffffff;
-  --color-abyssal-ink: #070607;
-  --color-pure-black: #000000;
-  --color-digital-orange: #fc5000;
-  --color-cyber-violet: #524ae9;
-  --color-pixel-glare: #f5f28e;
+  --color-paper: #f8f7f2;
+  --color-panel: #f1f1ee;
+  --color-sheet: #ffffff;
+  --color-ink: #030303;
+  --color-graphite: #6b6b6b;
+  --color-signal-orange: #fc5000;
+  --color-oxblood: #611018;
+  --color-moss: #5e6220;
+  --color-chartreuse: #e5f14e;
+  --color-sand: #e9ddc3;
 
   /* Typography — families */
-  --font-display: Anton, Oswald, 'Bebas Neue', Impact, sans-serif;
-  --font-body-sans: 'DM Sans', Inter, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  --font-display: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+  --font-body-sans: Geist, Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
   --font-display-cjk: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
 
   /* Typography — scale */
-  --text-display-xl: 189px;
-  --leading-display-xl: 0.94;
-  --tracking-display-xl: 0.02em;
-  --text-display-lg: 64px;
-  --leading-display-lg: 0.95;
-  --tracking-display-lg: 0.02em;
-  --text-display: 96px;
-  --leading-display: 0.94;
-  --tracking-display: 0.02em;
-  --text-h-1: 56px;
-  --leading-h-1: 0.94;
-  --tracking-h-1: 0.02em;
-  --text-h-2: 32px;
-  --leading-h-2: 0.95;
-  --tracking-h-2: 0.02em;
-  --text-h-3: 30px;
-  --leading-h-3: 1.11;
+  --text-display-xl: 88px;
+  --leading-display-xl: 0.97;
+  --tracking-display-xl: -0.035em;
+  --text-display: 72px;
+  --leading-display: 0.97;
+  --tracking-display: -0.03em;
+  --text-display-lg: 56px;
+  --leading-display-lg: 1;
+  --tracking-display-lg: -0.025em;
+  --text-h-1: 48px;
+  --leading-h-1: 1;
+  --tracking-h-1: -0.02em;
+  --text-h-2: 36px;
+  --leading-h-2: 1;
+  --tracking-h-2: -0.02em;
+  --text-h-3: 24px;
+  --leading-h-3: 1.1;
+  --tracking-h-3: -0.01em;
   --text-body: 16px;
-  --leading-body: 1.55;
-  --text-body-lead: 18px;
-  --leading-body-lead: 1.5;
+  --leading-body: 1.5;
+  --text-body-lead: 20px;
+  --leading-body-lead: 1.4;
+  --tracking-body-lead: -0.005em;
   --text-meta: 14px;
-  --leading-meta: 1.25;
-  --text-eyebrow: 14px;
+  --leading-meta: 1.3;
+  --text-eyebrow: 12px;
   --leading-eyebrow: 1.2;
-  --tracking-eyebrow: 0.08em;
+  --tracking-eyebrow: 0.04em;
   --text-mono: 13px;
   --leading-mono: 1.5;
+  --tracking-mono: -0.01em;
 
   /* Typography — weights */
   --font-weight-400: 400;
   --font-weight-500: 500;
+  --font-weight-600: 600;
   --font-weight-700: 700;
-  --font-weight-900: 900;
 
   /* Spacing */
   --spacing-0: 0px;
@@ -262,34 +268,38 @@ Functional and abstract, with a risograph print feel. Color is rationed: flat bl
   --spacing-7: 56px;
   --spacing-8: 64px;
   --spacing-10: 80px;
+  --spacing-12: 96px;
+  --spacing-16: 128px;
   --spacing-0-5: 4px;
   --spacing-1-25: 10px;
   --spacing-1-5: 12px;
   --spacing-2-5: 20px;
 
   /* Layout */
-  --page-max-width: 1200px;
-  --section-gap: 40px;
-  --card-padding: 40px;
-  --element-gap: 10px;
+  --page-max-width: 1120px;
+  --section-gap: 96px;
+  --card-padding: 32px;
+  --element-gap: 8px;
 
   /* Border Radius */
   --radius-none: 0px;
   --radius-sm: 8px;
-  --radius-badge: 16px;
-  --radius-tag: 20px;
-  --radius-card-sm: 24px;
-  --radius-card: 40px;
-  --radius-default: 40px;
-  --radius-input: 100px;
-  --radius-pill: 800px;
-  --radius-cards: 40px;
-  --radius-inputs: 100px;
-  --radius-buttons: 800px;
+  --radius-badge: 12px;
+  --radius-button: 12px;
+  --radius-nav: 20px;
+  --radius-tag: 100px;
+  --radius-card-sm: 20px;
+  --radius-card: 32px;
+  --radius-default: 32px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --radius-cards: 32px;
+  --radius-inputs: 12px;
+  --radius-buttons: 12px;
 
   /* Surfaces */
-  --surface-canvas: #e2e2df;
-  --surface-card: #f7f6f2;
+  --surface-canvas: #f8f7f2;
+  --surface-card: #f1f1ee;
   --surface-accent: #fc5000;
 }
 ```
@@ -299,56 +309,61 @@ Functional and abstract, with a risograph print feel. Color is rationed: flat bl
 ```css
 /* GENERATED FROM data/brand.yaml — DO NOT EDIT.
  * Regenerate with: npm run build:brand
- * Source of truth: data/brand.yaml v2.2.0
- * Last updated:    2026-10-31
+ * Source of truth: data/brand.yaml v3.0.0
+ * Last updated:    2026-12-01
  */
 
 @theme {
   /* Colors */
-  --color-basalt-canvas: #e2e2df;
-  --color-ash-white: #f7f6f2;
-  --color-pure-white: #ffffff;
-  --color-abyssal-ink: #070607;
-  --color-pure-black: #000000;
-  --color-digital-orange: #fc5000;
-  --color-cyber-violet: #524ae9;
-  --color-pixel-glare: #f5f28e;
+  --color-paper: #f8f7f2;
+  --color-panel: #f1f1ee;
+  --color-sheet: #ffffff;
+  --color-ink: #030303;
+  --color-graphite: #6b6b6b;
+  --color-signal-orange: #fc5000;
+  --color-oxblood: #611018;
+  --color-moss: #5e6220;
+  --color-chartreuse: #e5f14e;
+  --color-sand: #e9ddc3;
 
   /* Typography — families */
-  --font-display: Anton, Oswald, 'Bebas Neue', Impact, sans-serif;
-  --font-body-sans: 'DM Sans', Inter, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  --font-display: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+  --font-body-sans: Geist, Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
   --font-display-cjk: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
 
   /* Typography — scale */
-  --text-display-xl: 189px;
-  --leading-display-xl: 0.94;
-  --tracking-display-xl: 0.02em;
-  --text-display-lg: 64px;
-  --leading-display-lg: 0.95;
-  --tracking-display-lg: 0.02em;
-  --text-display: 96px;
-  --leading-display: 0.94;
-  --tracking-display: 0.02em;
-  --text-h-1: 56px;
-  --leading-h-1: 0.94;
-  --tracking-h-1: 0.02em;
-  --text-h-2: 32px;
-  --leading-h-2: 0.95;
-  --tracking-h-2: 0.02em;
-  --text-h-3: 30px;
-  --leading-h-3: 1.11;
+  --text-display-xl: 88px;
+  --leading-display-xl: 0.97;
+  --tracking-display-xl: -0.035em;
+  --text-display: 72px;
+  --leading-display: 0.97;
+  --tracking-display: -0.03em;
+  --text-display-lg: 56px;
+  --leading-display-lg: 1;
+  --tracking-display-lg: -0.025em;
+  --text-h-1: 48px;
+  --leading-h-1: 1;
+  --tracking-h-1: -0.02em;
+  --text-h-2: 36px;
+  --leading-h-2: 1;
+  --tracking-h-2: -0.02em;
+  --text-h-3: 24px;
+  --leading-h-3: 1.1;
+  --tracking-h-3: -0.01em;
   --text-body: 16px;
-  --leading-body: 1.55;
-  --text-body-lead: 18px;
-  --leading-body-lead: 1.5;
+  --leading-body: 1.5;
+  --text-body-lead: 20px;
+  --leading-body-lead: 1.4;
+  --tracking-body-lead: -0.005em;
   --text-meta: 14px;
-  --leading-meta: 1.25;
-  --text-eyebrow: 14px;
+  --leading-meta: 1.3;
+  --text-eyebrow: 12px;
   --leading-eyebrow: 1.2;
-  --tracking-eyebrow: 0.08em;
+  --tracking-eyebrow: 0.04em;
   --text-mono: 13px;
   --leading-mono: 1.5;
+  --tracking-mono: -0.01em;
 
   /* Spacing */
   --spacing-0: 0px;
@@ -361,6 +376,8 @@ Functional and abstract, with a risograph print feel. Color is rationed: flat bl
   --spacing-7: 56px;
   --spacing-8: 64px;
   --spacing-10: 80px;
+  --spacing-12: 96px;
+  --spacing-16: 128px;
   --spacing-0-5: 4px;
   --spacing-1-25: 10px;
   --spacing-1-5: 12px;
@@ -369,14 +386,16 @@ Functional and abstract, with a risograph print feel. Color is rationed: flat bl
   /* Border Radius */
   --radius-none: 0px;
   --radius-sm: 8px;
-  --radius-badge: 16px;
-  --radius-tag: 20px;
-  --radius-card-sm: 24px;
-  --radius-card: 40px;
-  --radius-default: 40px;
-  --radius-input: 100px;
-  --radius-pill: 800px;
+  --radius-badge: 12px;
+  --radius-button: 12px;
+  --radius-nav: 20px;
+  --radius-tag: 100px;
+  --radius-card-sm: 20px;
+  --radius-card: 32px;
+  --radius-default: 32px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
 }
 ```
 
-<!-- Generated from data/brand.yaml v2.2.0 (2026-10-31). Do not edit by hand. -->
+<!-- Generated from data/brand.yaml v3.0.0 (2026-12-01). Do not edit by hand. -->

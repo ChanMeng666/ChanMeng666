@@ -14,6 +14,8 @@
 #let raw-moss = rgb("#5E6220")
 #let raw-chartreuse = rgb("#E5F14E")
 #let raw-sand = rgb("#E9DDC3")
+#let raw-cyber-violet = rgb("#524AE9")
+#let raw-pixel-glare = rgb("#F5F28E")
 
 // ─── Semantic tokens (templates consume these) ───────────────────────────
 #let canvas-page = rgb("#F8F7F2")

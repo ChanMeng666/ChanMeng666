@@ -31,6 +31,8 @@ const RAW_ROLES = {
   "moss": "Moss duo: the band",
   "chartreuse": "Moss duo: the bright card; highlight, tags",
   "sand": "Warm alternate panel, photo mats",
+  "cyber-violet": "Play: the monkey's props and confetti, a diagram series",
+  "pixel-glare": "Play: the monkey's props and confetti, a diagram fill",
 };
 const SEMANTIC_USES = {
   "canvas-page": "Default canvas — never pure white",

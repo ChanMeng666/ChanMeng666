@@ -89,6 +89,14 @@ color:
     chartreuse:   "#E5F14E"   # moss duo: the bright card; also the highlight
     sand:         "#E9DDC3"   # sand: a warm alternate panel, photo mats
 
+    # Play — the two v2 accents, kept for the monkey's world only: its props
+    # (the violet book and sweat drop, the glare seal), the pixel confetti of
+    # its bursts, and series colours in diagrams. Never a page surface, a band,
+    # text, a button or a rule; never larger than the monkey it belongs to.
+    # The studio palette above is the work; these two are the play.
+    cyberViolet:  "#524AE9"   # play: monkey props, confetti, a diagram series
+    pixelGlare:   "#F5F28E"   # play: monkey props, confetti, a diagram fill
+
   semantic:
     # canvas / surface — what the page and cards sit on.
     canvasPage:        "paper"          # default canvas — never pure white
@@ -589,6 +597,7 @@ signatures:
     layer: "surfaceDeep, fixed under the page end"
     mark: "accentPrimary, framed by selectionHandles"
     texture: "v2 ordered dither (Bayer 8×8), orange at 22%, thinning toward the mark"
+    behaviour: "the live monkey, as in the hero: a happy take when the curtain is fully open, gaze follows the pointer, hops on hover, pixel confetti in the play colours on click (five quick clicks: love), dozes when idle; handles open out on hover; the dither gathers into a lamp under the pointer and a click sends a ring through it, both kept out of the quiet zone; none of it on reduced motion"
     useWhen: "The foot of chanmeng.org's home page; the README footer band."
     doNotUseWhen: "Mid-page."
 

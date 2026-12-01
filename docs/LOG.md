@@ -608,3 +608,6 @@ data/brand.yaml, docs/STATE.md, docs/LOG.md; 2d-portfolio CLAUDE.md, tailwind.co
 
 ## [2026-12-02] change | Button hover on a coloured ground changes fill instead of fading (ink deepens to oxblood, tinted buttons darken); the blog hub crops each cover to its poster and shows only the topic, date, summary and reading time beside it (the title is on the poster)
 data/brand.yaml; 2d-portfolio src/app/page.tsx, src/components/blog/blog-hub.tsx
+
+## [2026-12-02] decide | Cyber Violet #524AE9 and Pixel Glare #F5F28E kept as the play palette (the monkey's props, its confetti, diagram series; never a surface, text or a button), added to color.raw; the home page's closing reveal gets the live monkey (wake take, gaze, hop, confetti, love) and a pointer lamp and click ring in the dither
+data/brand.yaml, scripts/build-brand.mjs, docs/STATE.md; 2d-portfolio tailwind.config.ts, src/components/closing-reveal.tsx, src/app/globals.css

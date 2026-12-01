@@ -61,6 +61,8 @@ Atelier palette: paper, panel and sheet; ink and graphite; one signal orange; an
 | `moss` | `#5E6220` | Moss duo: the band |
 | `chartreuse` | `#E5F14E` | Moss duo: the bright card; highlight, tags |
 | `sand` | `#E9DDC3` | Warm alternate panel, photo mats |
+| `cyber-violet` | `#524AE9` | Play: the monkey's props and confetti, a diagram series |
+| `pixel-glare` | `#F5F28E` | Play: the monkey's props and confetti, a diagram fill |
 <!-- /AUTO:color-raw -->
 
 <!-- AUTO:color-semantic -->

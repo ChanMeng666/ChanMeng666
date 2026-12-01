@@ -19,6 +19,8 @@ Chan Meng's brand reads like the catalogue of a calm design studio. Warm paper (
 | Moss | `#5e6220` | `--color-moss` | Moss duo: the band |
 | Chartreuse | `#e5f14e` | `--color-chartreuse` | Moss duo: the bright card; highlight, tags |
 | Sand | `#e9ddc3` | `--color-sand` | Warm alternate panel, photo mats |
+| Cyber Violet | `#524ae9` | `--color-cyber-violet` | Play: the monkey's props and confetti, a diagram series |
+| Pixel Glare | `#f5f28e` | `--color-pixel-glare` | Play: the monkey's props and confetti, a diagram fill |
 
 ### Tonal duos
 
@@ -211,6 +213,8 @@ A studio catalogue: real product UI and real photographs, framed on sheet or pan
   --color-moss: #5e6220;
   --color-chartreuse: #e5f14e;
   --color-sand: #e9ddc3;
+  --color-cyber-violet: #524ae9;
+  --color-pixel-glare: #f5f28e;
 
   /* Typography — families */
   --font-display: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
@@ -325,6 +329,8 @@ A studio catalogue: real product UI and real photographs, framed on sheet or pan
   --color-moss: #5e6220;
   --color-chartreuse: #e5f14e;
   --color-sand: #e9ddc3;
+  --color-cyber-violet: #524ae9;
+  --color-pixel-glare: #f5f28e;
 
   /* Typography — families */
   --font-display: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;

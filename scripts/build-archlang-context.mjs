@@ -54,6 +54,8 @@ function localPath(r) {
 const consumers = [];
 for (const d of fs.readdirSync(localRoot, { withFileTypes: true })) {
   if (!d.isDirectory() || d.name === "archlang") continue;
+  // A linked git worktree (its `.git` is a file) is a temporary copy of another repo, not a consumer.
+  try { if (fs.statSync(path.join(localRoot, d.name, ".git")).isFile()) continue; } catch {}
   const pj = readJson(path.join(localRoot, d.name, "package.json"));
   if (!pj) continue;
   const deps = { ...pj.dependencies, ...pj.devDependencies };

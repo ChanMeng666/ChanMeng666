@@ -44,8 +44,11 @@ flowchart LR
     archcanvas_archcanvas["archcanvas/archcanvas"]
     archcanvas__github["archcanvas/.github"]
   end
-  films_ChanMeng666_archcanvas["archcanvas films (3):<br/>archcanvas-hero-and-shorts 🔒<br/>archcanvas-zoom-out<br/>archcanvas-studio"]
-  films_ChanMeng666_archlang["archlang films (7):<br/>archlang-narrated-demo 🔒<br/>archlang-one-take<br/>archlang-in-chatgpt<br/>archlang-explainer-and-shorts<br/>archlang-drawing-stands-up<br/>archlang-2d-3d<br/>archlang-playground"]
+  subgraph Other["Other"]
+    ChanMeng666_promo_audio_bank["promo-audio-bank 🔒"]
+  end
+  films_ChanMeng666_archcanvas["archcanvas films (4):<br/>archcanvas-hero-and-shorts 🔒<br/>archcanvas-zoom-out<br/>archcanvas-studio<br/>archcanvas-guide 🔒"]
+  films_ChanMeng666_archlang["archlang films (8):<br/>archlang-narrated-demo 🔒<br/>archlang-one-take<br/>archlang-in-chatgpt<br/>archlang-explainer-and-shorts<br/>archlang-drawing-stands-up<br/>archlang-2d-3d<br/>archlang-playground<br/>archlang-guide 🔒"]
   ChanMeng666_chanmeng_social_ledger["chanmeng-social-ledger 🔒"]
   ChanMeng666_2d_portfolio["2d-portfolio 🔒"]
   ChanMeng666_ChanMeng666["ChanMeng666"]
@@ -77,6 +80,10 @@ flowchart LR
   films_ChanMeng666_archlang -->|promotes| ChanMeng666_archlang
   films_ChanMeng666_archlang -->|companion-of| ChanMeng666_archlang_paper
   ChanMeng666_chanmeng_product_film -->|derived-from-template| films_ChanMeng666_archcanvas
+  ChanMeng666_promo_audio_bank -->|promotes| ChanMeng666_archlang
+  ChanMeng666_promo_audio_bank -->|promotes| ChanMeng666_archcanvas
+  ChanMeng666_promo_audio_bank -->|extends| films_ChanMeng666_archlang
+  ChanMeng666_promo_audio_bank -->|extends| films_ChanMeng666_archcanvas
   archcanvas_archcanvas -->|companion-of| ChanMeng666_archlang
   forks["9 listing forks (not her projects)"]
   forks -.->|listing-submission-for| ChanMeng666_archlang
@@ -105,6 +112,9 @@ flowchart LR
 | film-archlang-explainer-and-shorts | not cloned | [ChanMeng666/film-archlang-explainer-and-shorts](https://github.com/ChanMeng666/film-archlang-explainer-and-shorts) | promo-film | done | 91 s explainer film for ArchLang, with 27 s, 28.5 s and 25 s cutdowns: Python motion compositor and ffmpeg, real compiler and archlang-3d output; masters in release v1.0.0 |
 | film-archlang-drawing-stands-up | not cloned | [ChanMeng666/film-archlang-drawing-stands-up](https://github.com/ChanMeng666/film-archlang-drawing-stands-up) | promo-film | done | Blender-rendered ArchLang films and stills: the 32 s hero film The drawing stands up (16:9 and 9:16), a 12 s code-to-form clip and five stills in three aspects; all geometry from the compiler and archlang3d; masters in release v0.4.0 |
 | film-archlang-2d-3d | not cloned | [ChanMeng666/film-archlang-2d-3d](https://github.com/ChanMeng666/film-archlang-2d-3d) | promo-film | done | 196 s feature explainer of ArchLang, from one .arch file to a self-checking dimensioned plan and a 3D preview: Remotion, real compiler and archlang-3d, English voice-over, 30 s cuts in 16:9 and 9:16; masters in release v1.0.0 Live: https://chanmeng.org/, https://archlang.uk/ |
+| film-archlang-guide | `D:/github_repository/film-archlang-guide` | `ChanMeng666/film-archlang-guide` (private: never link) | promo-film | done | Narrated ArchLang tutorial written as code (Remotion): 17:14 in 17 chapters on using ArchLang inside ChatGPT, Claude, Claude Code, Codex, Cursor, other MCP agents and VS Code, plus the CLI, exports, 3D preview and library; eight how-to shorts and promos of 100 s and 30 s, in 16:9 and 9:16. Coded reenactments of each tool, labelled on screen; real archlang 1.69.0 output; ElevenLabs voice-over in Chan's cloned voice, music and sound effects. Masters in release masters-2026-12; holds the owner's voice, never public |
+| film-archcanvas-guide | `D:/github_repository/film-archcanvas-guide` | `ChanMeng666/film-archcanvas-guide` (private: never link) | promo-film | done | Narrated ArchCanvas tutorial written as code (Remotion): 6:22 in 12 chapters on the live product as of 2026-11-30 (three designs and four edits made live, waits and an over-reaching edit shown as they happened), six how-to shorts and promos of 96 s and 30 s, in 16:9 and 9:16. Coded replica mirrored from the product source; ElevenLabs voice-over in Chan's cloned voice, music and sound effects. Masters in release masters-2026-12; holds mirrored product code and the owner's voice, never public |
+| promo-audio-bank | `D:/github_repository/promo-audio-bank` | `ChanMeng666/promo-audio-bank` (private: never link) | asset-archive | done | Audio bank for future ArchLang and ArchCanvas films, generated with ElevenLabs on 2026-11-30/12-01: a line library in Chan's cloned voice (260 lines, 976 clips cut from 78 takes, three or more versions each, with word times), 39 music tracks and 7 stems, 178 sound effects, 68 stock-voice vox-pop lines and 8 dialogues; 1,354 files, each with its prompt, model, time and SHA-256 in manifest.json, plus PROVENANCE.md. Holds the owner's voice, never public; not a project |
 | chanmeng-social-ledger | `D:/github_repository/chanmeng-social-ledger` | `ChanMeng666/chanmeng-social-ledger` (private: never link) | data-export | maintained | Private source of truth for her social-media data (own posts, comments, replies and DMs across X, LinkedIn, Reddit, GitHub, Hacker News and dev.to), with the capture tools, raw archives and the privacy-gated export of her own posts to the x/ and linkedin/ registers here; home of the x-sync and linkedin-sync skills |
 | 2d-portfolio | `D:/github_repository/2d-portfolio` | `ChanMeng666/2d-portfolio` (private: never link) | product | maintained | Next.js portfolio site serving chanmeng.org (also /cv and /blog) Live: https://chanmeng.org/ |
 | ChanMeng666 | `D:/github_repository/ChanMeng666` | [ChanMeng666/ChanMeng666](https://github.com/ChanMeng666/ChanMeng666) | profile | maintained | GitHub profile README repo, now Chan's generated career database (shards to README, llms.txt, CVs, LinkedIn copy) Live: https://chanmeng.org/ |
@@ -140,6 +150,8 @@ Change a public API and these break. Ranges as written in each package.json.
 | `D:/github_repository/archcanvas` | ChanMeng666/archcanvas 🔒 | `@chanmeng666/archlang@^1.69.0`, `@chanmeng666/archlang-3d@^0.10.0` |
 | `D:/github_repository/archlang-showcase` | ChanMeng666/archlang-showcase | `@chanmeng666/archlang@^1.55.0` |
 | `D:/github_repository/ChanMeng666` | ChanMeng666/ChanMeng666 | `@chanmeng666/archlang@^1.55.0` |
+| `D:/github_repository/film-archcanvas-guide` | ChanMeng666/film-archcanvas-guide 🔒 | `@chanmeng666/archlang@1.69.0`, `@chanmeng666/archlang-3d@0.10.0` |
+| `D:/github_repository/film-archlang-guide` | ChanMeng666/film-archlang-guide 🔒 | `@chanmeng666/archlang@1.69.0`, `@chanmeng666/archlang-3d@0.10.0` |
 
 ## 6. Every edge
 
@@ -186,6 +198,12 @@ film-archlang-explainer-and-shorts --promotes--> archlang   # GitHub description
 film-archlang-drawing-stands-up --promotes--> archlang   # GitHub description and README: Blender-rendered promo films and stills for ArchLang; every wall from the compiler
 film-archlang-2d-3d --promotes--> archlang   # GitHub description and README: a feature explainer film for ArchLang
 film-archlang-playground --promotes--> archlang   # GitHub description: the ArchLang promo film, plans compiled in-render by the real compiler
+film-archlang-guide --promotes--> archlang   # GitHub description and README: a narrated tutorial film for ArchLang, how to use it inside ChatGPT, Claude, Claude Code, Codex, Cursor and VS Code; real compiler output
+film-archcanvas-guide --promotes--> archcanvas   # GitHub description and README: a narrated tutorial film for ArchCanvas; coded replica of the product UI mirrored from the product repo at a pinned commit, real designs
+promo-audio-bank --promotes--> archlang   # GitHub description and README: reusable audio assets for future ArchLang and ArchCanvas films
+promo-audio-bank --promotes--> archcanvas   # GitHub description and README: reusable audio assets for future ArchLang and ArchCanvas films
+promo-audio-bank --extends--> film-archlang-guide   # scripts/audio/ carried over from the two tutorial film repos (boundaries.mjs: the same file is in film-archcanvas-guide and film-archlang-guide); vox-pop phrases paraphrase that repo's user research
+promo-audio-bank --extends--> film-archcanvas-guide   # scripts/audio/ carried over from the two tutorial film repos (boundaries.mjs: the same file is in film-archcanvas-guide and film-archlang-guide)
 film-archlang-one-take --data-for--> 2d-portfolio   # archlang-one-take-32s on /films; the blog post archlang-one-take-promo-film embeds the YouTube cut
 film-archlang-in-chatgpt --data-for--> 2d-portfolio   # archlang-in-chatgpt-82s.mp4 on /films
 film-archlang-2d-3d --data-for--> 2d-portfolio   # archlang-plan-to-3d-30s.mp4 on the tools stage (showcase.ts); the 196 s film on /films
@@ -209,4 +227,5 @@ Relation types used here:
 - `deployed-as`: from is deployed at url:... (live domain)
 - `derived-from-template`: from was generated or generalised from to
 - `renamed-from`: from was previously named to (old name redirects)
+- `extends`: from extends/builds on to
 - `listing-submission-for`: from is Chan's fork of someone else's awesome-list, kept only to submit `to` (her own project) for listing; the fork itself is NOT her project (ownProject: false)

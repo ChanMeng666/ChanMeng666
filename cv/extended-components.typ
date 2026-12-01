@@ -100,7 +100,7 @@
       stroke: frame-photo-x + rule.lighten(25%), {
         // plain cream card — the IMG-XX label reads clean against it
         place(center + horizon, box(inset: 6pt, {
-          text(size: 9pt, weight: "bold", fill: accent)[#id]
+          text(size: 9pt, weight: "bold", fill: primary)[#id]
           text(size: 9pt, fill: muted)[ · ]
           text(size: 9pt, fill: muted, style: "italic")[#desc]
         }))
@@ -243,7 +243,8 @@
 // scaled up for the magazine's big chapter titles. Replaces the old dot-strip
 // (that decorative motif was removed brand-wide 2026-07-24).
 #let chapter-opener(number, title, kicker: none) = block(above: 0pt, below: 16pt, breakable: false, {
-  text(size: size-kicker-x, weight: "bold", fill: accent, tracking: 0.14em)[#upper("Chapter " + number)]
+  // The kicker is the Atelier eyebrow: graphite mono after a short orange tick.
+  box({ box(fill: accent, width: 12pt, height: 2pt, outset: (bottom: 2pt)); h(7pt); text(font: mono, size: size-kicker-x, fill: muted, tracking: 0.08em)[#upper("Chapter " + number)] })
   v(6pt)
   text(font: sans-display, weight: "bold", size: size-chapter-x, fill: primary, tracking: -0.03em, title)
   v(11pt)

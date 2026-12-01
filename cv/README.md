@@ -63,9 +63,9 @@ production` verbatim for the same reason.
 - **No images, icons, boxes or colour**: `pdfimages -list` must be empty.
   Full-width hairlines under section headings are allowed; a rule spanning the
   measure cannot be read as a column boundary.
-- **No italics**: `cv/fonts` has no DM Sans Italic, so italic is a synthesized
+- **No italics**: `cv/fonts` has no Geist Italic, so italic is a synthesized
   oblique.
-- **DM Sans 10pt, pure black**: below about 9.5pt OCR-fallback parsers degrade.
+- **Geist 10pt, pure black**: below about 9.5pt OCR-fallback parsers degrade.
 - **Margin 1.6cm, never below 1.5cm**: it clears the "within 0.5in of the edge
   is header/footer, discard" heuristic of legacy parsers.
 - **No page header or footer**: legacy parsers drop those runs or splice them
@@ -131,7 +131,7 @@ and Taleo, so the `.docx` is the fallback; the `.txt` is for paste-in fields.
 Both are generated from `chan-meng-cv-ats.typ` (`npm run build:ats-exports`,
 not part of `npm run build`); `npm run check:ats` is the PR gate.
 
-- **Arial, not DM Sans**: DM Sans is not on a recruiter's machine, so naming it
+- **Arial, not Geist**: Geist is not on a recruiter's machine, so naming it
   means silent substitution, and embedding it inflates the file, is ignored by
   Google Docs and makes some ATS pipelines choke on `word/fonts/`. Arial over
   Calibri because Calibri is missing on macOS and Linux.

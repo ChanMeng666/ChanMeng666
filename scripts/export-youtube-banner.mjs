@@ -58,7 +58,7 @@ for (const file of SOURCES) {
   const abs = path.join(dir, file);
   const url = "file:///" + abs.replace(/\\/g, "/");
   await page.goto(url, { waitUntil: "networkidle" });
-  // Wait for web fonts (Anton / DM Sans) to load before capture.
+  // Wait for web fonts (Geist / Geist Mono) to load before capture.
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(350);
 

@@ -1,7 +1,7 @@
 // The story card (public/readme/story.svg): who Chan is, in a few short
 // chapters. A photograph on the left changes with the chapter; on the right a
 // headline, one line, and a small moving picture that says the same thing
-// without words. Drawn in the Caldera system with the same furniture as the
+// without words. Drawn in the Atelier system (brand v3) with the same furniture as the
 // other plates. Copy and photographs: data/brand.yaml › signatures.readmeArt.story.
 //
 // One loop for everything: each chapter's keyframes are written relative to the

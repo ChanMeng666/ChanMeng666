@@ -20,7 +20,7 @@
     #grid(columns: (1fr, auto, 1fr),
       align: (left + horizon, center + horizon, right + horizon),
       [Chan Meng — Subtraction / Addition],
-      text(fill: accent)[#counter(page).display()],
+      text(fill: primary, weight: "bold")[#counter(page).display()],
       [chanmeng.org])
   ],
 )

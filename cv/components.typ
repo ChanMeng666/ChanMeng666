@@ -12,18 +12,17 @@
   text(size: size-pill, fill: ink, label),
 )
 
-// ─── Social-proof stat pill (accent number + muted label) ────────────────────
-// Eye-catching but ATS-safe: real text (not an image), ash fill + thin accent
-// border, and the NUMBER in Digital Orange so reach metrics pop without using a
-// solid orange block. Used in the header social-proof row.
+// ─── Social-proof stat pill (bold number + graphite label) ───────────────────
+// ATS-safe: real text, a soft panel with no outline (Atelier), the NUMBER in
+// bold ink. Orange is never small text (brand rule, 2026-12-01), so it is not
+// the number's colour. Used in the header social-proof row.
 #let stat-pill(value, label) = box(
   fill: pill-bg,
-  stroke: 0.6pt + accent,
   radius: cv-radius-pill,
   inset: (x: 5.5pt, y: 2pt),
   outset: (y: 0.4pt),
   {
-    text(size: size-pill, weight: "bold", fill: accent)[#value]
+    text(size: size-pill, weight: "bold", fill: primary)[#value]
     text(size: size-pill, fill: muted)[ #label]
   },
 )
@@ -47,12 +46,11 @@
 // ─── Grouped stat pill (several metrics from ONE source in a single pill) ─────
 // Lets the header read as a few SOURCE-grouped tags (LinkedIn · Newsletter ·
 // GitHub · CopilotKit) instead of many single-metric tags — fewer, more refined
-// pills with the same information. `snum()` marks each number bold-accent inside
-// the otherwise-muted body; separate metrics with " · ".
-#let snum(value) = text(weight: "bold", fill: accent)[#value]
+// pills with the same information. `snum()` marks each number in bold ink inside
+// the otherwise-graphite body; separate metrics with " · ".
+#let snum(value) = text(weight: "bold", fill: primary)[#value]
 #let stat-pill-multi(body) = box(
   fill: pill-bg,
-  stroke: 0.6pt + accent,
   radius: cv-radius-pill,
   inset: (x: 5.5pt, y: 2pt),
   outset: (y: 0.4pt),
@@ -323,7 +321,7 @@
       block(above: 0pt, below: 0pt, breakable: false, {
         set par(leading: 0.6em, justify: false)
         set text(size: size-tiny, fill: muted)
-        text(fill: accent, weight: "bold")[Built:]
+        text(fill: primary, weight: "bold")[Built:]
         h(3pt)
         built
       })

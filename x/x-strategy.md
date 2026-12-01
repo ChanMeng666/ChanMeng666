@@ -187,7 +187,7 @@ trophies, or third-party chrome (see §9).
 | **Insight post** (1 tweet, no thread) | A single sharp lesson or opinion; the daily-driver format | Text-only is fine; one orange-accented stat card if a number carries it |
 | **Thread** (5–12 tweets) | Launches, architecture deep-dives, migration stories | Tweet 1 is the whole hook; each tweet stands alone; last tweet = one link + one CTA |
 | **Demo clip / GIF** | Show, don't tell — a live product doing the thing in <15s | Terminal or product UI; paper frame; captions burned in (most people watch muted) |
-| **Terminal / product screenshot** | A crisp before/after, a status line, a compile time | Consistent `#E2E2DF` bg, `#070607` ink, `#FC5000` for the one thing you want the eye on |
+| **Terminal / product screenshot** | A crisp before/after, a status line, a compile time | Consistent paper `#F8F7F2` bg, ink `#030303`, signal orange `#FC5000` for the one thing you want the eye on (brand v3 Atelier) |
 | **Quote-repost commentary** | Add signal to an ecosystem post (MCP, Claude Code, a launch); the fastest way into a bigger conversation | Lead with *your* take in the quote; don't just amplify — extend |
 
 **Format doctrine:**

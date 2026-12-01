@@ -18,6 +18,8 @@
 //   framework   "app" | "pages" | "static"  (for the meta-tag wiring step)
 //   metaFile    file that controls <head>/metadata (relative to repoDir)
 //   deployBranch branch whose push triggers the live deploy
+//   byline      optional; false drops the "by Chan Meng" mark (an organisation's card)
+//   monogram    optional initials for the no-logo panel
 
 // Retired 2026-10-03 (deployments taken down, entries removed): free-period-website,
 // html-brick-game, kaboom-rpg-adventure. Add an entry back only if the site returns.
@@ -178,6 +180,9 @@ export const projects = [
     tileBg: "#FFFFFF",
     logo: "static/img/logo/femtech_weekend_logo_new.svg",
     logoPad: true,
+    // The organisation's own card: no "by Chan Meng" mark (femtech-weekend-website
+    // 1ec2a05, 2026-06-26). Without this a re-render would put it back.
+    byline: false,
     framework: "docusaurus",
     metaFile: "docusaurus.config.ts",
     deployBranch: "main",

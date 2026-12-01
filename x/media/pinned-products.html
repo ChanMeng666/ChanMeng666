@@ -2,100 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Chan Meng — Pinned Products (Caldera)</title>
+<title>Chan Meng — Pinned Products (Atelier)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Atelier tokens (data/brand.yaml v3). */
   :root{
-    --basalt:#E2E2DF; --ash:#F7F6F2; --white:#FFFFFF; --ink:#070607;
-    --orange:#FC5000; --violet:#524AE9; --glare:#F5F28E; --muted:#5B5B59;
+    --paper:#F8F7F2; --panel:#F1F1EE; --ink:#030303; --graphite:#6B6B6B;
+    --orange:#FC5000; --oxblood:#611018;
   }
   *,*::before,*::after{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; background:#aaa; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+  html,body{ margin:0; padding:0; background:#aaa; font-family:'Geist',sans-serif; -webkit-font-smoothing:antialiased; }
 
-  /* Full-bleed basalt canvas — no frame, no border, no card-within-card.
-     X renders inline media at 16:9; this is 1200×675, captured at 2×. */
+  /* X renders inline media at 16:9; this is 1200×675, captured at 2×.
+     Paper under the drafting grid; the list sits on one panel card. */
   .sheet{
-    width:1200px; height:675px; position:relative;
-    background:var(--basalt); overflow:hidden;
-    padding:96px 100px;
-    display:flex; flex-direction:column; justify-content:space-between;
+    width:1200px; height:675px; position:relative; overflow:hidden;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to right, rgb(3 3 3 / .045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(3 3 3 / .045) 1px, transparent 1px);
+    background-size:24px 24px;
+    padding:56px 64px;
+    display:flex; flex-direction:column; gap:28px;
   }
 
-  /* ── Eyebrow — small uppercase kicker, top-left. ── */
+  /* Eyebrow: graphite mono after a short orange tick. */
+  .top{ display:flex; align-items:center; justify-content:space-between; }
   .eyebrow{
-    display:flex; align-items:center; gap:14px;
-    font-weight:700; font-size:16px; letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--ink);
+    display:flex; align-items:center; gap:10px;
+    font-family:'Geist Mono',monospace; font-size:15px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--graphite);
   }
-  .eyebrow .sq{ width:11px; height:11px; background:var(--orange); flex:none; display:block; }
+  .eyebrow::before{ content:""; width:16px; height:3px; background:var(--orange); display:block; }
+  .site{ font-family:'Geist Mono',monospace; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--graphite); }
 
-  /* ── Product list — typographic rows, separated by air + a quiet hairline.
-        No boxes. Name column is fixed-width so the one-liners align. ── */
-  .list{ display:flex; flex-direction:column; }
-  .row{
-    display:flex; align-items:center; gap:28px;
-    padding:19px 0;
-  }
-  .row + .row{ border-top:1px solid rgba(7,6,7,0.11); }
+  /* The list: one panel card, rows on hairlines, a mono index per row. */
+  .card{ background:var(--panel); border-radius:32px; padding:10px 40px; flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .row{ display:grid; grid-template-columns:52px 400px 1fr; align-items:baseline; padding:17px 0; }
+  .row + .row{ border-top:1px solid rgb(3 3 3 / .08); }
+  .idx{ font-family:'Geist Mono',monospace; font-size:16px; color:var(--graphite); }
+  .pname{ font-weight:700; font-size:42px; line-height:1; letter-spacing:-.035em; color:var(--ink); }
+  .pdesc{ font-size:21px; line-height:1.3; color:var(--graphite); letter-spacing:-.005em; }
 
-  .name-wrap{
-    width:392px; flex:none;
-    display:flex; align-items:center; gap:16px;
-  }
-  .name-wrap .bullet{ width:8px; height:8px; background:var(--orange); flex:none; display:block; }
-  .pname{
-    font-family:'Anton',sans-serif; font-weight:400; font-size:44px;
-    line-height:1; letter-spacing:0.012em; color:var(--ink);
-  }
-  .pdesc{
-    font-weight:500; font-size:21px; line-height:1.3; letter-spacing:0.004em;
-    color:var(--muted);
-  }
-
-  /* ── Footer signature — monkey mark + wordmark, bottom-left, aligned to the
-        left edge of everything above it. Transparent-black SVG sits directly
-        on basalt (no tile, no invert trick needed). ── */
-  .sign{
-    display:flex; align-items:center; gap:14px;
-  }
-  .sign img{ height:30px; width:auto; display:block; flex:none; }
-  .sign .who{ font-weight:600; font-size:19px; letter-spacing:0.01em; color:var(--ink); }
+  /* Signature: the mark and the name, the name ending in the orange stop. */
+  .sign{ display:flex; align-items:center; gap:12px; }
+  .sign img{ height:32px; width:auto; display:block; }
+  .sign .who{ font-weight:700; font-size:22px; letter-spacing:-.025em; color:var(--ink); }
+  .sign .who b{ color:var(--orange); }
 </style>
 </head>
 <body>
 
 <div class="sheet" data-out="pinned-products.png">
 
-  <div class="eyebrow"><span class="sq"></span>What I Build</div>
+  <div class="top">
+    <div class="eyebrow">What I build</div>
+    <div class="site">chanmeng.org</div>
+  </div>
 
-  <div class="list">
-    <div class="row">
-      <div class="name-wrap"><span class="bullet"></span><span class="pname">ArchCanvas</span></div>
-      <div class="pdesc">Describe a building, get a dimensioned floor plan</div>
-    </div>
-    <div class="row">
-      <div class="name-wrap"><span class="bullet"></span><span class="pname">ArchLang</span></div>
-      <div class="pdesc">A text language for floor plans</div>
-    </div>
-    <div class="row">
-      <div class="name-wrap"><span class="bullet"></span><span class="pname">echook</span></div>
-      <div class="pdesc">Talk-to-configure notifications for coding agents</div>
-    </div>
-    <div class="row">
-      <div class="name-wrap"><span class="bullet"></span><span class="pname">Google News MCP</span></div>
-      <div class="pdesc">Live news for AI assistants</div>
-    </div>
-    <div class="row">
-      <div class="name-wrap"><span class="bullet"></span><span class="pname">a11y-loop</span></div>
-      <div class="pdesc">Accessible UI from AI coding agents, audited</div>
-    </div>
+  <div class="card">
+    <div class="row"><span class="idx">01</span><span class="pname">ArchCanvas</span><span class="pdesc">Describe a building, get a dimensioned floor plan</span></div>
+    <div class="row"><span class="idx">02</span><span class="pname">ArchLang</span><span class="pdesc">A text language for floor plans</span></div>
+    <div class="row"><span class="idx">03</span><span class="pname">echook</span><span class="pdesc">Talk-to-configure notifications for coding agents</span></div>
+    <div class="row"><span class="idx">04</span><span class="pname">Google News MCP</span><span class="pdesc">Live news for AI assistants</span></div>
+    <div class="row"><span class="idx">05</span><span class="pname">a11y-loop</span><span class="pdesc">Accessible UI from AI coding agents, audited</span></div>
   </div>
 
   <div class="sign">
     <img src="../../public/brands/chan-meng-monkey-black-transparent.svg" alt="">
-    <span class="who">Chan Meng</span>
+    <span class="who">Chan Meng<b>.</b></span>
   </div>
 
 </div>

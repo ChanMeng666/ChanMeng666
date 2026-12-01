@@ -145,7 +145,7 @@ def main():
     check("every style reference is defined", not undefined, f"undefined: {sorted(undefined)}")
 
     fonts = set(re.findall(r'<w:rFonts[^>]*w:ascii="([^"]+)"', all_parts))
-    check("Arial only; DM Sans absent", fonts <= {"Arial"} and "DM Sans" not in all_parts,
+    check("Arial only; Geist and DM Sans absent", fonts <= {"Arial"} and "DM Sans" not in all_parts and "Geist" not in all_parts,
           f"fonts={sorted(fonts)}")
 
     props = [k for k in ("dc:title", "dc:creator", "dcterms:created", "dcterms:modified") if k not in core]

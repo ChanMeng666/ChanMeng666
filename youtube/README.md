@@ -101,14 +101,14 @@ Safe-area edges in CSS: **L 253.5 · T 254.25 · R 1026.5 · B 465.75**, centre 
 
 ### Rules
 
-1. **Everything visible stays inside the safe area.** The wings carry ground only (basalt and
-   the dot grid): content there vanishes on some device.
-2. **Don't copy the X header's type scale.** At Anton 146px (the X header's size) the stack
-   needs 306.8px of a 211.5px band, and the name alone measures 666.87px against 773px of safe
-   width minus the composition. 92px is the calibrated size here.
-3. **Width, not height, is the binding constraint.** Anton `"Chan Meng"` measures
-   `4.5675 × font-size`; keeping the 60px text→composition gutter caps the name at about
-   105px. The gutter is 78.5px now (`.eyebrow` right edge 751.5 → `.b-orange` left 830).
+1. **Everything visible stays inside the safe area.** The wings carry ground only (paper and
+   the drafting grid): content there vanishes on some device.
+2. **Don't copy the X header's type scale.** The X header's name does not fit the 211.5px
+   band; the banner sets its own, smaller Geist Bold size.
+3. **Width, not height, is the binding constraint.** The text stack must keep at least 60px
+   from the mark card. `node scripts/check-youtube-banner-safe.mjs` measures it on the live
+   render and is the gate (127.28px on 2026-12-02, brand v3 Atelier: `.ember`, the oxblood
+   card with the mark in selection handles).
 4. **Copy is identical to the X header** (`x/header/header.html`). Change both or neither.
 5. **Mobile carries the name and the mark only.** The mobile crop scales 773 CSS px to about
    390 (×0.505): the name lands near 46px, the eyebrow (~6px) and tagline (~7px) are not

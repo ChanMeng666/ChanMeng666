@@ -35,7 +35,7 @@ import {
   convertMillimetersToTwip,
 } from "docx";
 
-// Arial, not DM Sans. DM Sans is vendored under cv/fonts for Typst's
+// Arial, not Geist. Geist is vendored under cv/fonts for Typst's
 // --font-path; it is NOT installed on a recruiter's machine, so naming it means
 // a silent substitution to whatever Word picks. Embedding it is worse: it
 // inflates the file, Google Docs ignores embedded fonts entirely, and some ATS

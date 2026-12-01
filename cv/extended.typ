@@ -12,7 +12,7 @@
   place(bottom + left, dx: 2cm, dy: -2.2cm, block(width: 16cm, {
     text(font: sans-display, weight: "bold", size: 60pt, fill: on-photo, tracking: -0.035em)[Chan Meng]
     v(6pt)
-    text(size: 15pt, fill: on-photo)[A minimalist. #text(fill: accent, weight: "bold")[Subtraction for life, addition for thought.]]
+    text(size: 15pt, fill: on-photo)[A minimalist. #text(weight: "bold")[Subtraction for life, addition for thought.]]
   }))
   pagebreak()
 }
@@ -344,7 +344,7 @@
 })
 
 #let craft-entry(eyebrow, title, body, facts: (), links: ()) = block(above: 0pt, below: 12pt, breakable: false, {
-  block(above: 0pt, below: 6pt, text(size: 8.5pt, weight: "bold", fill: accent, tracking: 0.14em)[#upper(eyebrow)])
+  block(above: 0pt, below: 6pt, box({ box(fill: accent, width: 10pt, height: 2pt, outset: (bottom: 2pt)); h(6pt); text(font: mono, size: 8pt, fill: muted, tracking: 0.08em)[#upper(eyebrow)] }))
   block(above: 0pt, below: 8pt, text(weight: "bold", size: 15pt, fill: primary, title))
   block(above: 0pt, below: 0pt, {
     set par(leading: leading-body-x, justify: false)

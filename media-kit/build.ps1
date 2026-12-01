@@ -21,8 +21,8 @@ Push-Location $repoRoot
 try {
     Write-Host "→ Compiling media-kit/chan-meng-media-kit.typ → public/chan-meng-media-kit.pdf"
     # --root . lets the doc reference /public/... absolute asset paths.
-    # --font-path (cv/fonts) vendors the OFL brand fonts (Anton, DM Sans,
-    # JetBrains Mono); (media-kit/fonts) vendors Font Awesome 6 Free Solid for
+    # --font-path (cv/fonts) vendors the OFL brand fonts (Geist, Geist Mono;
+    # brand v3 Atelier); (media-kit/fonts) vendors Font Awesome 6 Free Solid for
     # the icons — so the PDF renders deterministically on any machine / CI with
     # no system font install required.
     typst compile --root . --font-path cv/fonts --font-path media-kit/fonts `

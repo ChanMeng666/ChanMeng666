@@ -32,6 +32,8 @@ export function isDark(hex) {
  *   e.markDataUri data: URI for the monkey mark (variant chosen for contrast)
  *   e.ink         optional text color override (else auto from bg luminance)
  *   e.tileBg      optional logo-tile backing color (else auto)
+ *   e.byline      false drops the "by Chan Meng" mark (an organisation's card)
+ *   e.monogram    optional initials for the no-logo panel (else from the name)
  *   e.out         output filename (default "og-cover.png")
  */
 export function renderHtml(e) {
@@ -48,11 +50,18 @@ export function renderHtml(e) {
   // without one, the text spans wider and a solid accent panel anchors the right.
   const contentW = hasLogo ? 660 : 720;
 
+  // Without a logo, the accent panel carries the project's initials in Geist
+  // Bold (two letters from its words or its CamelCase), set in the page colour.
+  const initials = (e.monogram || (e.name.match(/[A-Z0-9]/g) || [e.name[0]]).slice(0, 2).join("") || e.name.slice(0, 2)).toUpperCase();
+  // signatures.selectionHandles: four squares on the corners of the right block.
+  const handles = `<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>`;
   const right = hasLogo
     ? `  <div class="tile${e.logoPad ? " pad" : ""}">
     <img src="${e.logoDataUri}" alt="">
-  </div>`
-    : `  <div class="panel"></div>`;
+  </div>
+  <div class="sel tile-sel">${handles}</div>`
+    : `  <div class="panel"><span class="mono">${initials}</span></div>
+  <div class="sel panel-sel">${handles}</div>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -95,8 +104,18 @@ export function renderHtml(e) {
   .tile.pad img{ width:74%; height:74%; }
 
   /* ── Right accent panel (used when a project has no logo asset) ── */
-  .panel{ position:absolute; right:32px; top:32px; width:328px; height:566px;
-    border-radius:32px; background:${accentBar}; }
+  .panel{ position:absolute; right:56px; top:56px; width:304px; height:518px;
+    border-radius:32px; background:${accentBar}; overflow:hidden; }
+  .panel .mono{ position:absolute; left:28px; bottom:14px; font-weight:700; font-size:168px; line-height:1;
+    letter-spacing:-0.05em; color:${e.bg}; }
+
+  /* ── Selection handles on the right block ── */
+  .sel{ position:absolute; pointer-events:none; }
+  .tile-sel{ right:88px; top:165px; width:300px; height:300px; }
+  .panel-sel{ right:56px; top:56px; width:304px; height:518px; }
+  .sel .h{ position:absolute; width:12px; height:12px; background:${dark ? "#F8F7F2" : "#030303"}; }
+  .sel .tl{ left:-6px; top:-6px; } .sel .tr{ right:-6px; top:-6px; }
+  .sel .bl{ left:-6px; bottom:-6px; } .sel .br{ right:-6px; bottom:-6px; }
 
   /* ── Personal mark (bottom-left corner) ── */
   .mark{ position:absolute; left:88px; bottom:46px;
@@ -116,10 +135,10 @@ export function renderHtml(e) {
 
 ${right}
 
-  <div class="mark">
+${e.byline === false ? "" : `  <div class="mark">
     <img src="${e.markDataUri}" alt="">
     <span>by Chan Meng</span>
-  </div>
+  </div>`}
 </div>
 
 </body>

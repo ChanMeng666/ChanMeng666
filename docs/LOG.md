@@ -606,5 +606,5 @@ data/brand.yaml, schema/brand.schema.json, scripts/build-brand.mjs, templates/br
 ## [2026-12-01] decide | Orange as text, delegated to Claude by Chan: display size only (32 px bold and up, 24 px bold numerals), icons, markers and the quote mark; small links are ink with an orange underline, small labels graphite with an orange tick. Replaces the 2026-09-20 site rule. Same day: poster covers (oxblood poster, orange headline, numbered hexagon tag, selection handles) for every blog share card and the site card, corner-morph post cards, glass-chip recommendation cards, split section heads
 data/brand.yaml, docs/STATE.md, docs/LOG.md; 2d-portfolio CLAUDE.md, tailwind.config.ts, scripts/blog/build-og.tsx, public/og/blog/, public/og-image.png
 
-## [2026-12-02] change | Button hover on a coloured ground changes fill instead of fading (ink deepens to oxblood, tinted buttons darken); the blog hub crops each cover to its poster and drops the repeated title and summary text beside it
+## [2026-12-02] change | Button hover on a coloured ground changes fill instead of fading (ink deepens to oxblood, tinted buttons darken); the blog hub crops each cover to its poster and shows only the topic, date, summary and reading time beside it (the title is on the poster)
 data/brand.yaml; 2d-portfolio src/app/page.tsx, src/components/blog/blog-hub.tsx

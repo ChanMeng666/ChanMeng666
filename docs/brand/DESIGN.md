@@ -46,7 +46,7 @@ The brand reads like the catalogue of a calm design studio. Headlines are centre
 
 ## 3. Color
 
-Atelier palette: paper, panel and sheet; ink and graphite; one signal orange; and three tonal duos (ember: orange + oxblood, moss: moss + chartreuse, sand). Templates reference `--color-*` semantic tokens — never the raw palette directly.
+Atelier palette: paper, panel and sheet; ink and graphite; one signal orange; three tonal duos (ember: orange + oxblood, moss: moss + chartreuse, sand); and the two-colour **play palette** (cyber violet, pixel glare) that belongs to the monkey alone. Templates reference `--color-*` semantic tokens — never the raw palette directly.
 
 <!-- AUTO:color-raw -->
 | Raw token | Hex | Role |
@@ -99,7 +99,9 @@ Atelier palette: paper, panel and sheet; ink and graphite; one signal orange; an
 - Templates consume `--color-canvas-page`, `--color-ink-primary`, `--color-accent-primary` etc. — never the raw palette.
 - The canvas is **never pure white** — `#F8F7F2` paper is the page floor; `#F1F1EE` panel carries cards; `#FFFFFF` sheet is for tables, frames and inputs.
 - **Two text voices.** Ink for what is read first, graphite (`#6B6B6B`, 4.97:1 on paper) for subheads, meta and captions.
-- **Orange is the one voltage.** A fill, a rule, or a LARGE headline (≥32 px bold, 3.11:1 on paper). Never body, links or small labels. The label on an orange fill is ink (6.17:1).
+- **Orange is the one voltage.** A fill, a rule, or a LARGE headline (≥32 px bold, 3.11:1 on paper; 24 px bold numerals count as large type). Never body, links or small labels. The label on an orange fill is ink (6.17:1).
+- **Orange as text, everywhere (2026-12-01; Chan delegated the call, and it replaced her 2026-09-20 site rule that orange is used as text).** Small text is never orange. An inline link is ink with an orange underline; a standalone "more →" link is the ink link rule (ink at 25 % that darkens on hover); a small label is the graphite eyebrow with its orange tick; hover on a small title is an orange underline. Orange stays as display type, the quote mark, list markers, icons and the eyebrow tick. The same rule holds in the CVs, the media kit and the emails.
+- **The play palette.** Cyber violet `#524AE9` and pixel glare `#F5F28E`, the v2 accents, are kept for the monkey's world only: its props (the violet book and sweat drop, the glare seal), the pixel confetti of its bursts, and series colours in diagrams. Never a page surface, a band, text, a button or a rule; never larger than the monkey it belongs to. The studio palette is the work; these two are the play (2026-12-02). Chartreuse is the v2 yellow's successor in the studio palette.
 - **Tonal duos travel as pairs.** An ember band (orange) holds an oxblood card; a moss band holds a chartreuse card. Never mix duos in one band; never run two bands back to back.
 - A WCAG AA contrast gate (`scripts/build-brand.mjs` · `contrastRatio`) fails the build if a body pair drops under 4.5:1, a large-type pair under 3:1, or a body/meta text role resolves to orange.
 
@@ -332,15 +334,38 @@ Faint ink rules (4.5%) on a 24 px cell: the page ground on the web, the furnitur
 
 ### 8.9 Nav capsule (`navCapsule`)
 
-A panel capsule (20 px radius) floating over the page with the one float shadow: links in Geist 500, the current page as the black button.
+Frosted glass (20 px radius, 8 px padding): warm paper at 50 % under a 20 px backdrop blur, solid panel where `backdrop-filter` is missing, the one float shadow once the page has moved. Links in Geist 500; the current page is an ink thumb that **slides** from the old entry to the new one (on chanmeng.org one shared framer-motion `layoutId`; on the brand-system page a scroll-spy).
 
 ### 8.10 Segmented control (`segmentedControl`)
 
-A dark track with a sheet thumb that slides between labels. The hero's moving part; one per page.
+A dark track (radius 20) with a sheet thumb (radius 12) that slides between labels; the hero's moving part, one per page. Each label is drawn twice — paper on the track and ink in a copy clipped to the thumb — and the clip moves with the thumb, so a label is ink exactly where the thumb covers it, mid-slide included (Chan reported labels vanishing white-on-white on 2026-12-01). In the README SVG the clip rides on the thumb's group while the ink layer inside runs the opposite translation; on HTML a `clip-path: inset()` shares the thumb's transition.
 
 ### 8.11 Tonal bands (`tonalBands`) and icon tiles (`iconTile`)
 
 A full-bleed band in one duo with one card inside it. Feature cards carry a 32 px rounded icon tile in a duo colour, top-left.
+
+### 8.12 Selection handles (`selectionHandles`)
+
+Four small squares (8–12 px) on the corners of a box, the way a design tool marks a selection: the v2 crop marks, kept and redrawn. In the duo partner of what they frame (oxblood on orange, orange on paper or oxblood, paper on dark grounds). They close in from ~22 px out with `easing.reveal`. One framed thing per screen. In use: the hero portrait on chanmeng.org, the closing reveal, the README footer mark, the blog poster covers, product OG covers, the banners' mark cards, the media kit's lead photo and closing mark.
+
+### 8.13 Word reveal (`wordReveal`)
+
+A display line arrives word by word: each word rises 0.6 em, fades in and settles from orange to ink, 0.12 s after the one before (`cubic-bezier(.21,.88,.38,1)`), then the full stop lands. The hero line on chanmeng.org and the README hero; section headings on chanmeng.org do the same, tied to scroll position. Visible by default; reduced motion shows the end state.
+
+### 8.14 Closing reveal (`closingReveal`)
+
+The page's last block lifts off a fixed oxblood layer, revealing the monkey in signal orange inside orange selection handles over the v2 ordered dither (faint orange square pixels, clear round the mark). On chanmeng.org it is the live monkey (wake take, gaze, hop, confetti, a lamp and click rings in the dither). In print and images it is the "closing-reveal card": an oxblood card with the mark or glyph in handles and the dither at its edges (banners, LinkedIn featured cards, media-kit closing page; textures from `scripts/dither-svg.mjs`). The README footer band is the ember variant (oxblood mark and handles on orange).
+
+### 8.15 Poster cover (`posterCover`)
+
+A share card (1200×630): an oxblood poster on the paper desk with the headline in signal orange, a numbered hexagon tag at its foot (W01… in order of publication; CM for the site card), orange handles on its corners, the summary and byline beside it. After rayon.design's role covers. Every chanmeng.org blog share card and the site card (`2d-portfolio` `npm run blog:og`, `--site`). Not product covers: those are drawn in the product's own colours (`og-covers/`).
+
+### 8.16 Interaction details (`cornerMorph`, `glassChip`, `splitHead`, `interaction.hover`)
+
+- **Corner morph:** a post card at rest has no ground and a square-cornered cover; on hover it takes the panel and the cover's corners round to 24 px.
+- **Glass chip:** a name chip of light frosted glass over the foot of a photo (avatar tile, name, role); the photo in warm greyscale under a fine halftone.
+- **Split head:** label and display heading on the left, a one-paragraph description on the right, last lines on one baseline.
+- **Hover:** on paper or panel a button fades to 75 %; **on a coloured ground it changes fill instead** (ink deepens to oxblood, a tinted button darkens one step), because a fade lets the ground through. Links follow the orange-as-text rule above.
 
 ---
 
@@ -349,9 +374,11 @@ A full-bleed band in one duo with one card inside it. Feature cards carry a 32 p
 | Surface | Canvas | Fonts | Allowed signatures |
 |---|---|---|---|
 | **README** | GitHub renders its own canvas; every plate Chan draws carries its own paper background | GitHub controls typography (semantic tokens advisory for img/SVG) | heroBand, draftingGrid, monoDatestamp, readmeArt |
-| **CV (PDF)** | white page (print/ATS-safe); palette via ink, graphite and orange accent rules | `--font-display` (Geist Bold, name + headers), `--font-body-sans` (Geist), `--font-mono` | monoDatestamp, goldEyebrow |
-| **Webpage** | `--color-canvas-page` paper with the drafting grid | Geist, Geist Bold, Geist Mono | navCapsule, heroBand, segmentedControl, tonalBands, iconTile, goldEyebrow, monoDatestamp |
-| **Social card** | `--color-canvas-page` paper with the drafting grid | display + sans + mono | goldEyebrow, draftingGrid, one tonal card |
+| **CV (PDF)** | white page (print/ATS-safe); palette via ink, graphite and orange accent rules; no small orange text (stat-pill numbers ink, labels graphite with the tick) | `--font-display` (Geist Bold, name + headers), `--font-body-sans` (Geist), `--font-mono`; the ATS resume is Arial on purpose | monoDatestamp, goldEyebrow |
+| **Webpage** | `--color-canvas-page` paper with the drafting grid | Geist, Geist Bold, Geist Mono | navCapsule, heroBand, segmentedControl, tonalBands, iconTile, goldEyebrow, monoDatestamp, selectionHandles, wordReveal, closingReveal, posterCover, cornerMorph, glassChip, splitHead |
+| **Social card / banner** | `--color-canvas-page` paper with the drafting grid | display + sans + mono | goldEyebrow, draftingGrid, one closing-reveal card (the mark in handles) |
+| **Media kit (PDF)** | paper; panels, no outlines | Geist Bold, Geist, Geist Mono | goldEyebrow, selectionHandles, an oxblood closing page |
+| **Email** | paper cover, oxblood footer, panel and sand bands | Geist where it loads, else bold Helvetica/Arial, mixed case | the eyebrow as graphite caps after an orange tick |
 | **Film** | from 2026-12, Atelier plates (paper, ink, orange, the duos); films rendered earlier keep their Caldera look | display, display CJK, sans, mono | filmHud, filmSecondPass |
 
 Each surface **inherits** the brand tokens and **may override** when constraints (GitHub markdown limits, print/ATS readability, single-screen real estate) demand it.
@@ -369,6 +396,8 @@ Each surface **inherits** the brand tokens and **may override** when constraints
 | Keep cards at 32 px and buttons at 12 px. | Turn buttons back into full pills. |
 | Carry loud moments in one tonal band with its own card. | Mix duos in a band, or run two bands back to back. |
 | Keep the one float shadow for things that float. | Add shadows to cards. |
+| Change a button's fill on hover when it sits on a coloured ground. | Fade a button over orange or oxblood (the ground shows through). |
+| Keep cyber violet and pixel glare inside the monkey's world. | Use them as a surface, a band, text or a button. |
 
 ---
 
@@ -380,7 +409,7 @@ Each surface **inherits** the brand tokens and **may override** when constraints
 
 **Proposing a new signature.** Add it under `signatures.*` in `brand.yaml`. Update the relevant `$defs` in `schema/brand.schema.json` if it doesn't match an existing shape (e.g. `bannerSpec` now carries optional `gradientType` + `colors`). Document it in §8 with a *use when* / *do not use when* pair.
 
-**The meta-rule:** every change should make the system *smaller*, not bigger. If the next iteration adds three new tokens and removes none, stop. `motion.film` was the one exception Chan made (2026-10-31). v3 Atelier (2026-12-01) replaced the palette and type wholesale at her request; it removed violet, glare and the dither motif as it added the duos.
+**The meta-rule:** every change should make the system *smaller*, not bigger. If the next iteration adds three new tokens and removes none, stop. `motion.film` was the one exception Chan made (2026-10-31). v3 Atelier (2026-12-01) replaced the palette and type wholesale at her request and added the duos; on 2026-12-02 violet and glare came back as the monkey's play palette, and the dither motif came back in the closing reveal.
 
 ---
 
@@ -389,8 +418,8 @@ Each surface **inherits** the brand tokens and **may override** when constraints
 What's out of scope, intentionally:
 
 - **Dark mode.** Light-only for now. A `color.semantic.dark.*` namespace can be added when there's a real surface that needs it.
-- **Motion library.** Tokens exist (`--duration-*`, `--easing-*`) and `motion.film` holds the parameters for films, but there are no `@keyframes` primitives. When the future webpage needs them, *it* defines them.
-- **Component library.** No React Button / Card / Pill primitives in this repo. The web consumer (chanmeng.org) builds its own against `tokens.json` / `design-tokens.json`.
+- **Motion library.** Tokens exist (`--duration-*`, `--easing-*`, `easing.reveal`) and `motion.film` holds the parameters for films. The keyframes live where they are used: chanmeng.org's `src/app/globals.css` (word reveal, handles, scroll-driven headings), the brand-system page, and `scripts/readme-art/`.
+- **Component library.** No React primitives in this repo. chanmeng.org builds its own (`2d-portfolio` `.claude/rules/design-system.md` lists them).
 - **Icon system.** `/public/tech-logos/` is an asset-management problem, not a brand-system one. Don't conflate.
 - **Multi-brand support.** No sub-brand tokens for FemTech / Whiri AI / etc. Sub-brands fork the tokens and override.
 

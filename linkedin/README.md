@@ -94,3 +94,9 @@ testimonial cards and the three Featured CTA cards. Edit the HTML, then
 `node scripts/export-linkedin-cards.mjs`. The HTML reads headshots and the logo from
 `public/recommendations/` and `public/brands/` by relative path, so those folders must stay
 where they are. `screenshots/` has its own README.
+
+Since 2026-12-02 the cover's mark and the three Featured cards use the closing-reveal card:
+one solid duo card (oxblood with an orange glyph, ink with a paper one, moss with a chartreuse
+one), selection handles on its corners, the v2 ordered dither at its edges (textures from
+`node scripts/dither-svg.mjs`). The cover's moss card beside the mark is a solid moss card
+with a chartreuse dither. New PNGs reach LinkedIn only when Chan uploads them.

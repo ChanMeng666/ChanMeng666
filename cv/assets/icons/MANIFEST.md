@@ -6,7 +6,7 @@ brand tokens, because Typst's `image()` does NOT inherit `currentColor` — the
 SVG must carry a concrete hex (see `cv/TYPST_PITFALLS.md` §6).
 
 Baked color: **Digital Orange `#FC5000`** = brand token `accent`
-(`accent-primary` in `cv/tokens.typ`). Ink `#070607` = token `ink` is the other
+(`accent-primary` in `cv/tokens.typ`). Ink `#070607` (the v2 ink; v3 ink is `#030303`, a difference no print shows) is the other
 brand value available if an icon ever needs it; none currently do.
 
 - **Lucide** (line icons) ship `stroke="currentColor" fill="none"`; baked by

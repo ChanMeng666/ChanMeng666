@@ -6,10 +6,21 @@ A landscape PDF for event organisers and journalists: `public/chan-meng-media-ki
 
 - **Every fact comes from `data/profile/*.yaml`**, and the look is locked to the CV through
   `../cv/theme.typ` (generated from `data/brand.yaml`).
-- **It is a point-in-time snapshot** (footer datestamp), not a generated view. Reach metrics
-  mirror `data/profile/00-basics.yaml › basics.reach` as of 2026-06. When the profile data
-  changes, rebuild and re-check the numbers and quotes on the bio, stage and proof pages
-  against the shards.
+- **Reach is read at compile time** from `data/profile/00-basics.yaml › basics.reach` (the
+  same historical maxima as the CV header), and the footer prints the newest `asOf`. The
+  public address is `basics.publicEmail`. Everything else (bio, topics, proof cards, quotes,
+  press) is written in the `.typ` file: when the profile changes, rebuild and re-check those
+  pages against the shards.
+- **Display rules it obeys** (`docs/STATE.md`): her own podcasts appear nowhere (the
+  "Hosts 4 podcasts" line was removed 2026-12-02); guest appearances may (Women of the
+  Island is in the press row). Two proof cards still carry commit figures; see the open item
+  in `docs/STATE.md`.
+- **Design (brand v3 Atelier, 2026-12-02):** Geist Bold display, mixed case, ending in the
+  orange full stop; panels, no outlines; labels are graphite mono after an orange tick
+  (`mk-eyebrow`); orange only at display size, as numerals of 20pt+ bold, icons and ticks;
+  the lead stage photo in selection handles (`handles()`); the closing page is oxblood with
+  the mark recoloured by `mark()` inside handles. Components: `components.typ`; scale and
+  geometry: `theme.typ`.
 - **Photos** are set in the "Shared asset paths" block at the top of
   `chan-meng-media-kit.typ`; swap a path and rebuild.
 - The stage photos were orientation-baked (EXIF transpose) so they never render sideways. Do

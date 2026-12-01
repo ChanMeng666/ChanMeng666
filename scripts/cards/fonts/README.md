@@ -11,7 +11,7 @@ Cards read faces from each other's folders, so removing a folder can break anoth
 | `gavigo/` (Inter) | `ai-programming` (which has no folder of its own), `a11y-loop` |
 | `archlang/` (Archivo 700) | `corde` |
 
-- The brand faces (Geist, Geist Mono; Anton and DM Sans for cards drawn before v3) are read from `cv/fonts/`.
+- The brand faces (Geist, Geist Mono; Anton, Bebas Neue and DM Sans stay vendored only for cards and films drawn before v3) are read from `cv/fonts/`.
 - `tam-ai-ti/` is Inter 4.1 subset with the macron vowels; do not swap in `gavigo/`'s Inter.
 - The FemTech Weekend card uses the site's own system faces (Georgia, Segoe UI), read from the
   operating system at build time and not kept in this repo. `femtech/` holds only its Chinese:

@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 168 | always: the schema, hard rules and workflow |
-| `docs/STATE.md` | 132 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 616 | to see what changed recently; append an entry after a change |
+| `CLAUDE.md` | 190 | always: the schema, hard rules and workflow |
+| `docs/STATE.md` | 140 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 622 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -66,7 +66,7 @@ Other knowledge files:
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
 | `docs/answers/README.md` | 64 | Filed answers | — |
 | `docs/answers/TEMPLATE.md` | 25 | The question, shortened to a title | — |
-| `docs/brand/DESIGN.md` | 399 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
+| `docs/brand/DESIGN.md` | 428 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
 | `docs/ecosystem/README.md` | 65 | Repo lineage (ecosystem map) | a repo is created, archived, renamed, transferred or deleted; editing lineage.yaml |
 | `docs/ecosystem/archlang-context.md` | 232 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
 | `docs/film-masters.md` | 501 | Film masters: where each one lives | — |
@@ -87,11 +87,11 @@ Other knowledge files:
 | `docs/stories/narrative.md` | 144 | The threads through Chan Meng's engineering work | preparing an interview or cover letter: the threads across all projects |
 | `docs/stories/she-sharp.md` | 496 | Story. She Sharp: Senior Full Stack Engineer & Website Team Lead | preparing an interview or cover letter about this project |
 | `docs/stories/tam-ai-ti.md` | 374 | Story. Tam-AI-Ti: Sole developer (full-stack, AI, deployment and maintenance) | preparing an interview or cover letter about this project |
-| `linkedin/README.md` | 96 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
-| `media-kit/README.md` | 18 | Speaker & Media Kit | rebuilding the speaker and media kit PDF |
-| `scripts/README.md` | 69 | scripts/ | finding which script does what, and how to run it |
+| `linkedin/README.md` | 102 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
+| `media-kit/README.md` | 29 | Speaker & Media Kit | rebuilding the speaker and media kit PDF |
+| `scripts/README.md` | 70 | scripts/ | finding which script does what, and how to run it |
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
-| `x/README.md` | 84 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
+| `x/README.md` | 87 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 533 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
 | `youtube/README.md` | 121 | youtube/ — YouTube channel: register and banner | changing a YouTube title, description, playlist or the banner |
 
@@ -113,7 +113,7 @@ Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 | `.claude/rules/cv.md` | 33 | `cv/**` | Rules for the CVs and cover letters |
 | `.claude/rules/data-profile.md` | 83 | `data/profile/**` | Rules for the profile shards |
 | `.claude/rules/projects.md` | 48 | `data/profile/20-projects-flagship.yaml`, `data/profile/21-projects-oss-primary.yaml`, `data/profile/22-projects-oss-webapps.yaml`, `data/profile/23-projects-oss-more.yaml`, `data/profile/60-network.yaml`, `data/profile/90-meta.yaml` | Rules for projects and the README buckets |
-| `.claude/rules/readme-art.md` | 41 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |
+| `.claude/rules/readme-art.md` | 47 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |
 | `.claude/rules/recognition-linkedin.md` | 40 | `data/profile/30-recognition.yaml`, `data/profile/70-linkedin.yaml`, `data/profile/80-events.yaml` | Rules for awards, publications, LinkedIn copy and events |
 | `.claude/rules/registers.md` | 31 | `x/**`, `linkedin/**`, `suno/**`, `youtube/**`, `distribution/**` | Rules for the platform registers and film distribution |
 | `.claude/rules/twin.md` | 17 | `data/voice.yaml`, `scripts/build-voice.mjs`, `scripts/build-llms-twin.mjs`, `scripts/check-llms-twin.mjs`, `scripts/lib/twin-guards.mjs` | Rules for the digital twin's voice and knowledge |
@@ -273,10 +273,11 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `scripts/check-links.mjs` | Link-liveness checker for every URL in the data/profile/*.yaml shards. | npm |
 | `scripts/check-llms-twin.mjs` | Check dist/llms-twin.txt against the twin's display rules; exit 1 on any hit. | npm |
 | `scripts/check-wikilinks.mjs` | Check every `[[wikilink]]` in the tracked markdown under docs/ (stories and answers included, `_private/` never read) and warn about orphan story files. | npm |
-| `scripts/check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | run by hand; named in `youtube/README.md` |
+| `scripts/check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | run by hand; named in `CLAUDE.md`, `youtube/README.md` |
+| `scripts/dither-svg.mjs` | The v2 ordered dither (Bayer 8×8) as a static SVG texture, for banners and cards that are HTML pages rather than readme-art drawings (data/brand.yaml › signatures.closingReveal: "the v2 ordered dither"). | run by hand; named in `CLAUDE.md`, `docs/LOG.md` |
 | `scripts/export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | named in code: `og-covers/render.mjs`, `og-covers/template.mjs` |
 | `scripts/export-x-header.mjs` | Render the X (Twitter) profile header to PNG. | run by hand; named in `x/README.md` |
-| `scripts/export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | **orphan**: named nowhere |
+| `scripts/export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | run by hand; named in `x/README.md` |
 | `scripts/export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | named in code: `scripts/check-youtube-banner-safe.mjs`, `scripts/export-youtube-crops.mjs` |
 | `scripts/export-youtube-crops.mjs` | Render the three device crops of the exported YouTube banner PNG so you can see what each surface actually shows. | run by hand; named in `youtube/README.md` |
 | `scripts/lint-kb.mjs` | Knowledge-base lint: the one place that knows every cross-reference field and every per-surface display declaration. | npm |

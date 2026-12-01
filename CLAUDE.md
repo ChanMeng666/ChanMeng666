@@ -133,6 +133,28 @@ CVs, the steps that pick one from a job description; `npm run check:cv-catalog`)
 `src/app/cv/page.tsx` in the same commit, and push: push is the deploy. Without
 the bump Cloudflare serves the old CV for hours and it looks fine.
 
+## Brand
+
+`data/brand.yaml` is brand v3 "Atelier" (2026-12-01, after rayon.design):
+paper, panel and ink, graphite, one signal orange, the ember / moss / sand
+duos, Geist on every surface, and a play palette (violet, glare) for the
+monkey alone. `docs/brand/DESIGN.md` is the readable version: § 3 has the
+colour rules (**orange is never small text**), § 8 every signature (selection
+handles, word reveal, closing reveal, poster cover…) and where it is used.
+`npm run build:brand` runs the contrast gate and writes the tokens, `cv/tokens.typ`
+and `public/brand-system.html`. Assets drawn from it, and how to rebuild each:
+
+| Asset | Source | Rebuild |
+|---|---|---|
+| README art | `scripts/readme-art/` | `npm run build:art` |
+| CVs | `cv/*.typ` | `pwsh cv/build.ps1`, then the site sync below |
+| Media kit | `media-kit/` | `pwsh media-kit/build.ps1` |
+| X header, YouTube banner, LinkedIn cover and cards, X media | `x/header/`, `youtube/banner/`, `linkedin/linkedin-services/`, `x/media/` (HTML) | `node scripts/export-{x-header,youtube-banner,linkedin-cards,x-media}.mjs`; `node scripts/check-youtube-banner-safe.mjs` gates the banner; dither textures from `node scripts/dither-svg.mjs` |
+| Product OG covers | `og-covers/` | read `og-covers/README.md` first: it writes into other repos |
+
+chanmeng.org draws its own pieces (blog poster covers, newsletter, emails):
+`2d-portfolio/.claude/rules/design-system.md`.
+
 ## README art
 
 Read `docs/animated-svg-cards.md` before making or changing a project card.

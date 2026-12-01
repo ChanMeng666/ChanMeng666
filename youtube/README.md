@@ -82,7 +82,7 @@ and an on-disk Chromium, so they are not in `package.json`):
 
 ```
 node scripts/export-youtube-banner.mjs        # 1280×720 CSS at 2× → 2560×1440 PNG
-node scripts/check-youtube-banner-safe.mjs    # six elements inside the safe area, gutter > 60px
+node scripts/check-youtube-banner-safe.mjs    # five elements inside the safe area, gutter > 60px
 node scripts/export-youtube-crops.mjs         # what desktop, tablet and mobile show
 ```
 
@@ -108,7 +108,7 @@ Safe-area edges in CSS: **L 253.5 · T 254.25 · R 1026.5 · B 465.75**, centre 
 3. **Width, not height, is the binding constraint.** The text stack must keep at least 60px
    from the mark card. `node scripts/check-youtube-banner-safe.mjs` measures it on the live
    render and is the gate (127.28px on 2026-12-02, brand v3 Atelier: `.ember`, the oxblood
-   card with the mark in selection handles).
+   card with the mark in selection handles). The mark sits on the closing-reveal card (2026-12-02, `docs/brand/DESIGN.md` § 8.14): one oxblood card, the orange monkey inside orange selection handles, the v2 ordered dither at its edges as a CSS background data URI from `node scripts/dither-svg.mjs`.
 4. **Copy is identical to the X header** (`x/header/header.html`). Change both or neither.
 5. **Mobile carries the name and the mark only.** The mobile crop scales 773 CSS px to about
    390 (×0.505): the name lands near 46px, the eyebrow (~6px) and tagline (~7px) are not

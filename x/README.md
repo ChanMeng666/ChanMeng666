@@ -82,3 +82,6 @@ Rules:
    `OK`.
 4. **The header PNG is rendered.** Edit `header/header.html`, then
    `node scripts/export-x-header.mjs` (run by hand; needs network for the fonts).
+   The mark sits on the closing-reveal card (2026-12-02, `docs/brand/DESIGN.md` § 8.14): one oxblood card, the orange monkey inside orange selection handles, the v2 ordered dither at its edges as a CSS background data URI from `node scripts/dither-svg.mjs`.
+   The pinned post's image is `media/pinned-products.html` → `node scripts/export-x-media.mjs`
+   (paper, one panel card, numbered rows); a new PNG reaches X only when Chan swaps it.

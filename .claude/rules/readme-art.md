@@ -27,6 +27,12 @@ Sources are `file:line` as of 2026-10-16.
 - Each one is listed in `data/brand.yaml › signatures.readmeArt` and drawn in this profile's Atelier system, brand v3 (`scripts/readme-art/kit.mjs:1-4`).
 - A pill's label must be the exact text the README shows. `scripts/build.mjs` fails when a pill it needs has no file: add the label to `readmeArt.pills` and run `npm run build:art` (`data/brand.yaml:521-523`).
 
+## Atelier techniques in `scripts/readme-art/` (2026-12-01/02)
+- `banners.mjs › hero`: each word of the name rises and settles from orange to ink, then the full stop lands. The segmented control draws every label twice; the ink copy sits in a group clipped to the thumb that runs the thumb's translation backwards, so a label is ink exactly where the thumb covers it mid-slide. Animate the two groups, never a `<clipPath>` child (some renderers freeze it inside an `<img>`).
+- `banners.mjs › handles()`: selection handles that close in on a box; the footer's mark uses them over `kit.mjs › ditherField` with a quiet zone round the mark (value `-1` there, or the tide lights it).
+- `kit.mjs` keeps the v2 colour names as aliases (`ash`, `basalt`, `violet` → moss, `glare` → chartreuse) so older drawings take the new palette. Brand-level violet and glare are the monkey's play palette; do not draw with them here.
+- Verify motion by pausing the animations at chosen times (`document.getAnimations()`, `currentTime`) and screenshotting, on both GitHub canvases.
+
 ## Both GitHub canvases
 - The only real failure is ink on transparency. An asset with its own background plate is fine. Render it on both light and dark before calling anything broken (`docs/github-theme-aware-assets.md`).
 

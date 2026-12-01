@@ -46,10 +46,11 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `check-links.mjs` | Link-liveness checker for every URL in the data/profile/*.yaml shards. | `npm run check:links` | npm |
 | `check-llms-twin.mjs` | Check dist/llms-twin.txt against the twin's display rules; exit 1 on any hit. | `npm run check:twin` | npm |
 | `check-wikilinks.mjs` | Check every `[[wikilink]]` in the tracked markdown under docs/ (stories and answers included, `_private/` never read) and warn about orphan story files. | `npm run check:wikilinks` | npm |
-| `check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | `node scripts/check-youtube-banner-safe.mjs` | run by hand; named in `youtube/README.md` |
+| `check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | `node scripts/check-youtube-banner-safe.mjs` | run by hand; named in `CLAUDE.md`, `youtube/README.md` |
+| `dither-svg.mjs` | The v2 ordered dither (Bayer 8×8) as a static SVG texture, for banners and cards that are HTML pages rather than readme-art drawings (data/brand.yaml › signatures.closingReveal: "the v2 ordered dither"). | `node scripts/dither-svg.mjs` | run by hand; named in `CLAUDE.md`, `docs/LOG.md` |
 | `export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | `node scripts/export-linkedin-cards.mjs` | named in code: `og-covers/render.mjs`, `og-covers/template.mjs` |
 | `export-x-header.mjs` | Render the X (Twitter) profile header to PNG. | `node scripts/export-x-header.mjs` | run by hand; named in `x/README.md` |
-| `export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | `node scripts/export-x-media.mjs` | **orphan**: named nowhere |
+| `export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | `node scripts/export-x-media.mjs` | run by hand; named in `x/README.md` |
 | `export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | `node scripts/export-youtube-banner.mjs` | named in code: `scripts/check-youtube-banner-safe.mjs`, `scripts/export-youtube-crops.mjs` |
 | `export-youtube-crops.mjs` | Render the three device crops of the exported YouTube banner PNG so you can see what each surface actually shows. | `node scripts/export-youtube-crops.mjs` | run by hand; named in `youtube/README.md` |
 | `lint-kb.mjs` | Knowledge-base lint: the one place that knows every cross-reference field and every per-surface display declaration. | `npm run lint:kb` | npm |

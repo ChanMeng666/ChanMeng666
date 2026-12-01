@@ -176,8 +176,8 @@ Chan's small hours (schedule those).
 
 ## 4. Formats
 
-Five formats. Every visual is framed in the **Caldera brand**: basalt background
-`#E2E2DF`, ink `#070607`, accent orange `#FC5000`. Consistency of frame is what
+Five formats. Every visual is framed in the **Atelier brand** (v3): paper background
+`#F8F7F2` with the drafting grid, ink `#030303`, accent orange `#FC5000`, Geist. Consistency of frame is what
 makes a scrolling stranger recognise a Chan post before they read the handle.
 **Visuals come only from Chan's own tools / brand assets** — never shields.io,
 trophies, or third-party chrome (see §9).
@@ -186,7 +186,7 @@ trophies, or third-party chrome (see §9).
 |--------|-------------|-------------|
 | **Insight post** (1 tweet, no thread) | A single sharp lesson or opinion; the daily-driver format | Text-only is fine; one orange-accented stat card if a number carries it |
 | **Thread** (5–12 tweets) | Launches, architecture deep-dives, migration stories | Tweet 1 is the whole hook; each tweet stands alone; last tweet = one link + one CTA |
-| **Demo clip / GIF** | Show, don't tell — a live product doing the thing in <15s | Terminal or product UI; basalt frame; captions burned in (most people watch muted) |
+| **Demo clip / GIF** | Show, don't tell — a live product doing the thing in <15s | Terminal or product UI; paper frame; captions burned in (most people watch muted) |
 | **Terminal / product screenshot** | A crisp before/after, a status line, a compile time | Consistent `#E2E2DF` bg, `#070607` ink, `#FC5000` for the one thing you want the eye on |
 | **Quote-repost commentary** | Add signal to an ecosystem post (MCP, Claude Code, a launch); the fastest way into a bigger conversation | Lead with *your* take in the quote; don't just amplify — extend |
 
@@ -481,8 +481,8 @@ post and find it honest, clear, and credible.
 - **Never link private repos.** **ArchCanvas → `archcanvas.uk` only.** Tam-AI-Ti,
   GAVIGO IRE are also private — link the live product, never the repo. Never say
   "source coming" for a private product.
-- **Visuals only from Chan's own tools / brand.** Caldera frame (`#E2E2DF` /
-  `#070607` / `#FC5000`), her own product UIs, her own generators (github-visitor-counter,
+- **Visuals only from Chan's own tools / brand.** Atelier frame (`#F8F7F2` /
+  `#030303` / `#FC5000`), her own product UIs, her own generators (github-visitor-counter,
   github-readme-suno-cards). No shields.io badges,
   trophy graphics, wakatime, or third-party chrome.
 - **Alt text on every image and video.** Written before posting, because X cannot

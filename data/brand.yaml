@@ -5,15 +5,17 @@
 # data/profile/*.yaml (which holds CONTENT — work, projects, narrative).
 # This file holds FORM — color, type, spacing, decoration, voice rules.
 #
-# v2.1.0 — "Caldera" re-skin, faithful pass. A high-contrast editorial identity
-# cloned from the Caldera system: a warm basalt-grey concrete canvas, ash-white
-# flat cards, near-black ink, ONE loud Digital Orange accent, violet + glare
-# strictly decorative, a heavy MIXED-CASE compact-grotesque display face (Anton —
-# the OFL stand-in for PP Neue Corp Compact Ultrabold), DM Sans body, huge
-# friendly radii, and flat color-block hierarchy. v2.1.0 closes the gaps vs. the
-# reference: display font (Bebas → Anton) and the 189px hero scale.
-# v2.2.0 — film language: motion.film, the film surface, a CJK display face, the
-# film HUD and the second pass. No colour changed.
+# v3.0.0 — "Atelier" (2026-12-01). A calm drafting-studio identity, modelled on
+# the studio-software look of rayon.design and chosen by Chan over Caldera: warm
+# paper with a faint drafting grid, soft panel cards, near-black ink with a
+# graphite second voice, ONE signal orange that may now also set a large
+# headline, and three tonal duos (ember, moss, sand) for full-bleed bands. One
+# grotesk family does everything: Geist bold with tight negative tracking for
+# display, Geist for body, Geist Mono for labels and data. Corners are generous
+# on cards (32px) and calm on controls (12px); the one shadow is the float under
+# a floating nav or menu.
+# History: v2.x "Caldera" (Anton, basalt, violet) ran 2026-06 → 2026-11; films
+# rendered in it keep their look (see surfaces.film).
 #
 # Pipeline (see scripts/build-brand.mjs):
 #   data/brand.yaml
@@ -22,10 +24,10 @@
 #     ↓ scripts/build-brand.mjs
 #     ├─→ dist/brand/tokens.css           CSS variables (raw + semantic)
 #     ├─→ dist/brand/tokens.json          Canonical machine-readable tokens
-#     ├─→ dist/brand/design-tokens.json   DTCG / W3C design-tokens (Caldera shape)
+#     ├─→ dist/brand/design-tokens.json   DTCG / W3C design-tokens
 #     ├─→ dist/brand/theme.css            Tailwind v4 @theme block
 #     ├─→ dist/brand/variables.css        Plain :root custom properties
-#     ├─→ dist/brand/DESIGN.md            Caldera-format spec (prose + tables)
+#     ├─→ dist/brand/DESIGN.md            Style reference (prose + tables)
 #     ├─→ cv/tokens.typ                   Typst tokens (CV imports this)
 #     ├─→ docs/brand/DESIGN.md            Human doc; auto-injected token tables
 #     └─→ public/brand-system.html        Live preview page
@@ -33,14 +35,16 @@
 # Rules of thumb when editing:
 #   - Templates consume `color.semantic.*` — never `color.raw.*` directly.
 #   - Don't add a new token unless two existing call-sites need it.
-#   - Orange is a BLOCK background / accent rule, never small body or link text.
-#   - Violet is decorative-only — big background shapes, never text or UI.
-#   - Flat: depth comes from solid color blocks, never shadows or gradients.
-#     One exception: a film may lay the motion.film.vignette over its plates.
+#   - Orange is a fill, a rule, or a LARGE headline (≥32px bold). Never body,
+#     links or small labels.
+#   - Tonal duos travel as pairs: an ember band holds an oxblood card, a moss
+#     band holds a chartreuse card. Never mix across duos in one band.
+#   - Flat by default. The only shadow is shadow.float, under something that
+#     floats over content (nav capsule, menu, popover).
 # =============================================================================
 
-version: "2.2.0"
-lastUpdated: "2026-10-31"
+version: "3.0.0"
+lastUpdated: "2026-12-01"
 
 # -----------------------------------------------------------------------------
 # IDENTITY — who the brand is, in one place. Single-paragraph summaries each.
@@ -61,190 +65,198 @@ identity:
     - "Te Ao Māori partners and cultural-technology collaborators"
 
 # -----------------------------------------------------------------------------
-# COLOR — Caldera palette. Seven swatches, three working surfaces.
+# COLOR — Atelier palette. Paper, panel, ink, graphite, one signal orange, and
+# three tonal duos for full-bleed bands.
 # raw.* is the paint shelf; semantic.* is the API templates consume.
 # -----------------------------------------------------------------------------
 color:
   raw:
-    # Canvas / surface family — muted greys, never pure white as a page bg.
-    basaltCanvas:  "#E2E2DF"   # page background — the muted base
-    ashWhite:      "#F7F6F2"   # primary card / button surface
-    pureWhite:     "#FFFFFF"   # text/icon fills on dark or orange fills only
+    # Paper family — the studio desk. Warm, never pure white as a page bg.
+    paper:        "#F8F7F2"   # page background, under the drafting grid
+    panel:        "#F1F1EE"   # soft cards, quiet buttons, the nav capsule
+    sheet:        "#FFFFFF"   # a lifted sheet: tables, media frames, inputs
 
-    # Ink — near-black. Text, headings, strong borders, ghost outlines, links.
-    abyssalInk:    "#070607"
-    pureBlack:     "#000000"   # icon strokes / densest border work (Caldera pure-black)
+    # Ink — near-black text, and graphite for the second voice.
+    ink:          "#030303"   # headings, body, the black button, strong rules
+    graphite:     "#6B6B6B"   # subheads, meta, captions (AA on paper and panel)
 
-    # Accent — the whole personality. ONE loud orange.
-    digitalOrange: "#FC5000"   # primary buttons, feature cards, accent rules
+    # Accent — one signal orange. Fills, rules, and large headlines.
+    signalOrange: "#FC5000"
 
-    # Decorative-only — never text, never UI.
-    cyberViolet:   "#524AE9"   # large background shapes, decorative cards
-    pixelGlare:    "#F5F28E"   # highlight overlays, graphic accents
+    # Tonal duos — full-bleed bands and the card that sits inside them.
+    oxblood:      "#611018"   # ember duo: the deep card on an orange band
+    moss:         "#5E6220"   # moss duo: the band
+    chartreuse:   "#E5F14E"   # moss duo: the bright card; also the highlight
+    sand:         "#E9DDC3"   # sand: a warm alternate panel, photo mats
 
   semantic:
     # canvas / surface — what the page and cards sit on.
-    canvasPage:        "basaltCanvas"   # default canvas — never pure white
-    canvasSurface:     "ashWhite"       # cards, buttons, lifted blocks
-    surfaceAccent:     "digitalOrange"  # feature / stat cards, primary button fill
-    surfaceDecor:      "cyberViolet"    # decorative graphic blocks ONLY
-    surfaceGlare:      "pixelGlare"     # highlight overlay / graphic accent
-    surfaceTag:        "pixelGlare"     # Hazard-Yellow category-tag background (Caldera blog tags)
+    canvasPage:        "paper"          # default canvas — never pure white
+    canvasSurface:     "panel"          # soft cards, quiet buttons, nav capsule
+    canvasRaised:      "sheet"          # tables, media frames, inputs
+    surfaceAccent:     "signalOrange"   # primary button fill, ember band
+    surfaceInk:        "ink"            # the black button, dark plates
+    surfaceDeep:       "oxblood"        # card on an ember (orange) band
+    surfaceMoss:       "moss"           # moss band
+    surfaceGlare:      "chartreuse"     # card on a moss band; highlight
+    surfaceTag:        "chartreuse"     # category tag / chip background
+    surfaceSand:       "sand"           # warm alternate panel, photo mats
 
-    # ink — text colors by role. Caldera carries hierarchy by weight/size, so
-    # every text role resolves to the same near-black ink.
-    inkPrimary:        "abyssalInk"     # body
-    inkStrong:         "abyssalInk"     # name, section headers
-    inkMuted:          "abyssalInk"     # secondary, dates, meta
-    inkSubtle:         "abyssalInk"     # captions, low emphasis
-    onAccent:          "pureWhite"      # text on orange / dark fills (large+bold)
+    # ink — text colors by role. Two voices: ink and graphite.
+    inkPrimary:        "ink"            # body
+    inkStrong:         "ink"            # name, section headers
+    inkMuted:          "graphite"       # subheads, secondary, dates
+    inkSubtle:         "graphite"       # captions, low emphasis
+    onAccent:          "ink"            # label on orange (ink, 6:1)
+    onInk:             "paper"          # label on the black button / dark plates
+    onDeep:            "signalOrange"   # large type on oxblood (ember duo)
 
-    # accent — one voltage. Orange. Used as background / rule, not as text.
-    accentPrimary:     "digitalOrange"  # primary action, accent rules
-    accentEditorial:   "digitalOrange"  # eyebrow rules, section marks
+    # accent — one voltage.
+    accentPrimary:     "signalOrange"   # primary action, accent rules
+    accentEditorial:   "signalOrange"   # eyebrow ticks, section marks
+    accentDisplay:     "signalOrange"   # LARGE headlines only (≥32px bold)
 
     # surface — backgrounds for specific UI elements.
-    surfacePill:       "ashWhite"       # skill pill background
-    surfaceQuote:      "ashWhite"       # pull-quote background
+    surfacePill:       "panel"          # skill pill background
+    surfaceQuote:      "panel"          # pull-quote background
 
-    # edge — borders and dividers are ink (Caldera "strong borders").
-    edgePill:          "abyssalInk"     # pill / ghost-button border
-    ruleHairline:      "abyssalInk"     # divider rules, strong borders
+    # edge — hairlines are ink at low strength; strong rules are ink.
+    edgePill:          "ink"            # outlined chip border
+    ruleHairline:      "ink"            # divider rules (drawn at 8–12% opacity)
 
 # -----------------------------------------------------------------------------
-# TYPOGRAPHY — two voices + a mono house-extension.
-# Display = heavy compact grotesque (Anton). Body = DM Sans. Mono = datestamps.
+# TYPOGRAPHY — one grotesk family in three cuts.
+# Display = Geist Bold, tight. Body = Geist. Mono = Geist Mono (labels, data).
 #
-# The display face goes by surface. Every RENDERED asset (README artwork, CV,
-# media kit, OG covers and share images, LinkedIn / X / YouTube banners, social
-# cards and post visuals) is Anton. LIVE WEB TEXT on chanmeng.org and in the
-# newsletter emails is Bebas Neue, loaded by that repo; it is why Bebas stays
-# in the stack below. Do not "unify" one to the other without asking Chan.
+# Every surface uses the same family now: rendered assets (README art, CV,
+# OG covers, banners) outline the vendored TTFs in cv/fonts; chanmeng.org loads
+# Geist through next/font. The Caldera split (Anton for art, Bebas on the site)
+# is retired.
 # -----------------------------------------------------------------------------
 typography:
   families:
     display:
-      stack: ["Anton", "Oswald", "Bebas Neue", "Impact", "sans-serif"]
-      weights: [400]
-      role: "Display, headings, and stat numbers — heavy MIXED-CASE compact grotesque, tight. The magazine-cover voice."
-      licenseNote: "Anton is OFL (Google Fonts) and the closest free match to the commercial PP Neue Corp Compact Ultrabold — heavy, condensed, mixed-case. Oswald 700 / Bebas Neue are deeper fallbacks. Single weight (400) renders intrinsically ultra-bold; never faux-bold."
+      stack: ["Geist", "Inter", "Helvetica Neue", "Arial", "sans-serif"]
+      weights: [700]
+      role: "Display, headings and stat numbers: Geist Bold, mixed case, tight negative tracking, line-height ≈1. The studio-catalogue voice."
+      licenseNote: "Geist is OFL (Vercel × basement.studio); static TTFs vendored in cv/fonts from the geist npm package 1.9.2. The free stand-in for KMR Waldenburg, the face rayon.design uses."
     bodySans:
-      stack: ["DM Sans", "Inter", "Segoe UI", "system-ui", "sans-serif"]
-      weights: [400, 500, 700]
-      role: "Body, navigation, labels — DM Sans 500, the workhorse."
-      licenseNote: "DM Sans & Inter are OFL. Segoe UI is the Windows fallback."
+      stack: ["Geist", "Inter", "Segoe UI", "system-ui", "sans-serif"]
+      weights: [400, 500, 600]
+      role: "Body, navigation, labels: Geist 400 for reading, 500 for UI, 600 for card titles."
+      licenseNote: "Geist and Inter are OFL. Segoe UI is the Windows fallback."
     mono:
-      stack: ["JetBrains Mono", "Consolas", "ui-monospace", "monospace"]
+      stack: ["Geist Mono", "JetBrains Mono", "Consolas", "ui-monospace", "monospace"]
       weights: [400, 500]
-      role: "Data signatures only — datestamps, paths, version numbers. House extension (Caldera has no mono)."
-      licenseNote: "JetBrains Mono is OFL. Consolas is the Windows fallback."
+      role: "Eyebrows, datestamps, paths, version numbers, figures in tables."
+      licenseNote: "Geist Mono is OFL, vendored in cv/fonts. JetBrains Mono / Consolas are fallbacks."
     displayCjk:
       stack: ["Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "sans-serif"]
-      weights: [900]
-      role: "Chinese display type in the heaviest weight: film titles, bilibili and Chinese community material. Chinese body text keeps the surface's own face."
-      licenseNote: "Noto Sans SC is OFL (Google Fonts), the Black weight of Source Han Sans. It is not vendored in cv/fonts: a film repo that needs it adds the file itself."
+      weights: [700]
+      role: "Chinese display type: film titles, bilibili and Chinese community material. Chinese body text keeps the surface's own face."
+      licenseNote: "Noto Sans SC is OFL (Google Fonts). It is not vendored in cv/fonts: a repo that needs it adds the file itself."
 
   scale:
     displayXl:
-      sizeWeb: "189px"
-      sizePrint: "48pt"
-      lineHeight: 0.94
-      tracking: "0.02em"
-      weight: 400
+      sizeWeb: "88px"
+      sizePrint: "40pt"
+      lineHeight: 0.97
+      tracking: "-0.035em"
+      weight: 700
       family: "display"
-      note: "Magazine-cover hero headline (web only). Anton, full-width, mixed-case."
-    displayLg:
-      sizeWeb: "64px"
-      sizePrint: "28pt"
-      lineHeight: 0.95
-      tracking: "0.02em"
-      weight: 400
-      family: "display"
-      note: "Large section / sub-hero headline. Anton, mixed-case."
+      note: "Hero headline (web). Geist Bold, mixed case, centred, ends in a full stop."
     display:
-      sizeWeb: "96px"
-      sizePrint: "32pt"
-      lineHeight: 0.94
-      tracking: "0.02em"
-      weight: 400
+      sizeWeb: "72px"
+      sizePrint: "30pt"
+      lineHeight: 0.97
+      tracking: "-0.03em"
+      weight: 700
       family: "display"
-      note: "Hero / page name. Anton compact ultrabold, mixed-case."
-    h1:
+      note: "Page name / sub-hero."
+    displayLg:
       sizeWeb: "56px"
-      sizePrint: "22pt"
-      lineHeight: 0.94
-      tracking: "0.02em"
-      weight: 400
+      sizePrint: "24pt"
+      lineHeight: 1.0
+      tracking: "-0.025em"
+      weight: 700
+      family: "display"
+      note: "Centred section headline; may be set in accentDisplay orange."
+    h1:
+      sizeWeb: "48px"
+      sizePrint: "20pt"
+      lineHeight: 1.0
+      tracking: "-0.02em"
+      weight: 700
       family: "display"
       note: "Major headings on long-form surfaces."
     h2:
-      sizeWeb: "32px"
+      sizeWeb: "36px"
       sizePrint: "12pt"
-      lineHeight: 0.95
-      tracking: "0.02em"
-      weight: 400
+      lineHeight: 1.0
+      tracking: "-0.02em"
+      weight: 700
       family: "display"
-      note: "Section headers (compact display, uppercased)."
+      note: "Section headers."
     h3:
-      sizeWeb: "30px"
+      sizeWeb: "24px"
       sizePrint: "10pt"
-      lineHeight: 1.11
-      tracking: "0"
-      weight: 500
-      family: "bodySans"
-      note: "Entry / card titles. DM Sans medium."
+      lineHeight: 1.1
+      tracking: "-0.01em"
+      weight: 700
+      family: "display"
+      note: "Card titles."
     body:
       sizeWeb: "16px"
       sizePrint: "9pt"
-      lineHeight: 1.55
+      lineHeight: 1.5
       tracking: "0"
-      weight: 500
+      weight: 400
       family: "bodySans"
-      note: "Default body. Never below this size. DM Sans 500."
+      note: "Default body. Never below this size on web. Geist 400."
     bodyLead:
-      sizeWeb: "18px"
+      sizeWeb: "20px"
       sizePrint: "10pt"
-      lineHeight: 1.50
-      tracking: "0"
-      weight: 500
+      lineHeight: 1.4
+      tracking: "-0.005em"
+      weight: 400
       family: "bodySans"
-      note: "Lead paragraphs, hero subhead."
+      note: "Hero subhead and lead paragraphs, in graphite."
     meta:
       sizeWeb: "14px"
       sizePrint: "8pt"
-      lineHeight: 1.25
+      lineHeight: 1.3
       tracking: "0"
       weight: 500
       family: "bodySans"
-      note: "Dates, captions, small labels (Caldera body-sm)."
+      note: "Nav, buttons, dates, captions."
     eyebrow:
-      sizeWeb: "14px"
-      sizePrint: "8pt"
+      sizeWeb: "12px"
+      sizePrint: "7pt"
       lineHeight: 1.2
-      tracking: "0.08em"
-      weight: 700
-      family: "bodySans"
+      tracking: "0.04em"
+      weight: 500
+      family: "mono"
       transform: "uppercase"
-      note: "Small uppercased label. DM Sans bold."
+      note: "Small uppercased label in Geist Mono, with an orange tick before it."
     mono:
       sizeWeb: "13px"
       sizePrint: "8pt"
       lineHeight: 1.5
-      tracking: "0"
+      tracking: "-0.01em"
       weight: 400
       family: "mono"
       note: "Datestamps, paths, version numbers."
 
   principles:
-    - "Display is heavy compact grotesque (Anton) — the name, every heading, and stat numbers; MIXED case (not all-caps), 0.02em tracking on display only."
-    - "Orange is a BLOCK background or accent rule, never small body or link text — links and labels are ink."
-    - "Violet is decorative-only — large background shapes and cards, never text or UI."
-    - "Flat by default: hierarchy comes from solid color blocks, not shadows or gradients. A film may add the motion.film.vignette; no other surface may."
-    - "Body never sits below 16px on web or 9pt in print; DM Sans 500 is the workhorse."
-    - "Mono is reserved for data signatures — datestamps, paths, version numbers."
+    - "One family: Geist Bold for display, Geist for body, Geist Mono for labels. Mixed case with a full stop on hero lines; tight negative tracking on display only."
+    - "Two text voices: ink for what you read first, graphite for what supports it. Hierarchy is size, weight and that pair, never a third grey."
+    - "Orange may set a LARGE centred section headline (≥32px bold, 3.1:1 on paper). Never body, links, labels or anything below 32px."
+    - "Flat by default. The one shadow is shadow.float under a floating nav or menu."
+    - "Body never sits below 16px on web or 9pt in print."
+    - "Mono is for eyebrows and data: datestamps, paths, version numbers, figures."
 
 # -----------------------------------------------------------------------------
-# SPACING — 8px base, with a 10px element-gap and 40px rhythm (Caldera).
+# SPACING — 8px base; generous section rhythm, as a studio catalogue.
 # -----------------------------------------------------------------------------
 spacing:
   base: 8
@@ -263,36 +275,41 @@ spacing:
     "7":    56
     "8":    64
     "10":   80
+    "12":   96
+    "16":   128
   rhythm:
-    section: 40            # major section gap (Caldera sectionGap)
-    sectionTight: 24
-    sectionLarge: 80
-    cardPadding: 40        # generous flat-card padding
-    elementGap: 10         # gap between interactive elements
+    section: 96            # between page sections
+    sectionTight: 48
+    sectionLarge: 128
+    cardPadding: 32
+    elementGap: 8          # between buttons in a row
     paragraph: 16
     columnGutter: 24
     columnGutterMobile: 16
 
 # -----------------------------------------------------------------------------
-# RADIUS — Caldera's huge friendly radii. Toy-like solidity.
+# RADIUS — generous cards, calm controls.
 # -----------------------------------------------------------------------------
 radius:
   none: 0
   sm:   8
-  badge: 16      # squircle icon badges (orange rounded-square + white glyph)
-  tag:  20       # category tags / chips (Caldera tag radius)
-  cardSm: 24     # tight-grid cards + NESTED images inside a 40px card
-  card: 40       # all cards / content blocks
-  default: 40
-  input: 100     # pill inputs
-  pill: 800      # full-pill buttons
+  badge: 12      # icon tiles (dark or tinted rounded square + glyph)
+  button: 12     # every button: rounded rectangle, not a pill
+  nav: 20        # the floating nav capsule
+  tag:  100      # category tags / chips are full pills
+  cardSm: 20     # nested media inside a card, small cards
+  card: 32       # content cards and band cards
+  default: 32
+  input: 12
+  pill: 999      # segmented-control track and its thumb
 
 # -----------------------------------------------------------------------------
-# SHADOW — none. Depth comes from solid color blocks, not stacking.
+# SHADOW — one float, for things that hover over content.
 # focusRing is an accessibility affordance (keyboard focus), not elevation.
 # -----------------------------------------------------------------------------
 shadow:
   ambient: "none"
+  float: "0 4px 16px rgba(3, 3, 3, 0.08)"
   focusRing: "0 0 0 3px rgba(252, 80, 0, 0.40)"
 
 # -----------------------------------------------------------------------------
@@ -302,11 +319,12 @@ motion:
   duration:
     fast: 120    # ms — color, opacity, micro-state
     base: 200    # ms — layout shifts, accordion, default
-    slow: 360    # ms — hero entrance, scroll reveal
+    slow: 400    # ms — hero entrance, scroll reveal
   easing:
     standard: "cubic-bezier(0.2, 0, 0, 1)"
-    entrance: "cubic-bezier(0.0, 0, 0.2, 1)"
+    entrance: "cubic-bezier(0.16, 1, 0.3, 1)"
     exit:     "cubic-bezier(0.4, 0, 1, 1)"
+    reveal:   "cubic-bezier(0.21, 0.88, 0.38, 1)"   # word reveal, handles, footer reveal (after rayon.design)
   # Films only. Time is counted in beats of the measured grid, so nothing here
   # is a duration in ms. landing: a word arrives this much too large and settles.
   # impact: the red/cyan split on a hit, peakPx at 1080p, multiplied by
@@ -323,14 +341,15 @@ motion:
       decayPerFrame: 0.7
       frameRate: 30
     vignette:
-      color: "abyssalInk"
+      color: "ink"
       maxOpacity: 0.3
     flash:
       maxPerSecond: 3
       maxArea: 0.25
 
 # -----------------------------------------------------------------------------
-# LAYOUT — 1200px contained, 40px rhythm. Golden split kept for the CV.
+# LAYOUT — centred catalogue. 1120px content, full-bleed bands, drafting grid.
+# Golden split kept for the CV.
 # -----------------------------------------------------------------------------
 layout:
   golden:
@@ -338,18 +357,18 @@ layout:
     side: "38.2%"
     gutter: "1.4em"
   container:
-    max: 1200       # px — Caldera page max-width
-    paddingMobile: 24
-    paddingDesktop: 40
+    max: 1120       # px — content width; bands run full-bleed with 24px inset
+    paddingMobile: 16
+    paddingDesktop: 24
   breakpoints:
     sm: 640
     md: 768
     lg: 1024
-    xl: 1200
+    xl: 1280
 
 # -----------------------------------------------------------------------------
 # LOGO — primary wordmark + monogram, plus clearspace / minimum-size rules.
-# The black monkey mark stays — a monochrome ink product mark suits Caldera.
+# The black monkey mark stays: a solid ink product mark, as Rayon's R.
 # -----------------------------------------------------------------------------
 logo:
   primary:
@@ -357,19 +376,19 @@ logo:
     recommendedSizes:
       heroPx: 160
       cardPx: 96
-      inlinePx: 24
+      inlinePx: 28
     clearspaceMultiple: 0.5
   monogram:
     path: "/public/brands/chan-monkey-logo-black.svg"
-    note: "Used as section divider mark — see signatures.monogramDivider."
+    note: "Used in the nav capsule and as the section divider mark."
     recommendedSizes:
       dividerPx: 24
       sealPx: 48
   variants:
     black: "/public/brands/chan-monkey-logo-black.svg"
   doNot:
-    - "Do not recolor the logo — black ink on basalt / ash is canonical."
-    - "Do not place the logo on photographic backgrounds without an ash mat."
+    - "Do not recolor the logo — ink on paper or panel is canonical; paper on ink plates."
+    - "Do not place the logo on photographic backgrounds without a panel mat."
     - "Do not skew, rotate, or apply effects (shadows, glows, gradients)."
     - "Do not pair the logo with a generated wordmark — the SVG IS the wordmark."
 
@@ -429,126 +448,217 @@ voice:
       - "I'm a passionate, results-driven full-stack rockstar."
       - "Minimal-but-powerful design that just works."
 
+
 # -----------------------------------------------------------------------------
-# SIGNATURES — Chan's "decorative micro-signatures". All built on assets Chan
-# owns (the README's own artwork in public/readme, the monogram, OpenType
-# features).
+# SIGNATURES — the recurring moves that make a surface read as Chan's. All
+# built on assets Chan owns (the README's own artwork in public/readme, the
+# monogram, the vendored Geist files).
 # -----------------------------------------------------------------------------
 signatures:
   # Master kill-switch for the two GitHub-stripped typographic signatures
   # (goldEyebrow, monogramDivider). Banners render regardless of this flag.
   adoptedInReadme: false
 
-  # 1. Hero band — once per page, top only. An ink plate, the name in the
-  # display face, the dither field, and the one orange pixel that leaves the
-  # field and comes to rest as the full stop. Drawn by scripts/readme-art
-  # (see readmeArt below); the file is public/readme/hero.svg.
+  # 1. Hero — once per page, top only. Paper and the drafting grid, the name
+  # centred in Geist Bold ending in an orange full stop, the tagline in
+  # graphite under it, and the segmented control that walks through what she
+  # makes. Drawn by scripts/readme-art; the file is public/readme/hero.svg.
   heroBand:
     type: "own-svg"
     file: "/public/readme/hero.svg"
     useWhen: "Top of any long-form surface."
     doNotUseWhen: "Internal sections. Multiple per page. Cards."
 
-  # 2. Accent editorial eyebrow with em-dash (orange).
+  # 2. Eyebrow — a Geist Mono label with a short orange tick before it.
   goldEyebrow:
     type: "typographic"
-    rule: "eyebrow scale + ink text + a short orange pixelArt rule above a display heading"
-    useWhen: "Above any section that opens with display type. Above the hero subhead."
+    rule: "eyebrow scale (Geist Mono 12px, uppercase) in graphite, a 12×2px orange tick before it, above a display heading"
+    useWhen: "Above any section that opens with display type."
     doNotUseWhen: "Inline body. More than one orange mark per visual unit."
 
   # 3. Mono datestamp footer line.
   monoDatestamp:
     type: "typographic"
-    rule: "mono scale 13px in ink; format: 'last updated · YYYY-MM-DD · build N'"
-    useWhen: "Footer of every long-form surface (README, CV, brand-system, future webpages)."
+    rule: "mono scale 13px in graphite; format: 'last updated · YYYY-MM-DD · build N'"
+    useWhen: "Footer of every long-form surface (README, CV, brand-system, webpages)."
     doNotUseWhen: "Short surfaces (social cards, single-screen pages)."
 
-  # 4. Monogram dotted divider — replaces bare `---` between major shifts.
+  # 4. Monogram divider — the mark between two hairlines.
   monogramDivider:
     type: "composite"
     logoPath: "/public/brands/chan-monkey-logo-black.svg"
     logoSizePx: 24
     ruleColor: "ruleHairline"
-    ruleStyle: "dotted"
-    useWhen: "Between major narrative shifts (e.g. between 'Featured work' and 'Open source')."
+    ruleStyle: "solid"
+    useWhen: "Between major narrative shifts."
     doNotUseWhen: "Between sibling cards or list items."
 
-  # 4c. Dot-grid ambient texture — the faint printed dot field Caldera lays under
-  #     most sections. A CSS radial-gradient tile (no asset), ink at low opacity.
-  dotGrid:
+  # 4b. Drafting grid — the faint ruled grid the whole page sits on, as on a
+  #     drafting table. A CSS linear-gradient tile (no asset), ink at low
+  #     opacity, fading out toward the page edges on the web.
+  draftingGrid:
     type: "css-pattern"
-    dotColor: "abyssalInk"
-    dotOpacity: 0.08
-    dotSizePx: 2
-    spacingPx: 22
-    useWhen: "Section / page backgrounds behind cards — the printed-paper ground."
-    doNotUseWhen: "Directly behind body text at full strength; inside cards."
+    lineColor: "ink"
+    lineOpacity: 0.045
+    cellPx: 24
+    useWhen: "Page and hero backgrounds; the furniture under every README plate and banner."
+    doNotUseWhen: "Inside cards; behind body copy inside a band."
 
-  # 4d. Dotted edge — Caldera's secondary affordance. A 2px DOTTED ink border on
-  #     ghost buttons, collapsed accordion items, dividers, and carousel controls.
-  #     Solid orange = primary/act; dotted ink = secondary/inactive/structural.
-  dottedEdge:
-    type: "border-style"
-    style: "dotted"
-    widthPx: 2
-    color: "abyssalInk"
-    useWhen: "Secondary buttons, collapsed accordion rows, vertical dividers, carousel arrows."
-    doNotUseWhen: "Primary actions (those are a solid orange fill, never a dotted outline)."
-
-  # 4e. Connected cards — the interlocking-metric motif (faithful to the live
-  #     caldera.xyz stat row, inspected 2026-06-07). The cards are CREAM (never
-  #     orange): a black-ink number + an orange CIRCULAR icon badge top-left.
-  #     Adjacent cards are JOINED by a CREAM "dog-bone" connector — identical fill
-  #     to the cards — that flares to full width where it meets each card and
-  #     pinches to a thin waist in the middle, where the grey basalt canvas
-  #     bites through (two radius-8 concave fillets + a ~5px centre sliver). The
-  #     connector is an SVG <path> copied verbatim from caldera.xyz.
-  connectedCards:
+  # 4c. Floating nav capsule — frosted glass (radius.nav, 8px padding) that
+  #     floats 16px off the page edge: warm paper at 50% under a 20px backdrop
+  #     blur, so whatever scrolls beneath shows through softened. The current
+  #     page is an ink thumb that slides from the old entry to the new one.
+  navCapsule:
     type: "layout"
-    cardFill: "canvasSurface"          # cards are cream — NOT the orange accent
-    numberColor: "abyssalInk"      # the big stat number is black ink
-    iconBadge: "orange circle, white glyph, top-left (64px)"
-    connectorFill: "canvasSurface"     # the bone is the same cream as the cards
-    connectorShape: "dog-bone SVG path (smooth radius-8 concave fillets, no centre rect — a square sliver protrudes); 16px wide in the gap, ~47% of card height; rotates 90° when cards stack"
-    bridgePx: 16
-    gapPx: 16
-    responsive: "bones PERSIST at every breakpoint (verified live) — row + vertical bones → 2×2 CENTRE CROSS-JUNCTION (vertical bones link the top+bottom pairs, horizontal bones link the left+right pairs) → single column + a horizontal bone between every stacked pair"
-    useWhen: "A tight row of closely-related metric / stat cards."
-    doNotUseWhen: "Unrelated cards; single cards; content cards with long copy. Never fill these cards orange — orange lives only in the icon badge."
+    fill: "rgba(237, 235, 232, 0.5) + backdrop-filter: blur(20px) saturate(1.4)"
+    fallback: "canvasSurface when backdrop-filter is unsupported"
+    padding: 8
+    current: "ink thumb (radius.button) slides between entries with easing.reveal"
+    shadow: "float (only once the page has scrolled)"
+    useWhen: "chanmeng.org, the brand-system page."
+    doNotUseWhen: "Rendered images."
 
-  # 4f. Interaction — the system's hover / active / focus / motion vocabulary.
-  #     Flat-consistent: depth comes from COLOR shifts + tiny translates, never
-  #     shadows. Timing/easing reference the motion.* tokens.
+  # 4d. Segmented control — a dark capsule track (ink at 55%) with a paper
+  #     thumb that slides between labels. The hero's moving part: it names
+  #     the facets of the work one at a time.
+  #     A label is drawn twice, paper on the track and ink clipped to the
+  #     thumb, so it inverts exactly where the thumb covers it while sliding.
+  segmentedControl:
+    type: "component"
+    track: "ink @ 86% (45% + blur(10px) over imagery), radius.nav, 8px inset"
+    thumb: "canvasRaised, radius.button, ink label"
+    labels: "paper at 85% on the track; ink inside the thumb, clipped to it"
+    useWhen: "The hero (one per page); switching views in a showcase."
+    doNotUseWhen: "Navigation between pages."
+
+  # 4e. Tonal bands — a full-bleed band in one duo with a card inside it: an
+  #     ember band (orange) holds an oxblood card whose headline is paper and
+  #     whose body is orange; a moss band holds a chartreuse card with ink text.
+  #     A band is the loudest thing on a page: at most two, never adjacent.
+  tonalBands:
+    type: "layout"
+    duos:
+      ember: { band: "surfaceAccent", card: "surfaceDeep", headline: "onInk", body: "onDeep" }
+      moss:  { band: "surfaceMoss",   card: "surfaceGlare", headline: "inkPrimary", body: "inkPrimary" }
+      sand:  { band: "surfaceSand",   card: "canvasRaised", headline: "inkPrimary", body: "inkMuted" }
+    useWhen: "Feature showcases: one product or one idea per band."
+    doNotUseWhen: "Lists; more than two per page; adjacent bands."
+
+  # 4f. Icon tile — a 32px rounded square (radius.badge) in a duo colour with
+  #     a glyph in its partner colour; top-left of a feature card.
+  iconTile:
+    type: "component"
+    sizePx: 32
+    useWhen: "Top-left of a feature card."
+    doNotUseWhen: "Inline with text."
+
+  # 4f-2. Selection handles — four small squares at the corners of a box, as
+  #     a design tool marks a selection. The v2 crop marks, kept and redrawn:
+  #     solid squares (8–10px) in the duo partner of what they frame (oxblood
+  #     on orange, orange on paper or sand). They close in from ~22px out with
+  #     easing.reveal. Used on the footer mark, framed media, the closing
+  #     reveal. Never more than one framed thing per screen.
+  selectionHandles:
+    type: "component"
+    sizePx: [8, 10]
+    arrive: "from 22px outside, 0.9s, easing.reveal"
+    useWhen: "The mark at the end of a page; one framed image or card per screen."
+    doNotUseWhen: "Body copy; buttons; more than one per screen."
+
+  # 4f-3. Word reveal — a display line arrives word by word: each word rises
+  #     0.6em, fades in over 0.6s and settles from orange to ink over ~1s,
+  #     0.12s after the one before (easing.reveal). Then the full stop lands.
+  #     Section headings use it once, when they enter the viewport.
+  wordReveal:
+    type: "motion"
+    rise: "0.6em"
+    fade: "0.6s"
+    tint: "accentDisplay → inkPrimary"
+    staggerS: 0.12
+    useWhen: "The hero line; a section's display heading, once."
+    doNotUseWhen: "Body copy; anything below display size; reduced motion (show the end state)."
+
+  # 4f-4. Closing reveal — the page's last block lifts off a fixed oxblood
+  #     layer (curtain), revealing the mark in signal orange inside orange
+  #     selection handles over the v2 ordered dither (faint orange pixels,
+  #     clear round the mark). Once per page, at the end. The README footer is
+  #     the same idea as a band in the ember duo: oxblood mark and handles on
+  #     orange.
+  closingReveal:
+    type: "layout"
+    layer: "surfaceDeep, fixed under the page end"
+    mark: "accentPrimary, framed by selectionHandles"
+    texture: "v2 ordered dither (Bayer 8×8), orange at 22%, thinning toward the mark"
+    useWhen: "The foot of chanmeng.org's home page; the README footer band."
+    doNotUseWhen: "Mid-page."
+
+  # 4f-5. Poster cover — the share card of a post or page (1200×630): an
+  #     oxblood poster on the paper desk with the headline in signal orange,
+  #     a numbered hexagon tag at its foot (W01… in order of publication, CM
+  #     for the site), orange selection handles on its corners; the summary
+  #     and the byline beside it. After rayon.design's role covers. Drawn by
+  #     2d-portfolio scripts/blog/build-og.tsx (`npm run blog:og`, `--site`).
+  posterCover:
+    type: "own-png"
+    poster: "surfaceDeep, square corners, headline accentPrimary Geist Bold −0.03em"
+    tag: "hexagon in accentPrimary, label in surfaceDeep"
+    useWhen: "Blog post share cards; the site-wide share card; post thumbnails on the blog hub."
+    doNotUseWhen: "Product covers (those are drawn in the product's own system)."
+
+  # 4f-6. Corner morph — a post card at rest has no ground and a square-
+  #     cornered cover; on hover the card takes the panel and the cover's
+  #     corners round to 24px (0.45s, easing.reveal).
+  cornerMorph:
+    type: "states"
+    useWhen: "Lists of posts or stories with a cover image."
+    doNotUseWhen: "Cards that already sit on a panel."
+
+  # 4f-7. Glass chip — a name chip of light frosted glass over the foot of a
+  #     photo: a 40px avatar tile (radius 10), the name in ink, the role at
+  #     70%. The photo sits in warm greyscale under a fine halftone.
+  glassChip:
+    type: "component"
+    fill: "paper at 55% + backdrop-filter: blur(16px) saturate(1.3); paper at 86% without it"
+    useWhen: "Recommendation cards; people."
+    doNotUseWhen: "Over flat colour (there is nothing for the glass to soften)."
+
+  # 4f-8. Split section head — the label and display heading on the left, a
+  #     one-paragraph description in graphite on the right, last lines on one
+  #     baseline; stacked below md.
+  splitHead:
+    type: "layout"
+    useWhen: "A section heading followed by one or two sentences."
+    doNotUseWhen: "Longer intros (keep them stacked)."
+
+  # 4g. Interaction — hover / active / focus / motion vocabulary.
   interaction:
     type: "states"
     transition: "duration.base (200ms) · easing.standard for color/border; duration.fast (120ms) for transform"
     hover:
-      primary: "darken the orange ~14% toward ink"
-      ghost: "invert to a solid ink fill, label flips to canvas"
-      dotted: "border solidifies to orange + orange label"
-      navLink: "label turns orange"
-      card: "lift 3px (translateY) — never a shadow"
-      carouselArrow: "button fills orange, the ink arrow inverts to white"
+      button: "every button (orange, ink, panel) fades to 75% opacity; nothing moves"
+      navLink: "label goes from ink 80% to ink on a 5% ink wash"
+      textLink: "standalone: the underline goes from ink 25% to ink 100%, the trailing arrow steps 3px right; inline: ink text with an orange 2px underline"
+      smallTitle: "an orange 2px underline appears; the text stays ink"
+      card: "image inside scales 1.02; the card itself never moves"
     active:
-      pressable: "translateY(1px) on :active"
-      card: "selected/active tile flips to a solid Digital Orange fill with white text"
+      pressable: "scale(0.98) on :active"
     focus:
-      rule: "keyboard :focus-visible shows the orange focus ring (shadow.focusRing); pill inputs thicken the border to 2px — no glow on mouse interaction"
+      rule: "keyboard :focus-visible shows the orange focus ring (shadow.focusRing)"
     reducedMotion: "honour prefers-reduced-motion: reduce — disable all transitions/animation"
 
   # 5. README artwork — the hero, the story card, the section strips, the
-  #    footer, the closing cover and the link pills. Since 2026-10-07 these are files in this repo, drawn in the
-  #    Caldera system by `npm run build:art` (scripts/build-readme-art.mjs →
-  #    public/readme/*.svg) and committed; the README no longer fetches a
-  #    banner or a pill from any outside service (Chan's decision). Method and
+  #    footer, the closing cover and the link pills. Files in this repo, drawn
+  #    in the Atelier system by `npm run build:art` (scripts/build-readme-art.mjs
+  #    → public/readme/*.svg) and committed; the README fetches no banner or
+  #    pill from any outside service (Chan's decision, 2026-10-07). Method and
   #    sandbox rules: docs/animated-svg-cards.md.
-  #    banners: id → file name. `art` picks the drawing: hero / footer are
-  #      nameplates (display type + dither field + the resting pixel); cover is
-  #      the closing plate (the motto, one field emptying and one filling);
-  #      meter and arrivals are section strips with a motif for what follows.
-  #      Every plate carries the same faint grid and corner crop marks.
-  #    pills: label → variant (ink | ash | orange | violet). The label must be
-  #      the exact text the README shows; scripts/build.mjs fails when a pill it
+  #    banners: id → file name. `art` picks the drawing: hero is the centred
+  #      name with the segmented control; footer is a nameplate; cover is the
+  #      closing plate (the motto, the orange full stop, the mark); meter and
+  #      arrivals are section strips with a motif for what follows. Every plate
+  #      sits on paper with the drafting grid.
+  #    pills: label → variant (ink | panel | orange). The label must be the
+  #      exact text the README shows; scripts/build.mjs fails when a pill it
   #      needs has no file, so add the label here and rebuild the art.
   readmeArt:
     dir: "public/readme"   # repo-relative folder, no leading slash (it is a folder, not an asset)
@@ -560,6 +670,11 @@ signatures:
       # the closing plate: the motto on two lines (split at " / "), the second
       # ending in the full stop that the orange pixel becomes
       cover:          { art: "cover",    text: "Subtraction for life, / addition for thought." }
+    # The hero: a mono eyebrow, the name, the tagline (identity.tagline), and
+    # the segmented control walking through `segments` one at a time.
+    hero:
+      eyebrow: "AI Agent Architect & Full-Stack Engineer"
+      segments: ["AI agents", "Products", "Films", "Sound"]
     cover:
       mark: "/public/brands/chan-meng-monkey-white-transparent.svg"
       signature: "Chan Meng"
@@ -625,12 +740,12 @@ signatures:
           labels: ["UN CSW 69", "speaker, New York", "27", "recommendations", "2 years", "Outstanding Mentor Award"]
     pills:
       "Book a 30-min intro": ink
-      "Portfolio":           ash
-      "LinkedIn":            violet
-      "Email":               violet
-      "Newsletter":          violet
+      "Portfolio":           panel
+      "LinkedIn":            panel
+      "Email":               panel
+      "Newsletter":          panel
       "Resume":              ink
-      "My Story":            violet
+      "My Story":            panel
       "Buy Me a Coffee":     orange
       "Watch the films":     orange
       "YouTube":             ink
@@ -648,8 +763,8 @@ signatures:
     doNotUseWhen: "Every other surface for now. An invented or decorative value."
 
   # 7. Second pass — a film may play a sequence again with its material changed.
-  #    The change is Pixel Glare and the dither field, never a colour from
-  #    outside the palette. Glare stays out of body text.
+  #    The change is a tonal duo (chartreuse on moss, or oxblood on ember),
+  #    never a colour from outside the palette. Chartreuse stays out of body text.
   filmSecondPass:
     type: "motion"
     useWhen: "A film that repeats its sequence after a breakdown."
@@ -673,12 +788,12 @@ signatures:
 # -----------------------------------------------------------------------------
 imagery:
   direction: >-
-    Functional and abstract, with a risograph print feel. Color is rationed:
-    flat blocks of Digital Orange (#FC5000), with Cyber Violet (#524AE9) and
-    Pixel Glare kept strictly decorative. Product screenshots and logos render as
-    monochrome ink outlines or white fills inside ash-white cards — let the UI be
-    protagonist. Flat and printed, never glossy; depth comes from surface color
-    shifts, not shadows. Real assets over stock.
+    A studio catalogue: real product UI and real photographs, framed on sheet or
+    panel with 20–32px corners, sitting on warm paper. Colour is rationed: one
+    signal orange, and a tonal duo only where a band carries a feature. Line
+    drawings (plans, sections, the ArchLang output) are ink on paper. Flat and
+    printed, never glossy; the only shadow floats a nav or a menu. Real assets
+    over stock.
   approved:
     - "/public/brands/ (curated project + organization logos Chan controls)"
     - "/public/certificates/ (verified credential scans)"
@@ -690,18 +805,17 @@ imagery:
 
 # -----------------------------------------------------------------------------
 # ACCESSIBILITY — the contrast / interaction contract every generated surface
-# must honour. WCAG 2.2 Level AA. The key gotcha: Citra Orange #FC5000 only
-# clears AA against WHITE at LARGE sizes (3.3:1) — so small text on orange is
-# always INK (#070607 → 6:1), white is reserved for large/bold numbers.
+# must honour. WCAG 2.2 Level AA.
 # -----------------------------------------------------------------------------
 accessibility:
   standard: "WCAG 2.2 Level AA"
   rules:
     - "Body / small text must clear 4.5:1; large text (≥24px, or ≥18.66px bold) and UI/graphics must clear 3:1."
-    - "Small text on the Digital Orange fill is Abyssal Ink (#070607 on #FC5000 = 6.06:1). Pure White on orange is 3.34:1 — use it ONLY for large/bold stat numbers."
-    - "Small text on the Cyber Violet fill is Pure White (#FFFFFF on #524AE9 = 5.97:1); never ink (ink on violet is only 3.4:1)."
-    - "Digital Orange is NEVER a text colour on a light surface (≤2.7:1) — only a block fill, a rule, or an underline/border accent."
-    - "Keyboard focus is always visible via the orange focus ring (shadow.focusRing); state is never conveyed by colour alone (border-style, fill, and underline carry it too)."
+    - "Graphite (#6B6B6B) clears 4.97:1 on paper, 4.71:1 on panel and 5.33:1 on sheet: it may carry any text size there, never on sand or a band."
+    - "The label on an orange fill is ink (#030303 on #FC5000 = 6.17:1), never white."
+    - "Orange as text: only a headline of 32px bold or larger on paper (3.11:1), or large type on oxblood (3.94:1). Never body, links or labels."
+    - "Paper on oxblood is 12.27:1; ink on chartreuse is 16.72:1; ink on sand is 15.32:1."
+    - "Keyboard focus is always visible via the orange focus ring (shadow.focusRing); state is never conveyed by colour alone."
     - "Honour prefers-reduced-motion: reduce — disable transitions and animation."
     - "A film stays within motion.film.flash on its rendered master: no more than 3 general flashes a second over 25% of the frame (WCAG 2.3.1)."
 
@@ -710,24 +824,24 @@ accessibility:
 # -----------------------------------------------------------------------------
 surfaces:
   readme:
-    canvas: "GitHub renders white; the basalt canvas applies only to images we control"
+    canvas: "GitHub renders its own canvas; every plate we draw carries its own paper background"
     fontHint: "GitHub controls typography — semantic tokens here are advisory for img/SVG only"
-    signatures: ["heroBand", "monoDatestamp", "monogramDivider", "pillRotation"]
+    signatures: ["heroBand", "draftingGrid", "monoDatestamp"]
   cv:
-    canvas: "canvasPage basalt grey (print-tuned, recruiter-safe)"
-    fontFamilies: ["display", "bodySans", "mono"]   # Anton name + DM Sans body
-    signatures: ["monoDatestamp"]
+    canvas: "canvasPage paper (print-tuned, recruiter-safe)"
+    fontFamilies: ["display", "bodySans", "mono"]   # Geist Bold name + Geist body
+    signatures: ["monoDatestamp", "goldEyebrow"]
   webpage:
-    canvas: "canvasPage basalt grey"
+    canvas: "canvasPage paper with the drafting grid"
     fontFamilies: ["display", "bodySans", "mono"]
-    signatures: ["heroBand", "goldEyebrow", "monoDatestamp", "monogramDivider", "pillRotation"]
+    signatures: ["navCapsule", "heroBand", "segmentedControl", "tonalBands", "iconTile", "goldEyebrow", "monoDatestamp"]
   socialCard:
-    canvas: "canvasPage basalt grey"
-    fontFamilies: ["display", "bodySans"]
-    signatures: ["goldEyebrow"]
-    note: "Square / 1.91:1 export. Anton name + DM Sans label, one orange rule/chip."
+    canvas: "canvasPage paper with the drafting grid"
+    fontFamilies: ["display", "bodySans", "mono"]
+    signatures: ["goldEyebrow", "draftingGrid"]
+    note: "Banners and share images: the name or headline in Geist Bold ending in an orange full stop, a graphite line, a mono eyebrow, and at most one tonal card."
   film:
-    canvas: "full-frame plates: ink, ash, orange, violet"
+    canvas: "films made from 2026-12 use Atelier plates (paper, ink, orange, the duos); films rendered before stay in Caldera and are not re-rendered for the brand change"
     fontFamilies: ["display", "displayCjk", "bodySans", "mono"]
     signatures: ["filmHud", "filmSecondPass"]
     note: "The one surface with the vignette. A shot is the unit for the orange rule. Cuts, plate changes and impacts land on the measured beat grid."

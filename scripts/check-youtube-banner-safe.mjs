@@ -6,7 +6,7 @@
 // device, so this check gates every edit to banner.html before re-render.
 //
 // Usage:  node scripts/check-youtube-banner-safe.mjs
-//         → exits 0 if all six elements sit inside the safe area AND the
+//         → exits 0 if all five elements sit inside the safe area AND the
 //           text→composition gutter stays above 60px; exits 1 otherwise.
 //
 // Tooling: uses the playwright-core that ships with the globally-installed
@@ -52,7 +52,7 @@ const page = await context.newPage();
 const abs = path.join(dir, "banner.html");
 const url = "file:///" + abs.replace(/\\/g, "/");
 await page.goto(url, { waitUntil: "networkidle" });
-// Wait for web fonts (Anton / DM Sans) to load before measuring.
+// Wait for web fonts (Geist / Geist Mono) to load before measuring.
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(350);
 
@@ -62,7 +62,7 @@ const GUTTER_MIN = 60;
 
 const report = await page.evaluate(
   (S) =>
-    [".eyebrow", ".name", ".tagline", ".b-ink", ".b-orange", ".logo"].map(
+    [".eyebrow", ".name", ".tagline", ".ember", ".ember .mark-svg"].map(
       (sel) => {
         const b = document.querySelector(sel).getBoundingClientRect();
         return {
@@ -86,7 +86,7 @@ const gutter = await page.evaluate(() => {
   );
   const widest = Math.max(...widths);
   const orangeLeft = document
-    .querySelector(".b-orange")
+    .querySelector(".ember")
     .getBoundingClientRect().left;
   return {
     widest: +widest.toFixed(2),
@@ -104,7 +104,7 @@ const gutterOk = gutter.gutter > GUTTER_MIN;
 
 if (allSafe && gutterOk) {
   console.log(
-    `\nPASS — all six elements inside the safe area, gutter ${gutter.gutter}px > ${GUTTER_MIN}px.`,
+    `\nPASS — all five elements inside the safe area, gutter ${gutter.gutter}px > ${GUTTER_MIN}px.`,
   );
 } else {
   if (!allSafe) {

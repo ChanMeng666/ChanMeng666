@@ -7,9 +7,9 @@
 //   repoDir     absolute path to the project repo
 //   publicDir   static dir served at site root (where og-cover.png lands)
 //   siteUrl     production origin (for the og:image absolute URL when wiring tags)
-//   name        Anton headline
+//   name        Geist Bold headline
 //   eyebrow     small uppercase kicker
-//   tagline     one-line description (English — Anton/DM Sans have no CJK glyphs)
+//   tagline     one-line description (English — Geist has no CJK glyphs)
 //   bg          page background hex = the project's own brand color
 //   accent      accent color hex OR a CSS gradient string (drives the bar/pixels)
 //   logo        logo file path within the repo

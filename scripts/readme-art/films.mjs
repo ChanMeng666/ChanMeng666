@@ -1,7 +1,8 @@
 // The film wall (public/readme/films.svg): every film as a poster tile, in
 // columns that drift past each other. It stands where the README used to embed
 // the films themselves, and its job is to send the reader to the page that
-// plays them. Drawn in the Caldera system.
+// plays them. Drawn in the Atelier system: the one ink plate of the set, as a
+// screening room.
 //
 // The films and their lengths come from data/profile/46-films.yaml (see
 // build-readme-art.mjs for which rows). Each poster is a committed thumbnail in
@@ -56,7 +57,7 @@ export function films({ glyphs, root, eyebrow, headline, link, counts, list, tit
   }).join("");
 
   // ── The panel ─────────────────────────────────────────────────────────────
-  const size = 62;
+  const size = 50;
   const lines = headline.split(" / ");
   const widest = Math.max(...lines.map((l) => glyphs.measure(l, { font: "display", size })));
   if (widest > PANEL - 56 - 24) throw new Error(`readme-art: the film wall's headline does not fit its panel`);
@@ -66,11 +67,11 @@ export function films({ glyphs, root, eyebrow, headline, link, counts, list, tit
   const lx = 56;
   const panel =
     `<rect width="${PANEL}" height="${H}" fill="${C.ink}"/>` +
-    `<rect x="56" y="50" width="10" height="10" fill="${C.orange}"/>` + mono(eyebrow, 76, 60) +
-    lines.map((l, k) => glyphs.text(l, { font: "display", size, x: 56, y: 126 + k * 64, fill: C.ash })).join("") +
+    `<rect x="56" y="54" width="12" height="2" fill="${C.orange}"/>` + mono(eyebrow, 78, 60, { tracking: 0.06 }) +
+    lines.map((l, k) => glyphs.text(l, { font: "display", size, x: 56, y: 122 + k * 54, fill: C.ash })).join("") +
     counts.map(([value, label], k) => figure(value, label, 56 + k * 112)).join("") +
     // where the card leads: a play mark that pulses, and the address
-    `<rect x="${n(lx)}" y="294" width="${n(linkW)}" height="34" rx="17" fill="${C.orange}"/>` +
+    `<rect x="${n(lx)}" y="294" width="${n(linkW)}" height="34" rx="10" fill="${C.orange}"/>` +
     `<path class="play" d="M${n(lx + 17)} 303.5l11 7.5l-11 7.5z" fill="${C.ink}"/>` +
     mono(link, lx + 38, 315.5, { fill: C.ink, size: 11.5, tracking: 0.12 });
   css.push("@keyframes play{0%,70%,100%{transform:none}80%{transform:scale(1.35)}90%{transform:none}}.play{transform-box:fill-box;transform-origin:center;animation:play 3.2s cubic-bezier(.3,0,.2,1) infinite}");
@@ -84,7 +85,7 @@ export function films({ glyphs, root, eyebrow, headline, link, counts, list, tit
     furniture({ w: W, h: H, ink: C.ash, grid: 0 });
   const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity="${a}"/><stop offset="1" stop-color="${C.ink}" stop-opacity="${b}"/></linearGradient>`;
   return sheet({
-    w: W, h: H, title, css: css.join(""), body, radius: 20,
+    w: W, h: H, title, css: css.join(""), body, radius: 24,
     defs: `<clipPath id="tile"><rect width="${TILE.w}" height="${TILE.h}" rx="10"/></clipPath>` + grad("top", 0.85, 0) + grad("bottom", 0, 0.85) + defs.join("") + glyphs.defs(),
   });
 }

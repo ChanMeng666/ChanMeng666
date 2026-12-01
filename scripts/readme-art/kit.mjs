@@ -1,26 +1,52 @@
-// Shared pieces of the README's own artwork (public/readme/*.svg): the Caldera
-// palette, the file wrapper, and the ordered-dither field that is this brand's
-// motif. Everything here obeys the <img> sandbox described in
+// Shared pieces of the README's own artwork (public/readme/*.svg): the Atelier
+// palette, the file wrapper, the drafting-grid furniture and the ordered-dither
+// field. Everything here obeys the <img> sandbox described in
 // docs/animated-svg-cards.md: outlined glyphs, CSS keyframes, nothing external.
 
-// data/brand.yaml › color.raw
+// data/brand.yaml › color.raw (v3 Atelier). The names after the blank line are
+// the v2 names kept as aliases, so older drawings (story, film wall) take the
+// new palette without a rewrite: ash → paper, basalt → panel, violet → moss,
+// glare → chartreuse.
 export const C = {
-  ink: "#070607",
-  ash: "#F7F6F2",
-  basalt: "#E2E2DF",
-  soft: "#D5D4CF",
+  paper: "#F8F7F2",
+  panel: "#F1F1EE",
+  sheet: "#FFFFFF",
+  ink: "#030303",
+  graphite: "#6B6B6B",
   orange: "#FC5000",
-  violet: "#524AE9",
-  glare: "#F5F28E",
+  oxblood: "#611018",
+  moss: "#5E6220",
+  chartreuse: "#E5F14E",
+  sand: "#E9DDC3",
   white: "#FFFFFF",
+
+  ash: "#F8F7F2",
+  basalt: "#F1F1EE",
+  soft: "#E2E1DB",
+  violet: "#5E6220",
+  glare: "#E5F14E",
 };
 
 export const FONTS = {
-  display: "cv/fonts/Anton-Regular.ttf",
-  sans: "cv/fonts/DMSans-Regular.ttf",
-  sansBold: "cv/fonts/DMSans-Bold.ttf",
-  mono: "cv/fonts/JetBrainsMono-Regular.ttf",
+  display: "cv/fonts/Geist-Bold.ttf",
+  sans: "cv/fonts/Geist-Regular.ttf",
+  sansMedium: "cv/fonts/Geist-Medium.ttf",
+  sansBold: "cv/fonts/Geist-SemiBold.ttf",
+  mono: "cv/fonts/GeistMono-Regular.ttf",
 };
+
+// Display type is set tight (data/brand.yaml › typography.scale: −0.02 to
+// −0.035em). Wrap a GlyphSet so every display call that names no tracking of
+// its own gets the house value, in measure() and text() alike.
+export const DISPLAY_TRACKING = -0.03;
+export function tightDisplay(glyphs) {
+  const t = (o) => (o.font === "display" && o.tracking === undefined ? { ...o, tracking: DISPLAY_TRACKING } : o);
+  const measure = glyphs.measure.bind(glyphs);
+  const text = glyphs.text.bind(glyphs);
+  glyphs.measure = (str, o) => measure(str, t(o));
+  glyphs.text = (str, o) => text(str, t(o));
+  return glyphs;
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 export const n = (v, d = 2) => Number(v.toFixed(d)).toString();
@@ -54,21 +80,21 @@ export function sheet({ w, h, title, css = "", defs = "", body, radius, edge = "
   );
 }
 
-// The furniture every plate shares, so the set reads as one printed series: a
-// faint ruled grid under the artwork, and a crop mark in each corner.
-// `ink` is the colour of the type on that plate; `grid: 0` leaves the grid out.
-export function furniture({ w, h, ink, grid = 20, inset = 16, arm = 9 }) {
+// The furniture every plate shares, so the set reads as one series: the
+// drafting grid (signatures.draftingGrid), ink at 4.5% on a 24px cell. `marks`
+// adds the v2 corner crop marks, which the film wall still uses.
+export function furniture({ w, h, ink, grid = 24, inset = 16, arm = 9, opacity = 0.045, marks = false }) {
   const lines = [];
   for (let x = grid; grid && x < w; x += grid) lines.push(`M${x} 0v${h}`);
   for (let y = grid; grid && y < h; y += grid) lines.push(`M0 ${y}h${w}`);
   const r = w - inset;
   const b = h - inset;
-  const marks =
+  const crop =
     `M${inset} ${inset + arm}v-${arm}h${arm}M${r - arm} ${inset}h${arm}v${arm}` +
     `M${r} ${b - arm}v${arm}h-${arm}M${inset + arm} ${b}h-${arm}v-${arm}`;
   return (
-    (grid ? `<path d="${lines.join("")}" fill="none" stroke="${ink}" stroke-opacity=".055"/>` : "") +
-    `<path d="${marks}" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="1.5"/>`
+    (grid ? `<path d="${lines.join("")}" fill="none" stroke="${ink}" stroke-opacity="${opacity}"/>` : "") +
+    (marks ? `<path d="${crop}" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="1.5"/>` : "")
   );
 }
 

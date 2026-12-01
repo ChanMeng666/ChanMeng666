@@ -75,7 +75,7 @@ Rules:
      the repo.
    - Every image and video is posted with alt text. X cannot add it afterwards;
      the capture build (ledger repo) lists any post from 2026-10-08 on that has media without it.
-   - Visuals only from Chan's own tools / the Caldera brand.
+   - Visuals only from Chan's own tools / the Atelier brand (v3).
 3. **Character limits are verified by command**, not by eye. `x-profile.md` (display name ≤50,
    bio ≤160) and `x-pinned-tweet.md` (≤280/tweet, every URL = 23 chars) each carry a
    `node -e` verification block; re-run it after any copy edit and confirm every row reads

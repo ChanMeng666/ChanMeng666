@@ -267,6 +267,16 @@
                 }
               }
             },
+            "hero": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["eyebrow", "segments"],
+              "description": "The hero plate: a mono eyebrow above the name, and the segmented control's labels.",
+              "properties": {
+                "eyebrow": { "type": "string", "minLength": 1 },
+                "segments": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string", "minLength": 1 } }
+              }
+            },
             "cover": {
               "type": "object",
               "additionalProperties": false,
@@ -317,7 +327,7 @@
             "pills": {
               "type": "object",
               "description": "Label as the README shows it → capsule variant.",
-              "additionalProperties": { "enum": ["ink", "ash", "orange", "violet"] }
+              "additionalProperties": { "enum": ["ink", "panel", "orange"] }
             },
             "useWhen": { "type": "string" },
             "doNotUseWhen": { "type": "string" }

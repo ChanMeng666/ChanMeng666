@@ -5,1079 +5,488 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chan Meng — Brand System</title>
   <link rel="icon" type="image/svg+xml" href="brands/chan-monkey-logo-black.svg">
-  <meta name="description" content="Personal visual + verbal design system for Chan Meng — a faithful Caldera clone: warm basalt concrete, heavy mixed-case Anton display, flat risograph color blocks. Generated from data/brand.yaml.">
+  <meta name="description" content="Atelier, Chan Meng's personal design system: warm paper under a drafting grid, Geist Bold display, one signal orange and three tonal duos. Generated from data/brand.yaml.">
   <link rel="stylesheet" href="../dist/brand/tokens.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
-      /* Dot-grid texture (signatures.dotGrid) — grey printed dot field
-         on the basalt canvas, matching caldera.xyz; cards float over it. */
+      /* Drafting grid (signatures.draftingGrid): faint ink lines on paper. */
       background-color: var(--color-canvas-page);
-      background-image: radial-gradient(color-mix(in srgb, var(--color-ink-primary) 13%, transparent) 2px, transparent 2.2px);
-      background-size: 20px 20px;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--color-ink-primary) 4.5%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--color-ink-primary) 4.5%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--color-ink-primary);
       font-family: var(--font-body-sans);
       font-size: var(--text-body-size);
       line-height: var(--text-body-line-height);
-      font-weight: var(--text-body-weight);
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
-    a { color: var(--color-ink-primary); }
-    .container {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: var(--container-padding-mobile);
-    }
-    @media (min-width: 768px) {
-      .container { padding: var(--container-padding-desktop); }
-    }
+    :root { --easing-reveal: cubic-bezier(.21, .88, .38, 1); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding-mobile); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--container-padding-desktop); } }
 
-    /* ── Display / headings — Anton, heavy compact grotesque, MIXED case ─────── */
-    .eyebrow {
-      font-family: var(--font-body-sans);
-      font-size: var(--text-eyebrow-size);
-      line-height: var(--text-eyebrow-line-height);
-      letter-spacing: var(--text-eyebrow-tracking);
-      font-weight: var(--text-eyebrow-weight);
-      text-transform: var(--text-eyebrow-transform);
-      color: var(--color-ink-primary);
-      margin: 0 0 var(--space-2);
-    }
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 28px; height: 6px;
-      background: var(--color-accent-primary);
-      margin-right: 10px;
-      vertical-align: middle;
-    }
-    h1.display {
-      font-family: var(--font-display);
-      font-size: var(--text-display-size);
-      line-height: var(--text-display-line-height);
-      letter-spacing: var(--text-display-tracking);
-      font-weight: var(--text-display-weight);
-      color: var(--color-ink-strong);
-      margin: 0;
-    }
-    h2.section {
-      font-family: var(--font-display);
-      font-size: var(--text-display-lg-size);
-      line-height: var(--text-display-lg-line-height);
-      letter-spacing: var(--text-display-lg-tracking);
-      font-weight: 400;
-      color: var(--color-ink-strong);
-      margin: var(--rhythm-section-large) 0 var(--space-3);
-      padding-bottom: var(--space-2);
-      border-bottom: 4px solid var(--color-accent-primary);
-    }
-    .lead {
-      font-family: var(--font-body-sans);
-      font-size: var(--text-body-lead-size);
-      line-height: var(--text-body-lead-line-height);
-      color: var(--color-ink-primary);
-      max-width: 64ch;
-      margin: var(--space-2) 0 0;
-    }
-    .meta { font-family: var(--font-body-sans); font-size: var(--text-meta-size); color: var(--color-ink-primary); }
-    .mono { font-family: var(--font-mono); font-size: var(--text-mono-size); color: var(--color-ink-primary); }
-
-    /* ── Floating pill nav (detached from page edges) ──────────────────────── */
-    .navwrap { display: flex; justify-content: center; padding-top: var(--space-3); }
+    /* ── Nav capsule ─────────────────────────────────────────────────────── */
+    /* Frosted glass (signatures.navCapsule): warm paper at 50% under a 20px
+       blur, so the page shows through softened as it scrolls beneath. The
+       current section is an ink thumb that slides between entries. */
     .nav {
-      display: flex; align-items: center; gap: var(--space-3);
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: min(920px, calc(100vw - 32px));
+      display: flex; align-items: center; gap: 8px;
       background: var(--color-canvas-surface);
-      border-radius: var(--radius-pill);
-      padding: 8px 8px 8px 18px;
+      border-radius: var(--radius-nav);
+      padding: 8px 8px 8px 14px;
+      transition: box-shadow var(--duration-slow) var(--easing-standard);
     }
-    .nav .mark { width: 26px; height: 26px; display: block; }
-    .nav .vrule { align-self: center; height: 20px; border-left: 2px dotted var(--color-ink-primary); opacity: 0.5; }
-    .nav .links { display: flex; gap: var(--space-2); }
-    .nav .links a { font-size: var(--text-meta-size); text-decoration: none; font-weight: 500; padding: 6px 8px; }
-    .nav .cta {
-      background: var(--color-surface-accent); color: var(--color-ink-strong);
-      border-radius: var(--radius-pill); padding: 8px 16px;
-      font-size: var(--text-meta-size); font-weight: 700; text-decoration: none;
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .nav { background: rgba(237, 235, 232, .5); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
     }
-    @media (max-width: 640px) { .nav .links { display: none; } }
+    .nav.scrolled { box-shadow: var(--shadow-float); }
+    .nav img { width: 28px; height: 28px; }
+    .nav .links { position: relative; display: flex; gap: 2px; margin-left: 12px; flex: 1; }
+    .nav .links a { position: relative; z-index: 1; text-decoration: none; font-weight: 500; font-size: 14px; padding: 9px 12px; border-radius: var(--radius-button); color: color-mix(in srgb, var(--color-ink-primary) 80%, transparent); white-space: nowrap; transition: color .45s var(--easing-reveal), background-color var(--duration-fast) var(--easing-standard); }
+    .nav .links a:hover { color: var(--color-ink-primary); background: color-mix(in srgb, var(--color-ink-primary) 5%, transparent); }
+    .nav .links a.on, .nav .links a.on:hover { color: var(--color-on-ink); background: transparent; }
+    .nav .thumb { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--radius-button); background: var(--color-surface-ink); opacity: 0; transition: transform .45s var(--easing-reveal), width .45s var(--easing-reveal), opacity var(--duration-base) var(--easing-standard); }
+    .nav .thumb.on { opacity: 1; }
+    @media (max-width: 640px) { .nav .links { display: none; } .nav { justify-content: space-between; } }
 
-    /* ── Hero — asymmetric: headline left, gradient band panel right ───────── */
-    .hero { display: grid; grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-6) 0 var(--rhythm-section-large); align-items: center; }
-    @media (min-width: 900px) { .hero { grid-template-columns: 42% 1fr; } }
-    .hero .panel { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
-    .hero .cta-row { display: flex; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; }
+    /* ── Type ────────────────────────────────────────────────────────────── */
+    .display-xl, .display-lg, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; }
+    .display-xl { font-size: clamp(48px, 9vw, var(--text-display-xl-size)); line-height: var(--text-display-xl-line-height); letter-spacing: var(--text-display-xl-tracking); }
+    .display-lg { font-size: clamp(36px, 6vw, var(--text-display-lg-size)); line-height: var(--text-display-lg-line-height); letter-spacing: var(--text-display-lg-tracking); }
+    h2 { font-size: var(--text-h2-size); line-height: var(--text-h2-line-height); letter-spacing: var(--text-h2-tracking); }
+    h3 { font-size: var(--text-h3-size); line-height: var(--text-h3-line-height); letter-spacing: var(--text-h3-tracking); }
+    .stop { color: var(--color-accent-primary); }
+    .lead { font-size: var(--text-body-lead-size); line-height: var(--text-body-lead-line-height); color: var(--color-ink-muted); margin: 16px 0 0; }
+    .muted { color: var(--color-ink-muted); }
+    .mono { font-family: var(--font-mono); font-size: var(--text-mono-size); }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: var(--text-eyebrow-size); letter-spacing: var(--text-eyebrow-tracking);
+      text-transform: uppercase; color: var(--color-ink-muted); display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+    }
+    .eyebrow::before { content: ""; width: 12px; height: 2px; background: var(--color-accent-primary); }
+    .orange { color: var(--color-accent-display); }
 
-    /* ── Buttons — one flat pill system ─────────────────────────────────────────
-          Hierarchy by FILL, not size: orange = primary · solid ink hairline =
-          secondary · dotted ink edge = tertiary/structural · ash fill = quiet ·
-          circle = icon-only. Labels are DM Sans. The orange fill always carries an
-          INK label (#070607 on orange = 6:1, AA-pass). Caldera's own button uses a
-          CREAM label (~3.2:1) which fails AA — a deliberate, documented deviation.
-          Flat: depth is a colour shift + a 1px press, never a shadow. All buttons
-          share one height via a 1.5px (transparent-by-default) border + the global
-          transition. */
-    .btn-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin: var(--space-2) 0 var(--space-3); }
-    .comp-title { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: 0.02em; color: var(--color-ink-strong); margin: var(--rhythm-section, 32px) 0 var(--space-1); }
+    /* ── Buttons ─────────────────────────────────────────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-family: var(--font-body-sans); font-weight: 500; font-size: 16px; line-height: 1;
-      padding: 12px 24px; border: 1.5px solid transparent; border-radius: var(--radius-pill);
-      cursor: pointer; text-decoration: none; white-space: nowrap;
-      color: var(--color-ink-primary); background: transparent;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 0; cursor: pointer;
+      font: 500 16px/1 var(--font-body-sans); padding: 14px 18px; border-radius: var(--radius-button);
+      transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-fast) var(--easing-standard);
     }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    /* Primary — solid orange, ink label */
-    .btn-primary { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); font-weight: 700; }
-    /* Secondary — transparent with a solid ink hairline */
-    .btn-ghost, .btn-secondary { background: transparent; border-color: var(--color-edge-pill); color: var(--color-ink-primary); }
-    /* Tertiary / structural — a dotted ink edge (signatures.dottedEdge) */
-    .btn-dotted { background: transparent; border: 2px dotted var(--color-edge-pill); color: var(--color-ink-primary); padding: 10.5px 22.5px; }
-    /* Quiet — ash fill, no visible edge (low-emphasis, e.g. nav) */
-    .btn-quiet, .btn-nav { background: var(--color-canvas-surface); border-color: var(--color-canvas-surface); color: var(--color-ink-primary); }
-    /* Icon-only — a circle. Ash by default; --accent is orange w/ ink glyph. */
-    .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--color-canvas-surface); border-color: var(--color-canvas-surface); color: var(--color-ink-primary); }
-    .btn-icon svg { width: 20px; height: 20px; }
-    .btn-icon.btn-icon--accent { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Sizes — md is the base */
-    .btn-sm { padding: 8px 16px; font-size: 14px; }
-    .btn-lg { padding: 16px 34px; font-size: 18px; }
-    .btn-icon.btn-sm { width: 36px; height: 36px; padding: 0; }
-    .btn-icon.btn-sm svg { width: 16px; height: 16px; }
-    .btn-icon.btn-lg { width: 56px; height: 56px; padding: 0; }
-    .btn-icon.btn-lg svg { width: 26px; height: 26px; }
-    /* Disabled — flattened, non-interactive */
-    .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .btn:hover { opacity: .75; }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
+    .btn-primary { background: var(--color-surface-accent); color: var(--color-on-accent); }
+    .btn-ink { background: var(--color-surface-ink); color: var(--color-on-ink); }
+    .btn-quiet { background: var(--color-canvas-surface); color: var(--color-ink-primary); }
+    .btn-sm { font-size: 14px; padding: 9px 14px; }
+    /* Text link: the rule under it goes from ink 25% to ink, the arrow steps on. */
+    .link { font-weight: 500; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; padding-bottom: 3px;
+      box-shadow: inset 0 -1px color-mix(in srgb, var(--color-ink-primary) 25%, transparent);
+      transition: box-shadow var(--duration-base) var(--easing-standard); }
+    .link .arr { display: inline-block; transition: transform var(--duration-base) var(--easing-reveal); }
+    .link:hover { box-shadow: inset 0 -1px var(--color-ink-primary); }
+    .link:hover .arr { transform: translateX(3px); }
 
-    /* ── Connected stat cards (signatures.connectedCards) — faithful caldera.xyz
-          CREAM cards (never orange) with a black-ink number and an orange CIRCULAR
-          icon badge top-left, joined by CREAM "dog-bone" SVG connectors that merge
-          into the cards: full-width flares at each card edge pinched to a thin waist
-          where the grey basalt canvas bites through (smooth radius-8 fillets). The
-          connector <path> is copied verbatim from caldera.xyz. The bones PERSIST at
-          every breakpoint (verified live): 4-across (vertical bones) → 2×2 (a centre
-          cross-junction: vertical bones top+bottom pairs, horizontal bones left+right
-          pairs) → single column (a horizontal bone between every stacked pair). */
-    .stat-connected { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: var(--space-3) 0; }
-    .stat-connected .card {
-      position: relative; border-radius: var(--radius-card); min-height: 232px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .stat-connected .stat { font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: 0.01em; color: var(--color-ink-strong); margin: 0; }
-    .stat-connected .stat-label { margin-top: 6px; color: var(--color-ink-primary); opacity: 0.85; }
-    /* orange circular icon badge — the card's only accent (matches Caldera) */
-    .badge-icon {
-      width: 64px; height: 64px; border-radius: 50%; flex: none;
-      background: var(--color-surface-accent); color: var(--color-on-accent);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 28px; line-height: 1;
-    }
-    .badge-icon svg { width: 30px; height: 30px; display: block; }
-    /* connectors: cream SVG bones, identical fill to the cards (currentColor).
-       Every visibility rule is qualified by :nth-child so all share one specificity
-       (0,4,0) — the LATER (smaller-viewport) media block then wins by source order,
-       no !important needed. The bones PERSIST at every breakpoint (Caldera does the
-       same): they only re-orient as the grid reflows. */
-    .stat-connected .conn { position: absolute; color: var(--color-canvas-surface); z-index: 1; pointer-events: none; display: none; }
-    .stat-connected .conn path { fill: currentColor; }
-    .stat-connected .conn-r { top: 50%; left: 100%; transform: translateY(-50%); width: 16px; height: 141px; }  /* vertical bone — fills a column gap */
-    .stat-connected .conn-b { left: 50%; top: 100%; transform: translateX(-50%); width: 141px; height: 16px; } /* horizontal bone — fills a row gap */
-    /* desktop · 4-in-a-row → vertical bones after cards 1·2·3 */
-    .stat-connected .card:nth-child(1) .conn-r,
-    .stat-connected .card:nth-child(2) .conn-r,
-    .stat-connected .card:nth-child(3) .conn-r { display: block; }
-    /* tablet · 2×2 with a CENTRE CROSS-JUNCTION (verified on caldera.xyz @ ~880px):
-       vertical bones link the top pair (1→2) & bottom pair (3→4); horizontal bones
-       link the left pair (1→3) & right pair (2→4) — four bones round the centre. */
-    @media (max-width: 900px) {
-      .stat-connected { grid-template-columns: repeat(2, 1fr); }
-      .stat-connected .card:nth-child(1) .conn-r { display: block; }
-      .stat-connected .card:nth-child(2) .conn-r { display: none; }   /* 2 & 3 are no longer side-by-side */
-      .stat-connected .card:nth-child(3) .conn-r { display: block; }
-      .stat-connected .card:nth-child(1) .conn-b { display: block; }
-      .stat-connected .card:nth-child(2) .conn-b { display: block; }
-    }
-    /* mobile · single column → a horizontal bone between every stacked pair (1·2·3) */
-    @media (max-width: 560px) {
-      .stat-connected { grid-template-columns: 1fr; }
-      .stat-connected .card:nth-child(1) .conn-r,
-      .stat-connected .card:nth-child(3) .conn-r { display: none; }
-      .stat-connected .card:nth-child(1) .conn-b,
-      .stat-connected .card:nth-child(2) .conn-b,
-      .stat-connected .card:nth-child(3) .conn-b { display: block; }
-    }
+    /* ── Word reveal (signatures.wordReveal) ─────────────────────────────── */
+    .reveal .w { display: inline-block; }
+    .js .reveal:not(.in) .w { opacity: 0; transform: translateY(.6em); }
+    .js .reveal:not(.in) .stop { opacity: 0; }
+    .reveal.in .w { animation: rv-move .9s var(--easing-reveal) both, rv-fade .6s var(--easing-reveal) both, rv-tint 1s var(--easing-reveal) both; animation-delay: calc(var(--i) * .12s); }
+    @keyframes rv-move { from { transform: translateY(.6em); } to { transform: none; } }
+    @keyframes rv-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rv-tint { from { color: var(--color-accent-display); } }
+    .reveal .stop { display: inline-block; transform-origin: 50% 90%; }
+    .reveal.in .stop { animation: rv-land .5s var(--easing-entrance) both; animation-delay: calc(var(--n, 1) * .12s + .35s); }
+    @keyframes rv-land { from { transform: scale(2.2); opacity: 0; } to { transform: none; opacity: 1; } }
 
-    /* ── Ecosystem accordion — active item is a solid CREAM card; inactive items
-          are dotted-outline ghost rows (signatures.dottedEdge). Caldera's real
-          active/inactive pattern — there is no orange "active" card. ──────────── */
-    .accordion { display: grid; gap: 12px; margin: var(--space-3) 0; }
-    .accordion .item-active { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--space-4); }
-    .accordion .item-active h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: 0.02em; color: var(--color-ink-strong); margin: 0 0 var(--space-1); }
-    .accordion .item-active p { margin: 0; color: var(--color-ink-primary); max-width: 52ch; }
-    .accordion .item-ghost {
-      background: transparent; border: 2px dotted var(--color-edge-pill); border-radius: var(--radius-card);
-      padding: var(--space-3) var(--space-4); font-family: var(--font-display); font-size: 28px;
-      letter-spacing: 0.02em; color: var(--color-ink-strong);
-      transition: border-color var(--duration-base) var(--easing-standard), background var(--duration-base) var(--easing-standard);
-    }
-    .accordion .item-ghost:hover { background: var(--color-canvas-surface); border-color: var(--color-ink-primary); }
+    /* ── Selection handles (signatures.selectionHandles) ────────────────── */
+    .sel { position: relative; }
+    .sel > .h { position: absolute; width: 10px; height: 10px; background: var(--hc, var(--color-accent-primary)); transition: transform .9s var(--easing-reveal), opacity .6s var(--easing-reveal); }
+    .sel > .h:nth-of-type(1) { left: -5px; top: -5px; --dx: -22px; --dy: -22px; }
+    .sel > .h:nth-of-type(2) { right: -5px; top: -5px; --dx: 22px; --dy: -22px; }
+    .sel > .h:nth-of-type(3) { left: -5px; bottom: -5px; --dx: -22px; --dy: 22px; }
+    .sel > .h:nth-of-type(4) { right: -5px; bottom: -5px; --dx: 22px; --dy: 22px; }
+    .js .sel:not(.in) > .h { transform: translate(var(--dx), var(--dy)); opacity: 0; }
 
-    /* ── Carousel controls — circular buttons w/ the reference arrow SVGs ───── */
-    .carousel-ctrls { display: inline-flex; align-items: center; gap: var(--space-2); border: 2px dotted var(--color-edge-pill); border-radius: var(--radius-pill); padding: 6px 10px; }
-    .carousel-ctrls button {
-      width: 40px; height: 40px; border-radius: 50%; border: none;
-      background: var(--color-canvas-surface); cursor: pointer; padding: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: background var(--duration-base) var(--easing-standard);
+    /* ── Hero ────────────────────────────────────────────────────────────── */
+    .hero { text-align: center; padding: 96px 0 48px; }
+    .hero .actions { display: flex; gap: var(--rhythm-element-gap); justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+    .stage {
+      position: relative; margin: 56px auto 0; max-width: 900px; aspect-ratio: 16/8;
+      background: var(--color-canvas-surface); border-radius: var(--radius-card); overflow: hidden;
+      display: grid; place-items: center;
     }
-    .carousel-ctrls button img { width: 28px; height: 28px; display: block; transition: filter var(--duration-base) var(--easing-standard); }
-    .carousel-ctrls .sep { border-left: 2px dotted var(--color-ink-primary); align-self: stretch; opacity: 0.45; }
-    /* hover → orange button, arrow inverts to white */
-    .carousel-ctrls button:hover { background: var(--color-surface-accent); }
-    .carousel-ctrls button:hover img { filter: invert(1) brightness(2); }
-
-    /* ── Newsletter pill input + circular arrow ────────────────────────────── */
-    .signup { background: var(--color-surface-decor); color: var(--color-on-accent); border-radius: var(--radius-card); padding: var(--space-6); margin: var(--space-3) 0; }
-    .signup .field-pill { display: flex; align-items: center; background: transparent; border: 1px solid color-mix(in srgb, var(--color-paper-white, #fff) 60%, transparent); border-radius: var(--radius-input); padding: 6px 6px 6px 20px; max-width: 520px; }
-    .signup .field-pill input { flex: 1; background: transparent; border: none; outline: none; color: var(--color-on-accent); font-family: var(--font-body-sans); font-size: 16px; }
-    .signup .field-pill input::placeholder { color: color-mix(in srgb, var(--color-paper-white, #fff) 70%, transparent); }
-    .signup .field-pill .go { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--color-surface-accent); color: var(--color-ink-strong); cursor: pointer; font-size: 16px; font-weight: 700; }
-
-    /* ── Stat grid — four equal orange cards ───────────────────────────────── */
-    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--rhythm-element-gap, 10px); margin: var(--space-3) 0; }
-    @media (max-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .card-grid { grid-template-columns: 1fr; } }
-    .card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--card-padding, 40px); }
-    .card--accent { background: var(--color-surface-accent); color: var(--color-on-accent); }
-    .card--decor { background: var(--color-surface-decor); color: var(--color-on-accent); }
-    .card .stat-label { font-family: var(--font-body-sans); font-size: 14px; font-weight: 500; }
-    .card .stat { font-family: var(--font-display); font-size: 56px; line-height: 0.94; letter-spacing: 0.02em; margin-top: var(--space-5); }
-    /* AA: small label text on the orange fill is INK (6:1); the big number stays
-       white (large text, 3.3:1 ≥ 3:1). On the violet fill small text stays white (5.9:1). */
-    .card--accent .stat-label { color: var(--color-ink-strong); }
-
-    /* ── Color chips — flat 40px cards ─────────────────────────────────────── */
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: var(--space-2);
-      margin: var(--space-3) 0;
+    .stage::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--color-accent-primary) 70%, transparent); }
+    .stage .plan { width: 72%; opacity: .9; }
+    /* Segmented control (signatures.segmentedControl): dark glass track, a
+       sheet thumb that slides, and the labels drawn twice: paper on the track,
+       ink in a copy clipped to the thumb. Thumb and clip share one transition,
+       so a label is ink exactly where the thumb covers it, mid-slide too. */
+    .seg {
+      position: absolute; top: 32px; left: 50%; transform: translateX(-50%); z-index: 2;
+      padding: 8px; border-radius: var(--radius-nav);
+      background: rgba(3, 3, 3, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
-    .chip { border-radius: var(--radius-card); overflow: hidden; background: var(--color-canvas-surface); }
-    .chip .swatch { height: 96px; width: 100%; }
-    .chip .label { padding: var(--space-2) var(--space-2) var(--space-1); font-family: var(--font-mono); font-size: var(--text-mono-size); }
-    .chip .name { color: var(--color-ink-primary); font-weight: 500; }
-    .chip .hex { color: var(--color-ink-primary); display: block; opacity: 0.7; }
-    .chip .use { font-family: var(--font-body-sans); font-size: 12px; color: var(--color-ink-primary); padding: 0 var(--space-2) var(--space-2); line-height: 1.4; opacity: 0.8; }
-    .chip.semantic .swatch { position: relative; }
-    .chip.semantic .swatch::after {
-      content: attr(data-ref);
-      position: absolute; bottom: 6px; right: 8px;
-      font-family: var(--font-mono); font-size: 10px;
-      color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-    }
+    .seg .row { position: relative; display: flex; }
+    .seg button { position: relative; z-index: 1; font: 500 14px/1 var(--font-body-sans); border: 0; background: transparent; color: color-mix(in srgb, var(--color-canvas-page) 85%, transparent); padding: 11px 16px; border-radius: var(--radius-button); cursor: pointer; white-space: nowrap; }
+    .seg button:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
+    .seg .thumb, .seg .ink { position: absolute; top: 0; bottom: 0; left: 0; pointer-events: none; }
+    .seg .thumb { width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--color-canvas-raised); border-radius: var(--radius-button); }
+    .seg .ink { right: 0; z-index: 2; display: flex; clip-path: inset(0 calc(100% - var(--x, 0px) - var(--w, 0px)) 0 var(--x, 0px) round 12px); }
+    .seg .ink span { font: 500 14px/1 var(--font-body-sans); padding: 11px 16px; color: var(--color-ink-primary); white-space: nowrap; }
+    .seg .thumb, .seg .ink { transition: transform .5s var(--easing-reveal), width .5s var(--easing-reveal), clip-path .5s var(--easing-reveal); }
 
-    /* ── Type specimen ─────────────────────────────────────────────────────── */
-    .specimen { border-radius: var(--radius-card); padding: var(--space-4); margin: var(--space-2) 0; background: var(--color-canvas-surface); }
-    .specimen .label { font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-primary); opacity: 0.7; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-2); }
-    .specimen .preview-display { font-family: var(--font-display); font-size: var(--text-display-size); line-height: var(--text-display-line-height); letter-spacing: var(--text-display-tracking); color: var(--color-ink-strong); }
-    .specimen .preview-h1 { font-family: var(--font-display); font-size: var(--text-display-lg-size); line-height: var(--text-display-lg-line-height); letter-spacing: 0.02em; color: var(--color-ink-strong); }
-    .specimen .preview-body { font-family: var(--font-body-sans); font-size: var(--text-body-size); line-height: var(--text-body-line-height); color: var(--color-ink-primary); }
-    .specimen .preview-mono { font-family: var(--font-mono); font-size: var(--text-mono-size); color: var(--color-ink-primary); }
+    /* ── Sections ────────────────────────────────────────────────────────── */
+    section { padding: 96px 0 0; }
+    .center { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--rhythm-card-padding); }
+    .card.sheet { background: var(--color-canvas-raised); }
+    .tile { width: 32px; height: 32px; border-radius: var(--radius-badge); display: grid; place-items: center; margin-bottom: 24px; }
+    .tile svg { width: 18px; height: 18px; }
 
-    /* ── Blog / content card (color-block thumb + Hazard-Yellow tag) ───────── */
-    .blog-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin: var(--space-3) 0; }
-    @media (min-width: 720px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
-    .blog-card { background: var(--color-canvas-surface); border-radius: var(--radius-card); padding: var(--space-3); }
-    /* Nested rounded image — smaller radius inside the 40px card (rounded-in-rounded) */
-    .blog-card .thumb { width: 100%; height: auto; display: block; border-radius: var(--radius-card-sm); margin-bottom: var(--space-3); }
-    .tag {
-      display: inline-block; background: var(--color-surface-tag); color: var(--color-ink-strong);
-      font-family: var(--font-body-sans); font-size: 12px; font-weight: 500;
-      padding: 3px 10px; border-radius: var(--radius-tag); margin-bottom: var(--space-2);
-    }
-    .blog-card h3 { font-family: var(--font-display); font-size: var(--text-heading-sm-size, 26px); line-height: 1.1; letter-spacing: 0.02em; font-weight: 400; color: var(--color-ink-strong); margin: 0 0 var(--space-1); }
-    .blog-card .date { font-family: var(--font-body-sans); font-size: 14px; color: var(--color-ink-primary); opacity: 0.7; }
+    /* swatches */
+    .sw { border-radius: var(--radius-card-sm); overflow: hidden; background: var(--color-canvas-raised); }
+    .sw .chip { height: 120px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink-primary) 8%, transparent); }
+    .sw .meta { padding: 14px 16px 16px; }
+    .sw .meta b { display: block; font-weight: 600; }
+    .sw .meta span { font-size: 14px; color: var(--color-ink-muted); }
 
-    /* ── Logo strip — responsive grid (6 → 3×2 → 2×3) with partial-length dotted
-          dividers on BOTH axes (signatures.dottedEdge). ───────────────────────── */
-    .logo-strip {
-      background: var(--color-paper-white, #fff); border-radius: var(--radius-card);
-      display: grid; grid-template-columns: repeat(6, 1fr); margin: var(--space-3) 0; overflow: hidden;
-    }
-    .logo-strip .cell { padding: var(--space-4); display: flex; align-items: center; justify-content: center; position: relative; min-height: 84px; }
-    /* vertical dotted divider (right edge), partial height + horizontal (bottom), partial width */
-    .logo-strip .cell::after {
-      content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      height: 46%; border-right: 2px dotted color-mix(in srgb, var(--color-ink-primary) 32%, transparent);
-    }
-    .logo-strip .cell::before {
-      content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 78%; border-bottom: 2px dotted color-mix(in srgb, var(--color-ink-primary) 32%, transparent);
-      display: none;
-    }
-    .logo-strip .cell:nth-child(6n)::after { display: none; }      /* desktop: no vrule after col 6 */
-    @media (max-width: 900px) {                                    /* tablet: 3 cols × 2 rows */
-      .logo-strip { grid-template-columns: repeat(3, 1fr); }
-      .logo-strip .cell:nth-child(n)::after { display: block; }
-      .logo-strip .cell:nth-child(3n)::after { display: none; }    /* no vrule after col 3, 6 */
-      .logo-strip .cell:nth-child(-n+3)::before { display: block; }/* hrule under row 1 */
-    }
-    @media (max-width: 560px) {                                    /* mobile: 2 cols × 3 rows */
-      .logo-strip { grid-template-columns: repeat(2, 1fr); }
-      .logo-strip .cell:nth-child(n)::after { display: block; }
-      .logo-strip .cell:nth-child(2n)::after { display: none; }    /* no vrule after even cols */
-      .logo-strip .cell:nth-child(n)::before { display: none; }
-      .logo-strip .cell:nth-child(-n+4)::before { display: block; }/* hrule under rows 1 & 2 */
-    }
-    .logo-strip .cell img { max-height: 40px; max-width: 100%; }
+    /* type specimen */
+    .spec { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--color-ink-primary) 10%, transparent); }
+    @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } }
 
-    /* ── Pill input ────────────────────────────────────────────────────────── */
-    .field { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-3) 0; }
-    .field input {
-      background: var(--color-paper-white, #fff); border: 1px solid var(--color-ink-primary);
-      border-radius: var(--radius-input); padding: 12px 20px; font-family: var(--font-body-sans);
-      font-size: 16px; color: var(--color-ink-primary); min-width: 240px;
-    }
-    .field input:focus { outline: none; border-width: 2px; }
+    /* bands */
+    .band { margin-top: 96px; padding: 48px 0; }
+    .band .inner { display: grid; gap: 16px; }
+    @media (min-width: 900px) { .band .inner { grid-template-columns: 5fr 7fr; } }
+    .band-ember { background: var(--color-surface-accent); }
+    .band-ember .bcard { background: var(--color-surface-deep); color: var(--color-on-deep); }
+    .band-ember .bcard h3 { color: var(--color-on-ink); }
+    .band-moss { background: var(--color-surface-moss); }
+    .band-moss .bcard { background: var(--color-surface-glare); color: var(--color-ink-primary); }
+    .bcard { border-radius: var(--radius-card); padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 360px; }
+    .bcard p { margin: 12px 0 0; font-size: 18px; line-height: 1.4; }
+    .bmedia { border-radius: var(--radius-card); background: var(--color-canvas-page); min-height: 360px; display: grid; place-items: center; overflow: hidden; }
 
-    /* ── Spacing ruler ─────────────────────────────────────────────────────── */
-    .ruler { display: grid; gap: var(--space-1); margin: var(--space-2) 0; }
-    .ruler-row { display: grid; grid-template-columns: 90px 60px 1fr; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-mono-size); }
-    .ruler-row .name { color: var(--color-ink-primary); font-weight: 500; }
-    .ruler-row .px { color: var(--color-ink-primary); opacity: 0.7; }
-    .ruler-row .bar { height: 10px; background: var(--color-accent-primary); border-radius: var(--radius-pill); max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink-primary) 8%, transparent); }
+    th { font: 500 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-muted); }
+    td code { font-family: var(--font-mono); font-size: 13px; }
+    .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 8px; box-shadow: inset 0 0 0 1px rgba(3,3,3,.1); }
 
-    /* ── Signature gallery ─────────────────────────────────────────────────── */
-    .sig-gallery { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
-    .sig-card { border-radius: var(--radius-card); padding: var(--space-4); background: var(--color-canvas-surface); }
-    .sig-card h3 { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.02em; font-weight: 400; color: var(--color-ink-strong); margin: 0 0 var(--space-2); }
-    .sig-card .preview { margin: var(--space-2) 0; padding: var(--space-2); background: var(--color-canvas-page); border-radius: var(--radius-card); text-align: center; }
-    .sig-card .preview img { max-width: 100%; height: auto; border-radius: var(--radius-card); }
-    .sig-card .meta { display: flex; gap: var(--space-2); margin-top: var(--space-1); flex-wrap: wrap; }
+    .pills { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .art { border-radius: var(--radius-card-sm); overflow: hidden; }
 
-    /* ── Do / Don't ────────────────────────────────────────────────────────── */
-    .dodont { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin: var(--space-2) 0; }
-    @media (min-width: 640px) { .dodont { grid-template-columns: 1fr 1fr; } }
-    .dodont .pair { padding: var(--space-3); border-radius: var(--radius-card); background: var(--color-canvas-surface); }
-    /* Do vs Don't is carried by the label chip (orange vs ink) — no side accent bar. */
-    .dodont .label { font-family: var(--font-body-sans); font-size: var(--text-eyebrow-size); letter-spacing: var(--text-eyebrow-tracking); text-transform: uppercase; font-weight: 700; margin-bottom: var(--space-1); }
-    /* Orange as a BLOCK (not text): the DO label is an orange chip w/ ink text (AA 6:1). */
-    .dodont .label { display: inline-block; padding: 2px 10px; border-radius: var(--radius-tag); }
-    .dodont .pair.do .label { background: var(--color-surface-accent); color: var(--color-ink-strong); }
-    .dodont .pair.dont .label { background: var(--color-ink-primary); color: var(--color-canvas-page); }
-
-    /* ── Voice ─────────────────────────────────────────────────────────────── */
-    .voice-list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
-    .voice-rule { padding: var(--space-3); background: var(--color-canvas-surface); border-radius: var(--radius-card); }
-    .voice-rule .name { font-weight: 700; color: var(--color-ink-strong); margin-bottom: 4px; }
-    .voice-rule .why { font-size: var(--text-meta-size); color: var(--color-ink-primary); opacity: 0.75; margin-top: 4px; }
-
-    /* ── Footer ────────────────────────────────────────────────────────────── */
-    footer { margin-top: var(--rhythm-section-large); padding: var(--space-4) 0 var(--space-6); border-top: 4px solid var(--color-accent-primary); text-align: center; }
-    footer a { color: var(--color-ink-primary); text-decoration: underline; text-decoration-color: var(--color-accent-primary); text-underline-offset: 3px; }
-
-    /* ═══════════════════════════════════════════════════════════════════════
-       INTERACTION & MOTION — hover / active / focus states.
-       Flat-consistent: depth comes from COLOR shifts + tiny translates, never
-       shadows. Timing/easing from the brand motion tokens. (signatures.interaction)
-       ═══════════════════════════════════════════════════════════════════════ */
-    a, button, input, .btn, .card, .blog-card, .nav .links a, .logo-strip .cell, .badge-icon, .cta {
-      transition: background var(--duration-base) var(--easing-standard),
-                  color var(--duration-base) var(--easing-standard),
-                  border-color var(--duration-base) var(--easing-standard),
-                  transform var(--duration-fast) var(--easing-standard);
-    }
-    /* Keyboard focus — orange focus ring (a11y); no glow on mouse interaction. */
-    a:focus-visible, button:focus-visible, input:focus-visible, .btn:focus-visible {
-      outline: none; box-shadow: var(--shadow-focus-ring);
-    }
-    /* Primary / accent-icon / CTA — darken the orange ~12% on hover. */
-    .btn-primary:hover, .btn-icon--accent:hover, .nav .cta:hover, .signup .field-pill .go:hover {
-      background: color-mix(in srgb, var(--color-surface-accent) 88%, #000);
-      border-color: color-mix(in srgb, var(--color-surface-accent) 88%, #000);
-    }
-    /* Secondary / ghost — inverts to a solid ink fill, label flips to canvas. */
-    .btn-ghost:hover, .btn-secondary:hover { background: var(--color-ink-primary); border-color: var(--color-ink-primary); color: var(--color-canvas-page); }
-    /* Tertiary dotted — fills to a solid orange block with INK label (AA 6:1).
-       (Orange text on the light canvas would only be ~2.6:1 — never do that.) */
-    .btn-dotted:hover { background: var(--color-surface-accent); border-style: solid; border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Quiet — deepen the ash slightly toward ink. */
-    .btn-quiet:hover, .btn-nav:hover { background: color-mix(in srgb, var(--color-canvas-surface) 84%, var(--color-ink-primary)); border-color: color-mix(in srgb, var(--color-canvas-surface) 84%, var(--color-ink-primary)); }
-    /* Ash icon — fills orange, glyph inverts to ink. */
-    .btn-icon:not(.btn-icon--accent):hover { background: var(--color-surface-accent); border-color: var(--color-surface-accent); color: var(--color-ink-strong); }
-    /* Every button presses down 1px on active (flat — translate, never a shadow). */
-    .btn:active, .nav .cta:active, .signup .field-pill .go:active { transform: translateY(1px); }
-    /* Demo-only classes so the showcase can render hover / active / focus statically. */
-    .btn-primary.is-hover { background: color-mix(in srgb, var(--color-surface-accent) 88%, #000); border-color: color-mix(in srgb, var(--color-surface-accent) 88%, #000); }
-    .btn-primary.is-active { background: color-mix(in srgb, var(--color-surface-accent) 88%, #000); transform: translateY(1px); }
-    .btn.is-focus { box-shadow: var(--shadow-focus-ring); }
-    /* Nav + footer links — stay ink (AA), gain an orange underline accent on hover. */
-    .nav .links a:hover, footer a:hover { color: var(--color-ink-strong); text-decoration: underline; text-decoration-color: var(--color-accent-primary); text-underline-offset: 4px; }
-    /* Content cards lift slightly (flat — translate, never a shadow). Connected
-       stat cards are NOT lifted — that would tear them off their cream bones. */
-    .blog-card:hover { transform: translateY(-3px); }
-    /* Pill input — the PILL shows focus (its border firms up to white). The bare
-       inner <input> has no radius, so the global orange focus-ring would render as
-       a square-cornered orange box around it — suppress it; the pill is the focus
-       surface. */
-    .signup .field-pill:focus-within { border-color: var(--color-paper-white, #fff); }
-    .signup .field-pill input:focus-visible { box-shadow: none; outline: none; }
-    /* Respect reduced-motion. */
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+    .voice li { margin: 0 0 12px; }
+    /* ── Closing reveal (signatures.closingReveal) ───────────────────────── */
+    footer.end-card { position: relative; z-index: 1; margin-top: 96px; background: var(--color-surface-ink); color: var(--color-on-ink); border-radius: 0 0 var(--radius-card) var(--radius-card); padding: 64px 0 40px; }
+    footer.end-card .mono { color: color-mix(in srgb, var(--color-on-ink) 70%, transparent); }
+    footer.end-card .big { font: 700 clamp(36px, 6vw, 64px)/1 var(--font-display); letter-spacing: -.03em; margin: 0 0 24px; }
+    .curtain { position: relative; height: min(70vh, 560px); clip-path: inset(0); }
+    .curtain .layer { position: fixed; left: 0; right: 0; bottom: 0; height: min(70vh, 560px); background: var(--color-surface-deep); display: grid; place-items: center; }
+    .curtain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .curtain .sel { --hc: var(--color-accent-primary); padding: 28px; }
+    .curtain .mark { width: 96px; height: auto; display: block; color: var(--color-accent-primary); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
 
-<!-- FLOATING PILL NAV -->
-<div class="container">
-  <div class="navwrap">
-    <nav class="nav">
-      <img class="mark" src="../public/brands/chan-monkey-logo-black.svg" alt="Chan Meng monogram">
-      <span class="vrule"></span>
-      <span class="links">
-        <a href="#color">Color</a>
-        <a href="#type">Type</a>
-        <a href="#components">Components</a>
-        <a href="#voice">Voice</a>
-      </span>
-      <span class="vrule"></span>
-      <a class="cta" href="https://chanmeng.org/">Visit Site</a>
-    </nav>
+<nav class="nav" aria-label="Sections">
+  <img src="brands/chan-monkey-logo-black.svg" alt="">
+  <div class="links">
+    <span class="thumb" aria-hidden="true"></span>
+    <a href="#color">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#bands">Bands</a><a href="#readme">README art</a><a href="#voice">Voice</a>
+  </div>
+  <a class="btn btn-ink btn-sm" href="https://chanmeng.org">chanmeng.org</a>
+</nav>
+
+<main class="wrap">
+  <header class="hero" style="padding-top:152px">
+    <p class="eyebrow">Brand system · v3.0.0 · Atelier</p>
+    <h1 class="display-xl reveal">Chan Meng<span class="stop">.</span></h1>
+    <p class="lead">Building at the intersection of AI, cultural technology, and women&#x27;s health.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#components">See the components</a>
+      <a class="btn btn-quiet" href="#color">Palette</a>
+    </div>
+    <div class="stage" aria-label="Segmented control demo">
+      <div class="seg" role="group" aria-label="Facets">
+        <div class="row">
+          <span class="thumb" aria-hidden="true"></span>
+          <button aria-pressed="true">Agents</button><button aria-pressed="false">Products</button><button aria-pressed="false">Films</button><button aria-pressed="false">Sound</button>
+          <span class="ink" aria-hidden="true"><span>Agents</span><span>Products</span><span>Films</span><span>Sound</span></span>
+        </div>
+      </div>
+      <div class="sel" style="width:72%;margin-top:48px"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>
+      <svg class="plan" style="width:100%" viewBox="0 0 600 260" fill="none" stroke="var(--color-ink-primary)" stroke-width="1.5" aria-hidden="true">
+        <rect x="40" y="40" width="520" height="190" rx="2"/><path d="M40 120h180M220 40v190M380 40v120M380 160h180M220 160h70M330 160h50"/>
+        <path d="M290 160a40 40 0 0 1 40 0" stroke-dasharray="3 3"/><circle cx="470" cy="100" r="22"/><rect x="80" y="160" width="90" height="40" rx="2"/>
+        <path d="M250 70h100M250 90h70" stroke="var(--color-ink-muted)"/>
+      </svg></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="center">
+      <p class="eyebrow">Identity</p>
+      <h2 class="display-lg reveal">Subtraction for life, addition for thought.</h2>
+      <p class="lead">Architecture-grade vocabulary, evidence-first claims, restraint in life and boldness in expression. Cross-cultural fluency without translation.</p>
+    </div>
+  </section>
+
+  <section id="color">
+    <div class="center">
+      <h2 class="display-lg orange">A quiet desk, one loud colour.</h2>
+      <p class="lead">Paper, panel and sheet; ink and graphite; signal orange; three tonal duos for bands.</p>
+    </div>
+    <div class="grid g4">
+      <div class="sw"><div class="chip" style="background: #F8F7F2"></div><div class="meta"><b>paper</b><span class="mono">#F8F7F2</span><br><span>Page background under the drafting grid</span></div></div>
+      <div class="sw"><div class="chip" style="background: #F1F1EE"></div><div class="meta"><b>panel</b><span class="mono">#F1F1EE</span><br><span>Soft cards, quiet buttons, the nav capsule</span></div></div>
+      <div class="sw"><div class="chip" style="background: #FFFFFF"></div><div class="meta"><b>sheet</b><span class="mono">#FFFFFF</span><br><span>Lifted sheet: tables, media frames, inputs</span></div></div>
+      <div class="sw"><div class="chip" style="background: #030303"></div><div class="meta"><b>ink</b><span class="mono">#030303</span><br><span>Headings, body, the black button, strong rules</span></div></div>
+      <div class="sw"><div class="chip" style="background: #6B6B6B"></div><div class="meta"><b>graphite</b><span class="mono">#6B6B6B</span><br><span>Subheads, meta, captions</span></div></div>
+      <div class="sw"><div class="chip" style="background: #FC5000"></div><div class="meta"><b>signal-orange</b><span class="mono">#FC5000</span><br><span>Primary fill, accent rules, large headlines</span></div></div>
+      <div class="sw"><div class="chip" style="background: #611018"></div><div class="meta"><b>oxblood</b><span class="mono">#611018</span><br><span>Ember duo: the deep card on an orange band</span></div></div>
+      <div class="sw"><div class="chip" style="background: #5E6220"></div><div class="meta"><b>moss</b><span class="mono">#5E6220</span><br><span>Moss duo: the band</span></div></div>
+      <div class="sw"><div class="chip" style="background: #E5F14E"></div><div class="meta"><b>chartreuse</b><span class="mono">#E5F14E</span><br><span>Moss duo: the bright card; highlight, tags</span></div></div>
+      <div class="sw"><div class="chip" style="background: #E9DDC3"></div><div class="meta"><b>sand</b><span class="mono">#E9DDC3</span><br><span>Warm alternate panel, photo mats</span></div></div>
+    </div>
+    <div class="card sheet" style="margin-top:16px; overflow-x:auto">
+      <table>
+        <thead><tr><th>Semantic token</th><th>Raw</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>--color-canvas-page</code></td><td><span class="dot" style="background: #F8F7F2"></span><code>paper</code></td><td class="muted">Default canvas — never pure white</td></tr>
+          <tr><td><code>--color-canvas-surface</code></td><td><span class="dot" style="background: #F1F1EE"></span><code>panel</code></td><td class="muted">Soft cards, quiet buttons, nav capsule</td></tr>
+          <tr><td><code>--color-canvas-raised</code></td><td><span class="dot" style="background: #FFFFFF"></span><code>sheet</code></td><td class="muted">Tables, media frames, inputs</td></tr>
+          <tr><td><code>--color-surface-accent</code></td><td><span class="dot" style="background: #FC5000"></span><code>signal-orange</code></td><td class="muted">Primary button fill, ember band</td></tr>
+          <tr><td><code>--color-surface-ink</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">The black button, dark plates</td></tr>
+          <tr><td><code>--color-surface-deep</code></td><td><span class="dot" style="background: #611018"></span><code>oxblood</code></td><td class="muted">Card on an ember band</td></tr>
+          <tr><td><code>--color-surface-moss</code></td><td><span class="dot" style="background: #5E6220"></span><code>moss</code></td><td class="muted">Moss band</td></tr>
+          <tr><td><code>--color-surface-glare</code></td><td><span class="dot" style="background: #E5F14E"></span><code>chartreuse</code></td><td class="muted">Card on a moss band; highlight</td></tr>
+          <tr><td><code>--color-surface-tag</code></td><td><span class="dot" style="background: #E5F14E"></span><code>chartreuse</code></td><td class="muted">Category tag / chip background</td></tr>
+          <tr><td><code>--color-surface-sand</code></td><td><span class="dot" style="background: #E9DDC3"></span><code>sand</code></td><td class="muted">Warm alternate panel</td></tr>
+          <tr><td><code>--color-ink-primary</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">Body text</td></tr>
+          <tr><td><code>--color-ink-strong</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">Name, section headers</td></tr>
+          <tr><td><code>--color-ink-muted</code></td><td><span class="dot" style="background: #6B6B6B"></span><code>graphite</code></td><td class="muted">Subheads, secondary text, meta</td></tr>
+          <tr><td><code>--color-ink-subtle</code></td><td><span class="dot" style="background: #6B6B6B"></span><code>graphite</code></td><td class="muted">Captions, low emphasis</td></tr>
+          <tr><td><code>--color-on-accent</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">Label on orange</td></tr>
+          <tr><td><code>--color-on-ink</code></td><td><span class="dot" style="background: #F8F7F2"></span><code>paper</code></td><td class="muted">Label on ink / oxblood</td></tr>
+          <tr><td><code>--color-on-deep</code></td><td><span class="dot" style="background: #FC5000"></span><code>signal-orange</code></td><td class="muted">Large type on oxblood</td></tr>
+          <tr><td><code>--color-accent-primary</code></td><td><span class="dot" style="background: #FC5000"></span><code>signal-orange</code></td><td class="muted">Primary action, accent rules</td></tr>
+          <tr><td><code>--color-accent-editorial</code></td><td><span class="dot" style="background: #FC5000"></span><code>signal-orange</code></td><td class="muted">Eyebrow ticks, section marks</td></tr>
+          <tr><td><code>--color-accent-display</code></td><td><span class="dot" style="background: #FC5000"></span><code>signal-orange</code></td><td class="muted">Large headlines only (≥32px bold)</td></tr>
+          <tr><td><code>--color-surface-pill</code></td><td><span class="dot" style="background: #F1F1EE"></span><code>panel</code></td><td class="muted">Skill pill background</td></tr>
+          <tr><td><code>--color-surface-quote</code></td><td><span class="dot" style="background: #F1F1EE"></span><code>panel</code></td><td class="muted">Pull-quote background</td></tr>
+          <tr><td><code>--color-edge-pill</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">Outlined chip border</td></tr>
+          <tr><td><code>--color-rule-hairline</code></td><td><span class="dot" style="background: #030303"></span><code>ink</code></td><td class="muted">Divider rules (8–12% opacity)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="center">
+      <h2 class="display-lg reveal">One family, three cuts.</h2>
+      <p class="lead">Geist Bold for display, Geist for reading, Geist Mono for labels and data.</p>
+    </div>
+    <div class="card sheet">
+      <div class="spec"><span class="eyebrow">Display XL</span><span class="display-xl">Subtraction<span class="stop">.</span></span></div>
+      <div class="spec"><span class="eyebrow">Display LG</span><span class="display-lg">Agents that ship.</span></div>
+      <div class="spec"><span class="eyebrow">H2</span><h2>Featured work</h2></div>
+      <div class="spec"><span class="eyebrow">H3</span><h3>ArchCanvas</h3></div>
+      <div class="spec"><span class="eyebrow">Lead</span><p class="lead" style="margin:0">Building at the intersection of AI, cultural technology, and women&#x27;s health.</p></div>
+      <div class="spec"><span class="eyebrow">Body</span><p style="margin:0">Architecture-grade vocabulary, evidence-first claims, restraint in life and boldness in expression. Cross-cultural fluency without translation.</p></div>
+      <div class="spec"><span class="eyebrow">Mono</span><span class="mono">last updated · 2026-12-01 · v3.0.0</span></div>
+    </div>
+  </section>
+
+  <section id="components">
+    <div class="center">
+      <p class="eyebrow">Components</p>
+      <h2 class="display-lg reveal">Calm controls, generous cards.</h2>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="pills" style="justify-content:center">
+        <a class="btn btn-primary" href="#components">Primary</a>
+        <a class="btn btn-ink" href="#components">Ink</a>
+        <a class="btn btn-quiet" style="background:var(--color-canvas-raised)" href="#components">Quiet</a>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card">
+        <div class="tile" style="background:var(--color-surface-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Feature card</h3>
+        <p class="muted">Panel fill, 32px corners, 32px padding. An icon tile in a duo colour, an H3 title, graphite body, a text link.</p>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <div class="tile" style="background:var(--color-surface-moss)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-glare)" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></div>
+        <h3>Second card</h3>
+        <p class="muted">Media may bleed off the bottom edge at 20px corners. The card never lifts or casts a shadow; its image scales 1.02 on hover. Buttons fade to 75% on hover; a link's rule darkens from 25% ink and its arrow steps on.</p>
+        <a class="link" href="#components">Learn more <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="bands" class="band band-moss">
+  <div class="wrap inner">
+    <div class="bcard"><h3 style="font-size:32px">Moss band.</h3><p>A chartreuse card on moss, ink text. For a single product or idea.</p></div>
+    <div class="bmedia"><span class="mono muted">product media</span></div>
+  </div>
+</div>
+<div class="band band-ember" style="margin-top:16px">
+  <div class="wrap inner">
+    <div class="bcard"><h3 style="font-size:32px">Ember band.</h3><p>An oxblood card on orange: paper headline, orange body. Never adjacent to another band.</p></div>
+    <div class="bmedia"><span class="mono muted">product media</span></div>
   </div>
 </div>
 
-<div class="container">
-
-  <!-- HERO — asymmetric magazine cover -->
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Personal Brand System</p>
-      <h1 class="display" style="font-size: var(--text-display-xl-size); line-height: var(--text-display-xl-line-height); letter-spacing: var(--text-display-xl-tracking);">Chan Meng</h1>
-      <p class="lead">Building at the intersection of AI, cultural technology, and women&#x27;s health.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../dist/brand/DESIGN.md">Read the spec</a>
-        <a class="btn btn-dotted" href="#components">Explore the system</a>
-      </div>
-      <p class="mono" style="margin-top: var(--space-3);">v2.2.0 · 2026-10-31 · Caldera clone</p>
+<main class="wrap">
+  <section id="readme">
+    <div class="center">
+      <p class="eyebrow">README art · public/readme</p>
+      <h2 class="display-lg reveal">The same desk, on GitHub.</h2>
+      <p class="lead">The README&#x27;s banners and its CTA / link pills. 11 pills, drawn by <span class="mono">npm run build:art</span>.</p>
     </div>
-    <img class="panel" src="../public/readme/footerDivider.svg" alt="Chan Meng brand band — display type on Digital Orange with the dither field">
-  </header>
+    <div class="art"><img src="readme/hero.svg" alt="README hero" loading="lazy"></div>
+    <div class="card" style="margin-top:16px"><div class="pills"><img src="../public/readme/pill-watch-on-youtube.svg" alt="Watch on YouTube" height="40"><img src="../public/readme/pill-my-story.svg" alt="My Story" height="40"><img src="../public/readme/pill-watch-the-films.svg" alt="Watch the films" height="40"></div></div>
+  </section>
 
-  <!-- STAT GRID — interconnected cards (signatures.connectedCards) -->
   <section>
-    <div class="stat-connected">
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        <div><div class="stat">70+</div><div class="stat-label">Open-source projects</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
-        <div><div class="stat">1,098</div><div class="stat-label">Newsletter subscribers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true">in</span>
-        <div><div class="stat">7,265</div><div class="stat-label">LinkedIn followers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
-      <div class="card">
-        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21.8 9l-5.2 4.64L18.1 21 12 17.27 5.9 21l1.5-7.36L2.2 9l6.9-.74z"/></svg></span>
-        <div><div class="stat">218</div><div class="stat-label">GitHub followers</div></div>
-        <svg class="conn conn-r" viewBox="0 0 16 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0.5V35.5C0 39.9183 3.58172 43.5 8 43.5C12.4183 43.5 16 39.9183 16 35.5V0.5V140.5V103C16 98.5817 12.4183 95 8 95C3.58172 95 0 98.5817 0 103V140.5V0.5Z"/></svg>
-        <svg class="conn conn-b" viewBox="0 0 141 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.5 0H35.5C39.9183 0 43.5 3.58172 43.5 8C43.5 12.4183 39.9183 16 35.5 16H0.5H140.5H103C98.5817 16 95 12.4183 95 8C95 3.58172 98.5817 0 103 0H140.5H0.5Z"/></svg>
-      </div>
+    <div class="center"><p class="eyebrow">Spacing · 8px base</p></div>
+    <div class="card sheet">
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">0</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:0px"></span><span class="mono">0px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">1</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:8px"></span><span class="mono">8px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">2</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:16px"></span><span class="mono">16px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">3</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:24px"></span><span class="mono">24px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">4</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:32px"></span><span class="mono">32px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">5</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:40px"></span><span class="mono">40px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">6</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:48px"></span><span class="mono">48px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">7</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:56px"></span><span class="mono">56px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">8</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:64px"></span><span class="mono">64px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">10</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:80px"></span><span class="mono">80px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">12</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:96px"></span><span class="mono">96px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">16</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:128px"></span><span class="mono">128px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">0-5</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:4px"></span><span class="mono">4px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">1-25</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:10px"></span><span class="mono">10px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">1-5</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:12px"></span><span class="mono">12px</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:6px 0"><span class="mono muted" style="width:56px">2-5</span><span style="height:10px;border-radius:3px;background:var(--color-surface-accent);width:20px"></span><span class="mono">20px</span></div>
     </div>
   </section>
 
-  <!-- IDENTITY -->
-  <section>
-    <h2 class="section">Identity</h2>
-    <p class="lead"><strong>Philosophy:</strong> <em>Subtraction for life, addition for thought.</em></p>
-    <p class="lead"><strong>Voice in one breath:</strong> Architecture-grade vocabulary, evidence-first claims, restraint in life and boldness in expression. Cross-cultural fluency without translation.</p>
-  </section>
-
-  <!-- COLOR — RAW -->
-  <section id="color">
-    <h2 class="section">Color · raw palette</h2>
-    <p class="lead">Eight Caldera swatches. Templates never reference these directly — they reference semantic tokens, which point here. One loud orange accent; violet and glare are decorative-only.</p>
-    <div class="chips">
-      <div class="chip">
-        <div class="swatch" style="background: #E2E2DF;"></div>
-        <div class="label">
-          <span class="name">basalt-canvas</span>
-          <span class="hex">#E2E2DF</span>
-        </div>
-        <div class="use">Page background</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #F7F6F2;"></div>
-        <div class="label">
-          <span class="name">ash-white</span>
-          <span class="hex">#F7F6F2</span>
-        </div>
-        <div class="use">Card / button surface</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #FFFFFF;"></div>
-        <div class="label">
-          <span class="name">pure-white</span>
-          <span class="hex">#FFFFFF</span>
-        </div>
-        <div class="use">On dark / orange fills</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #070607;"></div>
-        <div class="label">
-          <span class="name">abyssal-ink</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Text, headings, borders</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #000000;"></div>
-        <div class="label">
-          <span class="name">pure-black</span>
-          <span class="hex">#000000</span>
-        </div>
-        <div class="use">Icon strokes, dense borders</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #FC5000;"></div>
-        <div class="label">
-          <span class="name">digital-orange</span>
-          <span class="hex">#FC5000</span>
-        </div>
-        <div class="use">Primary accent</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #524AE9;"></div>
-        <div class="label">
-          <span class="name">cyber-violet</span>
-          <span class="hex">#524AE9</span>
-        </div>
-        <div class="use">Decorative only</div>
-      </div>
-      <div class="chip">
-        <div class="swatch" style="background: #F5F28E;"></div>
-        <div class="label">
-          <span class="name">pixel-glare</span>
-          <span class="hex">#F5F28E</span>
-        </div>
-        <div class="use">Highlight accent</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COLOR — SEMANTIC -->
-  <section>
-    <h2 class="section">Color · semantic tokens</h2>
-    <p class="lead">The API surface. Templates consume <code class="mono">--color-*</code> tokens; this layer points back into the raw palette.</p>
-    <div class="chips">
-      <div class="chip semantic">
-        <div class="swatch" style="background: #E2E2DF;" data-ref="→ basalt-canvas"></div>
-        <div class="label">
-          <span class="name">--color-canvas-page</span>
-          <span class="hex">#E2E2DF</span>
-        </div>
-        <div class="use">Default canvas — never pure white</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #F7F6F2;" data-ref="→ ash-white"></div>
-        <div class="label">
-          <span class="name">--color-canvas-surface</span>
-          <span class="hex">#F7F6F2</span>
-        </div>
-        <div class="use">Cards, buttons, lifted blocks</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #FC5000;" data-ref="→ digital-orange"></div>
-        <div class="label">
-          <span class="name">--color-surface-accent</span>
-          <span class="hex">#FC5000</span>
-        </div>
-        <div class="use">Feature / stat cards, button fill</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #524AE9;" data-ref="→ cyber-violet"></div>
-        <div class="label">
-          <span class="name">--color-surface-decor</span>
-          <span class="hex">#524AE9</span>
-        </div>
-        <div class="use">Decorative graphic blocks ONLY</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #F5F28E;" data-ref="→ pixel-glare"></div>
-        <div class="label">
-          <span class="name">--color-surface-glare</span>
-          <span class="hex">#F5F28E</span>
-        </div>
-        <div class="use">Highlight overlay / graphic accent</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #F5F28E;" data-ref="→ pixel-glare"></div>
-        <div class="label">
-          <span class="name">--color-surface-tag</span>
-          <span class="hex">#F5F28E</span>
-        </div>
-        <div class="use">Category-tag / chip background</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-ink-primary</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Body text</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-ink-strong</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Name, section headers</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-ink-muted</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Secondary text, meta</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-ink-subtle</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Captions, low emphasis</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #FFFFFF;" data-ref="→ pure-white"></div>
-        <div class="label">
-          <span class="name">--color-on-accent</span>
-          <span class="hex">#FFFFFF</span>
-        </div>
-        <div class="use">Text on orange / dark fills</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #FC5000;" data-ref="→ digital-orange"></div>
-        <div class="label">
-          <span class="name">--color-accent-primary</span>
-          <span class="hex">#FC5000</span>
-        </div>
-        <div class="use">Primary action, accent rules</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #FC5000;" data-ref="→ digital-orange"></div>
-        <div class="label">
-          <span class="name">--color-accent-editorial</span>
-          <span class="hex">#FC5000</span>
-        </div>
-        <div class="use">Eyebrow rules, section marks</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #F7F6F2;" data-ref="→ ash-white"></div>
-        <div class="label">
-          <span class="name">--color-surface-pill</span>
-          <span class="hex">#F7F6F2</span>
-        </div>
-        <div class="use">Skill pill background</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #F7F6F2;" data-ref="→ ash-white"></div>
-        <div class="label">
-          <span class="name">--color-surface-quote</span>
-          <span class="hex">#F7F6F2</span>
-        </div>
-        <div class="use">Pull-quote background</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-edge-pill</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Pill / ghost-button border</div>
-      </div>
-      <div class="chip semantic">
-        <div class="swatch" style="background: #070607;" data-ref="→ abyssal-ink"></div>
-        <div class="label">
-          <span class="name">--color-rule-hairline</span>
-          <span class="hex">#070607</span>
-        </div>
-        <div class="use">Divider rules, strong borders</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TYPOGRAPHY -->
-  <section id="type">
-    <h2 class="section">Typography</h2>
-    <p class="lead">Display is a heavy compact grotesque (Anton — the OFL stand-in for PP Neue Corp Compact Ultrabold) for the name, headings, and stat numbers, set in MIXED case. DM Sans 500 is the body workhorse. Mono is reserved for data signatures.</p>
-
-    <div class="specimen">
-      <div class="label">--text-display-xl · Anton · 189px / 0.02em · mixed case</div>
-      <div class="preview-display" style="font-size: var(--text-display-xl-size); line-height: var(--text-display-xl-line-height);">More Is More.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-display · Anton · 96px / 0.02em</div>
-      <div class="preview-display">Subtraction for life,<br>addition for thought.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-display-lg · Anton · 64px mixed case</div>
-      <div class="preview-h1">Building at the intersection of AI, cultural tech &amp; women's health</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-body · DM Sans 500 · 16px / 9pt</div>
-      <div class="preview-body">I build AI products and the checks that keep them honest. Featured in multiple media interviews for the minimalist lifestyle philosophy — <em>subtraction for life, addition for thought</em>.</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-eyebrow · DM Sans 700 uppercase · 0.08em tracking</div>
-      <div class="eyebrow">Editorial eyebrow — the only uppercased label</div>
-    </div>
-
-    <div class="specimen">
-      <div class="label">--text-mono · JetBrains Mono 400 · 13px / 8pt</div>
-      <div class="preview-mono">last updated · 2026-10-31 · build N · data/brand.yaml v2.2.0</div>
-    </div>
-  </section>
-
-  <!-- COMPONENTS -->
-  <section id="components">
-    <h2 class="section">Components</h2>
-    <p class="lead">Flat, friendly geometry: pill buttons at 800px, cards at 40px, tags at 20px, no shadows. Orange fills carry the primary action; everything else is ash on basalt.</p>
-
-    <!-- BUTTONS — the full pill system -->
-    <h3 class="comp-title">Buttons</h3>
-    <p class="meta" style="margin:0 0 var(--space-1);">Variants — hierarchy by fill: orange primary, ink-hairline secondary, dotted tertiary, ash quiet, and a circular icon button.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#">Primary action</a>
-      <a class="btn btn-ghost" href="#">Secondary</a>
-      <a class="btn btn-dotted" href="#">Tertiary</a>
-      <a class="btn btn-quiet" href="#">Quiet</a>
-      <button class="btn btn-icon btn-icon--accent" type="button" aria-label="Submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="btn btn-icon" type="button" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">Sizes — small · medium (default) · large.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary btn-sm" href="#">Small</a>
-      <a class="btn btn-primary" href="#">Medium</a>
-      <a class="btn btn-primary btn-lg" href="#">Large</a>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">With icons — leading or trailing, inheriting the label colour.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>View the repo</a>
-      <a class="btn btn-ghost" href="#">Read the spec<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-
-    <p class="meta" style="margin:var(--space-2) 0 var(--space-1);">States — default · hover · active · focus · disabled (a colour shift + a 1px press; flat, never a shadow).</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#">Default</a>
-      <a class="btn btn-primary is-hover" href="#">Hover</a>
-      <a class="btn btn-primary is-active" href="#">Active</a>
-      <a class="btn btn-primary is-focus" href="#">Focus</a>
-      <button class="btn btn-primary" type="button" disabled>Disabled</button>
-    </div>
-
-    <div class="field">
-      <input type="text" placeholder="Pill input — fully rounded, 1px ink border">
-    </div>
-
-    <!-- Dotted accordion rows (collapsed) — Caldera's dotted-edge motif -->
-    <div style="display:grid; gap:var(--space-2); max-width:520px; margin:var(--space-3) 0;">
-      <div class="card" style="padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Expanded</span>
-        <p class="meta" style="margin:var(--space-1) 0 0;">Solid ash card — the open accordion panel.</p>
-      </div>
-      <div class="btn-dotted" style="display:block; border-radius:var(--radius-card); padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Collapsed</span>
-      </div>
-      <div class="btn-dotted" style="display:block; border-radius:var(--radius-card); padding:var(--space-3) var(--space-4);">
-        <span style="font-family:var(--font-display); font-size:30px; letter-spacing:0.02em;">Collapsed</span>
-      </div>
-    </div>
-
-    <!-- Blog cards: flat brand color-block thumb + Hazard-Yellow category tag + Anton title -->
-    <div class="blog-grid">
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-accent);"></div>
-        <span class="tag">Announcement</span>
-        <h3>Shipping agentic workflows in production</h3>
-        <span class="date">2026-10-31</span>
-      </div>
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-decor);"></div>
-        <span class="tag">Open Source</span>
-        <h3>Free tools I built for the community</h3>
-        <span class="date">2026-10-31</span>
-      </div>
-      <div class="blog-card">
-        <div class="thumb" style="aspect-ratio: 16 / 9; background: var(--color-surface-glare);"></div>
-        <span class="tag">FemTech</span>
-        <h3>Cultural technology and women's health</h3>
-        <span class="date">2026-10-31</span>
-      </div>
-    </div>
-
-    <!-- Logo strip: monochrome marks on white, dotted dividers; reflows 6 → 3×2 → 2×3 -->
-    <div class="logo-strip">
-      <div class="cell"><img src="../public/brands/gradient-svg-generator-logo.svg" alt="gradient-svg-generator"></div>
-      <div class="cell"><img src="../public/brands/github-visitor-counter-logo.svg" alt="github-visitor-counter"></div>
-      <div class="cell"><img src="../public/brands/github-readme-suno-cards-logo.svg" alt="github-readme-suno-cards"></div>
-      <div class="cell"><img src="../public/brands/echook-logo.svg" alt="echook"></div>
-      <div class="cell"><img src="../public/brands/sunostats-logo.svg" alt="SunoStats"></div>
-      <div class="cell"><img src="../public/brands/typst-claude-skill-logo.svg" alt="typst-claude-skill"></div>
-    </div>
-
-    <!-- Accordion — active item = solid cream card; inactive = dotted ghost rows -->
-    <div class="accordion">
-      <div class="item-active">
-        <h3>AI &amp; RAG systems</h3>
-        <p>The expanded item is a solid cream card with its description shown; siblings collapse to dotted-outline ghost rows.</p>
-      </div>
-      <div class="item-ghost">Accessibility &amp; inclusive design</div>
-      <div class="item-ghost">Developer tooling</div>
-    </div>
-
-    <!-- Carousel controls — circular dotted-edge arrows -->
-    <div style="display:flex; align-items:center; gap:var(--space-3); margin:var(--space-3) 0;">
-      <span class="meta">Carousel controls</span>
-      <div class="carousel-ctrls">
-        <button aria-label="Previous"><img src="../public/brand/arrow-prev.svg" alt=""></button>
-        <span class="sep"></span>
-        <button aria-label="Next"><img src="../public/brand/arrow-next.svg" alt=""></button>
-      </div>
-    </div>
-
-    <!-- Newsletter signup — violet panel, pill input + circular arrow -->
-    <div class="signup">
-      <h3 style="font-family:var(--font-display); font-size:var(--text-display-lg-size); line-height:0.95; letter-spacing:0.02em; margin:0 0 var(--space-3);">Sign up to follow the build.</h3>
-      <div class="field-pill">
-        <input type="email" placeholder="Type your email here">
-        <button class="go" aria-label="Submit">▸</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPACING -->
-  <section>
-    <h2 class="section">Spacing · 8px base</h2>
-    <p class="lead">Named scale with a 10px element gap and an 80px section rhythm (<code class="mono">--rhythm-section-large</code>).</p>
-    <div class="ruler">
-      <div class="ruler-row">
-        <span class="name">--space-0</span>
-        <span class="px">0px</span>
-        <span class="bar" style="width: 0px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-1</span>
-        <span class="px">8px</span>
-        <span class="bar" style="width: 8px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-2</span>
-        <span class="px">16px</span>
-        <span class="bar" style="width: 16px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-3</span>
-        <span class="px">24px</span>
-        <span class="bar" style="width: 24px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-4</span>
-        <span class="px">32px</span>
-        <span class="bar" style="width: 32px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-5</span>
-        <span class="px">40px</span>
-        <span class="bar" style="width: 40px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-6</span>
-        <span class="px">48px</span>
-        <span class="bar" style="width: 48px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-7</span>
-        <span class="px">56px</span>
-        <span class="bar" style="width: 56px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-8</span>
-        <span class="px">64px</span>
-        <span class="bar" style="width: 64px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-10</span>
-        <span class="px">80px</span>
-        <span class="bar" style="width: 80px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-0-5</span>
-        <span class="px">4px</span>
-        <span class="bar" style="width: 4px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-1-25</span>
-        <span class="px">10px</span>
-        <span class="bar" style="width: 10px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-1-5</span>
-        <span class="px">12px</span>
-        <span class="bar" style="width: 12px;"></span>
-      </div>
-      <div class="ruler-row">
-        <span class="name">--space-2-5</span>
-        <span class="px">20px</span>
-        <span class="bar" style="width: 20px;"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIGNATURES -->
-  <section>
-    <h2 class="section">Decorative signatures</h2>
-    <p class="lead">All built on assets Chan owns: the README's own banners + pills (files in this repo), the monogram, and the datestamp. External services (shields.io, trophies, wakatime, streaks) are forbidden.</p>
-    <div class="sig-gallery">
-
-      <div class="sig-card">
-        <h3>1. Hero band — heroBand</h3>
-        <p class="meta"><span>File: <code class="mono">/public/readme/hero.svg</code></span></p>
-        <div class="preview">
-          <img src="../public/readme/hero.svg" alt="Hero band preview" loading="lazy" style="width: 100%;">
-        </div>
-        <p class="meta"><strong>Use:</strong> Top of any long-form surface.</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>2. Accent eyebrow — goldEyebrow</h3>
-        <div class="preview" style="text-align: left;">
-          <p class="eyebrow">Featured Work</p>
-          <h3 style="font-family: var(--font-display); font-size: var(--text-display-lg-size); letter-spacing: 0.02em; color: var(--color-ink-strong); margin: 0;">Sample display heading</h3>
-        </div>
-        <p class="meta"><strong>Rule:</strong> eyebrow scale + ink text + a short orange pixelArt rule above a display heading</p>
-        <p class="meta"><strong>Use:</strong> Above any section that opens with display type. Above the hero subhead.</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>3. Mono datestamp — monoDatestamp</h3>
-        <div class="preview" style="text-align: left;">
-          <span class="mono">last updated · 2026-10-31 · build 47</span>
-        </div>
-        <p class="meta"><strong>Use:</strong> Footer of every long-form surface (README, CV, brand-system, future webpages).</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>4. Monogram divider — monogramDivider</h3>
-        <div class="preview">
-          <div style="display: flex; align-items: center; gap: 12px; justify-content: center;">
-            <span style="flex: 1; height: 2px; background: var(--color-ink-primary); opacity: 0.4;"></span>
-            <img src="../public/brands/chan-monkey-logo-black.svg" alt="" style="width: 24px; height: 24px;">
-            <span style="flex: 1; height: 2px; background: var(--color-ink-primary); opacity: 0.4;"></span>
-          </div>
-        </div>
-        <p class="meta"><strong>Use:</strong> Between major narrative shifts (e.g. between &#x27;Featured work&#x27; and &#x27;Open source&#x27;).</p>
-      </div>
-
-      <div class="sig-card">
-        <h3>5. README artwork — readmeArt</h3>
-        <div class="preview">
-          <p class="meta">Flat Caldera capsules, one file per label (11 configured)</p>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
-            <img src="../public/readme/pill-watch-on-youtube.svg" alt="Watch on YouTube" height="40">
-            <img src="../public/readme/pill-portfolio.svg" alt="Portfolio" height="40">
-            <img src="../public/readme/pill-my-story.svg" alt="My Story" height="40">
-            <img src="../public/readme/pill-watch-the-films.svg" alt="Watch the films" height="40">
-          </div>
-        </div>
-        <p class="meta"><strong>Use:</strong> The README&#x27;s banners and its CTA / link pills.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- VOICE -->
   <section id="voice">
-    <h2 class="section">Voice principles</h2>
-    <div class="voice-list">
-      <div class="voice-rule">
-        <div class="name">Architecture-grade vocabulary</div>
-        <div>Prefer engineering nouns (orchestration, dispatch, hub-and-spoke) over marketing adjectives (powerful, robust, world-class).</div>
-        <div class="why">— Chan&#x27;s existing CV uses precise nouns; recruiters who matter recognise them.</div>
-      </div>
-      <div class="voice-rule">
-        <div class="name">Evidence-first</div>
-        <div>Every claim links to one proof point (PR, repo, live URL, paper). Adjectives without links get cut.</div>
-        <div class="why">— Established by the README redesign spec; carry forward.</div>
-      </div>
-      <div class="voice-rule">
-        <div class="name">Subtraction for life, addition for thought</div>
-        <div>At most one orange accent per visual unit; remove decoration until what is left is the idea. In a film the unit is the shot, and orange may fill it as a plate.</div>
-        <div class="why">— Chan&#x27;s stated personal philosophy; the brand must enact it even while the surface is bold.</div>
-      </div>
-      <div class="voice-rule">
-        <div class="name">Cross-cultural fluency without translation</div>
-        <div>Te reo Māori, 中文, English appear in their own forms — italicised once, then treated as first-class vocabulary. No parenthetical glosses unless the audience demonstrably needs them.</div>
-        <div class="why">— Existing CV does this with &#x27;Te Whare Tapa Whā&#x27;; codify.</div>
-      </div>
-      <div class="voice-rule">
-        <div class="name">Pace by white space</div>
-        <div>Visual rhythm beats density. The 61.8/38.2 ratio in the CV is canonical; default to it elsewhere too.</div>
-        <div class="why">— Existing theme.typ already chose this; promote it from CV-only to system-wide.</div>
-      </div>
-      <div class="voice-rule">
-        <div class="name">Never apologise for restraint</div>
-        <div>No &#x27;sorry it&#x27;s plain&#x27;, no &#x27;minimal-but-&#x27; qualifiers. The confidence is the statement.</div>
-        <div class="why">— Restraint loses its meaning the moment it is hedged.</div>
-      </div>
+    <div class="center"><p class="eyebrow">Voice</p><h2 class="display-lg reveal">Precise nouns, no hedging.</h2></div>
+    <div class="grid g2">
+      <div class="card"><h3>Architecture-grade vocabulary</h3><p>Prefer engineering nouns (orchestration, dispatch, hub-and-spoke) over marketing adjectives (powerful, robust, world-class).</p><p class="muted">Chan&#x27;s existing CV uses precise nouns; recruiters who matter recognise them.</p></div>
+      <div class="card"><h3>Evidence-first</h3><p>Every claim links to one proof point (PR, repo, live URL, paper). Adjectives without links get cut.</p><p class="muted">Established by the README redesign spec; carry forward.</p></div>
+      <div class="card"><h3>Subtraction for life, addition for thought</h3><p>At most one orange accent per visual unit; remove decoration until what is left is the idea. In a film the unit is the shot, and orange may fill it as a plate.</p><p class="muted">Chan&#x27;s stated personal philosophy; the brand must enact it even while the surface is bold.</p></div>
+      <div class="card"><h3>Cross-cultural fluency without translation</h3><p>Te reo Māori, 中文, English appear in their own forms — italicised once, then treated as first-class vocabulary. No parenthetical glosses unless the audience demonstrably needs them.</p><p class="muted">Existing CV does this with &#x27;Te Whare Tapa Whā&#x27;; codify.</p></div>
+      <div class="card"><h3>Pace by white space</h3><p>Visual rhythm beats density. The 61.8/38.2 ratio in the CV is canonical; default to it elsewhere too.</p><p class="muted">Existing theme.typ already chose this; promote it from CV-only to system-wide.</p></div>
+      <div class="card"><h3>Never apologise for restraint</h3><p>No &#x27;sorry it&#x27;s plain&#x27;, no &#x27;minimal-but-&#x27; qualifiers. The confidence is the statement.</p><p class="muted">Restraint loses its meaning the moment it is hedged.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card sheet"><p class="eyebrow">Do</p><ul class="voice"><li>Recruited by Anthropic for the Claude residency programme.</li><li>86.6% solo-built; AI mentor matching and membership-flow automation in production.</li><li>Replaces click-through workflows with agentic ones: natural-language intent drives downstream orchestration.</li></ul></div>
+      <div class="card sheet"><p class="eyebrow">Don't</p><ul class="voice muted"><li>Leveraged cutting-edge AI to deliver robust, world-class solutions.</li><li>I&#x27;m a passionate, results-driven full-stack rockstar.</li><li>Minimal-but-powerful design that just works.</li></ul></div>
     </div>
   </section>
 
-  <!-- DO / DON'T -->
-  <section>
-    <h2 class="section">Voice in practice · Do vs Don't</h2>
-    <div class="dodont">
-      <div class="pair do">
-        <div class="label">Do</div>
-        <ul style="margin: 0; padding-left: 1.2em;">
-          <li>Recruited by Anthropic for the Claude residency programme.</li><li>86.6% solo-built; AI mentor matching and membership-flow automation in production.</li><li>Replaces click-through workflows with agentic ones: natural-language intent drives downstream orchestration.</li>
-        </ul>
-      </div>
-      <div class="pair dont">
-        <div class="label">Don't</div>
-        <ul style="margin: 0; padding-left: 1.2em;">
-          <li>Leveraged cutting-edge AI to deliver robust, world-class solutions.</li><li>I&#x27;m a passionate, results-driven full-stack rockstar.</li><li>Minimal-but-powerful design that just works.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p class="mono">Generated 2026-10-31 from data/brand.yaml v2.2.0</p>
-    <p class="meta"><a href="https://github.com/ChanMeng666/ChanMeng666">Source on GitHub</a> · <a href="../dist/brand/DESIGN.md">DESIGN.md</a> · <a href="../dist/brand/design-tokens.json">design-tokens.json</a> · <a href="../dist/brand/theme.css">theme.css</a></p>
-  </footer>
-
+</main>
+<footer class="end-card">
+  <div class="wrap">
+    <p class="eyebrow" style="color:inherit">The end of the page</p>
+    <p class="big">Thanks for visiting<span class="stop">.</span></p>
+    <p class="mono">last updated · 2026-12-01 · brand v3.0.0 · generated from data/brand.yaml</p>
+  </div>
+</footer>
+<div class="curtain" aria-hidden="true">
+  <div class="layer">
+    <canvas></canvas>
+    <div class="sel"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><svg viewBox="0 0 276 263" xmlns="http://www.w3.org/2000/svg" class="mark" aria-hidden="true">
+  
+  <path d="M58.26 196.44C57.83 194.95 57.14 193.43 56.23 192.18C55.32 190.92 54.12 189.69 52.82 188.92C51.52 188.16 49.99 187.82 48.44 187.6C46.9 187.37 45.19 187.63 43.55 187.59C41.91 187.54 40.24 187.52 38.59 187.34C36.94 187.16 35.28 186.85 33.66 186.51C32.03 186.16 30.4 185.77 28.82 185.27C27.23 184.77 25.66 184.18 24.15 183.49C22.64 182.8 21.17 182 19.76 181.12C18.35 180.24 16.99 179.26 15.69 178.22C14.39 177.19 13.15 176.06 11.98 174.89C10.8 173.71 9.68 172.46 8.65 171.16C7.62 169.86 6.66 168.49 5.8 167.07C4.94 165.65 4.16 164.16 3.5 162.64C2.83 161.12 2.27 159.54 1.81 157.95C1.35 156.36 0.99 154.72 0.73 153.08C0.47 151.44 0.31 149.77 0.24 148.12C0.18 146.46 0.2 144.78 0.34 143.13C0.48 141.48 0.72 139.82 1.07 138.2C1.42 136.59 1.89 134.98 2.46 133.42C3.03 131.87 3.72 130.34 4.49 128.87C5.27 127.41 6.15 125.98 7.1 124.62C8.05 123.26 9.1 121.95 10.2 120.71C11.3 119.46 12.48 118.27 13.72 117.16C14.95 116.05 16.26 115 17.61 114.05C18.97 113.09 20.4 112.21 21.86 111.43C23.32 110.64 24.84 109.94 26.39 109.33C27.93 108.72 29.52 108.19 31.13 107.76C32.73 107.32 34.37 106.98 36.01 106.73C37.65 106.48 39.32 106.33 40.98 106.26C42.64 106.18 44.41 106.41 45.98 106.28C47.55 106.16 49.11 106.13 50.39 105.5C51.67 104.88 52.65 103.72 53.64 102.53C54.62 101.34 55.41 99.74 56.32 98.35C57.24 96.97 58.17 95.57 59.15 94.21C60.12 92.86 61.13 91.52 62.17 90.22C63.21 88.92 64.29 87.64 65.4 86.39C66.51 85.15 67.65 83.93 68.83 82.75C70.01 81.56 71.22 80.41 72.46 79.29C73.7 78.18 74.97 77.1 76.27 76.05C77.58 75.01 78.91 74 80.27 73.03C81.63 72.06 83.02 71.13 84.43 70.24C85.84 69.35 87.28 68.5 88.74 67.69C90.2 66.88 91.68 66.11 93.18 65.38C94.68 64.65 96.2 63.96 97.74 63.3C99.27 62.65 100.83 62.04 102.4 61.46C103.96 60.88 105.6 60.41 107.14 59.84C108.68 59.28 110.38 58.86 111.64 58.08C112.9 57.29 114 56.37 114.69 55.15C115.37 53.92 115.5 52.3 115.73 50.73C115.97 49.16 115.94 47.4 116.11 45.74C116.28 44.08 116.5 42.42 116.78 40.77C117.05 39.13 117.37 37.49 117.76 35.87C118.15 34.24 118.59 32.63 119.1 31.04C119.61 29.46 120.18 27.89 120.82 26.35C121.45 24.81 122.16 23.3 122.93 21.82C123.7 20.35 124.54 18.9 125.45 17.51C126.36 16.12 127.34 14.77 128.4 13.49C129.46 12.21 130.6 10.98 131.81 9.85C133.03 8.72 134.33 7.66 135.68 6.7C137.03 5.75 138.47 4.88 139.94 4.11C141.41 3.35 142.94 2.66 144.5 2.1C146.06 1.55 147.68 1.04 149.29 0.76C150.9 0.49 152.61 0.29 154.17 0.47C155.74 0.66 157.38 1.1 158.66 1.89C159.94 2.67 161.12 3.89 161.83 5.19C162.54 6.49 162.92 8.16 162.94 9.68C162.96 11.21 162.57 12.91 161.95 14.34C161.34 15.77 160.34 17.12 159.24 18.27C158.14 19.42 156.7 20.29 155.35 21.24C154.01 22.18 152.5 22.96 151.17 23.95C149.85 24.95 148.56 26.01 147.4 27.18C146.25 28.36 145.19 29.67 144.24 31.02C143.3 32.37 142.43 33.88 141.74 35.31C141.05 36.75 140.35 38.58 140.1 39.63C139.85 40.69 139.82 41.63 140.22 41.63C140.62 41.64 141.57 40.59 142.52 39.66C143.47 38.72 144.74 37.17 145.94 36.01C147.14 34.86 148.39 33.75 149.71 32.74C151.02 31.72 152.39 30.76 153.82 29.92C155.25 29.08 156.74 28.32 158.28 27.7C159.81 27.09 161.41 26.57 163.02 26.23C164.63 25.89 166.31 25.66 167.94 25.65C169.58 25.63 171.26 25.78 172.84 26.15C174.42 26.52 176.06 27.08 177.42 27.88C178.78 28.68 180.13 29.74 180.99 30.96C181.85 32.19 182.47 33.78 182.58 35.24C182.7 36.7 182.35 38.4 181.68 39.71C181.02 41.03 179.82 42.2 178.58 43.15C177.34 44.1 175.71 44.69 174.23 45.41C172.76 46.13 171.15 46.69 169.7 47.49C168.26 48.29 166.82 49.2 165.56 50.21C164.3 51.21 162.86 52.49 162.15 53.54C161.44 54.59 160.94 55.71 161.31 56.52C161.67 57.33 163.05 57.85 164.35 58.4C165.66 58.95 167.56 59.32 169.15 59.84C170.74 60.36 172.31 60.91 173.87 61.5C175.43 62.09 176.98 62.72 178.51 63.39C180.04 64.05 181.56 64.76 183.05 65.51C184.54 66.26 186.01 67.05 187.46 67.88C188.91 68.71 190.34 69.58 191.74 70.48C193.14 71.39 194.52 72.33 195.87 73.32C197.22 74.3 198.54 75.32 199.83 76.37C201.13 77.42 202.4 78.51 203.63 79.63C204.87 80.76 206.08 81.91 207.26 83.09C208.43 84.27 209.58 85.49 210.7 86.73C211.82 87.97 212.91 89.23 213.96 90.53C215.02 91.82 216.05 93.13 217.04 94.48C218.03 95.82 218.94 97.25 219.88 98.6C220.82 99.95 221.63 101.47 222.68 102.57C223.73 103.68 224.85 104.67 226.2 105.25C227.55 105.84 229.17 105.93 230.77 106.1C232.36 106.27 234.1 106.16 235.76 106.28C237.42 106.4 239.09 106.55 240.73 106.83C242.37 107.1 244 107.46 245.6 107.92C247.19 108.39 248.77 108.95 250.29 109.61C251.82 110.26 253.31 111.02 254.75 111.86C256.18 112.69 257.58 113.61 258.92 114.59C260.25 115.58 261.54 116.65 262.77 117.77C264 118.88 265.18 120.07 266.29 121.31C267.39 122.55 268.44 123.85 269.38 125.22C270.31 126.59 271.16 128.03 271.9 129.51C272.64 131 273.29 132.54 273.82 134.11C274.36 135.68 274.79 137.3 275.11 138.92C275.42 140.55 275.61 142.22 275.72 143.87C275.83 145.53 275.83 147.21 275.74 148.87C275.65 150.52 275.47 152.19 275.19 153.82C274.91 155.46 274.52 157.09 274.04 158.67C273.55 160.26 272.97 161.83 272.28 163.34C271.59 164.84 270.8 166.32 269.92 167.73C269.04 169.13 268.06 170.49 267.02 171.78C265.97 173.07 264.84 174.31 263.64 175.46C262.45 176.61 261.17 177.69 259.85 178.69C258.52 179.69 257.13 180.62 255.7 181.47C254.26 182.31 252.78 183.09 251.26 183.77C249.75 184.44 248.18 185.03 246.59 185.5C245 185.98 243.37 186.34 241.73 186.62C240.09 186.89 238.43 187.05 236.77 187.15C235.1 187.25 233.41 187.17 231.77 187.2C230.12 187.23 228.43 187.05 226.92 187.33C225.41 187.6 223.96 188.04 222.73 188.86C221.5 189.69 220.41 190.97 219.54 192.27C218.67 193.58 218 195.15 217.54 196.69C217.08 198.23 216.95 199.89 216.76 201.52C216.57 203.16 216.58 204.86 216.39 206.52C216.21 208.17 216 209.83 215.66 211.46C215.33 213.08 214.91 214.7 214.39 216.28C213.87 217.86 213.25 219.41 212.55 220.92C211.84 222.42 211.03 223.88 210.17 225.31C209.3 226.73 208.35 228.1 207.37 229.46C206.4 230.81 205.39 232.14 204.33 233.43C203.27 234.72 202.18 235.98 201.02 237.18C199.87 238.39 198.66 239.54 197.41 240.64C196.17 241.75 194.86 242.8 193.54 243.82C192.22 244.84 190.87 245.82 189.5 246.77C188.12 247.71 186.72 248.63 185.3 249.5C183.88 250.38 182.44 251.22 180.97 252.02C179.51 252.82 178.02 253.58 176.51 254.29C175 255.01 173.47 255.68 171.93 256.31C170.38 256.94 168.82 257.52 167.24 258.06C165.66 258.59 164.06 259.07 162.45 259.51C160.84 259.94 159.21 260.32 157.58 260.66C155.94 261.01 154.3 261.31 152.65 261.57C151 261.83 149.35 262.05 147.69 262.23C146.03 262.4 144.36 262.54 142.69 262.63C141.03 262.72 139.36 262.78 137.69 262.78C136.02 262.79 134.35 262.75 132.68 262.67C131.02 262.59 129.35 262.46 127.69 262.28C126.03 262.11 124.38 261.89 122.73 261.61C121.08 261.34 119.44 261.03 117.81 260.66C116.19 260.29 114.57 259.88 112.96 259.42C111.36 258.96 109.77 258.45 108.2 257.89C106.62 257.34 105.06 256.74 103.52 256.1C101.98 255.45 100.46 254.76 98.96 254.03C97.46 253.31 95.98 252.53 94.52 251.72C93.06 250.91 91.62 250.06 90.21 249.17C88.79 248.29 87.41 247.36 86.04 246.39C84.68 245.43 83.34 244.43 82.03 243.4C80.72 242.36 79.44 241.29 78.2 240.17C76.96 239.05 75.76 237.89 74.61 236.69C73.45 235.49 72.34 234.24 71.27 232.96C70.2 231.68 69.17 230.36 68.2 229C67.22 227.65 66.28 226.27 65.41 224.85C64.55 223.42 63.73 221.96 63.02 220.46C62.31 218.96 61.68 217.41 61.16 215.84C60.63 214.27 60.19 212.65 59.84 211.03C59.5 209.4 59.25 207.74 59.08 206.1C58.92 204.45 58.98 202.76 58.85 201.15C58.71 199.54 58.7 197.94 58.26 196.44ZM137.48 137.29C136.47 137.19 135.5 136.1 134.45 135.1C133.41 134.1 132.36 132.49 131.21 131.3C130.06 130.1 128.84 128.95 127.54 127.92C126.25 126.89 124.86 125.93 123.43 125.12C121.99 124.3 120.47 123.59 118.92 123.01C117.37 122.43 115.75 121.99 114.13 121.66C112.51 121.34 110.84 121.15 109.19 121.06C107.53 120.98 105.85 121.01 104.2 121.16C102.55 121.3 100.89 121.55 99.27 121.93C97.66 122.3 96.05 122.78 94.52 123.39C92.98 124.01 91.48 124.75 90.06 125.6C88.64 126.45 87.28 127.44 86 128.49C84.72 129.54 83.51 130.7 82.38 131.92C81.26 133.14 80.2 134.44 79.26 135.81C78.33 137.17 77.49 138.62 76.78 140.12C76.08 141.61 75.49 143.18 75.04 144.77C74.59 146.36 74.26 148.01 74.1 149.65C73.93 151.29 73.92 152.96 74.05 154.61C74.17 156.25 74.46 157.91 74.85 159.51C75.25 161.12 75.79 162.71 76.43 164.23C77.06 165.76 77.83 167.26 78.68 168.68C79.54 170.09 80.51 171.46 81.58 172.73C82.64 173.99 83.83 175.16 85.07 176.27C86.31 177.37 87.91 178.32 89.01 179.35C90.11 180.37 91.33 181.33 91.65 182.42C91.96 183.5 91.51 184.66 90.89 185.86C90.28 187.05 88.9 188.28 87.96 189.59C87.02 190.9 85.98 192.26 85.24 193.71C84.5 195.17 83.91 196.75 83.53 198.34C83.16 199.92 82.97 201.6 82.98 203.23C82.99 204.87 83.21 206.54 83.57 208.14C83.94 209.74 84.49 211.34 85.16 212.84C85.83 214.34 86.68 215.79 87.61 217.16C88.54 218.52 89.62 219.81 90.74 221.03C91.87 222.24 93.1 223.38 94.36 224.47C95.62 225.56 96.94 226.58 98.3 227.55C99.65 228.52 101.05 229.44 102.48 230.28C103.92 231.13 105.4 231.9 106.91 232.6C108.42 233.31 109.98 233.93 111.54 234.5C113.11 235.08 114.7 235.59 116.3 236.05C117.9 236.52 119.53 236.92 121.16 237.28C122.79 237.63 124.43 237.94 126.08 238.19C127.73 238.44 129.39 238.63 131.05 238.77C132.72 238.92 134.39 239 136.06 239.03C137.72 239.07 139.4 239.05 141.06 238.99C142.73 238.93 144.4 238.82 146.06 238.66C147.72 238.49 149.38 238.28 151.03 238.01C152.68 237.74 154.32 237.42 155.94 237.05C157.57 236.69 159.19 236.27 160.79 235.8C162.39 235.32 163.98 234.8 165.53 234.19C167.08 233.59 168.62 232.92 170.11 232.18C171.6 231.44 173.06 230.62 174.47 229.74C175.89 228.86 177.26 227.9 178.59 226.89C179.92 225.89 181.21 224.82 182.44 223.7C183.66 222.57 184.86 221.4 185.96 220.15C187.05 218.9 188.12 217.6 189 216.21C189.89 214.83 190.69 213.35 191.26 211.82C191.83 210.29 192.23 208.66 192.44 207.04C192.65 205.41 192.67 203.72 192.53 202.08C192.38 200.45 192.08 198.78 191.59 197.22C191.1 195.66 190.41 194.14 189.58 192.73C188.75 191.31 187.53 190.01 186.62 188.74C185.72 187.48 184.51 186.28 184.15 185.13C183.79 183.97 183.89 182.88 184.45 181.81C185.02 180.75 186.41 179.8 187.57 178.75C188.72 177.7 190.18 176.68 191.38 175.53C192.58 174.38 193.73 173.16 194.76 171.86C195.79 170.57 196.74 169.18 197.55 167.75C198.36 166.31 199.06 164.78 199.64 163.23C200.21 161.68 200.67 160.07 201 158.45C201.33 156.83 201.54 155.16 201.61 153.51C201.67 151.87 201.6 150.19 201.38 148.55C201.17 146.92 200.8 145.28 200.32 143.7C199.83 142.12 199.2 140.56 198.47 139.07C197.75 137.59 196.9 136.14 195.95 134.78C195 133.42 193.94 132.12 192.79 130.93C191.65 129.74 190.39 128.64 189.06 127.64C187.74 126.65 186.33 125.74 184.87 124.96C183.41 124.18 181.87 123.51 180.31 122.95C178.75 122.4 177.13 121.96 175.51 121.64C173.88 121.32 172.22 121.12 170.56 121.03C168.91 120.95 167.23 120.99 165.58 121.14C163.93 121.3 162.27 121.55 160.66 121.94C159.05 122.33 157.45 122.84 155.93 123.47C154.4 124.11 152.92 124.89 151.51 125.76C150.1 126.62 148.74 127.61 147.46 128.67C146.18 129.72 144.98 130.91 143.83 132.08C142.68 133.25 141.62 134.83 140.56 135.7C139.5 136.57 138.5 137.39 137.48 137.29ZM237.53 128.82C236.44 128.66 235.2 128.52 234.37 128.77C233.55 129.01 232.88 129.56 232.57 130.31C232.26 131.07 232.44 132.22 232.53 133.3C232.61 134.38 232.92 135.61 233.07 136.78C233.22 137.94 233.33 139.11 233.41 140.28C233.49 141.45 233.54 142.62 233.56 143.79C233.59 144.97 233.58 146.14 233.56 147.31C233.54 148.49 233.49 149.66 233.43 150.83C233.36 152 233.27 153.17 233.15 154.34C233.02 155.51 232.84 156.67 232.69 157.83C232.54 158.98 232.22 160.25 232.26 161.27C232.3 162.29 232.39 163.32 232.93 163.95C233.48 164.58 234.5 164.89 235.5 165.04C236.5 165.19 237.82 165.04 238.95 164.86C240.09 164.68 241.23 164.35 242.3 163.94C243.38 163.52 244.43 162.98 245.4 162.36C246.37 161.74 247.29 160.99 248.13 160.2C248.97 159.4 249.74 158.51 250.44 157.58C251.14 156.65 251.78 155.66 252.32 154.63C252.85 153.6 253.33 152.52 253.66 151.41C253.99 150.31 254.22 149.16 254.3 148.01C254.38 146.87 254.31 145.69 254.14 144.55C253.97 143.41 253.66 142.26 253.27 141.18C252.87 140.09 252.37 139.02 251.77 138.03C251.17 137.04 250.47 136.1 249.69 135.25C248.91 134.4 248.02 133.63 247.09 132.94C246.16 132.25 245.15 131.64 244.12 131.1C243.09 130.57 242.01 130.11 240.91 129.73C239.81 129.35 238.62 128.98 237.53 128.82ZM42.63 131.24C42.37 130.38 41.85 129.66 41.09 129.28C40.33 128.9 39.15 128.88 38.08 128.94C37.02 128.99 35.79 129.29 34.69 129.63C33.58 129.96 32.5 130.41 31.48 130.94C30.46 131.47 29.46 132.1 28.55 132.8C27.63 133.5 26.76 134.29 25.99 135.14C25.22 136 24.52 136.94 23.94 137.93C23.36 138.92 22.87 139.99 22.5 141.08C22.13 142.16 21.87 143.31 21.73 144.45C21.59 145.59 21.56 146.76 21.65 147.91C21.74 149.05 21.95 150.21 22.26 151.31C22.57 152.42 23 153.52 23.51 154.55C24.02 155.58 24.63 156.58 25.32 157.51C26.01 158.43 26.79 159.31 27.63 160.09C28.48 160.87 29.41 161.58 30.39 162.2C31.36 162.82 32.41 163.35 33.47 163.81C34.53 164.27 35.65 164.67 36.76 164.96C37.86 165.26 39.15 165.61 40.12 165.6C41.09 165.58 42.07 165.42 42.59 164.86C43.1 164.31 43.17 163.27 43.19 162.26C43.22 161.25 42.89 159.96 42.74 158.81C42.58 157.66 42.39 156.5 42.26 155.34C42.13 154.18 42.01 153.02 41.93 151.86C41.85 150.69 41.8 149.53 41.78 148.36C41.75 147.19 41.76 146.02 41.79 144.86C41.82 143.69 41.87 142.52 41.94 141.36C42.01 140.19 42.1 139.03 42.21 137.87C42.33 136.71 42.57 135.5 42.64 134.39C42.71 133.29 42.89 132.09 42.63 131.24Z" fill="currentColor" fill-rule="evenodd"/>
+  
+  <circle cx="104.6" cy="152.59" r="16.55" fill="currentColor"/>
+  
+  <circle cx="170.76" cy="152.56" r="16.56" fill="currentColor"/>
+  
+  <path d="M124.53 190.04C125.33 190.01 126.15 189.88 126.92 189.66C127.69 189.44 128.46 189.12 129.15 188.71C129.84 188.31 130.5 187.8 131.05 187.23C131.6 186.65 132.09 185.98 132.44 185.27C132.79 184.56 133.05 183.77 133.15 182.99C133.25 182.21 133.23 181.38 133.07 180.61C132.91 179.84 132.6 179.06 132.2 178.38C131.81 177.7 131.27 177.06 130.68 176.53C130.09 176 129.4 175.54 128.68 175.18C127.97 174.83 127.17 174.56 126.39 174.39C125.6 174.22 124.78 174.15 123.97 174.18C123.17 174.21 122.35 174.34 121.58 174.56C120.81 174.78 120.04 175.1 119.35 175.51C118.66 175.91 117.99 176.42 117.45 176.99C116.9 177.57 116.41 178.24 116.06 178.95C115.71 179.65 115.45 180.45 115.35 181.23C115.24 182.01 115.27 182.84 115.43 183.61C115.59 184.38 115.9 185.15 116.3 185.83C116.69 186.51 117.23 187.15 117.82 187.69C118.41 188.22 119.1 188.68 119.82 189.04C120.53 189.39 121.33 189.66 122.11 189.83C122.89 190 123.72 190.07 124.53 190.04ZM151.92 189.92C152.7 189.79 153.49 189.55 154.22 189.23C154.94 188.9 155.65 188.48 156.27 187.98C156.89 187.48 157.46 186.88 157.91 186.24C158.36 185.6 158.74 184.86 158.99 184.11C159.23 183.37 159.36 182.55 159.36 181.77C159.36 180.99 159.22 180.17 158.98 179.43C158.73 178.69 158.34 177.96 157.87 177.33C157.41 176.7 156.81 176.12 156.18 175.65C155.54 175.19 154.81 174.81 154.07 174.53C153.32 174.26 152.52 174.08 151.72 174C150.93 173.93 150.11 173.96 149.32 174.08C148.54 174.21 147.75 174.45 147.02 174.77C146.3 175.1 145.59 175.52 144.97 176.02C144.36 176.52 143.78 177.11 143.33 177.76C142.88 178.4 142.5 179.14 142.25 179.89C142.01 180.63 141.88 181.45 141.88 182.23C141.88 183.01 142.02 183.83 142.26 184.57C142.51 185.31 142.9 186.04 143.37 186.67C143.83 187.3 144.43 187.88 145.06 188.34C145.7 188.81 146.43 189.19 147.17 189.47C147.92 189.74 148.73 189.92 149.52 190C150.31 190.07 151.13 190.04 151.92 189.92ZM107.38 207.77C107.53 206.86 108.11 205.9 108.84 205.45C109.57 205 110.74 204.98 111.79 205.07C112.83 205.17 114.01 205.67 115.13 206.02C116.24 206.37 117.35 206.81 118.47 207.16C119.59 207.52 120.72 207.86 121.86 208.16C123 208.45 124.15 208.73 125.3 208.95C126.46 209.17 127.62 209.34 128.79 209.48C129.96 209.62 131.14 209.71 132.31 209.79C133.49 209.86 134.66 209.91 135.84 209.93C137.02 209.96 138.2 209.95 139.37 209.92C140.55 209.89 141.73 209.83 142.9 209.75C144.08 209.66 145.25 209.55 146.42 209.42C147.59 209.28 148.75 209.11 149.92 208.92C151.08 208.72 152.24 208.5 153.39 208.25C154.54 208 155.68 207.71 156.82 207.41C157.96 207.11 159.08 206.73 160.22 206.44C161.35 206.15 162.56 205.73 163.63 205.67C164.7 205.61 165.88 205.65 166.62 206.1C167.37 206.55 167.94 207.47 168.08 208.36C168.22 209.25 167.91 210.46 167.45 211.42C167 212.38 166.16 213.3 165.35 214.11C164.54 214.92 163.56 215.61 162.6 216.29C161.64 216.96 160.63 217.57 159.6 218.14C158.58 218.71 157.52 219.24 156.45 219.72C155.37 220.2 154.28 220.63 153.17 221.02C152.06 221.41 150.93 221.76 149.8 222.05C148.66 222.34 147.51 222.59 146.35 222.77C145.19 222.95 144.01 223.05 142.84 223.13C141.67 223.21 140.49 223.24 139.31 223.25C138.13 223.25 136.95 223.23 135.78 223.17C134.6 223.11 133.43 223.02 132.26 222.9C131.09 222.77 129.92 222.62 128.76 222.42C127.6 222.22 126.45 221.99 125.31 221.7C124.17 221.41 123.03 221.08 121.92 220.71C120.81 220.33 119.7 219.92 118.62 219.46C117.54 218.99 116.47 218.49 115.45 217.92C114.43 217.35 113.42 216.74 112.49 216.03C111.56 215.33 110.64 214.57 109.89 213.71C109.13 212.85 108.36 211.88 107.94 210.89C107.53 209.9 107.23 208.68 107.38 207.77Z" fill="currentColor"/>
+</svg></div>
+  </div>
 </div>
+
+<script>
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Segmented control: the thumb and the ink copy's clip move together.
+  document.querySelectorAll('.seg .row').forEach((row) => {
+    const btns = [...row.querySelectorAll('button')];
+    const cur = () => btns.find((b) => b.getAttribute('aria-pressed') === 'true');
+    const place = (b) => { row.style.setProperty('--x', b.offsetLeft + 'px'); row.style.setProperty('--w', b.offsetWidth + 'px'); };
+    btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); place(b); }));
+    place(cur());
+    addEventListener('resize', () => place(cur()));
+  });
+
+  // Word reveal: split display lines into words once; play when in view.
+  document.querySelectorAll('.reveal').forEach((el) => {
+    const stop = el.querySelector('.stop');
+    const words = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim().split(/\s+/);
+    el.setAttribute('aria-label', words.join(' ') + (stop ? '.' : ''));
+    el.textContent = '';
+    words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = w; el.append(s, i < words.length - 1 ? ' ' : ''); });
+    if (stop) { el.append(stop); el.style.setProperty('--n', words.length); }
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.35 });
+  document.querySelectorAll('.reveal, .sel').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
+
+  // Nav: the frosted capsule gains its shadow once the page moves; the ink
+  // thumb slides to the section being read.
+  const nav = document.querySelector('.nav');
+  const thumb = nav.querySelector('.thumb');
+  const links = [...nav.querySelectorAll('.links a')];
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const spy = () => {
+    nav.classList.toggle('scrolled', scrollY > 8);
+    let cur = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    thumb.classList.toggle('on', cur >= 0);
+    if (cur >= 0) { const a = links[cur]; thumb.style.width = a.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  // Closing reveal: the v2 ordered dither, kept. Faint orange pixels on
+  // oxblood, thick at the edges, clear round the mark.
+  const cv = document.querySelector('.curtain canvas');
+  const drawDither = () => {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    g.fillStyle = 'rgba(252, 80, 0, .22)';
+    const B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],[3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    const cell = 10, px = 7, cols = Math.ceil(r.width / cell), rows = Math.ceil(r.height / cell);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const v = Math.hypot((x - cols / 2) / (cols / 2), (y - rows / 2) / (rows / 2)) - 0.5;
+      if (v > (B[y % 8][x % 8] + 0.5) / 64) g.fillRect(x * cell + 1.5, y * cell + 1.5, px, px);
+    }
+  };
+  drawDither(); addEventListener('resize', drawDither);
+</script>
 </body>
 </html>

@@ -18,60 +18,98 @@ import { loadBrand, resolveSemanticColors, kebab, repoRoot, contrastRatio } from
 const brand = loadBrand();
 const semanticResolved = resolveSemanticColors(brand);
 
+// One place for what each colour is for: the DTCG descriptions, DESIGN.md
+// tables and the preview page all read these.
+const RAW_ROLES = {
+  "paper": "Page background under the drafting grid",
+  "panel": "Soft cards, quiet buttons, the nav capsule",
+  "sheet": "Lifted sheet: tables, media frames, inputs",
+  "ink": "Headings, body, the black button, strong rules",
+  "graphite": "Subheads, meta, captions",
+  "signal-orange": "Primary fill, accent rules, large headlines",
+  "oxblood": "Ember duo: the deep card on an orange band",
+  "moss": "Moss duo: the band",
+  "chartreuse": "Moss duo: the bright card; highlight, tags",
+  "sand": "Warm alternate panel, photo mats",
+};
+const SEMANTIC_USES = {
+  "canvas-page": "Default canvas — never pure white",
+  "canvas-surface": "Soft cards, quiet buttons, nav capsule",
+  "canvas-raised": "Tables, media frames, inputs",
+  "surface-accent": "Primary button fill, ember band",
+  "surface-ink": "The black button, dark plates",
+  "surface-deep": "Card on an ember band",
+  "surface-moss": "Moss band",
+  "surface-glare": "Card on a moss band; highlight",
+  "surface-tag": "Category tag / chip background",
+  "surface-sand": "Warm alternate panel",
+  "ink-primary": "Body text",
+  "ink-strong": "Name, section headers",
+  "ink-muted": "Subheads, secondary text, meta",
+  "ink-subtle": "Captions, low emphasis",
+  "on-accent": "Label on orange",
+  "on-ink": "Label on ink / oxblood",
+  "on-deep": "Large type on oxblood",
+  "accent-primary": "Primary action, accent rules",
+  "accent-editorial": "Eyebrow ticks, section marks",
+  "accent-display": "Large headlines only (≥32px bold)",
+  "surface-pill": "Skill pill background",
+  "surface-quote": "Pull-quote background",
+  "edge-pill": "Outlined chip border",
+  "rule-hairline": "Divider rules (8–12% opacity)",
+};
+
 // ---------------------------------------------------------------------------
 // WCAG / palette-policy gate. Runs BEFORE any artifact is written so a
-// regression (orange-as-text, violet leaking into a text role, ink/canvas
-// contrast loss) fails the build loudly instead of shipping silently.
+// regression (orange as small text, ink/canvas contrast loss) fails the
+// build loudly instead of shipping silently.
 //
 //   - Text-on-surface pairs must clear AA (4.5:1).
-//   - Large/bold block fills (white-on-orange) are allowed below 4.5:1 but
-//     warned — Caldera uses white-on-orange only at large bold sizes.
-//   - Policy hard-fails: any text role resolving to the decorative violet, or
-//     the orange accent, would put unreadable color where copy goes.
+//   - Large-type pairs (orange headline on paper, orange on oxblood) must
+//     clear 3:1.
+//   - Policy hard-fails: a body/meta text role resolving to the orange accent.
 // ---------------------------------------------------------------------------
 function runContrastGate() {
   const R = semanticResolved;
   const hex = (tok) => R[tok];
-  const VIOLET = brand.color.raw.cyberViolet;
-  const ORANGE = brand.color.raw.digitalOrange;
+  const ORANGE = brand.color.raw.signalOrange;
 
   const TEXT_ROLES = ["inkPrimary", "inkStrong", "inkMuted", "inkSubtle"];
-  // bg/fg pairs that carry real body or heading copy → must clear AA.
+  // bg/fg pairs that carry real body or heading copy → must clear AA (4.5:1).
   const AA_PAIRS = [
-    ["canvasPage", "inkPrimary"], ["canvasPage", "inkStrong"],
-    ["canvasSurface", "inkPrimary"], ["canvasSurface", "inkStrong"],
+    ["canvasPage", "inkPrimary"], ["canvasPage", "inkMuted"],
+    ["canvasSurface", "inkPrimary"], ["canvasSurface", "inkMuted"],
+    ["canvasRaised", "inkPrimary"], ["canvasRaised", "inkMuted"],
     ["surfacePill", "inkPrimary"], ["surfaceQuote", "inkPrimary"],
-    ["surfaceGlare", "inkPrimary"],
+    ["surfaceAccent", "onAccent"], ["surfaceInk", "onInk"],
+    ["surfaceGlare", "inkPrimary"], ["surfaceSand", "inkPrimary"],
+    ["surfaceDeep", "onInk"],
   ];
-  // Large/bold block fills — informational, warn below threshold.
-  const LARGE_PAIRS = [["surfaceAccent", "onAccent"], ["surfaceAccent", "inkPrimary"]];
+  // Large type only (≥32px bold): must clear 3:1.
+  const LARGE_PAIRS = [["canvasPage", "accentDisplay"], ["surfaceDeep", "onDeep"]];
 
   const errors = [];
-  const warnings = [];
-
   for (const [bg, fg] of AA_PAIRS) {
     const ratio = contrastRatio(hex(bg), hex(fg));
     if (ratio < 4.5) errors.push(`${fg} on ${bg} = ${ratio.toFixed(2)}:1 (needs ≥4.5:1 for body text)`);
   }
   for (const [bg, fg] of LARGE_PAIRS) {
     const ratio = contrastRatio(hex(bg), hex(fg));
-    if (ratio < 3.0) warnings.push(`${fg} on ${bg} = ${ratio.toFixed(2)}:1 — large/bold block fill ONLY (below 3:1 normal-text AA)`);
+    if (ratio < 3.0) errors.push(`${fg} on ${bg} = ${ratio.toFixed(2)}:1 (needs ≥3:1 for large display type)`);
   }
-  // Policy: decorative violet and the orange accent must never BE a text color.
+  // Policy: orange is never a body/meta text colour.
   for (const role of TEXT_ROLES) {
-    if (String(hex(role)).toUpperCase() === String(VIOLET).toUpperCase())
-      errors.push(`text role ${role} resolves to cyberViolet — violet is decorative-only, never text`);
     if (String(hex(role)).toUpperCase() === String(ORANGE).toUpperCase())
-      errors.push(`text role ${role} resolves to digitalOrange — orange is a block/rule, never small text`);
+      errors.push(`text role ${role} resolves to signalOrange — orange is a fill, rule or large headline only`);
   }
 
-  for (const w of warnings) console.warn(`  ⚠ contrast: ${w}`);
   if (errors.length) {
     console.error("✗ brand contrast gate failed:");
     for (const e of errors) console.error(`    ${e}`);
     process.exit(1);
   }
-  console.log(`✓ contrast gate passed (${AA_PAIRS.length} AA pairs, ${warnings.length} large-fill warnings)`);
+  const report = [...AA_PAIRS, ...LARGE_PAIRS].map(([bg, fg]) => `${fg}/${bg} ${contrastRatio(hex(bg), hex(fg)).toFixed(2)}`);
+  console.log(`✓ contrast gate passed (${AA_PAIRS.length} AA pairs, ${LARGE_PAIRS.length} large-type pairs)\n    ${report.join(" · ")}`);
 }
 runContrastGate();
 
@@ -287,7 +325,7 @@ function emitTypst() {
 }
 
 // ---------------------------------------------------------------------------
-// Caldera-format artifacts — DTCG tokens, Tailwind @theme, plain :root vars,
+// Standard-format artifacts — DTCG tokens, Tailwind @theme, plain :root vars,
 // and a DESIGN.md spec, all shaped to match the reference design system.
 // These sit ALONGSIDE the canonical tokens.css / tokens.json (which the README
 // build consumes) — they are the AI-native, standard-format surface.
@@ -328,9 +366,10 @@ function emitDtcgJson() {
     out.radius[kebab(name)] = { $value: `${v}px`, $type: "dimension", $description: `Border radius ${kebab(name)}` };
   }
   const SURFACES = [
-    ["basalt-canvas", semanticResolved.canvasPage, "Surface level 1: page background, subtle dividers"],
-    ["ash-white", semanticResolved.canvasSurface, "Surface level 2: card backgrounds, containers"],
-    ["digital-orange-accent", semanticResolved.surfaceAccent, "Surface level 3: feature cards, primary button fills"],
+    ["paper", semanticResolved.canvasPage, "Surface level 1: page background"],
+    ["panel", semanticResolved.canvasSurface, "Surface level 2: soft cards, quiet buttons"],
+    ["sheet", semanticResolved.canvasRaised, "Surface level 3: tables, media frames"],
+    ["signal-orange-accent", semanticResolved.surfaceAccent, "Accent: primary button fill, ember band"],
   ];
   for (const [k, hex, desc] of SURFACES) {
     out.surface[k] = { $value: lc(hex), $type: "color", $description: desc };
@@ -338,7 +377,7 @@ function emitDtcgJson() {
   out.$extensions = {
     "org.chanmeng.brand": {
       source: "data/brand.yaml",
-      reference: "Caldera — Pixelated Cyber-Playground",
+      reference: "Atelier — studio catalogue (after rayon.design)",
       version: brand.version,
       generatedAt: brand.lastUpdated ?? null,
     },
@@ -346,17 +385,7 @@ function emitDtcgJson() {
   return JSON.stringify(out, null, 2) + "\n";
 
   function ROLE_TEXT(k) {
-    const m = {
-      "basalt-canvas": "Basalt Canvas — page backgrounds, subtle surfaces",
-      "ash-white": "Ash White — primary card surfaces, button backgrounds",
-      "pure-white": "Pure White — text/icon fills on dark or orange",
-      "abyssal-ink": "Abyssal Ink — heading + body text, strong borders",
-      "pure-black": "Pure Black — icon strokes, densest border work",
-      "digital-orange": "Digital Orange — primary buttons, feature cards, brand accent",
-      "cyber-violet": "Cyber Violet — decorative background shapes only",
-      "pixel-glare": "Pixel Glare — highlight overlays, graphic accents",
-    };
-    return m[k] ?? k;
+    return RAW_ROLES[k] ?? k;
   }
 }
 
@@ -381,7 +410,7 @@ function emitThemeCss() {
   return L.join("\n");
 }
 
-// 3) Plain :root custom properties + Caldera layout extras.
+// 3) Plain :root custom properties + layout extras.
 function emitVariablesCss() {
   const L = [AUTO_HEADER, "", ":root {", "  /* Colors */"];
   for (const [name, hex] of Object.entries(brand.color.raw)) L.push(`  --color-${kebab(name)}: ${lc(hex)};`);
@@ -408,7 +437,7 @@ function emitVariablesCss() {
   for (const [name, v] of Object.entries(brand.radius)) L.push(`  --radius-${kebab(name)}: ${v}px;`);
   L.push(`  --radius-cards: ${brand.radius.card}px;`);
   L.push(`  --radius-inputs: ${brand.radius.input}px;`);
-  L.push(`  --radius-buttons: ${brand.radius.pill}px;`);
+  L.push(`  --radius-buttons: ${brand.radius.button}px;`);
   L.push("", "  /* Surfaces */");
   L.push(`  --surface-canvas: ${lc(semanticResolved.canvasPage)};`);
   L.push(`  --surface-card: ${lc(semanticResolved.canvasSurface)};`);
@@ -417,25 +446,26 @@ function emitVariablesCss() {
   return L.join("\n");
 }
 
-// 4) Caldera-shaped DESIGN.md — prose + token tables + quick-start.
-function emitCalderaDesignMd(variablesCss, themeCss) {
+// 4) Atelier DESIGN.md — prose + token tables + quick-start.
+function emitDesignMd(variablesCss, themeCss) {
   const R = semanticResolved;
   const colorRows = Object.entries(brand.color.raw)
-    .map(([n, hex]) => `| ${titleCase(n)} | \`${lc(hex)}\` | \`--color-${kebab(n)}\` | ${roleOf(kebab(n))} |`).join("\n");
+    .map(([n, hex]) => `| ${titleCase(n)} | \`${lc(hex)}\` | \`--color-${kebab(n)}\` | ${RAW_ROLES[kebab(n)] ?? ""} |`).join("\n");
   const typeScaleRows = Object.entries(brand.typography.scale)
-    .map(([n, s]) => `| ${kebab(n)} | ${s.sizeWeb} | ${s.lineHeight} | ${s.tracking === "0" ? "—" : s.tracking} | \`--text-${kebab(n)}\` |`).join("\n");
+    .map(([n, s]) => `| ${kebab(n)} | ${s.sizeWeb} | ${s.weight} | ${s.lineHeight} | ${s.tracking === "0" ? "—" : s.tracking} | \`--text-${kebab(n)}\` |`).join("\n");
   const spacingRows = Object.entries(brand.spacing.scale)
     .map(([n, v]) => `| ${n} | ${v}px | \`--spacing-${String(n).replace(/\./g, "-")}\` |`).join("\n");
   const radiusRows = Object.entries(brand.radius)
     .map(([n, v]) => `| ${n} | ${v}px |`).join("\n");
+  const fam = brand.typography.families;
+  const rd = brand.radius;
 
-  const displayFont = brand.typography.families.display.stack[0];
   return `# ${brand.identity.name} — Style Reference
-> Caldera clone — risograph zine on warm concrete
+> Atelier — a studio catalogue on warm paper
 
 **Theme:** light
 
-${brand.identity.name}'s personal brand is a faithful clone of the Caldera system: a warm basalt-grey concrete canvas is the backdrop for flat risograph color-block forms (Digital Orange → Cyber Violet) and a heavy, mixed-case, tightly tracked compact-grotesque display face (${displayFont}). Cards and buttons use generous rounded corners for a friendly, almost toy-like solidity. The atmosphere is editorial yet bold — color is rationed for impact, hierarchy comes from solid color blocks and type weight, and the system stays flat (no shadows, no elevation gradients).
+${brand.identity.name}'s brand reads like the catalogue of a calm design studio. Warm paper (\`${lc(R.canvasPage)}\`) under a faint drafting grid, soft panel cards (\`${lc(R.canvasSurface)}\`) with generous ${rd.card}px corners, and near-black ink with a graphite second voice. One signal orange (\`${lc(R.surfaceAccent)}\`) carries the primary action and may set a large centred headline. Full-bleed tonal bands (ember, moss, sand) carry the loudest feature moments. One grotesk family does everything: ${fam.display.stack[0]} Bold with tight negative tracking for display, ${fam.bodySans.stack[0]} for reading, ${fam.mono.stack[0]} for eyebrows and data. Flat, except the one float shadow under a floating nav.
 
 ## Tokens — Colors
 
@@ -443,26 +473,34 @@ ${brand.identity.name}'s personal brand is a faithful clone of the Caldera syste
 |------|-------|-------|------|
 ${colorRows}
 
+### Tonal duos
+
+| Duo | Band | Card | Headline | Body |
+|---|---|---|---|---|
+| Ember | \`${lc(R.surfaceAccent)}\` | \`${lc(R.surfaceDeep)}\` | \`${lc(R.onInk)}\` | \`${lc(R.onDeep)}\` |
+| Moss | \`${lc(R.surfaceMoss)}\` | \`${lc(R.surfaceGlare)}\` | \`${lc(R.inkPrimary)}\` | \`${lc(R.inkPrimary)}\` |
+| Sand | \`${lc(R.surfaceSand)}\` | \`${lc(R.canvasRaised)}\` | \`${lc(R.inkPrimary)}\` | \`${lc(R.inkMuted)}\` |
+
 ## Tokens — Typography
 
-### ${brand.typography.families.display.stack[0]} — \`--font-display\`
-- **Weights:** ${brand.typography.families.display.weights.join(", ")}
-- **Role:** ${brand.typography.families.display.role}
-- **Note:** ${brand.typography.families.display.licenseNote}
+### ${fam.display.stack[0]} Bold — \`--font-display\`
+- **Role:** ${fam.display.role}
+- **Note:** ${fam.display.licenseNote}
 
-### ${brand.typography.families.bodySans.stack[0]} — \`--font-body-sans\`
-- **Weights:** ${brand.typography.families.bodySans.weights.join(", ")}
-- **Role:** ${brand.typography.families.bodySans.role}
+### ${fam.bodySans.stack[0]} — \`--font-body-sans\`
+- **Weights:** ${fam.bodySans.weights.join(", ")}
+- **Role:** ${fam.bodySans.role}
+
+### ${fam.mono.stack[0]} — \`--font-mono\`
+- **Role:** ${fam.mono.role}
 
 ### Type Scale
 
-| Role | Size | Line Height | Letter Spacing | Token |
-|------|------|-------------|----------------|-------|
+| Role | Size | Weight | Line Height | Letter Spacing | Token |
+|------|------|--------|-------------|----------------|-------|
 ${typeScaleRows}
 
 ## Tokens — Spacing & Shapes
-
-**Density:** comfortable
 
 ### Spacing Scale
 
@@ -478,70 +516,55 @@ ${radiusRows}
 
 ### Layout
 
-- **Page max-width:** ${brand.layout.container.max}px
+- **Content max-width:** ${brand.layout.container.max}px; bands run full-bleed with a ${brand.layout.container.paddingDesktop}px inset
 - **Section gap:** ${brand.spacing.rhythm.section}px
 - **Card padding:** ${brand.spacing.rhythm.cardPadding}px
-- **Element gap:** ${brand.spacing.rhythm.elementGap}px
+- **Alignment:** hero and section headlines are centred; body copy in cards is left-aligned
 
 ## Components
 
-### Primary Action Button
-Filled button: \`Digital Orange (${lc(R.surfaceAccent)})\` background, \`Pure White (${lc(R.onAccent)})\` text (DM Sans 500), \`${brand.radius.pill}px\` border-radius for a full pill, compact 12px/24px padding.
+### Floating nav capsule
+A \`Panel\` capsule, ${rd.nav}px radius, centred at content width, 16px below the top. Mark at left, links in ${fam.bodySans.stack[0]} 500 14px, the black button at right. Gains \`--shadow-float\` (\`${brand.shadow.float}\`) once the page scrolls.
 
-### Ghost Button
-Transparent background, \`Abyssal Ink (${lc(R.inkPrimary)})\` border and text (DM Sans 500), \`${brand.radius.pill}px\` border-radius — a minimal pill outline.
+### Buttons
+Rounded rectangles, ${rd.button}px radius, ${fam.bodySans.stack[0]} 500. Hierarchy by fill:
+- **Primary** — \`Signal Orange\` fill, **ink** label (6.17:1). One per view.
+- **Ink** — \`Ink\` fill, paper label. The nav CTA and secondary-strong actions.
+- **Quiet** — \`Panel\` fill, ink label, no edge.
+- **Text link** — ink with a 1px underline and a trailing →; the underline thickens on hover.
 
-### Feature / Stats Card — Accent
-\`Digital Orange (${lc(R.surfaceAccent)})\` background, \`${brand.radius.card}px\` radius, ${brand.spacing.rhythm.cardPadding}px padding. Numbers in \`Pure White\` using the display face; labels in DM Sans.
+Sizes: sm (8×14, 14px) · md (12×18, 16px) · lg (14×20, 18px).
 
-### Content Card — Ash
-\`Ash White (${lc(R.canvasSurface)})\` background, \`${brand.radius.card}px\` radius, ${brand.spacing.rhythm.cardPadding}px padding, ink text. No shadow.
+### Hero
+Centred. Display XL headline in ink ending in a full stop, a Body Lead line in graphite, then Primary + Quiet buttons side by side, then the showcase: a ${rd.card}px panel frame holding real product UI, with the segmented control floating over its top edge.
 
-### Button System
-One flat pill system — hierarchy by **fill, not size**. Every variant shares the \`--radius-pill\` (${brand.radius.pill}px) shape, a DM Sans label, and a 1.5px (transparent-by-default) border so heights line up. Flat: a state is a colour shift + a 1px press, never a shadow.
+### Segmented control
+A track of ink at 55% (${rd.pill}px radius, 6px inset) holding paper-85% labels; the active label sits on a \`Sheet\` thumb with an ink label and a leading glyph. The thumb slides on \`--easing-standard\`.
 
-- **Primary** — solid \`Digital Orange\` fill, **ink** label (weight 700). The orange fill ALWAYS carries an \`Abyssal Ink\` label (#070607 → 6:1 AA). Caldera's own button uses a cream label (~3.2:1, which fails AA) — a deliberate, documented deviation for accessibility.
-- **Secondary** — transparent with a solid \`Abyssal Ink\` hairline (1.5px).
-- **Tertiary** — a **2px DOTTED** ink edge (signatures.dottedEdge); also used for collapsed accordion rows + carousel controls.
-- **Quiet** — \`Ash White\` fill, no visible edge; low-emphasis (e.g. nav).
-- **Icon** — a circle (44px; \`sm\` 36 / \`lg\` 56). Ash by default; \`--accent\` is orange with an ink glyph.
+### Section headline
+Centred Display Lg. May be set in \`accentDisplay\` orange (≥32px bold only, 3.1:1 on paper), with a two-line graphite lead under it.
 
-Sizes: \`sm\` (8×16, 14px) · md (12×24, 16px — default) · \`lg\` (16×34, 18px). Disabled: 40% opacity, non-interactive. Any button may carry a leading/trailing inline SVG that inherits the label colour.
+### Feature card
+\`Panel\` fill, ${rd.card}px radius, ${brand.spacing.rhythm.cardPadding}px padding. A 32px icon tile (${rd.badge}px radius, duo colours) top-left, an H3 title, graphite body, a "Learn more →" text link, and media bleeding off the bottom edge at ${rd.cardSm}px radius.
 
-### Connected Stat Cards
-A row of **CREAM** (\`${brand.radius.card}px\`) metric cards — a black-\`Abyssal Ink\` number plus an orange CIRCULAR icon badge top-left — JOINED into one unit by a **cream "dog-bone" connector** (identical fill to the cards) that flares to full width at each card edge and pinches to a thin waist where the grey \`Basalt Canvas\` bites through (two smooth radius-8 concave fillets; SVG \`<path>\` copied verbatim from caldera.xyz — use the path alone, NO centre \`<rect>\`, which would protrude as a square sliver). Never fill these cards orange — orange lives only in the badge. The bones PERSIST at every breakpoint (verified on the live site): row + vertical bones → 2×2 **centre cross-junction** (vertical bones link the top + bottom pairs, horizontal bones link the left + right pairs) → single column with a horizontal bone between every stacked pair. The interlocking-metric motif — reserve for a tight row of closely-related stats.
+### Tonal band
+A full-bleed band in one duo with one card inside it (ember: oxblood card on orange, paper headline, orange body; moss: chartreuse card on moss, ink text). At most two bands per page, never adjacent.
 
-### Dot-Grid Background
-A grey dot field under most sections: a CSS radial-gradient tile of \`Abyssal Ink\` dots (~2px, ~13% opacity, ~20px spacing) over the \`Basalt Canvas\`, matching the live caldera.xyz ground. The printed paper that cards float on — never run it at full strength behind body text.
-
-### Circular Icon Badge
-\`Digital Orange\` **circle** (50% radius, ~64px) with a white glyph centred — Caldera's stat / channel mark, anchored top-left of a card. (Caldera uses a full circle, not a squircle.)
-
-### Nested Thumbnail Card
-A \`${brand.radius.card}px\` ash card with ${brand.spacing.rhythm.cardPadding}px padding holding an inset image at the smaller \`--radius-card-sm\` (${brand.radius.cardSm ?? 24}px) — the rounded-image-inside-rounded-card nesting. Cards stay cream; the active/inactive split is a solid cream card vs. dotted-outline ghost rows (an accordion), **not** an orange fill.
-
-### Pill Input + Arrow
-\`Paper White\` (or transparent on a colored panel) field, 1px ink border, \`--radius-input\` (${brand.radius.input}px) full pill, with a circular submit button (▸) seated at the right end. No focus glow — the border thickens to 2px on focus.
+### Eyebrow
+${fam.mono.stack[0]} 12px uppercase in graphite with a 12×2px orange tick before it.
 
 ## Interaction & States
 
-Flat-consistent: every state change is a **color shift or a tiny translate — never a shadow**. Transitions use the motion tokens (\`--duration-base\` ${brand.motion.duration.base}ms / \`--easing-standard\` for color & border; \`--duration-fast\` ${brand.motion.duration.fast}ms for transform).
-
-| Element | Hover | Active / Selected | Focus (keyboard) |
+| Element | Hover | Active | Focus (keyboard) |
 |---|---|---|---|
-| Primary · accent-icon · CTA | darken orange ~12% toward ink | \`translateY(1px)\` press | orange focus ring |
-| Secondary (ink hairline) | invert to a solid ink fill, label → canvas | \`translateY(1px)\` | orange focus ring |
-| Tertiary (dotted) | edge solidifies to an orange fill + ink label | \`translateY(1px)\` | orange focus ring |
-| Quiet (ash) | ash deepens toward ink | \`translateY(1px)\` | orange focus ring |
-| Ash icon button | fills orange, glyph inverts to ink | \`translateY(1px)\` | orange focus ring |
-| Nav / footer link | label → ink + orange underline | — | orange focus ring |
-| Content card | lift 3px (\`translateY\`) | — | — |
-| Connected stat card | no lift (would tear it off its cream bone) | — | — |
-| Accordion item | ghost row firms to a cream fill + ink border | selected = solid cream card, description expands | — |
-| Carousel arrow | button fills orange, ink arrow inverts to white | — | orange focus ring |
-| Pill input | — | — | border thickens to 2px (no glow) |
+| Primary | orange deepens ~8% toward oxblood | scale(0.98) | orange focus ring |
+| Ink button | ink lifts to 85% | scale(0.98) | orange focus ring |
+| Quiet button | panel deepens 6% toward ink | scale(0.98) | orange focus ring |
+| Nav link | ink 80% → ink | — | orange focus ring |
+| Text link | underline 1px → 2px | — | orange focus ring |
+| Feature card | inner media scales 1.02; the card never moves | — | — |
 
-The focus ring is \`--shadow-focus-ring\` (\`${brand.shadow.focusRing}\`). All motion is disabled under \`prefers-reduced-motion: reduce\`.
+Transitions: \`--duration-base\` ${brand.motion.duration.base}ms on \`--easing-standard\`. The focus ring is \`--shadow-focus-ring\` (\`${brand.shadow.focusRing}\`). All motion is disabled under \`prefers-reduced-motion: reduce\`.
 
 ## Accessibility — ${brand.accessibility?.standard ?? "WCAG 2.2 Level AA"}
 
@@ -550,26 +573,27 @@ ${(brand.accessibility?.rules ?? []).map((r) => `- ${r}`).join("\n")}
 ## Do's and Don'ts
 
 ### Do
-- Use \`Digital Orange (${lc(R.surfaceAccent)})\` as the exclusive fill for primary CTAs and key feature cards.
-- Apply the display face (${displayFont}) to the name, all headings, and stat numbers in MIXED case, with 0.02em tracking.
-- Use \`Basalt Canvas (${lc(R.canvasPage)})\` as the page background so accent colors pop.
-- Keep pill buttons at \`${brand.radius.pill}px\` and cards at \`${brand.radius.card}px\` for consistent friendly geometry.
-- Render text in \`Abyssal Ink (${lc(R.inkPrimary)})\` on ash / basalt surfaces.
+- Centre the hero and section headlines; end hero lines with a full stop.
+- Set display type in ${fam.display.stack[0]} Bold with negative tracking (−0.02em to −0.035em) and line-height ≈1.
+- Use graphite (\`${lc(R.inkMuted)}\`) for every subhead and caption, so ink is saved for what is read first.
+- Keep buttons at ${rd.button}px and cards at ${rd.card}px.
+- Lay the drafting grid under the page, never inside a card.
 
 ### Don't
-- Don't use pure white as a page background — reserve it for text on dark/orange fills.
-- Don't use \`Cyber Violet (${lc(R.surfaceDecor)})\` as a text or UI color — it is decorative-only.
-- Don't put \`Digital Orange\` as small body or link text on light — it fails contrast; links are ink.
-- Don't introduce shadows or elevation gradients — the system is flat.
-- Don't use generic sans for headlines — the compact ultrabold face is the brand signature.
+- Don't use pure white as a page background — it is the \`Sheet\` for tables and frames.
+- Don't set orange text below 32px bold, and never on links or labels.
+- Don't put white text on orange: the label on orange is ink.
+- Don't add shadows beyond the one float under the nav or a menu.
+- Don't mix duos inside one band, or run two bands back to back.
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 1 | Basalt Canvas | \`${lc(R.canvasPage)}\` | Base page background |
-| 2 | Ash White | \`${lc(R.canvasSurface)}\` | Card backgrounds, containers |
-| 3 | Digital Orange | \`${lc(R.surfaceAccent)}\` | Feature cards, primary button fills |
+| 1 | Paper | \`${lc(R.canvasPage)}\` | Page background |
+| 2 | Panel | \`${lc(R.canvasSurface)}\` | Cards, quiet buttons, nav |
+| 3 | Sheet | \`${lc(R.canvasRaised)}\` | Tables, media frames, inputs |
+| Accent | Signal Orange | \`${lc(R.surfaceAccent)}\` | Primary button, ember band |
 
 ## Imagery
 
@@ -595,19 +619,6 @@ ${themeCss.trim()}
   function titleCase(s) {
     return kebab(s).split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   }
-  function roleOf(k) {
-    const m = {
-      "basalt-canvas": "Page backgrounds, subtle surfaces",
-      "ash-white": "Primary card surfaces, button backgrounds",
-      "pure-white": "Text/icon fills on dark or orange",
-      "abyssal-ink": "Heading + body text, strong borders",
-      "pure-black": "Icon strokes, densest border work",
-      "digital-orange": "Primary buttons, feature cards, brand accent",
-      "cyber-violet": "Decorative background shapes only",
-      "pixel-glare": "Highlight overlays, graphic accents",
-    };
-    return m[k] ?? "";
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -632,7 +643,7 @@ const typst = emitTypst();
 fs.writeFileSync(typstPath, typst);
 console.log(`✓ Wrote cv/tokens.typ           (${typst.length} bytes)`);
 
-// Caldera-format artifacts (DTCG tokens, Tailwind @theme, :root vars, DESIGN.md).
+// Standard-format artifacts (DTCG tokens, Tailwind @theme, :root vars, DESIGN.md).
 const dtcg = emitDtcgJson();
 fs.writeFileSync(path.join(distBrandDir, "design-tokens.json"), dtcg);
 console.log(`✓ Wrote dist/brand/design-tokens.json (${dtcg.length} bytes)`);
@@ -645,9 +656,9 @@ const variablesCss = emitVariablesCss();
 fs.writeFileSync(path.join(distBrandDir, "variables.css"), variablesCss);
 console.log(`✓ Wrote dist/brand/variables.css (${variablesCss.length} bytes)`);
 
-const calderaDesignMd = emitCalderaDesignMd(variablesCss, themeCss);
-fs.writeFileSync(path.join(distBrandDir, "DESIGN.md"), calderaDesignMd);
-console.log(`✓ Wrote dist/brand/DESIGN.md    (${calderaDesignMd.length} bytes)`);
+const designMd = emitDesignMd(variablesCss, themeCss);
+fs.writeFileSync(path.join(distBrandDir, "DESIGN.md"), designMd);
+console.log(`✓ Wrote dist/brand/DESIGN.md    (${designMd.length} bytes)`);
 
 // ---------------------------------------------------------------------------
 // docs/brand/DESIGN.md — auto-inject token tables between <!-- AUTO:* --> fences.
@@ -656,42 +667,8 @@ console.log(`✓ Wrote dist/brand/DESIGN.md    (${calderaDesignMd.length} bytes)
 
 const docPath = path.join(repoRoot, "docs", "brand", "DESIGN.md");
 if (fs.existsSync(docPath)) {
-  const ROLE_FROM_RAW = (rawName) => {
-    const inferences = {
-      "basalt-canvas": "Page background — the muted base",
-      "ash-white": "Card / button surface",
-      "pure-white": "Text/icon on dark or orange fills",
-      "abyssal-ink": "Text, headings, strong borders",
-      "pure-black": "Icon strokes, densest border work",
-      "digital-orange": "Primary accent — buttons, feature cards, rules",
-      "cyber-violet": "Decorative background shapes ONLY",
-      "pixel-glare": "Highlight overlay / graphic accent",
-    };
-    return inferences[rawName] ?? "";
-  };
-
-  const SEMANTIC_USE = (name) => {
-    const inferences = {
-      "canvas-page": "Default canvas — never pure white",
-      "canvas-surface": "Cards, buttons, lifted blocks",
-      "surface-accent": "Feature / stat cards, button fill",
-      "surface-decor": "Decorative graphic blocks ONLY",
-      "surface-glare": "Highlight overlay / graphic accent",
-      "surface-tag": "Category-tag / chip background (Hazard Yellow)",
-      "ink-primary": "Body text",
-      "ink-strong": "Name, section headers",
-      "ink-muted": "Secondary text, meta",
-      "ink-subtle": "Captions, low emphasis",
-      "on-accent": "Text on orange / dark fills (large+bold)",
-      "accent-primary": "Primary action, accent rules",
-      "accent-editorial": "Eyebrow rules, section marks",
-      "surface-pill": "Skill pill background",
-      "surface-quote": "Pull-quote background",
-      "edge-pill": "Pill / ghost-button border",
-      "rule-hairline": "Divider rules, strong borders",
-    };
-    return inferences[name] ?? "";
-  };
+  const ROLE_FROM_RAW = (k) => RAW_ROLES[k] ?? "";
+  const SEMANTIC_USE = (k) => SEMANTIC_USES[k] ?? "";
 
   const colorRawRows = Object.entries(brand.color.raw)
     .map(([name, hex]) => `| \`${kebab(name)}\` | \`${hex}\` | ${ROLE_FROM_RAW(kebab(name))} |`)
@@ -771,35 +748,8 @@ if (fs.existsSync(docPath)) {
 
 const previewTemplatePath = path.join(repoRoot, "templates", "brand-system.html.hbs");
 if (fs.existsSync(previewTemplatePath)) {
-  const SEMANTIC_USE = {
-    "canvas-page": "Default canvas — never pure white",
-    "canvas-surface": "Cards, buttons, lifted blocks",
-    "surface-accent": "Feature / stat cards, button fill",
-    "surface-decor": "Decorative graphic blocks ONLY",
-    "surface-glare": "Highlight overlay / graphic accent",
-    "surface-tag": "Category-tag / chip background",
-    "ink-primary": "Body text",
-    "ink-strong": "Name, section headers",
-    "ink-muted": "Secondary text, meta",
-    "ink-subtle": "Captions, low emphasis",
-    "on-accent": "Text on orange / dark fills",
-    "accent-primary": "Primary action, accent rules",
-    "accent-editorial": "Eyebrow rules, section marks",
-    "surface-pill": "Skill pill background",
-    "surface-quote": "Pull-quote background",
-    "edge-pill": "Pill / ghost-button border",
-    "rule-hairline": "Divider rules, strong borders",
-  };
-  const RAW_ROLE = {
-    "basalt-canvas": "Page background",
-    "ash-white": "Card / button surface",
-    "pure-white": "On dark / orange fills",
-    "abyssal-ink": "Text, headings, borders",
-    "pure-black": "Icon strokes, dense borders",
-    "digital-orange": "Primary accent",
-    "cyber-violet": "Decorative only",
-    "pixel-glare": "Highlight accent",
-  };
+  const SEMANTIC_USE = SEMANTIC_USES;
+  const RAW_ROLE = RAW_ROLES;
 
   const colorRawList = Object.entries(brand.color.raw).map(([name, hex]) => ({
     name: kebab(name),
@@ -824,6 +774,12 @@ if (fs.existsSync(previewTemplatePath)) {
   const pillSamples = [...new Map(Object.entries(art.pills).map(([label, variant]) => [variant, label])).values()]
     .map((label) => ({ label, src: `../${art.dir}/pill-${artSlug(label)}.svg` }));
   const pillCount = Object.keys(art.pills).length;
+  // The mark inlined in currentColor for the closing reveal (a CSS mask of a
+  // file does not render from file://).
+  const markFile = art.cover?.mark ? path.join(repoRoot, art.cover.mark.replace(/^\//, "")) : null;
+  const markSvg = markFile && fs.existsSync(markFile)
+    ? fs.readFileSync(markFile, "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/<svg([^>]*)>/, '<svg$1 class="mark" aria-hidden="true">').replace(/#fff(?:fff)?\b/gi, "currentColor").replace(/\s(width|height)="[^"]*"/g, (m, k, off, str) => (str.lastIndexOf("<svg", off) === 0 ? "" : m))
+    : "";
 
   const context = {
     identity: brand.identity,
@@ -836,6 +792,7 @@ if (fs.existsSync(previewTemplatePath)) {
     voice: brand.voice,
     pillSamples,
     pillCount,
+    markSvg,
   };
 
   const src = fs.readFileSync(previewTemplatePath, "utf8");

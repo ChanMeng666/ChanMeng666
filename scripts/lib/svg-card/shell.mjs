@@ -1,23 +1,24 @@
 // The frame every README project card shares: 1300×360, a 500px identity panel
 // on the left and an 800px stage on the right where the product itself performs.
 // The card carries its own plate, so it holds on both GitHub canvases.
-export const CARD = { w: 1300, h: 360, panel: 500, radius: 20 };
+export const CARD = { w: 1300, h: 360, panel: 500, radius: 24 };
 
-// Caldera tokens the frame uses (data/brand.yaml › color.raw).
+// Atelier tokens the frame uses (data/brand.yaml v3 › color.raw). The panel is
+// the set's ink plate; ash is paper on it, muted and soft its two greys.
 export const BRAND = {
-  ink: "#070607",
-  ash: "#F7F6F2",
+  ink: "#030303",
+  ash: "#F8F7F2",
   orange: "#FC5000",
-  muted: "#A9A8A3",
-  soft: "#D5D4CF",
+  muted: "#9A9A95",
+  soft: "#D2D1CC",
 };
 
 export const FONTS = {
-  display: "cv/fonts/Anton-Regular.ttf",
-  sans: "cv/fonts/DMSans-Regular.ttf",
-  sansMedium: "cv/fonts/DMSans-Medium.ttf",
-  sansBold: "cv/fonts/DMSans-Bold.ttf",
-  mono: "cv/fonts/JetBrainsMono-Regular.ttf",
+  display: "cv/fonts/Geist-Bold.ttf",
+  sans: "cv/fonts/Geist-Regular.ttf",
+  sansMedium: "cv/fonts/Geist-Medium.ttf",
+  sansBold: "cv/fonts/Geist-SemiBold.ttf",
+  mono: "cv/fonts/GeistMono-Regular.ttf",
 };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -28,9 +29,13 @@ export const pct = (t, total, digits = 2) => `${Math.max(0, Math.min(100, (t / t
 // The identity panel. `mark` is an SVG fragment drawn in a 58px box at (40, 84).
 export function panel(glyphs, { eyebrow, name, headline, underline, sub, chips, mark, headlineSize = 25 }) {
   const out = [`<rect width="${CARD.panel}" height="${CARD.h}" fill="${BRAND.ink}"/>`];
-  out.push(glyphs.text(eyebrow, { font: "mono", size: 12.5, x: 40, y: 52, fill: BRAND.muted, tracking: 0.16 }));
+  out.push(`<rect x="40" y="46" width="12" height="2" fill="${BRAND.orange}"/>`);
+  out.push(glyphs.text(eyebrow, { font: "mono", size: 12.5, x: 62, y: 52, fill: BRAND.muted, tracking: 0.06 }));
   out.push(`<g transform="translate(40 84)">${mark}</g>`);
-  out.push(glyphs.text(name, { font: "display", size: 56, x: 114, y: 137, fill: BRAND.ash }));
+  // Geist Bold, set tight; the name shrinks to fit the panel, never below 36px.
+  const nameFont = { font: "display", tracking: -0.035 };
+  const nameSize = Math.max(36, Math.min(52, Math.floor((CARD.panel - 114 - 28) / glyphs.measure(name, { ...nameFont, size: 1 }))));
+  out.push(glyphs.text(name, { ...nameFont, size: nameSize, x: 114, y: 134, fill: BRAND.ash }));
 
   // The one orange accent: a rule that draws itself under part of the headline.
   const hl = { font: "sansBold", size: headlineSize };
@@ -47,10 +52,10 @@ export function panel(glyphs, { eyebrow, name, headline, underline, sub, chips, 
 
   let cx = 40;
   for (const chip of chips) {
-    const tw = glyphs.measure(chip, { font: "mono", size: 12, tracking: 0.1 });
+    const tw = glyphs.measure(chip, { font: "mono", size: 12, tracking: 0.04 });
     const w = tw + 26;
-    out.push(`<rect x="${cx.toFixed(1)}" y="295.5" width="${w.toFixed(1)}" height="30" rx="15" fill="none" stroke="${BRAND.ash}" stroke-opacity=".38" stroke-width="1.2"/>`);
-    out.push(glyphs.text(chip, { font: "mono", size: 12, x: cx + 13, y: 315, fill: BRAND.ash, tracking: 0.1 }));
+    out.push(`<rect x="${cx.toFixed(1)}" y="295.5" width="${w.toFixed(1)}" height="30" rx="15" fill="${BRAND.ash}" fill-opacity=".1"/>`);
+    out.push(glyphs.text(chip, { font: "mono", size: 12, x: cx + 13, y: 315, fill: BRAND.ash, tracking: 0.04 }));
     cx += w + 10;
   }
   return out.join("");
@@ -62,7 +67,7 @@ export const PANEL_CSS =
 
 // Assemble the file. Base states are authored as the FINISHED frame, so the
 // reduced-motion rule (animations off) leaves a complete still image.
-// A card in the Caldera frame passes `panelSvg` + `stageSvg`; a card drawn in its
+// A card in the Atelier frame passes `panelSvg` + `stageSvg`; a card drawn in its
 // product's own design system passes one `body` and its own `radius`.
 export function card({ title, css, defs, panelSvg, stageSvg, body, radius = CARD.radius }) {
   const { w, h } = CARD;

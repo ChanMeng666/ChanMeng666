@@ -2,10 +2,10 @@
 // data/brand.yaml). Colors and font stacks come from the brand system so the
 // CV stays in sync with README, llms, and the future webpage.
 //
-// CV PRINT is "tuned-for-print": it adopts the Caldera palette + the heavy
-// compact-grotesque display face (Anton) for the NAME and section headers, and
-// uses Digital Orange as an accent RULE / eyebrow only — never as orange-filled
-// blocks or 800px pills, which would hurt recruiter / ATS readability. Print
+// CV PRINT is "tuned-for-print": it adopts the Atelier palette (brand v3) +
+// Geist Bold, set tight, for the NAME and section headers, and uses Signal
+// Orange as an accent RULE / eyebrow only — never as orange-filled blocks,
+// which would hurt recruiter / ATS readability. Print
 // sizes, the desaturated meta-grey, and the small pill radius stay LOCAL to
 // this file because they are print-only and not part of the cross-surface scale.
 //
@@ -14,35 +14,34 @@
 #import "tokens.typ": *
 
 // ─── Palette (back-compat aliases — section files import these names) ────────
-#let primary   = ink-strong         // abyssal ink — name, section headers
-#let accent    = accent-primary     // digital orange — accent RULE / eyebrow ONLY
+#let primary   = ink-strong         // ink — name, section headers
+#let accent    = accent-primary     // signal orange — accent RULE / eyebrow ONLY
 #let ink       = ink-primary        // body text
-#let muted     = rgb("#5B5B59")     // CV-LOCAL desaturated ink — dates, captions
-                                    //   (Caldera has no grey ink; pure ink is too
-                                    //    heavy on a dense PDF. ≈4.7:1 on basalt → AA.)
-#let rule      = rule-hairline      // abyssal ink — strong borders / rules
-#let pill-bg   = surface-pill       // ash white — skill pill background
-#let pill-edge = edge-pill          // abyssal ink — skill pill / ghost border
-#let quote-bg  = surface-quote      // ash white — pull-quote background
-#let on-accent = on-accent          // pure white — text on a single orange chip
-#let glare     = raw-pixel-glare    // Hazard-Yellow — restrained highlight (ink-on-yellow only)
+#let muted     = ink-muted          // graphite — dates, captions (4.97:1 on paper)
+#let rule      = rule-hairline      // ink — strong borders / rules
+#let pill-bg   = surface-pill       // panel — skill pill background
+#let pill-edge = edge-pill          // ink — skill pill / ghost border
+#let quote-bg  = surface-quote      // panel — pull-quote background
+#let on-accent = on-accent          // ink — text on a single orange chip
+#let on-photo  = on-ink             // paper — type set over a photograph
+#let glare     = surface-glare      // chartreuse — restrained highlight (ink on chartreuse only)
+#let display-tracking = -0.02em    // Geist Bold is set tight (brand typography.scale)
 
 // ─── Typography (back-compat aliases) ───────────────────────────────────────
-#let sans-display = font-display    // Anton — NAME + section headers
-#let sans         = font-body-sans  // DM Sans — body, meta, labels
-#let mono         = font-mono       // JetBrains Mono — datestamp only
+#let sans-display = font-display    // Geist Bold — NAME + section headers
+#let sans         = font-body-sans  // Geist — body, meta, labels
+#let mono         = font-mono       // Geist Mono — datestamp only
 
-// ─── Type sizes — print-tuned, CV-specific (NOT in brand.yaml web scale) ────
-// Anton is a heavy compact-grotesque face and reads SMALLER than a normal sans
+// v3: Geist Bold is a wide grotesk, so the name drops to 26pt; section
+// headers keep 11pt with tight tracking.
 // at the same point size, so the display sizes are pushed up vs the old serif.
 // v2.2 TYPOGRAPHIC SYSTEM: 10 ad-hoc sizes collapsed to 7 clear ROLES so the
 // page reads as one system. size-entry is the single token for EVERY entry
 // title (role-lines, project-card names, compact-entry titles); size-body is
 // THE single reading size (experience summaries + project bullets + intro all
 // share it — no more per-surface 7.4 / 9 splits).
-#let size-h1      = 28pt        // NAME — Anton, mixed-case (heavier/wider than Bebas)
-#let size-h2      = 11pt        // section header — Anton, uppercased (Anton's heavier
-                                //   cut needs a hair less size than Bebas to hold 2 pages)
+#let size-h1      = 26pt        // NAME — Geist Bold, mixed-case, tight
+#let size-h2      = 11pt        // section header — Geist Bold, mixed-case
 #let size-entry   = 9.5pt       // ALL entry titles — role-line / project-card / compact
 #let size-h3      = size-entry  // deprecated alias — kept so old imports still resolve
 #let size-role    = 10.5pt      // header role line under name (header-local, untouched)

@@ -2,61 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Chan Meng — LinkedIn Featured CTA Cards (Caldera)</title>
+<title>Chan Meng — LinkedIn Featured CTA Cards (Atelier)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* data/brand.yaml v3 (Atelier) */
   :root{
-    --basalt:#E2E2DF; --ash:#F7F6F2; --white:#FFFFFF; --ink:#070607;
-    --orange:#FC5000; --violet:#524AE9; --glare:#F5F28E; --muted:#5B5B59;
+    --paper:#F8F7F2; --panel:#F1F1EE; --ink:#030303; --graphite:#6B6B6B;
+    --orange:#FC5000; --oxblood:#611018; --moss:#5E6220; --chartreuse:#E5F14E;
   }
   *,*::before,*::after{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; background:#aaa; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+  html,body{ margin:0; padding:0; background:#aaa; font-family:'Geist',sans-serif; -webkit-font-smoothing:antialiased; }
 
-  /* Flat basalt ground — clean split with a bold accent panel on the right. */
+  /* Paper under the drafting grid, with a tonal card on the right. */
   .fcard{
-    width:1200px; height:628px; position:relative;
-    background:var(--basalt); overflow:hidden; margin-bottom:22px;
+    width:1200px; height:628px; position:relative; overflow:hidden; margin-bottom:22px;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to right, rgba(3,3,3,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(3,3,3,.045) 1px, transparent 1px);
+    background-size:24px 24px;
   }
 
-  /* ── Right accent panel (solid color block) holding a big white glyph. ── */
-  .panel{ position:absolute; right:0; top:0; width:452px; height:628px; }
-  .panel svg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
-  /* Pixel accents inside the panel — cyber-playground texture. */
-  .panel .px{ position:absolute; width:22px; height:22px; opacity:0.9; }
+  /* ── Right: a duo — the band card holding an inner card with the glyph. ── */
+  .panel{ position:absolute; right:32px; top:32px; width:420px; height:564px; border-radius:32px; padding:28px; }
+  .panel::before{ content:""; position:absolute; inset:28px; border-radius:22px; }
+  .panel svg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:180px; height:180px; }
+  .panel .px{ display:none; }
 
   /* ── Left content — eyebrow + big action label, vertically centred. ── */
   .eyebrow{
-    position:absolute; left:88px; top:226px;
-    font-weight:600; font-size:22px; letter-spacing:0.18em; text-transform:uppercase;
-    display:flex; align-items:center; gap:14px;
+    position:absolute; left:88px; top:236px;
+    font-family:'Geist Mono',monospace; font-weight:500; font-size:20px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--graphite); display:flex; align-items:center; gap:14px;
   }
-  .eyebrow .tab{ width:34px; height:7px; display:inline-block; }
+  .eyebrow .tab{ width:20px; height:3px; display:inline-block; background:var(--orange); }
 
   .headline{
-    position:absolute; left:84px; top:276px; width:680px;
-    font-family:'Anton',sans-serif; font-weight:400; font-size:104px;
-    line-height:0.92; letter-spacing:0.012em; color:var(--ink);
-    display:flex; align-items:baseline; gap:24px; flex-wrap:wrap;
+    position:absolute; left:84px; top:276px; width:640px;
+    font-weight:700; font-size:92px; line-height:1; letter-spacing:-0.04em; color:var(--ink);
+    display:flex; align-items:baseline; gap:20px; flex-wrap:wrap;
   }
-  /* The arrow is the click cue — one accent mark per card. */
-  .headline .arrow{
-    font-family:'DM Sans',sans-serif; font-weight:700; font-size:72px; line-height:1;
-  }
+  .headline .arrow{ font-weight:500; font-size:72px; line-height:1; color:var(--orange); }
 
-  /* ── Per-card accent theming ── */
-  .cv     .panel{ background:var(--orange); }
-  .cv     .eyebrow{ color:var(--orange); } .cv .eyebrow .tab{ background:var(--orange); }
-  .cv     .headline .arrow{ color:var(--orange); }
-
-  .github .panel{ background:var(--ink); }
-  .github .eyebrow{ color:var(--ink); } .github .eyebrow .tab{ background:var(--ink); }
-  .github .headline .arrow{ color:var(--ink); }
-
-  .book   .panel{ background:var(--violet); }
-  .book   .eyebrow{ color:var(--violet); } .book .eyebrow .tab{ background:var(--violet); }
-  .book   .headline .arrow{ color:var(--violet); }
+  /* ── Per-card duos ── */
+  .cv     .panel{ background:var(--orange); } .cv .panel::before{ background:var(--oxblood); }
+  .cv     .panel svg{ stroke:var(--orange); position:absolute; z-index:1; }
+  .github .panel{ background:var(--ink); } .github .panel::before{ background:#1A1A1A; }
+  .github .panel svg{ fill:var(--paper); z-index:1; }
+  .book   .panel{ background:var(--moss); } .book .panel::before{ background:var(--chartreuse); }
+  .book   .panel svg{ stroke:var(--ink); z-index:1; }
 </style>
 </head>
 <body>
@@ -77,7 +73,7 @@
     </svg>
   </div>
   <div class="eyebrow"><span class="tab"></span>Curriculum Vitae</div>
-  <div class="headline">VIEW CV <span class="arrow">&#8594;</span></div>
+  <div class="headline">View CV <span class="arrow">&#8594;</span></div>
 </div>
 
 <!-- ═══ Card 2 — Visit GitHub ═══ -->
@@ -92,7 +88,7 @@
     </svg>
   </div>
   <div class="eyebrow"><span class="tab"></span>Open Source</div>
-  <div class="headline">SEE THE CODE <span class="arrow">&#8594;</span></div>
+  <div class="headline">See the code <span class="arrow">&#8594;</span></div>
 </div>
 
 <!-- ═══ Card 3 — Book a call ═══ -->
@@ -111,7 +107,7 @@
     </svg>
   </div>
   <div class="eyebrow"><span class="tab"></span>Let's Talk</div>
-  <div class="headline">BOOK A CALL <span class="arrow">&#8594;</span></div>
+  <div class="headline">Book a call <span class="arrow">&#8594;</span></div>
 </div>
 
 </body>

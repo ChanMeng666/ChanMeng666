@@ -10,9 +10,9 @@
   set page(margin: 0pt, footer: none,
     background: image("/public/photos/chan-by-the-tree.jpg", width: 100%, height: 100%, fit: "cover"))
   place(bottom + left, dx: 2cm, dy: -2.2cm, block(width: 16cm, {
-    text(font: sans-display, weight: "regular", size: 60pt, fill: on-accent, tracking: 0.01em)[Chan Meng]
+    text(font: sans-display, weight: "bold", size: 60pt, fill: on-photo, tracking: -0.035em)[Chan Meng]
     v(6pt)
-    text(size: 15pt, fill: on-accent)[A minimalist. #text(fill: accent, weight: "bold")[Subtraction for life, addition for thought.]]
+    text(size: 15pt, fill: on-photo)[A minimalist. #text(fill: accent, weight: "bold")[Subtraction for life, addition for thought.]]
   }))
   pagebreak()
 }
@@ -209,7 +209,7 @@
 }
 // ── pp8–13: Chapter 3 — What I Build ─────────────────────────────────────────
 // Ten systems as uniform product tiles, two per page (rebuilt 2026-10-02 from
-// Chan's picks). Two kinds, told apart by the violet "For <Org>" line that only
+// Chan's picks). Two kinds, told apart by the olive "For <Org>" line that only
 // client tiles carry: her own products (ArchCanvas, ArchLang, echook, Google
 // News MCP, a11y-loop, the teaching platform) and systems she built
 // for organisations (GAVIGO IRE, She Sharp, FemTech Weekend, Eatropolis).
@@ -236,7 +236,7 @@
   block(above: 0pt, below: 22pt, {
     set par(leading: leading-lead-x, justify: false)
     text(size: size-body-x, fill: ink)[
-      Two kinds of work, told apart by a violet line: the products I keep coming back to, and systems I built for the organisations that trusted me with theirs (Chapter 4 covers what I make beyond code). Same taste in both — precise artifacts over pretty pictures, tools you operate in plain language, and systems small enough to hold in your head.
+      Two kinds of work, told apart by an olive line: the products I keep coming back to, and systems I built for the organisations that trusted me with theirs (Chapter 4 covers what I make beyond code). Same taste in both — precise artifacts over pretty pictures, tools you operate in plain language, and systems small enough to hold in your head.
     ]
   })
   v(1fr)
@@ -367,7 +367,7 @@
 }
 
 #let craft-stat(num, label) = block(above: 0pt, below: 0pt, breakable: false, {
-  block(above: 0pt, below: 4pt, text(font: sans-display, size: 26pt, fill: primary, num))
+  block(above: 0pt, below: 4pt, text(font: sans-display, weight: "bold", size: 26pt, fill: primary, tracking: -0.03em, num))
   set par(leading: 0.8em, justify: false)
   text(size: size-tiny-x, fill: muted, label)
 })
@@ -691,7 +691,7 @@
   v(1fr)
   align(center, image("/public/brands/chan-meng-monkey-black-transparent.svg", width: 82pt))
   v(28pt)
-  align(center, text(font: sans-display, weight: "regular", size: 24pt, fill: primary, tracking: 0.02em)[Where to find me])
+  align(center, text(font: sans-display, weight: "bold", size: 24pt, fill: primary, tracking: -0.03em)[Where to find me])
   v(10pt)
   // brand two-tone rule, centered under the heading
   align(center, box(width: 120pt, grid(columns: (40pt, 1fr), align: (center + horizon, center + horizon),

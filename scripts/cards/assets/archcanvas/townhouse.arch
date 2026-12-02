@@ -1,0 +1,134 @@
+plan "Two-storey Townhouse" {
+  units mm
+  grid 50
+  paper A3 landscape
+  north up
+
+  # An end-of-terrace townhouse. The street is to the east and the garden to
+  # the west; the north wall is shared with the neighbour, so it has no
+  # windows, and the free south flank is where every room people live or
+  # sleep in takes its light. The hall and the stair run along the party
+  # wall on both floors, one above the other.
+  site { street east hemisphere north }
+
+  let W = 10400     # front to back, wall centrelines
+  let D = 6400      # party wall to flank wall
+  let HALL = 2200   # the hall and stair strip along the party wall
+
+  level 0 "Ground floor" {
+    # Front: the living room. Back: the kitchen and dining room, onto the
+    # garden. Between them, off the hall, a cloakroom WC and the utility.
+    room id=r_kitchen at (0,0)       size 4000x6400 label "Kitchen / Dining" uses kitchen dining
+    room id=r_hall    at (4000,0)    size 6400x2200 label "Hall" uses entry hall circulation
+    room id=r_wc      at (4000,2200) size 2000x1600 label "WC" uses wc
+    room id=r_util    at (4000,3800) size 2000x2600 label "Utility" uses utility
+    room id=r_living  at (6000,2200) size 4400x4200 label "Living" uses living
+
+    walls from rooms exterior 250 partition 100
+
+    door id=d_front on r_hall.right at 1550 from start width 900 hinge near end swing into r_hall
+    opening id=o_kitchen between r_hall and r_kitchen at 1550 from r_hall.top width 900
+    door id=d_living between r_hall and r_living at 3000 from r_living.left width 900 swing into r_living
+    door id=d_wc between r_hall and r_wc at 1000 from r_wc.left width 800 swing into r_wc
+    door id=d_util between r_kitchen and r_util at 900 from r_util.top width 800 swing into r_util
+    door id=d_side on r_util.bottom at center width 900 swing into r_util
+    door id=d_garden glazed_sliding on r_kitchen.left at 3800 from start width 2400
+
+    window id=win_kit_s on r_kitchen.bottom at 2000 from start width 1800
+    window id=win_liv_e on r_living.right width 1800
+    window id=win_liv_s on r_living.bottom at 2000 from start width 1800
+    
+    # The flight climbs from the front door towards the garden, against the
+    # party wall; the passage beside it leads straight through to the kitchen.
+    stair id=stair at (5000,150) size 3000x900 dir up
+
+    furniture shoe_cabinet against r_hall.top offset 5650 size 1000x350 in r_hall
+    furniture fridge       against r_kitchen.top offset 1350 size 700x650 in r_kitchen
+    furniture counter      against r_kitchen.top offset 2000 size 600x600 in r_kitchen
+    furniture kitchen_sink against r_kitchen.top offset 2750 size 900x600 in r_kitchen
+    furniture stove        against r_kitchen.top offset 3500 size 600x600 in r_kitchen
+    furniture bar_counter  at (1100,1700) size 1800x700 in r_kitchen
+    furniture id=t_dining table at (1600,3600) size 1000x1600 in r_kitchen
+    furniture chair at (1100,3800) size 450x450 facing t_dining in r_kitchen
+    furniture chair at (1100,4400) size 450x450 facing t_dining in r_kitchen
+    furniture chair at (2650,3800) size 450x450 facing t_dining in r_kitchen
+    furniture chair at (2650,4400) size 450x450 facing t_dining in r_kitchen
+    furniture wc    against r_wc.bottom offset 1300 size 400x700 in r_wc
+    furniture basin against r_wc.left offset 900 size 450x400 in r_wc
+    furniture washer against r_util.right offset 600 size 600x600 in r_util
+    furniture dryer  against r_util.right offset 1250 size 600x600 in r_util
+    furniture id=t_coffee coffee_table at (7600,3900) size 700x1100 in r_living
+    furniture sofa at (6150,3350) size 900x2200 facing t_coffee in r_living
+    furniture armchair at (9100,4050) size 800x800 facing t_coffee in r_living
+    furniture side_table at (9250,3350) size 500x500 in r_living
+
+    # Dimensions on the flank and street faces: the rooms, then overall.
+    dim (4000,6525)->(-125,6525) offset -700
+    dim (6000,6525)->(4000,6525) offset -700
+    dim (10525,6525)->(6000,6525) offset -700
+    dim (10525,6525)->(-125,6525) offset -1350
+    dim (10525,-125)->(10525,2200) offset -700
+    dim (10525,2200)->(10525,6525) offset -700
+    dim (10525,-125)->(10525,6525) offset -1350
+  }
+
+  level 1 "First floor" {
+    # Both bedrooms on the sunny flank, the bathroom between them over the
+    # WC and utility, a small study at the top of the stair and an en suite
+    # to the front bedroom over the entrance.
+    room id=r_study   at (0,0)       size 2600x2200 label "Study" uses office
+    room id=r_landing at (2600,0)    size 5400x2200 label "Landing" uses circulation
+    room id=r_ensuite at (8000,0)    size 2400x2200 label "En suite" uses bath
+    room id=r_bed2    at (0,2200)    size 4000x4200 label "Bedroom 2" uses bedroom
+    room id=r_bath    at (4000,2200) size 2000x4200 label "Bath" uses bath
+    room id=r_bed1    at (6000,2200) size 4400x4200 label "Bedroom 1" uses bedroom
+
+    walls from rooms exterior 250 partition 100
+
+    door id=d_study between r_landing and r_study at 1300 from r_study.top width 800 swing into r_study
+    door id=d_bed2  between r_landing and r_bed2 at 700 from start width 800 swing into r_bed2
+    door id=d_bath  between r_landing and r_bath at 550 from r_bath.left width 800 hinge near start swing into r_bath
+    door id=d_ensuite between r_bed1 and r_ensuite at 1500 from r_ensuite.left width 800 hinge near end swing into r_ensuite
+    door id=d_bed1  between r_landing and r_bed1 at 600 from r_bed1.left width 800 hinge near start swing into r_bed1
+
+    window id=win_study on r_study.left width 1200
+    window id=win_bed2  on r_bed2.bottom at 2000 from start width 1600
+    window id=win_bed2w on r_bed2.left at 2900 from start width 1000
+    window id=win_bath  on r_bath.bottom width 900
+    window id=win_bed1e on r_bed1.right width 1600
+    window id=win_bed1s on r_bed1.bottom at 2600 from start width 1600
+    window id=win_ens   on r_ensuite.right at 1100 from start width 700
+
+    # The same stair id as the ground floor makes it one shaft; the floor is
+    # open over the flight, with a balustrade along the landing.
+    stair id=stair at (5000,150) size 3000x900 dir down
+    void id=well at (5000,150) size 3000x900 rail bottom right
+
+    furniture id=t_desk desk against r_study.left offset 1100 size 1400x700 in r_study
+    furniture office_chair at (1050,850) size 500x500 facing t_desk in r_study
+    furniture bed in r_bed2 anchor right flush size 2000x1500 label "Double"
+    furniture wardrobe against r_bed2.top offset 1100 size 1800x600 in r_bed2
+    furniture bathtub against r_bath.bottom offset 1000 size 1700x750 in r_bath
+    furniture shower  in r_bath anchor top-right flush size 900x900
+    furniture wc      against r_bath.left offset 2300 size 400x700 in r_bath
+    furniture basin   against r_bath.right offset 2300 size 600x450 in r_bath
+    furniture bed at (6050,3750) size 2000x1600 rotate 270 label "Double" in r_bed1
+    furniture nightstand at (6100,3300) size 450x400 in r_bed1
+    furniture nightstand at (6100,5400) size 450x400 in r_bed1
+    furniture wardrobe against r_bed1.top offset 1850 size 1400x600 in r_bed1
+    furniture shower in r_ensuite anchor top-left flush size 900x900
+    furniture wc     against r_ensuite.top offset 1600 size 400x700 in r_ensuite
+    furniture basin  against r_ensuite.left offset 1500 size 600x450 in r_ensuite
+
+    # Dimensions on the flank and street faces: the rooms, then overall.
+    dim (4000,6525)->(-125,6525) offset -700
+    dim (6000,6525)->(4000,6525) offset -700
+    dim (10525,6525)->(6000,6525) offset -700
+    dim (10525,6525)->(-125,6525) offset -1350
+    dim (10525,-125)->(10525,2200) offset -700
+    dim (10525,2200)->(10525,6525) offset -700
+    dim (10525,-125)->(10525,6525) offset -1350
+  }
+
+  title { project "Two-storey Townhouse" }
+}

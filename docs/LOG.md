@@ -620,3 +620,6 @@ media-kit/, public/chan-meng-media-kit.pdf, x/media/, x/header/, youtube/banner/
 
 ## [2026-12-02] decide | Product OG covers: Chan will not have the other 20 product repos cloned to refresh their cards (only FemTech Weekend was re-rendered). Docs brought to the current state: DESIGN.md § 3 and § 8 (orange-as-text, play palette, signatures 8.12–8.16), STATE.md rows for the derived assets and product OG covers plus open items, CLAUDE.md § Brand, og-covers/README.md and scripts/dither-svg.mjs (new), the X, YouTube, LinkedIn and media-kit READMEs, the readme-art rule
 docs/brand/DESIGN.md, docs/STATE.md, CLAUDE.md, og-covers/README.md, scripts/dither-svg.mjs, x/README.md, youtube/README.md, linkedin/README.md, media-kit/README.md, .claude/rules/readme-art.md
+
+## [2026-12-02] change | ArchCanvas README card: the plan is the showcase two-storey townhouse with its brief, edited by "Widen the kitchen-diner 600 mm into the WC and utility."; Review lists the two findings lint() returns; drafting lines are the studio's current ones; @chanmeng666/archlang 1.69.0
+scripts/cards/archcanvas.mjs, scripts/cards/assets/archcanvas/, public/cards/archcanvas.svg, package.json

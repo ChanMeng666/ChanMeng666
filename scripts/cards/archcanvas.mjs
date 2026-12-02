@@ -10,22 +10,27 @@
 // what the software computed.
 //
 // The panel says what the product is in one headline; everything else is the
-// studio window. The session is the product's own studio demo, the one
-// archcanvas.uk plays, cut to the beats that read at card size (the parameter
-// slider is left out): same brief, same two plans, same edit command, same
-// strings. Both plan frames are compiled here by the ArchLang compiler, the three
-// findings are what lint() returns for the plan on the sheet, and the build
-// fails if a frame stops compiling or the findings change.
+// studio window, cut to the beats that read at card size, in the studio's own
+// strings. The plan is the two-storey townhouse from archcanvas.uk's sample
+// plans (/showcase/plans/), with its brief; the edit is one change to its
+// ground floor, said in plain words. Both plan frames are compiled here by the
+// ArchLang compiler, the Review beat lists what lint() really returns for the
+// edited plan, and the build fails if a frame stops compiling, the edit moves
+// the sheet, or the findings stop being the ones in EXPECTED_FINDINGS.
 //
-// The demo's two plan sources are NOT in this repo. They are read from the
-// product's own checkout beside it (ARCHCANVAS_INPUTS); where that checkout is
-// absent the card is not rebuilt and the committed public/cards/archcanvas.svg
-// stands. Only one still of the product's own 3D preview is kept here
-// (scripts/cards/assets/archcanvas/townhouse-3d-preview.webp): the
-// three-quarter view of the same townhouse, which archcanvas.uk publishes as
-// public/showcase/3d/two-storey-townhouse-three-quarter.webp, cropped to the
-// building and shrunk to 384 x 300. Re-cut it when that still is re-captured.
-import { readFileSync } from "node:fs";
+// Sources, all in this repo (scripts/cards/assets/archcanvas/):
+// - townhouse.arch: a copy of the product's showcase plan,
+//   archcanvas scripts/showcase/two-storey-townhouse.arch (also published in
+//   the public repo archcanvas/archcanvas as examples/two-storey-townhouse/).
+//   Where the archcanvas checkout sits beside this repo (SHOWCASE), the build
+//   fails if the copy has drifted from it: re-copy it and redo the edit.
+// - townhouse-edit.arch: the same plan after DEMO.editCommand; its header says
+//   what changed.
+// - townhouse-3d-preview.webp: the product's own 3D preview of the townhouse,
+//   the three-quarter view archcanvas.uk publishes as
+//   public/showcase/3d/two-storey-townhouse-three-quarter.webp, cropped to the
+//   building and shrunk to 384 x 300. Re-cut it when that still is re-captured.
+import { existsSync, readFileSync } from "node:fs";
 import { compile, describe, lint } from "@chanmeng666/archlang";
 
 import { outlineTextElements } from "../lib/svg-card/glyphs.mjs";
@@ -40,35 +45,48 @@ export const ARCHCANVAS_FONTS = {
   monoMid: "scripts/cards/fonts/archcanvas/GeistMono-500.ttf",
 };
 
-// Read at build time from the sibling checkout; never copied into this repo.
-export const ARCHCANVAS_INPUTS = {
-  base: "../archcanvas/scripts/studio-demo/base.arch",
-  edit: "../archcanvas/scripts/studio-demo/edit-after.arch",
+// The two plan frames, in this repo; and the showcase plan the first is a copy
+// of, checked only when the archcanvas checkout is beside this one.
+const SOURCES = {
+  base: "scripts/cards/assets/archcanvas/townhouse.arch",
+  edit: "scripts/cards/assets/archcanvas/townhouse-edit.arch",
 };
+const SHOWCASE = "../archcanvas/scripts/showcase/two-storey-townhouse.arch";
+
+// What lint() returns for the edited plan, in source order. The card shows the
+// real list whatever it is; this pin only makes a change loud, so the edit
+// command and the Review beat get looked at again.
+const EXPECTED_FINDINGS = ["W_SWING_OBSTRUCTED", "W_SWING_OBSTRUCTED"];
 
 // The studio's own colours.
 const APP = { page: "#FBF8F2", ink: "#13110F", inkMuted: "#69645D", card: "#FFFDFA", hairline: "#E2DED5", muted: "#F3F0E9", primary: "#1C1A18", canvas: "#FAFAFA", dot: "#CECECE", inputBorder: "#8D8980" };
 const SPOT = { plum: "#8052FF", action: "#6A3DF0" };
 const BAND = { periwinkle: "#AB9FF2", mint: "#2EC08B" };
 
-// ── The product's own demo script and strings ────────────────────────────────
-// (archcanvas: scripts/generate-studio-demo.mjs and the studio replica's strings.ts)
+// ── The product's own strings ────────────────────────────────────────────────
+// (archcanvas: DASHBOARD_COPY, BriefComposer, Composer, ReviewPins; the brief is
+// the showcase townhouse's own, src/lib/showcase.generated.ts)
 const DEMO = {
-  heading: "Your Projects",
-  brief: "A narrow two-storey townhouse: hall, living and kitchen downstairs, two double bedrooms and a bathroom upstairs.",
+  heading: "Your designs",
+  brief: "A narrow end-of-terrace townhouse: hall, living room, kitchen-diner onto the garden, a WC and a utility downstairs; two double bedrooms, a bathroom, an en suite and a small study upstairs.",
   typology: "Residential",
   cta: "Design my plan",
-  editCommand: "Widen the kitchen and move its door to the hall side.",
+  // exactly what townhouse-edit.arch changes (its header lists it)
+  editCommand: "Widen the kitchen-diner 600 mm into the WC and utility.",
   lintProfile: "residential-basic",
 };
-// the drafting sheet's lines; the pass counter shows from pass 2 on
+// The drafting sheet's lines, phaseLine() in archcanvas
+// src/lib/chat/designerProgress.ts for a two-storey design. The product shows
+// no pass counter and no problem count that this card could not vouch for, so
+// the repair round is the one that names none. The second field is a pass
+// label for the sheet's corner; the product has none today.
 const DRAFTING = [
-  ["Designing your plan…", null],
+  ["Reading your brief…", null],
+  ["Drawing the first layout…", null],
   ["Working through the layout…", null],
-  ["Checking every route, door and clearance across 2 floors…", null],
-  ["Fixing 3 issues across 2 floors — pass 2 of 4…", "pass 2/4"],
-  ["Reviewing the drawing against your brief across 2 floors — pass 3 of 4…", "pass 3/4"],
-  ["Saving your plan…", "pass 3/4"],
+  ["Checking that every room can be reached across 2 floors…", null],
+  ["Reviewing the drawing against your brief across 2 floors…", null],
+  ["Saving your plan…", null],
 ];
 const HONESTY = "Sequence shortened — a design really takes two to three minutes.";
 const HOST = "archcanvas.uk";
@@ -98,10 +116,14 @@ function clip(glyphs, text, style, maxWidth) {
 
 export function buildArchcanvasCard({ glyphs, root }) {
   const dir = `${root}/scripts/cards/assets/archcanvas`;
+  const read = (file) => readFileSync(`${root}/${file}`, "utf8").replace(/\r\n/g, "\n");
   const variants = [
-    { id: "base", src: readFileSync(`${root}/${ARCHCANVAS_INPUTS.base}`, "utf8") },
-    { id: "edit", src: readFileSync(`${root}/${ARCHCANVAS_INPUTS.edit}`, "utf8") },
+    { id: "base", src: read(SOURCES.base) },
+    { id: "edit", src: read(SOURCES.edit) },
   ];
+  if (existsSync(`${root}/${SHOWCASE}`) && read(SHOWCASE) !== variants[0].src) {
+    throw new Error(`archcanvas card: ${SOURCES.base} is no longer a copy of ${SHOWCASE}; re-copy it and redo the edit frame`);
+  }
 
   // ── Compile both frames: as drawn, then as edited ──────────────────────────
   const frames = variants.map((v) => {
@@ -114,20 +136,37 @@ export function buildArchcanvasCard({ glyphs, root }) {
   if (edited.viewBox !== base.viewBox || edited.defs !== base.defs || edited.layers.length !== base.layers.length) {
     throw new Error("archcanvas card: the edit changed the sheet extents or layer list");
   }
+  // The Review beat: what the compiler and lint() really say about the edited
+  // plan. Its layout holds one to three findings; the lead is the most severe,
+  // then the first in the source, so the same plan always leads with the same one.
   const findings = [...edited.warnings, ...lint(edited.src, { profile: DEMO.lintProfile })];
-  if (findings.length !== 3) throw new Error(`archcanvas card: expected the demo's 3 findings, lint() returned ${findings.length}`);
-  const lead = findings.find((f) => f.code === "W_PATH_TOO_NARROW");
-  if (!lead) throw new Error("archcanvas card: the route finding is gone; pick the Review beat's lead finding again");
-  const others = findings.filter((f) => f !== lead);
+  const codes = findings.map((f) => f.code || "scale");
+  if (codes.join() !== EXPECTED_FINDINGS.join()) {
+    throw new Error(`archcanvas card: lint() on the edited plan returned [${codes.join(", ")}], not [${EXPECTED_FINDINGS.join(", ")}]; re-check the edit and the Review beat, then update EXPECTED_FINDINGS`);
+  }
+  if (findings.length < 1 || findings.length > 3) throw new Error(`archcanvas card: the Review beat lays out 1 to 3 findings, the edited plan has ${findings.length}`);
+  const SEVERITY = { error: 0, warning: 1, info: 2 };
+  const ranked = findings
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => (SEVERITY[a.f.severity] ?? 3) - (SEVERITY[b.f.severity] ?? 3) || (a.f.span?.start ?? Infinity) - (b.f.span?.start ?? Infinity) || a.i - b.i)
+    .map(({ f }) => f);
+  const [lead, ...others] = ranked;
   const ground = (src) => describe(src).levels[0].rooms;
   const kitchenRoom = ground(base.src).find((r) => r.id === "r_kitchen");
   const kitchen = kitchenRoom.bbox;
-  const powder = ground(edited.src).find((r) => r.id === "r_wc").bbox;
+  // the pin goes on the ground-floor room the lead finding's statement is in
+  // (a door's `swing into`, a fixture's `in`, else the last room it names)
+  const stmt = lead.span ? edited.src.slice(lead.span.start, lead.span.end) : "";
+  const named = [...stmt.matchAll(/\b(r_\w+)/g)].map((m) => m[1]);
+  const pinId = stmt.match(/\bswing into (r_\w+)/)?.[1] ?? stmt.match(/\bin (r_\w+)/)?.[1] ?? named.at(-1);
+  const pinRoom = (lead.level ?? 0) === 0 && ground(edited.src).find((r) => r.id === pinId);
+  if (!pinRoom) throw new Error(`archcanvas card: the lead finding ${lead.code} names no ground-floor room to pin`);
+  const pinBox = pinRoom.bbox;
   const title = describe(base.src).plan;
 
   // ── Timeline (seconds, one continuous session) ─────────────────────────────
-  const AT = { brief: 0, draw: 5.0, edit: 11.4, review: 16.6, view3d: 22.0, exp: 23.8, out: 28.2, gone: 28.7 };
-  const T = 29.2;
+  const AT = { brief: 0, draw: 6.0, edit: 12.4, review: 17.6, view3d: 23.0, exp: 24.8, out: 29.2, gone: 29.7 };
+  const T = 30.2;
   const EDIT_AT = AT.edit + 3.7; // the edited plan lands
   const p = (t) => pct(t, T, 3);
   const css = [];
@@ -220,14 +259,17 @@ export function buildArchcanvasCard({ glyphs, root }) {
   const briefLines = wrap(glyphs, DEMO.brief, briefStyle, BC.w - 48);
   const ctaW = glyphs.measure(DEMO.cta, { font: "sansMid", size: 13 }) + 34;
   const typW = glyphs.measure(DEMO.typology, { font: "sans", size: 12 }) + 26;
-  const briefDone = 0.6 + typedSeconds(briefLines, 36);
+  const BRIEF_CPS = 45;
+  const briefDone = 0.6 + typedSeconds(briefLines, BRIEF_CPS);
+  if (briefLines.length > 3) throw new Error("archcanvas card: the brief wraps past three lines and runs into the composer's chips");
+  if (briefDone + 0.55 > AT.draw - 0.35) throw new Error("archcanvas card: the brief is still typing when the Draw beat starts");
   const CTA = [BC.x + BC.w - 22 - ctaW / 2, BC.y + BC.h - 34];
   const composer =
     `<g ${span("bc", 0, AT.draw - 0.15)}>` +
     glyphs.text(DEMO.heading, { font: "sansBold", size: 19, x: BC.x, y: BC.y - 18, fill: APP.ink }) +
     `<rect x="${BC.x}" y="${BC.y}" width="${BC.w}" height="${BC.h}" rx="12" fill="${APP.card}" stroke="${APP.inputBorder}"/>` +
     `<clipPath id="bcc"><rect x="${BC.x + 2}" y="${BC.y + 2}" width="${BC.w - 4}" height="${BC.h - 4}"/></clipPath>` +
-    `<g clip-path="url(#bcc)">${typed("tb", briefLines, briefStyle, BC.x + 24, BC.y + 38, 23, 0.6, 36, APP.card)}</g>` +
+    `<g clip-path="url(#bcc)">${typed("tb", briefLines, briefStyle, BC.x + 24, BC.y + 38, 23, 0.6, BRIEF_CPS, APP.card)}</g>` +
     `<rect x="${BC.x + 22}" y="${BC.y + BC.h - 48}" width="${typW.toFixed(1)}" height="28" rx="14" fill="none" stroke="${APP.hairline}" stroke-width="1.2"/>` +
     glyphs.text(DEMO.typology, { font: "sans", size: 12, x: BC.x + 35, y: BC.y + BC.h - 29.8, fill: APP.ink }) +
     `<rect x="${(BC.x + BC.w - 22 - ctaW).toFixed(1)}" y="${BC.y + BC.h - 50}" width="${ctaW.toFixed(1)}" height="32" rx="16" fill="${SPOT.action}"/>` +
@@ -269,7 +311,7 @@ export function buildArchcanvasCard({ glyphs, root }) {
   const KIT = [kx + (kitchen.w * k) / 2, ky + (kitchen.h * k) / 2];
   const SEL_AT = AT.edit + 0.65;
   const select = `<rect ${span("sel", SEL_AT, EDIT_AT - 0.1)} x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${(kitchen.w * k).toFixed(1)}" height="${(kitchen.h * k).toFixed(1)}" fill="${SPOT.plum}" fill-opacity=".1" stroke="${SPOT.plum}" stroke-width="1.5"/>`;
-  const [pinX, pinY] = at(powder.x + powder.w / 2, powder.y + powder.h / 2);
+  const [pinX, pinY] = at(pinBox.x + pinBox.w / 2, pinBox.y + pinBox.h / 2);
 
   // artboard toolbar: findings badge · storeys · version · Export
   const tb = AB.y - 26;
@@ -362,17 +404,30 @@ export function buildArchcanvasCard({ glyphs, root }) {
   const fixW = glyphs.measure("Have AI fix", { font: "sansMid", size: 11.5 }) + 24;
   const disW = glyphs.measure("Dismiss", { font: "sans", size: 11.5 }) + 24;
   const rowStyle = { font: "sans", size: 11.5, fill: APP.ink };
+  // A row takes two lines where the list has room, so two findings of one kind
+  // still say what each is about; else one line, clipped.
+  const rowW = RV.w - 48;
+  const rowLines = (f, n) => {
+    const lines = wrap(glyphs, f.message, rowStyle, rowW);
+    return lines.length <= n ? lines : [...lines.slice(0, n - 1), clip(glyphs, lines.slice(n - 1).join(" "), rowStyle, rowW)];
+  };
+  const rowH = (n) => 13 + n * 15;
+  const ROW_N = RV.y + leadH + 8 + others.length * (rowH(2) + 6) <= IN.y - 8 ? 2 : 1;
+  let rowY = RV.y + leadH + 8;
   const rows = others.map((f, i) => {
-    const y = RV.y + leadH + 8 + i * 34;
+    const lines = rowLines(f, ROW_N);
+    const y = rowY;
+    const h = rowH(lines.length);
+    rowY += h + 6;
     return (
       `<g ${on(`rv${i + 1}`, AT.review + 1.0 + i * 0.35, 0.25)}>` +
-      `<rect x="${RV.x}" y="${y}" width="${RV.w}" height="28" rx="7" fill="${APP.card}" stroke="${APP.hairline}"/>` +
+      `<rect x="${RV.x}" y="${y}" width="${RV.w}" height="${h}" rx="7" fill="${APP.card}" stroke="${APP.hairline}"/>` +
       flag(RV.x + 14, y + 9, 1, APP.inkMuted) +
-      glyphs.text(clip(glyphs, f.message, rowStyle, RV.w - 48), { ...rowStyle, x: RV.x + 34, y: y + 18.2 }) +
+      lines.map((l, j) => glyphs.text(l, { ...rowStyle, x: RV.x + 34, y: y + 18.2 + j * 15 })).join("") +
       "</g>"
     );
   });
-  if (RV.y + leadH + 8 + others.length * 34 > IN.y) throw new Error("archcanvas card: the findings list runs into the command bar");
+  if (rowY - 6 > IN.y - 8) throw new Error("archcanvas card: the findings list runs into the command bar");
   const review =
     `<g ${on("rv", AT.review + 0.3)}>` +
     `<path d="M${(pinX + 9).toFixed(1)} ${pinY.toFixed(1)}L${RV.x} ${RV.y + leadH - 22}" fill="none" stroke="${SPOT.plum}" stroke-width="1.1" stroke-dasharray="4 3"/>` +

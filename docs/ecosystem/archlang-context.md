@@ -126,18 +126,18 @@ flowchart LR
 
 ## 4. Inside the archlang monorepo
 
-`D:/github_repository/archlang`, package `@chanmeng666/archlang` 1.69.0 (2026-11-28). Pushing `main` deploys the docs site (archlang.uk) and the playground (playground.archlang.uk).
+`D:/github_repository/archlang`, package `@chanmeng666/archlang` 1.72.1 (2026-12-08). Pushing `main` deploys the docs site (archlang.uk) and the playground (playground.archlang.uk).
 
 | Workspace | Package | Version | On npm |
 |---|---|---|---|
-| `editors/vscode` | `archlang` | 0.56.3 | no (private; published to the VS Code Marketplace and Open VSX) |
+| `editors/vscode` | `archlang` | 0.58.1 | no (private; published to the VS Code Marketplace and Open VSX) |
 | `playground` | `archlang-playground` | 0.0.0 | no (private) |
 | `docs-site` | `archlang-docs` | 0.0.0 | no (private) |
-| `packages/archlang-3d` | `@chanmeng666/archlang-3d` | 0.10.0 | yes |
-| `packages/font-cjk` | `@chanmeng666/archlang-font-cjk` | 1.0.0 | yes |
-| `packages/mcp` | `@chanmeng666/archlang-mcp` | 0.2.54 | yes |
+| `packages/archlang-3d` | `@chanmeng666/archlang-3d` | 0.11.1 | yes |
+| `packages/font-cjk` | `@chanmeng666/archlang-font-cjk` | 1.0.1 | yes |
+| `packages/mcp` | `@chanmeng666/archlang-mcp` | 0.2.59 | yes |
 | `packages/mcp-worker` | `archlang-mcp-worker` | 0.1.0 | no (private) |
-| `packages/web-component` | `@chanmeng666/arch-plan` | 0.1.2 | yes |
+| `packages/web-component` | `@chanmeng666/arch-plan` | 0.1.3 | yes |
 
 Also in the repo, not workspaces: `skills/` (`archlang`, `archlang-brief-to-plan`, `archlang-edit-plan`, `archlang-export`, `archlang-review-plan`), `plugins/`, `integrations/`, `dataset/` (source of the Hugging Face dataset; there is no separate clone), `examples/` (small fixtures, not the gallery).
 
@@ -149,8 +149,8 @@ Change a public API and these break. Ranges as written in each package.json.
 |---|---|---|
 | `D:/github_repository/archcanvas` | ChanMeng666/archcanvas 🔒 | `@chanmeng666/archlang@^1.69.0`, `@chanmeng666/archlang-3d@^0.10.0` |
 | `D:/github_repository/archlang-section` | ? | `@chanmeng666/archlang@^1.60.0` |
-| `D:/github_repository/archlang-showcase` | ChanMeng666/archlang-showcase | `@chanmeng666/archlang@^1.55.0` |
-| `D:/github_repository/ChanMeng666` | ChanMeng666/ChanMeng666 | `@chanmeng666/archlang@^1.55.0` |
+| `D:/github_repository/archlang-showcase` | ChanMeng666/archlang-showcase | `@chanmeng666/archlang@^1.71.0` |
+| `D:/github_repository/ChanMeng666` | ChanMeng666/ChanMeng666 | `@chanmeng666/archlang@^1.69.0` |
 | `D:/github_repository/film-archcanvas-guide` | ChanMeng666/film-archcanvas-guide 🔒 | `@chanmeng666/archlang@1.69.0`, `@chanmeng666/archlang-3d@0.10.0` |
 | `D:/github_repository/film-archlang-guide` | ChanMeng666/film-archlang-guide 🔒 | `@chanmeng666/archlang@1.69.0`, `@chanmeng666/archlang-3d@0.10.0` |
 

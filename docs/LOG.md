@@ -623,3 +623,6 @@ docs/brand/DESIGN.md, docs/STATE.md, CLAUDE.md, og-covers/README.md, scripts/dit
 
 ## [2026-12-02] change | ArchCanvas README card: the plan is the showcase two-storey townhouse with its brief, edited by "Widen the kitchen-diner 600 mm into the WC and utility."; Review lists the two findings lint() returns; drafting lines are the studio's current ones; @chanmeng666/archlang 1.69.0
 scripts/cards/archcanvas.mjs, scripts/cards/assets/archcanvas/, public/cards/archcanvas.svg, package.json
+
+## [2026-12-10] change | ArchLang card shows preliminary electrical and plumbing sheets from bytesCaleb’s independent community package archlang-mep. ArchLang’s maintainers have not reviewed it, and it is not a compliance check.
+scripts/cards/archlang.mjs, public/cards/archlang.svg, README.md, docs/animated-svg-cards.md

@@ -29,7 +29,7 @@ a phone scrolls a feed and an orchestrator's log reacts.
 
 | Card | What the stage shows | Size | Loop |
 |---|---|---|---|
-| ArchLang | A real brief from the agent gallery, the ArchLang the agent wrote streaming in as the plan draws, the areas describe() computes, one number scrubbed, a lint finding raised and cleared, then the stage switches to 3D: frames from archlang-3d's own viewer raise the same source and turn it a full circle (a filmstrip of 72 frames, 5° apart, cut under one slow eased push-in), while `archlang3d build` writes the GLB and its four checks pass | 608 KB | 37.0 s |
+| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle as the GLB passes four checks. | 615.3 KiB | 43.0 s |
 | ArchCanvas | One studio session: brief, draft in passes, an edit in plain words, the agent's own advisory, a still of the product's 3D preview, and export | 179 KB | 29.2 s |
 | GAVIGO IRE | A phone playing the feed’s real videos and gameplay beside the orchestration log, each reacting to the other | 466 KB | 21.0 s |
 | She Sharp | A Slack sync, the visitor assistant's tool call, mentor matching, the mailing list's first send, the agent skills | 180 KB | 27.0 s |
@@ -55,7 +55,7 @@ profile on 2026-10-07, light and dark:
 | A nested `<svg>` with its own `viewBox` | Hover or click interaction |
 | `<image href="data:image/jpeg;base64,…">` | |
 | `@media (prefers-reduced-motion: reduce)` | |
-| Files of at least 619 KB (the largest card is now 608 KB) | |
+| Files up to the verified 619 KiB ceiling (ArchLang is 615.3 KiB) | |
 
 `data:image/webp` is not yet in the table: the ArchLang card's 3D scene is the
 first card to use it (frames rendered by `scripts/cards/archlang-3d-frames.mjs`
@@ -311,6 +311,21 @@ the few pictures a card keeps; an interface is redrawn, not captured.
 
 ## 7. Motion and time
 
+The ArchLang loop keeps the studio in place between the area table and the two
+services sheets. Both sheet views use the same vectors at different scales.
+
+| Seconds | Stage |
+|---|---|
+| 0–3 | Agent-gallery brief |
+| 3–10 | Source streams in and the studio draws |
+| 10–12.5 | Computed room areas |
+| 12.5–15.5 | Electrical sheet E-01 and kitchenette detail |
+| 15.5–18.5 | Plumbing sheet P-01 and bathroom detail |
+| 18.5–22.5 | Change one dimension |
+| 22.5–27 | Raise and clear a lint finding |
+| 27–39 | Build the GLB, raise the studio and turn it 360° |
+| 39–43 | Output formats and finished 3D view (also the reduced-motion still) |
+
 - Two or three animations on screen at once. Everything else is still.
 - A scene holds for 4 to 6 seconds. A reader needs about a second to find the
   caption and three to read the window.
@@ -347,6 +362,15 @@ sources, a film master, a system font.
   where each came from. System fonts are read from the operating system and never
   committed.
 - The README renders the committed file. Nothing above affects what a visitor sees.
+
+For the ArchLang card, `ARCHLANG_ROOT` defaults to the sibling `../archlang`.
+The committed 3D strip matches the studio gallery files at ArchLang commit
+`3ec237416` and `packages/archlang-3d` version 0.7.0 with its built CLI.
+`ARCHLANG_MEP_ROOT` defaults to `../archlang-mep` and may point directly to
+the installed npm package `archlang-mep@0.2.0` with its ArchLang peer.
+`npm run build:cards -- archlang` renders both services sheets from that same
+studio source. The card omits the sheet legends and schedules and uses eight of
+the eleven rise poses to fit the vectors. The full 5° turn is retained.
 
 ## 10. Verify it
 

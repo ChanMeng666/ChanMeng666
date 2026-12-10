@@ -7619,7 +7619,7 @@
       "_contextLogo": [],
       "_card": {
         "src": "/public/cards/archlang.svg",
-        "alt": "ArchLang is an open-source language that compiles plain-text source into floor plans. The card shows a brief given to Claude Fable and the ArchLang it wrote compiling into a dimensioned plan: 3 rooms, 35 m². Then one number is changed and the plan redraws, and a lint finding is raised and cleared. Last, the stage switches to 3D: the same source rises in the archlang-3d viewer and turns a full circle so every room can be seen from inside, while its command line writes the GLB and passes 4 checks. Output: SVG, PDF, DXF, PNG, GLB."
+        "alt": "Claude Fable turns a brief into ArchLang source for a 3-room studio. Lights and switching links appear on the plan, followed by water supply and drainage lines. These preliminary sheets come from archlang-mep 0.2.0, an independent MIT community package by bytesCaleb. ArchLang's maintainers have not reviewed it. It is not a compliance check. One dimension changes, a lint finding clears, and the studio rises and turns in 3D as the GLB passes 4 checks."
       },
       "_film": {
         "url": "https://youtu.be/oCg3tBTlVvI",
@@ -18473,6 +18473,6 @@
     "version": "v1.0.0",
     "lastModified": "2026-12-10",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-10T06:31:45.293Z"
+    "buildTimestamp": "2026-12-10T10:26:50.817Z"
   }
 }

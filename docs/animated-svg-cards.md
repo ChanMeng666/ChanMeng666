@@ -42,6 +42,8 @@ a phone scrolls a feed and an orchestrator's log reacts.
 | Tam-AI-Ti | The daily check-in, the maramataka, a goal's action plan, the journal filled by voice, whānau permissions | 261 KB | 27.6 s |
 | CORDE Mobile | Two phones and a connectivity rail: a log saved with no signal, a sync when coverage returns, jobs on a map | 184 KB | 26.5 s |
 
+**The ArchLang card has a second home.** The ArchLang repository uses this exact file as its README hero, at `.github/readme/card.svg`. It is a byte-for-byte copy, by the owner's decision of 2026-12-11; ArchLang records it as RM-D187. Whenever `public/cards/archlang.svg` is rebuilt, copy the new file there in an ArchLang PR. Check that the two SHA-256 hashes match, and update ArchLang's README alt text to match the scenes. That copy keeps the community package's three qualifiers: it is an independent community package, it is not reviewed by ArchLang's maintainers, and it is not a compliance check.
+
 ## 2. The sandbox: what an SVG may do inside `<img>`
 
 GitHub renders a README image as a restricted image document. Verified on the live

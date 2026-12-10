@@ -626,3 +626,6 @@ scripts/cards/archcanvas.mjs, scripts/cards/assets/archcanvas/, public/cards/arc
 
 ## [2026-12-10] change | ArchLang card shows preliminary electrical and plumbing sheets from bytesCaleb’s independent community package archlang-mep. ArchLang’s maintainers have not reviewed it, and it is not a compliance check.
 scripts/cards/archlang.mjs, public/cards/archlang.svg, README.md, docs/animated-svg-cards.md
+
+## [2026-12-11] decide | The ArchLang card is also ArchLang's README hero (byte copy); a rebuild of the card is copied there
+docs/animated-svg-cards.md

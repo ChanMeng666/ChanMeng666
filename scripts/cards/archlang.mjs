@@ -7,10 +7,11 @@
 //
 // The stage tells one story, brief → plan → change → check → 3D (archlang
 // docs/plans/public-surfaces, PS-D8, plus the playground's Plan | 3D switch),
-// in seven scenes on one 37 s loop:
+// in eight scenes on one 43 s loop:
 //   brief     a real brief from the agent gallery arrives in a chat bubble
 //   plan      the agent's ArchLang streams in and the sheet draws as it does
 //   figure    the rooms and their areas, as describe() computes them
+//   mep       two preliminary services sheets from bytesCaleb's community package
 //   change    a constant is scrubbed and every frame is its own compile
 //   check     a lint finding is raised, one line is typed, the finding clears
 //   model     the stage switches to 3D: the same plan rises in @chanmeng666/archlang-3d's
@@ -39,6 +40,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { compile, describe, lint } from "@chanmeng666/archlang";
 
 import { outlineTextElements } from "../lib/svg-card/glyphs.mjs";
@@ -57,13 +59,17 @@ export const ARCHLANG_FONTS = {
 // docs home's hero pair too: three rooms read at card size, and its brief is one
 // short paragraph.
 const PAIR = "studio";
-const GALLERY = "../archlang/docs/gallery";
+const ARCH = process.env.ARCHLANG_ROOT ?? "../archlang";
+const GALLERY = `${ARCH}/docs/gallery`;
+const MEP = process.env.ARCHLANG_MEP_ROOT ?? "../archlang-mep";
 export const ARCHLANG_INPUTS = {
   brief: `${GALLERY}/${PAIR}.brief.txt`,
   plan: `${GALLERY}/${PAIR}.arch`,
   list: `${GALLERY}/gallery.json`,
-  cli3d: "../archlang/packages/archlang-3d/dist/cli.js",
-  pkg3d: "../archlang/packages/archlang-3d/package.json",
+  cli3d: `${ARCH}/packages/archlang-3d/dist/cli.js`,
+  pkg3d: `${ARCH}/packages/archlang-3d/package.json`,
+  mep: `${MEP}/src/index.js`,
+  mepPackage: `${MEP}/package.json`,
 };
 
 // Lines of the plan typed at reading speed; every other statement line streams in whole.
@@ -72,12 +78,12 @@ const SCRUB = { file: "parametric", param: "H", from: 5000, to: 6000, step: 250,
 const CHECK = { file: "laneway-house", dims: false, fix: /window on w_garden at 5850/, excerpt: [[/^\s*strip down/, 4], [/window on w_west/, 2]] };
 
 // Scene windows, in seconds of the loop.
-const T = 37;
-const SC = { brief: [0, 3], plan: [3, 10], figure: [10, 12.5], change: [12.5, 16.5], check: [16.5, 21], model: [21, 33], outputs: [33, 37] };
-const ORDER = ["brief", "plan", "figure", "change", "check", "model", "outputs"];
+const SC = { brief: [0, 3], plan: [3, 10], figure: [10, 12.5], mep: [12.5, 18.5], change: [18.5, 22.5], check: [22.5, 27], model: [27, 39], outputs: [39, 43] };
+const ORDER = Object.keys(SC);
+const T = SC.outputs[1];
 // Inside `model`: the rise plays to here, one press of the viewer's zoom out, then the turn.
-const RISEN = 24.3;
-const TURN_FROM = 24.75;
+const RISEN = SC.model[0] + 3.3;
+const TURN_FROM = SC.model[0] + 3.75;
 
 // Compiler layers a card draws. The schedule, legend, axis grid, title block,
 // north arrow and scale bar belong to the issued sheet and cannot be read here.
@@ -490,7 +496,7 @@ export async function buildArchlangCard({ glyphs, root }) {
       for (j = i + 1; j < layer.elements.length && arrivals[j] === arrivals[i]; j++);
       out += outline(group(on(arrivals[i], 0.25), layer.elements.slice(i, j)));
     }
-    return out;
+    return { id: layer.id, svg: out };
   });
 
   // the editor: rows stream in and the pane scrolls to keep the newest in view
@@ -534,15 +540,54 @@ export async function buildArchlangCard({ glyphs, root }) {
       "</g>",
   );
 
+  // Keep one copy of the walls and fixtures for the plan, overlays and detail crops.
+  const isAnnotation = (layer) => layer.id.startsWith("A-ANNO-");
+  defs.push(`<g id="studio">${drawing.filter((l) => !isAnnotation(l)).map((l) => l.svg).join("")}</g>`);
+  const fadePlan = rule(`0%,${p(SC.mep[0] - 0.3)}{opacity:1}${p(SC.mep[0] + 0.2)},100%{opacity:.38}`);
+  sheets.push(sheetGroup(shown([[0, SC.mep[1]]]), studioBox, () => `<use class="${fadePlan}" href="#studio"/>`));
   sheets.push(
     sheetGroup(shown(studioWins), studioBox, (k) =>
-      drawing.join("") +
+      drawing.filter(isAnnotation).map((l) => l.svg).join("") +
       // each room outlined as its row of the table arrives
       rooms
         .map((rm, n) => `<rect ${span(t3 + 0.35 + n * 0.3, SC.figure[1] - 0.35, 0.2, 0.25)} x="${rm.bbox.x}" y="${rm.bbox.y}" width="${rm.bbox.w}" height="${rm.bbox.h}" fill="${PLUM}" fill-opacity=".1" stroke="${PLUM}" stroke-width="${Math.round(1.6 / k)}"/>`)
         .join(""),
     ),
   );
+
+  // The package draws both sheets on the studio's existing model coordinates.
+  // Drop its off-plan legend and schedule before compiling. Keep the service pens,
+  // dashed links and fixture positions, including in the enlarged detail at left.
+  const mepPackage = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.mepPackage), "utf8"));
+  if (mepPackage.name !== "archlang-mep" || mepPackage.version !== "0.2.0")
+    throw new Error("archlang card: the services sheets require archlang-mep 0.2.0");
+  const { designServices, buildSheets } = await import(pathToFileURL(at(ARCHLANG_INPUTS.mep)));
+  const design = designServices(planSrc);
+  for (const name of ["electrical", "plumbing"]) design[name] = design[name].filter((s) => !s.startsWith("mepnote "));
+  const services = buildSheets(planSrc, design);
+  const [mepStart, mepEnd] = SC.mep;
+  const swap = mepStart + 3;
+  panes.push(header(mepPackage.name, shown([SC.mep])));
+  panes.push(`<g ${shown([SC.mep])}>${label("Community package: MEP")}</g>`);
+  const underlay = '<use href="#studio" opacity=".38"/>';
+  for (const { name, number, result } of services) {
+    const electrical = name === "electrical";
+    const win = electrical ? [mepStart, swap] : [swap, mepEnd];
+    const layers = splitLayers(result.svg, name).layers.filter((l) => /^(E-|M-|P-)/.test(l.id));
+    if (!layers.length) throw new Error(`archlang card: empty ${name} overlay`);
+    const ink = layers.map((l) => outline(group("", l.elements.map(coarse)))).join("");
+    const draw = rule(`0%,${p(win[0] + 0.2)}{clip-path:inset(0 100% 0 0) fill-box}${p(win[0] + 1.45)},100%{clip-path:inset(0) fill-box}`);
+    defs.push(`<g id="${name}"><g class="${draw}">${ink}</g></g>`);
+    const overlay = `<use href="#${name}"/>`;
+    sheets.push(sheetGroup(shown([win]), studioBox, () => overlay));
+    // Two windows onto the same vectors: kitchenette lights, then bathroom pipes.
+    const detail = electrical ? "-100 -120 4650 2850" : "4700 3100 2850 1750";
+    const file = `${name}.svg`;
+    panes.push(`<g ${shown([win])}>` +
+      glyphs.text(file, { font: "displayMid", size: 21, x: E.x + 16, y: labelY + 31, fill: SHEET_T.ink }) +
+      `<svg x="${E.x + 16}" y="${labelY + 44}" width="${E.w - 32}" height="196" viewBox="${detail}" overflow="hidden">${underlay}${overlay}</svg></g>`);
+    foots.push(`<g ${shown([win])}>${footText(`${planFile}  /  ${number}`)}</g>`);
+  }
 
   // ── 6 · outputs (the still frame): the brief above, the formats, a caption ──
   const OUT = { y: BUB.y + BUB.h + 34 };
@@ -678,7 +723,11 @@ export async function buildArchlangCard({ glyphs, root }) {
   const pkg3d = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.pkg3d), "utf8")).version;
   if (manifest.planSha !== sha(planSrc) || manifest.archlang3d !== pkg3d)
     throw new Error("archlang card: the 3D frames were rendered from another studio.arch or archlang-3d; run node scripts/cards/archlang-3d-frames.mjs");
-  const rise = manifest.frames.filter((f) => f.pass === "rise");
+  // Eight evenly spaced rise poses leave room for the services vectors.
+  // Retain both endpoints and every frame of the turn.
+  const allRise = manifest.frames.filter((f) => f.pass === "rise");
+  const riseCount = Math.min(8, allRise.length);
+  const rise = Array.from({ length: riseCount }, (_, i) => allRise[Math.round(i * (allRise.length - 1) / Math.max(1, riseCount - 1))]);
   const turn = manifest.frames.filter((f) => f.pass === "turn");
   const near = (a, b) => ["x", "y", "w", "h"].every((k) => Math.abs(a[k] - b[k]) <= 3);
   if (!rise.length || turn.length < 3 || !near(turn[0].box, turn[turn.length - 1].box))
@@ -833,10 +882,10 @@ export async function buildArchlangCard({ glyphs, root }) {
     throw new Error("archlang card: a check row no longer fits the pane");
 
   // which scene is up: a row of ticks in the pane's header
-  const tickX = (i) => E.x + E.w - 16 - (ORDER.length - i) * 13;
+  const tickX = (i) => E.x + E.w - 13 - (ORDER.length - i) * 10;
   const ticks =
-    ORDER.map((_, i) => `<rect x="${tickX(i)}" y="${E.y + 14}" width="10" height="3" fill="${SRC.rule}" opacity=".35"/>`).join("") +
-    ORDER.map((s, i) => `<rect ${shown([SC[s]], 0.15)} x="${tickX(i)}" y="${E.y + 14}" width="10" height="3" fill="${PLUM}"/>`).join("");
+    ORDER.map((_, i) => `<rect x="${tickX(i)}" y="${E.y + 14}" width="7" height="3" fill="${SRC.rule}" opacity=".35"/>`).join("") +
+    ORDER.map((s, i) => `<rect ${shown([SC[s]], 0.15)} x="${tickX(i)}" y="${E.y + 14}" width="7" height="3" fill="${PLUM}"/>`).join("");
 
   // the fine drafting grid of the sheet world
   let grid = "";
@@ -891,14 +940,16 @@ export async function buildArchlangCard({ glyphs, root }) {
 
   const css = `[class]{animation:${T}s linear infinite}` + [...rules.values()].map((x) => `@keyframes ${x.name}{${x.frames}}.${x.name}{${x.base}animation-name:${x.name}}`).join("");
 
+  const svg = card({
+    title: `${model} turns a brief into ArchLang source for a ${tot.rooms}-room studio. Lights and switching links appear on the plan, followed by water supply and drainage lines. These preliminary sheets come from archlang-mep 0.2.0, an independent MIT community package by bytesCaleb. ArchLang's maintainers have not reviewed it. It is not a compliance check. One dimension changes, a lint finding clears, and the studio rises and turns in 3D as the GLB passes ${report.verify.passed} checks.`,
+    css,
+    defs: `${relativeGlyphs(glyphs.defs())}${[...alias.values()].map((a) => `<use id="${a.id}" href="#${a.glyph}" transform="scale(${COL} ${-COL})"/>`).join("")}${defs.join("")}`,
+    body,
+    radius: 10,
+  });
+  if (Buffer.byteLength(svg) > 619 * 1024) throw new Error("archlang card exceeds the verified 619 KiB ceiling");
   return {
-    svg: card({
-      title: `ArchLang is an open-source language that compiles plain-text source into floor plans. The card shows a brief given to ${model} and the ArchLang it wrote compiling into a dimensioned plan: ${tot.rooms} rooms${tot.net_floor_area_m2 !== undefined ? `, ${tot.net_floor_area_m2} m² net` : tot.floor_area_m2 !== undefined ? `, ${tot.floor_area_m2} m²` : ""}. Then one number is changed and the plan redraws, and a lint finding is raised and cleared. Last, the stage switches to 3D: the same source rises in the archlang-3d viewer and turns a full circle so every room can be seen from inside, while its command line writes the GLB and passes ${report.verify.passed} checks. Output: SVG, PDF, DXF, PNG, GLB.`,
-      css,
-      defs: `${relativeGlyphs(glyphs.defs())}${[...alias.values()].map((a) => `<use id="${a.id}" href="#${a.glyph}" transform="scale(${COL} ${-COL})"/>`).join("")}${defs.join("")}`,
-      body,
-      radius: 10,
-    }),
+    svg,
     facts: { pair: `${PAIR} (${model})`, rows: planRows.length, frames3d: `${rise.length} rise + ${turn.length} turn (archlang-3d ${pkg3d})`, scenes: ORDER.map((s) => `${s} ${SC[s][0]}–${SC[s][1]}s`).join(", "), loop: `${T}s` },
   };
 }

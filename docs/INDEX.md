@@ -12,7 +12,7 @@ else (L2) is opened on demand, when its "read when" matches the task.
 |---|---|---|
 | `CLAUDE.md` | 190 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 140 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 628 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 634 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -62,7 +62,7 @@ Other knowledge files:
 | `cv/cover-letter/TEMPLATE.md` | 91 | Cover-letter template — five moves | drafting a cover letter (the five-move skeleton) |
 | `cv/exports/README.md` | 17 | cv/exports/ — manual-upload deliverables | uploading a CV to a job portal, or touching cv/exports/ |
 | `distribution/README.md` | 65 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
-| `docs/animated-svg-cards.md` | 439 | Animated SVG project cards: a field guide | making or changing a README project card |
+| `docs/animated-svg-cards.md` | 441 | Animated SVG project cards: a field guide | making or changing a README project card |
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
 | `docs/answers/README.md` | 64 | Filed answers | — |
 | `docs/answers/TEMPLATE.md` | 25 | The question, shortened to a title | — |

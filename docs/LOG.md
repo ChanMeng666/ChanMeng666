@@ -629,3 +629,6 @@ scripts/cards/archlang.mjs, public/cards/archlang.svg, README.md, docs/animated-
 
 ## [2026-12-11] decide | The ArchLang card is also ArchLang's README hero (byte copy); a rebuild of the card is copied there
 docs/animated-svg-cards.md
+
+## [2026-12-12] change | ArchLang context: parallel lanes since 2026-12-11 and the unreleased net-area labels and overlap totals on main
+scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md

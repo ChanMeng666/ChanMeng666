@@ -2522,7 +2522,7 @@ Compilation is a returned value, not a side effect: `compile()` hands back `{ sv
 
 **My role:** I invented the language and wrote everything — the language design, the hand-written lexer / parser / evaluator, the 279-code diagnostic system, all five export backends, the lint / circulation / repair / intent / suggest pipelines, the LSP and VS Code extension, the CodeMirror playground, the docs site, the MCP server, and the npm packaging. All of it is mine, written with AI coding agents. Outside users have since filed issues, and the first outside pull request (a PDF Unicode-font fix) was reviewed and merged on 2026-09-23.
 ### echook — AI-operated hooks plugin for Claude Code, Cursor IDE, and Codex CLI — install, configure, and use with natural language only; grew from audio notifications into a context-window status line and richer session telemetry
-[tier=primary · recency=active · updated=2026-09-07]
+[tier=primary · recency=active · updated=2026-12-13]
 - **Repository:** https://github.com/ChanMeng666/echook
 - **Tech stack:** Python 3.9+, Claude Code Plugin SDK, Cursor IDE 3.2.16+ third-party hooks, Codex CLI hooks API, hooks.json native matcher routing, NDJSON structured logging (schema audio-hooks.v1), ElevenLabs TTS API, Slack / Discord / Teams / ntfy webhooks, PowerShell MediaPlayer (Windows), afplay (macOS), mpg123 / ffplay / paplay / aplay (Linux auto-detect), GitHub Actions CI (Ubuntu/Windows/macOS × Python 3.9/3.12/3.13)
 
@@ -2536,11 +2536,11 @@ default), two audio themes, warnings before you hit your 5-hour
 and 7-day usage limits, webhooks to Slack/Discord/Teams/ntfy,
 text-to-speech that reads the agent's actual reply aloud, and a
 33-segment status bar that tracks how much of the context window
-is left. Now on v7.1.0 with 795 automated tests running on
+is left. Now on v7.2.5 with 895 automated tests running on
 Ubuntu, Windows, and macOS across Python 3.9–3.13. Open source
 under MIT; runs on the Python standard library with no extra
 dependencies. A sister repo, film-echook-first, ships an
-88-second product film built entirely in code.
+89-second product film built entirely in code.
 
 **Impact:** A notification system for AI coding assistants — Claude Code, Cursor, and Codex — that you install and set up just by talking to the AI in plain English. It plays sounds, reads the agent's reply aloud, warns you before you hit usage limits, and shows a live status bar.
 
@@ -2590,8 +2590,8 @@ telemetry. The value is build-in-public credibility: echook is
 the demonstration piece for Chan's AI-first product philosophy,
 and it shows up in Engram-cohort interviews, recruiter
 conversations, and the README of downstream client projects. A
-sustained release cadence (now v7.1.0), a three-OS
-continuous-integration matrix, and a 795-case test suite
+sustained release cadence (now v7.2.5), a three-OS
+continuous-integration matrix, and an 895-case test suite
 guarding the cross-editor contract make it visibly production
 engineering, not a weekend script. The Remotion promo-video
 sister repo extends the same proof — it shows Chan can ship not
@@ -2599,7 +2599,7 @@ only the product but the marketing film for it, end to end and
 entirely in code, with no video-production tooling.
 
 **Technical approach:** AI-first design at every layer. The `audio-hooks` command-line
-tool exposes a stable, JSON-only interface with 41
+tool exposes a stable, JSON-only interface with 43
 subcommands, no prompts and no spinners, versioned NDJSON event
 logging (schema `audio-hooks.v1`, 5 MB rotation × 3 files), and
 a fixed set of error codes (`AUDIO_FILE_MISSING`,
@@ -2640,11 +2640,11 @@ one — echook never round-trips a user's TOML, because that would
 destroy comments and formatting. Canonical events with no Codex
 equivalent no-op cleanly under the Codex invoker with a debug
 log line, never blocking the session. The whole contract is
-validated by 795 test cases across Ubuntu, Windows, and macOS on
+validated by 895 test cases across Ubuntu, Windows, and macOS on
 Python 3.9, 3.12, and 3.13 in GitHub Actions.
 
-**Outcomes:** 88 GitHub stars (measured 2026-10-15 via the GitHub API), 168
-commits across the 5.x → 6.x line (now v7.1.0), and 795
+**Outcomes:** 93 GitHub stars (measured 2026-12-13 via the GitHub API), 199
+commits through the 5.x → 7.x line (now v7.2.5), and 895
 automated test cases. The defining release sequence: v5.0 (April
 2026) shipped the AI-first redesign — JSON command interface,
 `/audio-hooks` skill, NDJSON logging, plugin-native install;
@@ -2662,7 +2662,7 @@ preserved IP — formal recognition by a commercial
 agentic-infrastructure firm that this is portfolio-grade
 engineering, not a hobby script. The sister repo
 film-echook-first then closed the loop on the thesis: an
-88-second 1080p product film composed entirely in code (React +
+89-second 1080p product film composed entirely in code (React +
 Remotion, with Suno-generated background music and ElevenLabs
 voice and effects — no video-editing suites and no human voice
 actors), fully reproducible from two commands.

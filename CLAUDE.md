@@ -22,6 +22,8 @@ tracked wording states decisions, not motives.
 3. `docs/INDEX.md`: the generated map of every source, doc, register and script,
    with when to read each. Scripts in detail: `scripts/README.md`.
 
+Entry files hold rules and pointers to indexes only; do not add new current-state or 'for X read Y' paragraphs here — write state in its home (decisions and display state: `docs/STATE.md`; topic homes: `docs/ecosystem/archlang-context.md` §2).
+
 `docs/LOG.md` is the chronology: what changed, when. Everything else is read on
 demand through the index. Area rules load by themselves from `.claude/rules/`
 when you touch matching files.

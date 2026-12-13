@@ -104,6 +104,19 @@ checkRelations(pub.relations, pubKeys, "public");
 checkRelations(priv?.relations, bothKeys, "overlay (public+private)");
 // public relations must not touch private repos (also guaranteed by scope check above)
 
+// ---- topicHomes (rendered into archlang-context.md): each home names a public-catalog repo and a path
+const topics = new Set();
+for (const t of pub.topicHomes ?? []) {
+  if (typeof t.topic !== "string" || !t.topic) { err("topicHomes: row without a topic"); continue; }
+  if (topics.has(t.topic)) err(`topicHomes: duplicate topic "${t.topic}"`);
+  topics.add(t.topic);
+  if (!Array.isArray(t.homes) || !t.homes.length) err(`topicHomes "${t.topic}": no homes`);
+  for (const h of t.homes ?? []) {
+    if (!pubKeys.has(h.repo)) err(`topicHomes "${t.topic}": repo not in the public catalog: ${h.repo}`);
+    if (typeof h.path !== "string" || !h.path || /^[A-Za-z]:|^\/|\.\./.test(h.path)) err(`topicHomes "${t.topic}": path must be repo-relative: ${h.path}`);
+  }
+}
+
 // ---- career-DB cross-references
 const profile = loadProfile();
 const projectIds = new Set((profile.projects ?? []).map((p) => p.id));

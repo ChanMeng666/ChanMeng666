@@ -641,3 +641,6 @@ scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/IND
 
 ## [2026-12-13] change | echook entry reviewed against the repo at v7.2.5: 93 stars, 199 commits, 68 releases, 43 CLI subcommands, 895 tests; film length 89 s; marketplace link anchor #try-it; lastUpdated 2026-12-13
 data/profile/21-projects-oss-primary.yaml
+
+## [2026-12-13] add | Topic homes for ArchLang / ArchCanvas knowledge (one home per kind of knowledge), rendered as archlang-context.md section 2 and checked by check:ecosystem; entry-file rule in CLAUDE.md
+docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, scripts/check-ecosystem.mjs, docs/ecosystem/archlang-context.md, docs/ecosystem/README.md, docs/INDEX.md, CLAUDE.md, docs/LOG.md

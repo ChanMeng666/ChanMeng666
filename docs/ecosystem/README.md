@@ -2,7 +2,8 @@
 
 How Chan's repositories relate to each other. The catalog is
 `docs/ecosystem/lineage.yaml`: entities, families with dated timelines, repo rows,
-typed relations, non-git assets, Chan's answers (`resolved:`) and the change log
+typed relations, non-git assets, the ArchLang / ArchCanvas topic homes
+(`topicHomes:`, where each kind of knowledge lives), Chan's answers (`resolved:`) and the change log
 (`revisions:`). Its header defines the scope, the relation vocabulary and the
 judgement fields. This file holds only the rules and notes the catalog does not
 carry.

@@ -5,7 +5,7 @@
 //   node scripts/build-archlang-context.mjs           write the file
 //   node scripts/build-archlang-context.mjs --check   fail if it is stale
 //
-// Sources: docs/ecosystem/lineage.yaml (public file only: the private overlay is
+// Sources: docs/ecosystem/lineage.yaml (repos, relations and topicHomes; public file only: the private overlay is
 // never read, so nothing from it can reach this tracked file), productFilms in
 // data/profile/45-showcase.yaml, and the package.json files of the local
 // checkouts under lineage.localRoot (workspaces and @chanmeng666/arch* deps).
@@ -120,7 +120,7 @@ for (const r of core) {
   groups.get(g).push(r);
 }
 
-// ---- mermaid: the film repos of each product collapse into one node (exact edges are in §6);
+// ---- mermaid: the film repos of each product collapse into one node (exact edges are in §7);
 // deployments and renames are left to the tables
 const lock = (r) => (r.visibility === "private" ? " 🔒" : "");
 const filmRoles = new Set(["promo-film", "demo"]);
@@ -162,19 +162,30 @@ L.push("# ArchLang project graph (agent context)");
 L.push("");
 L.push(`Hand this file to an agent at the start of ArchLang work. Catalog verified ${today}; local checkouts read at build time. Topology only: career facts live in \`data/profile/\`, decisions in \`docs/STATE.md\`.`);
 L.push("");
-L.push("Read in this order: §1 rules, §2 the graph, §3 where each repo is, §4 what is inside archlang, §5 who consumes it, §6 every edge.");
+L.push("Read in this order: §1 rules, §2 where each kind of knowledge lives, §3 the graph, §4 where each repo is, §5 what is inside archlang, §6 who consumes it, §7 every edge.");
 L.push("");
 L.push("## 1. Rules for working in these repos");
 L.push("");
 L.push(...RULES(productFilms));
 L.push("");
-L.push("## 2. Graph");
+L.push("## 2. Where each kind of knowledge lives");
 L.push("");
-L.push("🔒 = private repository. Edge labels are the relation types defined in §6.");
+L.push("Each kind of knowledge has one home; every other file holds only a pointer to it. Entry files (`AGENTS.md`, `CLAUDE.md`) hold rules and pointers to indexes only: write state in its home, never in an entry file.");
+L.push("");
+L.push("| Knowledge | Home | Notes |");
+L.push("|---|---|---|");
+for (const t of lin.topicHomes ?? []) {
+  const homes = t.homes.map((h) => `\`${short(h.repo)}/${h.path}\`${h.note ? ` (${esc(h.note)})` : ""}`).join("; ");
+  L.push(`| ${esc(t.topic)} | ${homes} | ${esc(t.notes) || "—"} |`);
+}
+L.push("");
+L.push("## 3. Graph");
+L.push("");
+L.push("🔒 = private repository. Edge labels are the relation types defined in §7.");
 L.push("");
 L.push("```mermaid", ...mm, "```");
 L.push("");
-L.push("## 3. Repositories");
+L.push("## 4. Repositories");
 L.push("");
 L.push("| Repo | Local path | GitHub | Role | Stage | What it is |");
 L.push("|---|---|---|---|---|---|");
@@ -184,7 +195,7 @@ for (const r of [...core, ...outsiders]) {
 L.push("");
 L.push(`"not cloned": no local checkout; clone it under \`${localRoot}/\` when needed. Film masters are release assets of each film repo.`);
 L.push("");
-L.push("## 4. Inside the archlang monorepo");
+L.push("## 5. Inside the archlang monorepo");
 L.push("");
 L.push(`\`${archDir}\`, package \`${archPkg?.name}\` ${archPkg?.version}${archReleased ? ` (${archReleased})` : ""}. Pushing \`main\` deploys the docs site (archlang.uk) and the playground (playground.archlang.uk).`);
 L.push("");
@@ -195,7 +206,7 @@ L.push("");
 const skillDirs = exists(`${archDir}/skills`) ? fs.readdirSync(`${archDir}/skills`).filter((n) => exists(`${archDir}/skills/${n}/SKILL.md`)) : [];
 L.push(`Also in the repo, not workspaces: \`skills/\` (${skillDirs.map((n) => `\`${n}\``).join(", ")}), \`plugins/\`, \`integrations/\`, \`dataset/\` (source of the Hugging Face dataset; there is no separate clone), \`examples/\` (small fixtures, not the gallery).`);
 L.push("");
-L.push("## 5. Who consumes the npm packages");
+L.push("## 6. Who consumes the npm packages");
 L.push("");
 L.push("These local checkouts declare package dependencies. Check compatibility against the resolved versions in their lockfiles.");
 L.push("");
@@ -203,7 +214,7 @@ L.push("| Local folder | Repo | Depends on |");
 L.push("|---|---|---|");
 for (const c of consumers) L.push(`| \`${localRoot}/${c.folder}\` | ${c.repo}${c.visibility === "private" ? " 🔒" : ""} | ${c.deps.map(([n, v]) => `\`${n}@${v}\``).join(", ")} |`);
 L.push("");
-L.push("## 6. Every edge");
+L.push("## 7. Every edge");
 L.push("");
 L.push("One line per relation, `from --type--> to`, with its evidence.");
 L.push("");

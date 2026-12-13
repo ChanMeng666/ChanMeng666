@@ -174,7 +174,8 @@ L.push("Each kind of knowledge has one home; every other file holds only a point
 L.push("");
 L.push("| Knowledge | Home | Notes |");
 L.push("|---|---|---|");
-for (const t of lin.topicHomes ?? []) {
+if (!Array.isArray(lin.topicHomes) || !lin.topicHomes.length) throw new Error("lineage.yaml: topicHomes is missing or empty; section 2 would render an empty table");
+for (const t of lin.topicHomes) {
   const homes = t.homes.map((h) => `\`${short(h.repo)}/${h.path}\`${h.note ? ` (${esc(h.note)})` : ""}`).join("; ");
   L.push(`| ${esc(t.topic)} | ${homes} | ${esc(t.notes) || "—"} |`);
 }

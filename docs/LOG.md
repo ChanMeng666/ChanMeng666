@@ -633,5 +633,8 @@ docs/animated-svg-cards.md
 ## [2026-12-12] change | ArchLang context: parallel lanes since 2026-12-11 and the unreleased net-area labels and overlap totals on main
 scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
 
+## [2026-12-13] fix | Route ArchLang and ArchCanvas work to current roadmap, SVG evidence and version checks
+scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
+
 ## [2026-12-13] fix | Route ArchLang and ArchCanvas agents to current topic handoffs, owner decisions and proposal evidence
 scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md

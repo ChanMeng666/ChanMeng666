@@ -638,3 +638,6 @@ scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
 
 ## [2026-12-13] fix | Route ArchLang and ArchCanvas agents to current topic handoffs, owner decisions and proposal evidence
 scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md
+
+## [2026-12-13] change | echook entry reviewed against the repo at v7.2.5: 93 stars, 199 commits, 68 releases, 43 CLI subcommands, 895 tests; film length 89 s; marketplace link anchor #try-it; lastUpdated 2026-12-13
+data/profile/21-projects-oss-primary.yaml

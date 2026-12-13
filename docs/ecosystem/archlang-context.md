@@ -43,7 +43,7 @@ Each kind of knowledge has one home; every other file holds only a pointer to it
 | Competitor trials and market research | `archcanvas-growth/research/index.json` (generated index of the dated research folders) | — |
 | Eval and test data | `archlang/test/DATA.md` (manifest of every test data directory; a test fails when a directory is missing from it); `archlang/dataset/` (source of the Hugging Face dataset); `archlang/eval/` | — |
 | Id prefixes | `archlang/docs/agents/ids.md` (registry of card, ruling and backlog id prefixes) | — |
-| ArchLang development history | `archlang-lab/README.md` | archcanvas-growth archive/archlang/ still holds part of it, pending its move to archlang-lab (owner ruling 2026-12-13). |
+| ArchLang development history | `archlang-lab/plans/archlang-dev-history/` (includes the history moved from archcanvas-growth archive/archlang/) | — |
 
 ## 3. Graph
 

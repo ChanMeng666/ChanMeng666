@@ -635,3 +635,6 @@ scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
 
 ## [2026-12-13] fix | Route ArchLang and ArchCanvas work to current roadmap, SVG evidence and version checks
 scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
+
+## [2026-12-13] fix | Route ArchLang and ArchCanvas agents to current topic handoffs, owner decisions and proposal evidence
+scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md

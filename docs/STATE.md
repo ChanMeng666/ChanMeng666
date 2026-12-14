@@ -1,6 +1,6 @@
 # Current state and standing decisions
 
-**As of 2026-11-19** (the platform-register rows revised 2026-11-30; the brand rows 2026-12-01). What Chan has decided, so nobody re-asks her or re-argues a
+**As of 2026-11-19** (the platform-register rows revised 2026-11-30; the brand rows 2026-12-01, YouTube guidance 2026-12-11). What Chan has decided, so nobody re-asks her or re-argues a
 settled point. Decisions and pointers only: facts live in `data/profile/`, repo
 topology in `docs/ecosystem/lineage.yaml`, procedures in
 `docs/operations/README.md`. When this file disagrees with one of those, this
@@ -80,11 +80,21 @@ LinkedIn copy.
 | **Blog posts on chanmeng.org** | A dated record. A post that names a project is not edited when that project leaves the shopfront (Chan, 2026-10-16, delegated). `show.site: false` therefore covers the site's pages and data, not `content/*.mdx` |
 | **Product READMEs** | One screen (Chan, 2026-10-12): wordmark, one sentence, link pills, the animated card, the film, the shortest way in, at most one mermaid diagram, then a pointer for the reader's own coding agent. What was cut moves to `docs/overview.md` in that repo, not deleted. No third-party badges; buttons are pills from `scripts/build-product-pills.mjs`, committed in the product repo. Chan uploads each film by hand on github.com, at the placeholder comment. Scope: ArchLang, the two ArchCanvas front pages, echook, a11y-loop, both MCP servers, github-visitor-counter, github-readme-suno-cards, the AI Programming platform |
 
+## Questions about reach, adoption or recordings
+
+Start with the relevant platform README and the display rules in `docs/STATE.md`.
+For owner-only research on this machine, follow the local handoff in
+`docs/STATE.private.md` if available. A clean clone has only the public records.
+Keep the dated source, scope and measurement window with each claim. Distinguish
+an author's announcement, an independent recommendation and a downstream dependency.
+Check the original public evidence and the applicable display rule before editing a
+profile shard. Never feed local research or transcript directories into a build.
+
 ## Platform registers
 
 | Platform | Read | Kept current by |
 |---|---|---|
-| YouTube | `youtube/channel.yaml` (+ gitignored `channel.private.yaml`); published titles and descriptions in `youtube/videos.yaml` | Hand, after each change in Studio; then `npm run capture:youtube` |
+| YouTube | [Channel and transcript guide](../youtube/README.md). Curated register in `youtube/channel.yaml`, published public metadata in `youtube/videos.yaml`, non-public links in the ignored register. | Update the curated register after Studio changes, then run `npm run capture:youtube` for public metadata. Transcript checks are separate. |
 | X | `x/account.yaml`, then `x/posts.yaml` (`summary` first); generated | `x-sync` skill, in the private repo `chanmeng-social-ledger`; its gated `publish-export` writes these files |
 | LinkedIn profile | `linkedin/account.yaml`, `linkedin/posts.yaml`; full text in `posts/<year>.yaml`; generated | `linkedin-sync` skill, same repo and publish (the read pause was lifted early on 2026-11-24; at most one own-posts capture a week: ledger repo `docs/LINKEDIN-LIMITS.md`) |
 | LinkedIn, ArchCanvas page | `linkedin/company/archcanvas/`; generated | `linkedin-sync` skill, same repo and publish |

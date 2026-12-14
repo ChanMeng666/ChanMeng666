@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 192 | always: the schema, hard rules and workflow |
-| `docs/STATE.md` | 140 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 646 | to see what changed recently; append an entry after a change |
+| `CLAUDE.md` | 195 | always: the schema, hard rules and workflow |
+| `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 649 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -93,7 +93,7 @@ Other knowledge files:
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
 | `x/README.md` | 87 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 533 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
-| `youtube/README.md` | 121 | youtube/ — YouTube channel: register and banner | changing a YouTube title, description, playlist or the banner |
+| `youtube/README.md` | 135 | youtube/ — Channel register, transcripts and banner | checking YouTube metadata, transcript scope, visibility, playlists or the banner |
 
 ## Skills and rules
 
@@ -115,7 +115,7 @@ Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 | `.claude/rules/projects.md` | 48 | `data/profile/20-projects-flagship.yaml`, `data/profile/21-projects-oss-primary.yaml`, `data/profile/22-projects-oss-webapps.yaml`, `data/profile/23-projects-oss-more.yaml`, `data/profile/60-network.yaml`, `data/profile/90-meta.yaml` | Rules for projects and the README buckets |
 | `.claude/rules/readme-art.md` | 47 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |
 | `.claude/rules/recognition-linkedin.md` | 40 | `data/profile/30-recognition.yaml`, `data/profile/70-linkedin.yaml`, `data/profile/80-events.yaml` | Rules for awards, publications, LinkedIn copy and events |
-| `.claude/rules/registers.md` | 31 | `x/**`, `linkedin/**`, `suno/**`, `youtube/**`, `distribution/**` | Rules for the platform registers and film distribution |
+| `.claude/rules/registers.md` | 32 | `x/**`, `linkedin/**`, `suno/**`, `youtube/**`, `distribution/**` | Rules for the platform registers and film distribution |
 | `.claude/rules/twin.md` | 17 | `data/voice.yaml`, `scripts/build-voice.mjs`, `scripts/build-llms-twin.mjs`, `scripts/check-llms-twin.mjs`, `scripts/lib/twin-guards.mjs` | Rules for the digital twin's voice and knowledge |
 
 ## Platform registers

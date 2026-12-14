@@ -644,3 +644,6 @@ data/profile/21-projects-oss-primary.yaml
 
 ## [2026-12-13] add | Topic homes for ArchLang / ArchCanvas knowledge (one home per kind of knowledge), rendered as archlang-context.md section 2 and checked by check:ecosystem; entry-file rule in CLAUDE.md
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, scripts/check-ecosystem.mjs, docs/ecosystem/archlang-context.md, docs/ecosystem/README.md, docs/INDEX.md, CLAUDE.md, docs/LOG.md
+
+## [2026-12-14] change | Separate public YouTube metadata, transcript research and evidence for public claims
+CLAUDE.md, docs/STATE.md, youtube/README.md, .claude/rules/registers.md, scripts/build-kb-index.mjs, docs/INDEX.md

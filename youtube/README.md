@@ -1,7 +1,20 @@
-# `youtube/` — YouTube channel: register and banner
+# `youtube/` — Channel register, transcripts and banner
 
 [@ChanMeng666](https://www.youtube.com/@ChanMeng666). `banner/banner.html` is the source of
 the rendered `banner/youtube-banner.png` and the review crops in `banner/crops/`.
+
+## Which record answers the question?
+
+| Question | Where to look |
+|---|---|
+| What is published and how is it presented? | `channel.yaml` for curation, playlists and decisions. `videos.yaml` for captured public titles, descriptions and UTC dates. Its view counts are historical maxima. |
+| What was said and when? | On the owner's machine, follow the local archive guide in `docs/STATE.private.md`. Verify the speaker, cut and timestamp against the recording before quoting. |
+| Who engaged, recommended or adopted something? | Use the interaction ledger and independently verifiable public sources. A transcript, upload or view count alone cannot answer this. |
+
+`npm run capture:youtube` refreshes public metadata only. It does not refresh
+the owner inventory, download recordings or index captions. Absence from a
+public list cannot establish deletion or silence. Keep non-public IDs, titles,
+links, text and local evidence out of public files, search indexes and build inputs.
 
 ## The channel register
 
@@ -10,13 +23,14 @@ home-tab layout, every public video with its title and playlists, the public pla
 the films approved for upload with their titles and descriptions. Read it before answering any
 question about the channel.
 
-- **It is hand-maintained.** There is no API sync. After any change on YouTube,
+- **The curated register is hand-maintained.** After any change on YouTube,
   update the file and its `asOf`.
 - **Unlisted and private videos are not in it.** This repo is public, and an
   unlisted video is open to anyone who has its id. Their ids, titles and the
-  client playlists are in the gitignored `channel.private.yaml`. Those videos are
-  client handover walkthroughs and course recordings whose links other people
-  hold: do not change their visibility or delete them without Chan's word.
+  client playlists belong in the gitignored `channel.private.yaml`. Treat it as a
+  curated register. Check current visibility in Studio when completeness matters.
+  Other people may hold handover and course links. Do not change visibility
+  or delete videos without Chan's word.
 - **Chan decides visibility, titles and playlists.** For a batch, build a triage
   page and let her choose per row; suggestions are hints only.
 - **Private means unlinkable.** When a video goes private, remove its link from

@@ -72,7 +72,7 @@ const READ_WHEN = {
   "cv/exports/README.md": "uploading a CV to a job portal, or touching cv/exports/",
   "distribution/README.md":
     "what is due to post; drafting or publishing a film post; editing plan.yaml",
-  "youtube/README.md": "changing a YouTube title, description, playlist or the banner",
+  "youtube/README.md": "checking YouTube metadata, transcript scope, visibility, playlists or the banner",
   "x/README.md": "anything about the X account, its register or its brand package",
   "x/x-strategy.md": "planning X content or running the monthly X review",
   "linkedin/README.md": "anything about LinkedIn posts, profile copy or visuals",

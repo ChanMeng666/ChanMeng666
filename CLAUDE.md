@@ -28,6 +28,9 @@ Entry files hold rules and pointers to indexes only; do not add new current-stat
 demand through the index. Area rules load by themselves from `.claude/rules/`
 when you touch matching files.
 
+Keep public claims traceable to dated sources. Never feed local research or
+transcript directories into a public build.
+
 ## Knowledge base layout
 
 - **Raw sources**, immutable: `evidence/`, `suno/capture/*.json`, screenshots,

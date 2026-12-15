@@ -152,16 +152,16 @@ flowchart LR
 
 ## 5. Inside the archlang monorepo
 
-`D:/github_repository/archlang`, package `@chanmeng666/archlang` 1.74.0 (2026-12-13). Pushing `main` deploys the docs site (archlang.uk) and the playground (playground.archlang.uk).
+`D:/github_repository/archlang`, package `@chanmeng666/archlang` 1.74.1 (2026-12-14). Pushing `main` deploys the docs site (archlang.uk) and the playground (playground.archlang.uk).
 
 | Workspace | Package | Version | On npm |
 |---|---|---|---|
-| `editors/vscode` | `archlang` | 0.60.0 | no (private; published to the VS Code Marketplace and Open VSX) |
+| `editors/vscode` | `archlang` | 0.60.1 | no (private; published to the VS Code Marketplace and Open VSX) |
 | `playground` | `archlang-playground` | 0.0.0 | no (private) |
 | `docs-site` | `archlang-docs` | 0.0.0 | no (private) |
 | `packages/archlang-3d` | `@chanmeng666/archlang-3d` | 0.12.0 | yes |
 | `packages/font-cjk` | `@chanmeng666/archlang-font-cjk` | 1.0.1 | yes |
-| `packages/mcp` | `@chanmeng666/archlang-mcp` | 0.2.61 | yes |
+| `packages/mcp` | `@chanmeng666/archlang-mcp` | 0.2.62 | yes |
 | `packages/mcp-worker` | `archlang-mcp-worker` | 0.1.0 | no (private) |
 | `packages/web-component` | `@chanmeng666/arch-plan` | 0.1.3 | yes |
 

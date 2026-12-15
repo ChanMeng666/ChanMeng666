@@ -647,3 +647,6 @@ docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, scripts/check-e
 
 ## [2026-12-14] change | Separate public YouTube metadata, transcript research and evidence for public claims
 CLAUDE.md, docs/STATE.md, youtube/README.md, .claude/rules/registers.md, scripts/build-kb-index.mjs, docs/INDEX.md
+
+## [2026-12-15] change | LinkedIn followers raised from 7,265 to 7,341 (live profile, register sync 2026-12-15) under the historical-maximum rule: shard, two-page CV header; CVs rebuilt and synced to chanmeng.org (CV PDFs). X registers show 124 followers; registers re-published from the ledger (`1c020eb`)
+data/profile/00-basics.yaml, cv/sections/header.typ, x/, linkedin/, export-manifest.json

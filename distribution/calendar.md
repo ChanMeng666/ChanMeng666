@@ -6,7 +6,7 @@ What to post, where, on which day. Chan posts by hand; nothing here is posted fo
 How to run it with Claude Code, and what each column means: [README.md](./README.md).
 Where every film stands on every platform: [status.yaml](./status.yaml).
 
-Plan as of 2026-10-12. Registers read: YouTube 2026-12-07, X 2026-12-01, LinkedIn 2026-12-01, ArchCanvas page 2026-12-01.
+Plan as of 2026-10-12. Registers read: YouTube 2026-12-07, X 2026-12-15, LinkedIn 2026-12-15, ArchCanvas page 2026-12-15.
 A post made after those dates is not known here until its register is synced.
 
 ## The schedule

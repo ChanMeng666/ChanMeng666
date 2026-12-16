@@ -945,6 +945,13 @@ topicHomes:
     homes:
       - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/cards.md, note: "status is written only on each card's heading line; cards-index.md beside it is generated"}
     notes: "v3.md and handoff.md cite card ids and carry no status."
+  - topic: "Agent authoring, extension compatibility and BIM handoff"
+    homes:
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/design/agent-design.md, note: "reproduction cases and acceptance criteria for AF27–AF42"}
+      - {repo: ChanMeng666/archlang-lab, path: index.json, note: "find 2026-12-16-agent-design for the three analyses, synthetic inputs and replay"}
+      - {repo: ChanMeng666/archcanvas-growth, path: repo-index.json, note: "search BIM handoff for alternatives and counterevidence"}
+      - {repo: ChanMeng666/archcanvas-lab, path: specs/README.md, note: "look up H5, shared edits and selected revisions by topic"}
+    notes: "Use the product roadmap for order and the installed compiler for behaviour. Record a selected revision, original requirements and unchecked work separately."
   - topic: "ArchCanvas open work"
     homes:
       - {repo: ChanMeng666/archcanvas, path: docs/TODO.md, note: "open items only, one line each; size-capped by the app's doc size guard"}

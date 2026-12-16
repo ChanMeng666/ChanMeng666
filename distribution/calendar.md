@@ -15,11 +15,13 @@ A post made after those dates is not known here until its register is synced.
 
 | Date | Day | Film | Platform | Cut | File to upload | Draft | Status |
 |---|---|---|---|---|---|---|---|
-| 2026-12-17 | Thursday | GAVIGO IRE product film | LinkedIn (personal) | 60 s, 16:9 | `_staging/08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4` | `drafts/gavigo-ire-film.yaml#linkedin` | draft |
-| 2026-12-17 | Thursday | GAVIGO IRE product film | X | 30 s, 16:9 | `_staging/08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4` | `drafts/gavigo-ire-film.yaml#x` | draft |
+| 2026-12-17 | Thursday | GAVIGO IRE product film | LinkedIn (personal) | 60 s, 16:9 | `_staging/08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4` | `drafts/gavigo-ire-film.yaml#linkedin` | skipped |
+
+- GAVIGO IRE product film: Chan, 2026-12-17, not posted and never rescheduled
 
 ## Not yet published and not scheduled here
 
+- GAVIGO IRE product film: X
 - ArchLang, the tutorial promo: LinkedIn (personal)
 - ArchLang, the tutorial promo: X
 - A floor plan in ChatGPT whose numbers hold: LinkedIn (personal)
@@ -63,7 +65,7 @@ A post made after those dates is not known here until its register is synced.
 | ArchLang film | published 2026-10-06 | — | published | — | — | — |
 | echook film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-01 | published 2026-11-01 | — |
 | a11y-loop launch film | published 2026-10-20 | — | published | published 2026-10-20 | published 2026-11-24 | — |
-| GAVIGO IRE product film | published 2026-10-06 | published 2026-10-07 | published | planned 2026-12-17 | planned 2026-12-17 | — |
+| GAVIGO IRE product film | published 2026-10-06 | published 2026-10-07 | published | skipped | **to do** | — |
 | CORDE Mobile product film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-17 | published 2026-11-17 | — |
 | She Sharp product film | published 2026-10-06 | published 2026-10-07 | published | — | — | — |
 | Tam-AI-Ti product film | published 2026-10-06 | published 2026-10-06 | published | published 2026-11-10 | published 2026-11-10 | — |

@@ -11,9 +11,9 @@ summary:
   complete: 74
   cells:
     published: 205
-    planned: 2
-    gap: 32
-    skipped: 0
+    planned: 0
+    gap: 33
+    skipped: 1
     not-planned: 307
   byPlatform:
     youtube:
@@ -30,17 +30,19 @@ summary:
       gap: 0
     linkedin:
       published: 16
-      planned: 1
+      planned: 0
       gap: 16
     x:
       published: 13
-      planned: 1
-      gap: 16
+      planned: 0
+      gap: 17
     linkedin-page:
       published: 1
       planned: 0
       gap: 0
 gaps:
+  - film: gavigo-ire-film
+    platform: x
   - film: archlang-tutorial-promo
     platform: linkedin
   - film: archlang-tutorial-promo
@@ -477,15 +479,10 @@ films:
         state: published
         url: https://chanmeng.org/films
       linkedin:
-        state: planned
-        date: '2026-12-17'
-        status: draft
-        cut: 60 s, 16:9
+        state: skipped
+        note: Chan, 2026-12-17, not posted and never rescheduled
       x:
-        state: planned
-        date: '2026-12-17'
-        status: draft
-        cut: 30 s, 16:9
+        state: gap
       linkedin-page:
         state: not-planned
     complete: false

@@ -650,3 +650,6 @@ CLAUDE.md, docs/STATE.md, youtube/README.md, .claude/rules/registers.md, scripts
 
 ## [2026-12-15] change | LinkedIn followers raised from 7,265 to 7,341 (live profile, register sync 2026-12-15) under the historical-maximum rule: shard, two-page CV header; CVs rebuilt and synced to chanmeng.org (CV PDFs). X registers show 124 followers; registers re-published from the ledger (`1c020eb`)
 data/profile/00-basics.yaml, cv/sections/header.typ, x/, linkedin/, export-manifest.json
+
+## [2026-12-16] add | ArchLang agent authoring, extension checks and BIM handoff in the topic index
+docs/ecosystem/lineage.yaml, docs/ecosystem/archlang-context.md, docs/INDEX.md

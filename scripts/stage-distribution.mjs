@@ -13,6 +13,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
+import { resolveContainedPath } from "./lib/resolve-contained-path.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dry = process.argv.includes("--dry-run");
@@ -21,6 +22,44 @@ const lineage = yaml.load(fs.readFileSync(path.join(repoRoot, "docs", "ecosystem
 const localRoot = lineage.localRoot;
 const staging = path.join(repoRoot, "distribution", "_staging");
 
+// The Markdown catalog is data-only; adding a remote repository must cross this code-review boundary.
+const allowedMasterRepos = new Set([
+  "ChanMeng666/explainer-lzj-history-maps",
+  "ChanMeng666/explainer-lzj-watercolour",
+  "ChanMeng666/film-a11y-loop-launch",
+  "ChanMeng666/film-a11y-loop-narrated",
+  "ChanMeng666/film-ai-programming",
+  "ChanMeng666/film-archcanvas-guide",
+  "ChanMeng666/film-archcanvas-hero-and-shorts",
+  "ChanMeng666/film-archcanvas-studio",
+  "ChanMeng666/film-archcanvas-zoom-out",
+  "ChanMeng666/film-archlang-2d-3d",
+  "ChanMeng666/film-archlang-drawing-stands-up",
+  "ChanMeng666/film-archlang-explainer-and-shorts",
+  "ChanMeng666/film-archlang-guide",
+  "ChanMeng666/film-archlang-in-chatgpt",
+  "ChanMeng666/film-archlang-narrated-demo",
+  "ChanMeng666/film-archlang-one-take",
+  "ChanMeng666/film-archlang-playground",
+  "ChanMeng666/film-chan-meng-brand",
+  "ChanMeng666/film-chan-meng-intro",
+  "ChanMeng666/film-corde-mobile",
+  "ChanMeng666/film-eatropolis",
+  "ChanMeng666/film-echook-first",
+  "ChanMeng666/film-echook-terminal",
+  "ChanMeng666/film-gavigo-ire",
+  "ChanMeng666/film-genlab-how-it-works",
+  "ChanMeng666/film-she-sharp",
+  "ChanMeng666/film-tam-ai-ti",
+  "ChanMeng666/film-technest-anniversary",
+  "ChanMeng666/mv-a-coffee-for-one",
+  "ChanMeng666/mv-anti-marriage-universe",
+  "ChanMeng666/mv-memory-amber-2022",
+  "ChanMeng666/mv-october-rain-february-line",
+  "ChanMeng666/mv-save-me-a-little-of-today",
+  "NZ-SheSharp/she-sharp-promo-video-event-lesmills-03-september-2026",
+]);
+
 // docs/film-masters.md: "## <owner>/<repo> (...)" headings, then rows
 // "| `<path>` | <MB> | release `<tag>` › `<file>` |" or "| ... | tracked in the repo |".
 const masters = new Map();
@@ -28,7 +67,11 @@ const masters = new Map();
   let owner, repo;
   for (const line of fs.readFileSync(path.join(repoRoot, "docs", "film-masters.md"), "utf8").split(/\r?\n/)) {
     const h = line.match(/^## ([^/\s]+)\/(\S+) \(/);
-    if (h) { [, owner, repo] = h; continue; }
+    if (h) {
+      [, owner, repo] = h;
+      if (!allowedMasterRepos.has(`${owner}/${repo}`)) throw new Error(`unapproved film-master repository: ${owner}/${repo}`);
+      continue;
+    }
     const row = line.match(/^\| `([^`]+)` \| \d+ \| (.+) \|$/);
     if (!row || !repo) continue;
     const rel = row[2].match(/^release `([^`]+)` › `([^`]+)`/);
@@ -52,10 +95,13 @@ const download = (src, to) => {
 
 let copied = 0, downloaded = 0, kept = 0, missing = 0, bytes = 0;
 const wanted = new Set();
-for (const [dest, src] of Object.entries(plan.assets ?? {})) {
-  const from = path.join(localRoot, src);
-  const to = path.join(staging, dest);
-  wanted.add(path.normalize(to));
+const assets = Object.entries(plan.assets ?? {}).map(([dest, src]) => ({
+  src,
+  from: resolveContainedPath(localRoot, src, `asset source for ${dest}`),
+  to: resolveContainedPath(staging, dest, `staging destination ${dest}`),
+}));
+for (const { src, from, to } of assets) {
+  wanted.add(to);
   if (fs.existsSync(from)) {
     const size = fs.statSync(from).size;
     bytes += size;

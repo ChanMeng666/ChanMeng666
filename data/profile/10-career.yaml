@@ -1670,7 +1670,7 @@ work:
     featured: true
     tier: primary
     recency: recent
-    lastUpdated: "2026-06-04"
+    lastUpdated: "2026-12-17"
     keywords:
       - "CopilotKit (37.5k+ stars)"
       - "Open source"
@@ -1682,10 +1682,10 @@ work:
       - "Anthropic Claude Code"
       - "Documentation as contribution"
     narrative:
-      impactHeadline: "Two merged PRs landed in CopilotKit's official demos & docs (37.5k+ stars): contributed the 8-agent FemTracker multi-specialist demo and the Claude Code MCP setup guide — entries that other LLMs and dev tools now index when teaching agentic UIs."
+      impactHeadline: "CopilotKit merged two contributions from Chan, an eight-agent FemTracker demo and a Claude Code setup guide for its MCP server."
       companyContext: |
         CopilotKit is the open-source framework for building in-app AI
-        copilots and AI agents — 37,500+ GitHub stars and a thriving
+        copilots and AI agents — 37,500+ GitHub stars as of 24 September 2026 and a thriving
         contributor community. It provides React components for embedding
         LLM-powered AI assistants directly into web applications
         (chat interfaces, command palettes, in-app actions), a runtime
@@ -1741,9 +1741,8 @@ work:
         Both contributions come from real production usage: Tam-AI-Ti
         (45 AI actions, CopilotKit + GPT-4o-mini for tool calls) and
         FemTracker Agent (8-agent CopilotKit + LangGraph + Python
-        orchestration). The FemTracker Agent demo is the most
-        substantive multi-agent showcase in CopilotKit's demos
-        collection — Next.js 15 + React 19 + TypeScript on the
+        orchestration). The FemTracker Agent demo uses
+        Next.js 15 + React 19 + TypeScript on the
         frontend, Python 3.12 + LangGraph for agent orchestration,
         Supabase PostgreSQL persistence with WHO-standard health
         scoring (0-100 metric scales), Redis caching reportedly
@@ -1754,9 +1753,8 @@ work:
         which extends the same early-MCP-developer thread I established
         in November 2024 (issue #76 in modelcontextprotocol/servers)
         and December 2024 (server-google-news, server-google-jobs).
-        Both PRs are docs- and demo-shaped — the highest-leverage
-        contribution surface for someone outside the maintainer team
-        of a 37.5k-star project.
+        The two pull requests cover a working demo
+        and developer documentation.
 
   - id: sanicle
     name: Sanicle

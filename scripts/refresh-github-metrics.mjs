@@ -39,7 +39,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { findGithubSlug, ghApi } from "./lib/github-metrics.mjs";
 import { loadProfile, listShardFiles } from "./lib/load-profile.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -65,24 +65,6 @@ const TRACKED_LABELS = new Set([
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function parseRepoSlug(url) {
-  const m = String(url ?? "").match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
-  if (!m) return null;
-  return { owner: m[1], repo: m[2].replace(/\.git$/, "") };
-}
-
-function findGithubSlug(project) {
-  for (const candidate of [project.repoUrl, project.url, ...(project.extraLinks ?? []).map((l) => l.url)]) {
-    const slug = parseRepoSlug(candidate);
-    if (slug) return slug;
-  }
-  return null;
-}
-
-function ghApi(endpoint) {
-  return JSON.parse(execSync(`gh api ${endpoint}`, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
-}
 
 function formatValueForLabel(label, info) {
   switch (label) {

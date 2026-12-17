@@ -12,7 +12,7 @@ publishes it through her browser (§ "Running the calendar").
 | [`plan.yaml`](./plan.yaml) | Which platforms each kind of film is meant for, the posts already made, the schedule, where staged files come from | hand |
 | [`status.yaml`](./status.yaml) | Every film on every platform: published, planned, to do, or not meant for it | generated |
 | [`calendar.md`](./calendar.md) | The film schedule week by week, and the whole matrix as one table | generated |
-| `_staging/<nn>-<film>/` | The video files to upload, downloaded from GitHub (`docs/film-masters.md`) when no film repo is checked out. Delete it any time; stage again before posting | generated, **local only** |
+| `_staging/<nn>-<film>/` | The video files to upload, downloaded from GitHub (`docs/film-masters.md`) when no film repo is checked out. Keep unrelated draft assets here until their owners remove them | generated, **local only** |
 
 `_staging/` is gitignored. Draft text lives in the private `chanmeng-marketing` repository: this one is
 public, and a commit is a publication. Once a post is live, its text is in the X or LinkedIn register.
@@ -38,6 +38,11 @@ npm run build:distribution    # write status.yaml and calendar.md
 npm run check:distribution    # fail if they are stale or the plan is inconsistent
 npm run stage:distribution    # fetch the scheduled video files into _staging/ (needs gh)
 ```
+
+Staging never prunes files absent from the plan. Review unused files manually.
+Film repositories are siblings of this checkout by default. Set `FILM_REPO_ROOT`
+to their parent directory when working in a separate checkout. Add new master
+repositories to the reviewed list in `scripts/stage-distribution.mjs`.
 
 The build also checks the local drafts when they are present: an X post over
 280 characters (a link counts as 23) is an error, and so is a row marked

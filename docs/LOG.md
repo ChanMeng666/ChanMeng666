@@ -653,3 +653,6 @@ data/profile/00-basics.yaml, cv/sections/header.typ, x/, linkedin/, export-manif
 
 ## [2026-12-16] add | ArchLang agent authoring, extension checks and BIM handoff in the topic index
 docs/ecosystem/lineage.yaml, docs/ecosystem/archlang-context.md, docs/INDEX.md
+
+## [2026-12-17] fix | Confine film staging and wiki outputs and preserve unrelated draft assets
+scripts/stage-distribution.mjs, scripts/build-wiki.mjs, scripts/lib/resolve-contained-path.mjs, schema/profile.schema.json, distribution/plan.yaml, distribution/README.md

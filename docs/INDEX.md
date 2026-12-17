@@ -12,7 +12,7 @@ else (L2) is opened on demand, when its "read when" matches the task.
 |---|---|---|
 | `CLAUDE.md` | 195 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 655 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 658 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -49,7 +49,7 @@ Other knowledge files:
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
 | `docs/ecosystem/lineage.yaml` | 1127 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
-| `schema/profile.schema.json` | 1468 | ChanMeng666 Profile Data Schema … |
+| `schema/profile.schema.json` | 1469 | ChanMeng666 Profile Data Schema … |
 
 ## Guidance docs
 
@@ -61,7 +61,7 @@ Other knowledge files:
 | `cv/cover-letter/README.md` | 22 | cv/cover-letter/ — the cover-letter kit | writing a cover letter |
 | `cv/cover-letter/TEMPLATE.md` | 91 | Cover-letter template — five moves | drafting a cover letter (the five-move skeleton) |
 | `cv/exports/README.md` | 17 | cv/exports/ — manual-upload deliverables | uploading a CV to a job portal, or touching cv/exports/ |
-| `distribution/README.md` | 65 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
+| `distribution/README.md` | 70 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
 | `docs/animated-svg-cards.md` | 441 | Animated SVG project cards: a field guide | making or changing a README project card |
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
 | `docs/answers/README.md` | 64 | Filed answers | — |

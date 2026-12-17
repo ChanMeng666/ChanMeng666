@@ -39,7 +39,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { loadProfile, listShardFiles } from "./lib/load-profile.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -67,9 +67,34 @@ const TRACKED_LABELS = new Set([
 // ---------------------------------------------------------------------------
 
 function parseRepoSlug(url) {
-  const m = String(url ?? "").match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
+  if (typeof url !== "string") return null;
+
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return null;
+  }
+
+  // Only accept canonical GitHub repository URLs. Comparing the original URL
+  // with the parsed path rejects credentials, ports, queries, fragments, and
+  // path aliases that URL parsing would otherwise normalize.
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.hostname !== "github.com" ||
+    url !== `https://github.com${parsed.pathname}`
+  ) return null;
+
+  const m = parsed.pathname.match(/^\/([^/]+)\/([^/]+)$/);
   if (!m) return null;
-  return { owner: m[1], repo: m[2].replace(/\.git$/, "") };
+
+  const owner = m[1];
+  const repo = m[2].replace(/\.git$/, "");
+  const validOwner = /^(?!.*--)[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(owner);
+  const validRepo = /^[A-Za-z0-9._-]{1,100}$/.test(repo);
+  if (!validOwner || !validRepo) return null;
+
+  return { owner, repo };
 }
 
 function findGithubSlug(project) {
@@ -81,7 +106,7 @@ function findGithubSlug(project) {
 }
 
 function ghApi(endpoint) {
-  return JSON.parse(execSync(`gh api ${endpoint}`, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
+  return JSON.parse(execFileSync("gh", ["api", endpoint], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
 }
 
 function formatValueForLabel(label, info) {

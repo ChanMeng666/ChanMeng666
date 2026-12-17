@@ -47,7 +47,7 @@ Other knowledge files:
 |---|---|---|
 | `data/brand.yaml` | 856 | Chan Meng's personal visual + verbal design system. |
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
-| `docs/ecosystem/lineage.yaml` | 1127 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
+| `docs/ecosystem/lineage.yaml` | 1134 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
 | `schema/profile.schema.json` | 1469 | ChanMeng666 Profile Data Schema … |
 
@@ -68,7 +68,7 @@ Other knowledge files:
 | `docs/answers/TEMPLATE.md` | 25 | The question, shortened to a title | — |
 | `docs/brand/DESIGN.md` | 428 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
 | `docs/ecosystem/README.md` | 66 | Repo lineage (ecosystem map) | a repo is created, archived, renamed, transferred or deleted; editing lineage.yaml |
-| `docs/ecosystem/archlang-context.md` | 260 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
+| `docs/ecosystem/archlang-context.md` | 261 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
 | `docs/film-masters.md` | 501 | Film masters: where each one lives | — |
 | `docs/github-theme-aware-assets.md` | 31 | Theme-aware visual assets — this repo's status | an image may break on GitHub's light or dark canvas |
 | `docs/operations/README.md` | 213 | Repo lifecycle and hosting operations | archiving, deleting or making a repo private; retiring a hosted site; npm publishing; a vendor account shared across projects (OpenAI, Stripe, vendor dashboards) |

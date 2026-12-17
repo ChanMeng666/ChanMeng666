@@ -26,6 +26,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { loadProfileWithProvenance } from "./lib/load-profile.mjs";
+import { resolveContainedPath } from "./lib/resolve-contained-path.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -583,9 +584,11 @@ for (const list of entityLists) {
 // write: delete and regenerate
 // ---------------------------------------------------------------------------------------------
 if (path.basename(WIKI) !== "wiki" || path.dirname(WIKI) !== repoRoot) throw new Error(`refusing to clear ${WIKI}`);
+const outputPages = [...pages.entries()]
+  .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  .map(([rel, content]) => [resolveContainedPath(WIKI, rel, `wiki page ${rel}`), content]);
 fs.rmSync(WIKI, { recursive: true, force: true });
-for (const [rel, content] of [...pages.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
-  const p = path.join(WIKI, rel);
+for (const [p, content] of outputPages) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, content.endsWith("\n") ? content : content + "\n");
 }

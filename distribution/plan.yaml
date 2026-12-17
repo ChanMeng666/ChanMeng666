@@ -219,7 +219,7 @@ schedule:
 # Where each staged file comes from: path under distribution/_staging/ ->
 # path under D:/github_repository (the film repo's own render). The staged
 # copies are local and gitignored; `npm run stage:distribution` refreshes them
-# and removes what the schedule no longer needs. Each folder also gets the
+# and preserves unrelated draft files. Each folder also gets the
 # vertical cut where one exists, as the alternative upload.
 assets:
   01-chan-meng-showreel/showreel_112s_16x9.mp4: film-chan-meng-brand/out/showreel/master-1080p.mp4

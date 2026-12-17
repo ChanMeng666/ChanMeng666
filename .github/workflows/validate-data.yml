@@ -12,6 +12,9 @@ on:
       # Repo lineage: check:ecosystem (offline) runs inside npm run validate.
       - "docs/ecosystem/lineage.yaml"
       - "scripts/validate.mjs"
+      - "scripts/refresh-github-metrics.mjs"
+      - "tests/**"
+      - ".github/workflows/validate-data.yml"
       - "scripts/check-*.mjs"
       - "scripts/lib/**"
       - "cv/sections/**"
@@ -36,6 +39,7 @@ jobs:
           node-version: "24"
           cache: "npm"
       - run: npm ci
+      - run: node --test tests/*.test.mjs
       # validate = schema + brand + LinkedIn sync + check:ecosystem (offline
       # structural lineage checks; --live needs gh auth and stays local).
       - run: npm run validate

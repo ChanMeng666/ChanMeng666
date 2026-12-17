@@ -5,14 +5,24 @@ on:
     - cron: "0 0 * * *"  # runs every day
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      # v3.34 otherwise pulls a mutable tag. Keep this digest and local name in sync with the action.
+      - name: Load the pinned Metrics image
+        run: |
+          image=ghcr.io/lowlighter/metrics@sha256:257392f90340f916cb8b815026f259399f6b246d3eb7de38b58bfe7a07bd5b65
+          docker pull "$image"
+          docker tag "$image" metrics:3.34.0
+
+      - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
+          use_prebuilt_image: "false" # Reuse the local image instead of pulling by tag.
           token: ${{ secrets.METRICS_TOKEN }}
           user: ChanMeng666
           template: classic
@@ -44,4 +54,3 @@ jobs:
           
           plugin_calendar: yes
           plugin_calendar_limit: 14
-          plugin_calendar_from: 2023 

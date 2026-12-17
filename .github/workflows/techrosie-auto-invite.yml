@@ -3,13 +3,17 @@ on:
   issues:
     types: [labeled]
 
+permissions: {}
+
 jobs:
   invite_to_techrosie:
     runs-on: ubuntu-latest
     if: contains(github.event.label.name, 'Invitation')
+    permissions:
+      issues: write
     steps:
       - name: 🌹 Invite to TechRosie Organization
-        uses: vj-abigo/invite-on-label@v1.2
+        uses: vj-abigo/invite-on-label@8a87e2e6d44e21a689036673207244bc324f8ea3 # v1.2
         with:
           organization: TechRosie
           label: Invitation

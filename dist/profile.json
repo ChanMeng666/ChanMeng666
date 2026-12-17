@@ -450,7 +450,7 @@
       "featured": true,
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-06-04",
+      "lastUpdated": "2026-12-17",
       "keywords": [
         "CopilotKit (37.5k+ stars)",
         "Open source",
@@ -463,12 +463,12 @@
         "Documentation as contribution"
       ],
       "narrative": {
-        "impactHeadline": "Two merged PRs landed in CopilotKit's official demos & docs (37.5k+ stars): contributed the 8-agent FemTracker multi-specialist demo and the Claude Code MCP setup guide — entries that other LLMs and dev tools now index when teaching agentic UIs.",
-        "companyContext": "CopilotKit is the open-source framework for building in-app AI\ncopilots and AI agents — 37,500+ GitHub stars and a thriving\ncontributor community. It provides React components for embedding\nLLM-powered AI assistants directly into web applications\n(chat interfaces, command palettes, in-app actions), a runtime\nlayer for tool and action registration that LLMs can invoke,\nand a Python SDK for multi-agent systems orchestrated through\nLangGraph. The framework is one of the standard ways to add\nsophisticated AI UX to a React app.\n",
+        "impactHeadline": "CopilotKit merged two contributions from Chan, an eight-agent FemTracker demo and a Claude Code setup guide for its MCP server.",
+        "companyContext": "CopilotKit is the open-source framework for building in-app AI\ncopilots and AI agents — 37,500+ GitHub stars as of 24 September 2026 and a thriving\ncontributor community. It provides React components for embedding\nLLM-powered AI assistants directly into web applications\n(chat interfaces, command palettes, in-app actions), a runtime\nlayer for tool and action registration that LLMs can invoke,\nand a Python SDK for multi-agent systems orchestrated through\nLangGraph. The framework is one of the standard ways to add\nsophisticated AI UX to a React app.\n",
         "mission": "Make it trivially easy for any web application to add a\nsophisticated AI copilot or agent system. Lower the floor for\nbuilding agentic UX so AI capabilities aren't gated by the\ncomplexity of state management, LLM orchestration, and\nframework integration plumbing.\n",
         "myMandate": "Open Source Contributor — adding capabilities, demos, and\ndocumentation downstream of real-world production use. I run\nCopilotKit + LangGraph in two production systems\n(Tam-AI-Ti's 45 AI actions; FemTracker Agent's 8-agent\nwomen's-health pipeline) and contribute back the missing\nshowcases, integration paths, and ecosystem bridges I\nencountered along the way.\n",
         "impactDelivered": "Two merged pull requests to the CopilotKit main repository,\nboth publicly approved and thanked by named maintainers:\n\n**[PR #2068](https://github.com/CopilotKit/CopilotKit/pull/2068)\n— `chore(demos): Add FemTracker Agent + CopilotKit Demo to\nthe demos_2025 folder`** (merged 2025-09-11, after ~10 weeks\nof review, 341 additions): contributed FemTracker Agent to\nCopilotKit's official `demos_2025` collection — an AI-powered\nwomen's health companion orchestrating **eight specialized\nagents** (Main Coordinator + Cycle Tracker + Fertility\nTracker + Symptom Mood + Nutrition Guide + Exercise Coach +\nLifestyle Manager + Health Insights) through CopilotKit's\nagent-routing layer. Shipped with a public demo deployment (since retired), with\nsource on GitHub and a YouTube demo walkthrough. Maintainer\nTyler Slaton (`@tylerslaton`) approved with:\n*\"This is awesome! Thank you for the cool showcase\n@ChanMeng666.\"*\n\n**[PR #2529](https://github.com/CopilotKit/CopilotKit/pull/2529)\n— `docs: add Claude Code setup instructions to MCP server\nguide`** (merged 2025-10-09, 62 additions): expanded the\nCopilotKit MCP server documentation with step-by-step Claude\nCode CLI setup commands, expected output examples, verification\nflow, and management commands — positioned between the\nexisting Cline and GitHub Copilot sections. This contribution\nconnects CopilotKit's MCP-server capability with Anthropic's\nClaude Code, building on my earlier early-MCP-developer work.\nMaintainer Brandon McConnell (`@brandonmcconnell`) approved:\n*\"This looks great. Thanks, @ChanMeng666 👏\"*\n",
-        "technicalHighlights": "Both contributions come from real production usage: Tam-AI-Ti\n(45 AI actions, CopilotKit + GPT-4o-mini for tool calls) and\nFemTracker Agent (8-agent CopilotKit + LangGraph + Python\norchestration). The FemTracker Agent demo is the most\nsubstantive multi-agent showcase in CopilotKit's demos\ncollection — Next.js 15 + React 19 + TypeScript on the\nfrontend, Python 3.12 + LangGraph for agent orchestration,\nSupabase PostgreSQL persistence with WHO-standard health\nscoring (0-100 metric scales), Redis caching reportedly\nsustaining 90%+ hit rates.\n\nThe MCP-docs PR is a deliberate ecosystem bridge: it connects\nCopilotKit's MCP-server capability to Anthropic's Claude Code,\nwhich extends the same early-MCP-developer thread I established\nin November 2024 (issue #76 in modelcontextprotocol/servers)\nand December 2024 (server-google-news, server-google-jobs).\nBoth PRs are docs- and demo-shaped — the highest-leverage\ncontribution surface for someone outside the maintainer team\nof a 37.5k-star project.\n"
+        "technicalHighlights": "Both contributions come from real production usage: Tam-AI-Ti\n(45 AI actions, CopilotKit + GPT-4o-mini for tool calls) and\nFemTracker Agent (8-agent CopilotKit + LangGraph + Python\norchestration). The FemTracker Agent demo uses\nNext.js 15 + React 19 + TypeScript on the\nfrontend, Python 3.12 + LangGraph for agent orchestration,\nSupabase PostgreSQL persistence with WHO-standard health\nscoring (0-100 metric scales), Redis caching reportedly\nsustaining 90%+ hit rates.\n\nThe MCP-docs PR is a deliberate ecosystem bridge: it connects\nCopilotKit's MCP-server capability to Anthropic's Claude Code,\nwhich extends the same early-MCP-developer thread I established\nin November 2024 (issue #76 in modelcontextprotocol/servers)\nand December 2024 (server-google-news, server-google-jobs).\nThe two pull requests cover a working demo\nand developer documentation.\n"
       }
     },
     {
@@ -9601,7 +9601,7 @@
       "id": "wshobson-agents-62-security-agents",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-26",
+      "lastUpdated": "2026-12-17",
       "repo": "wshobson/agents",
       "repoUrl": "https://github.com/wshobson/agents",
       "type": "pull-request",
@@ -9612,8 +9612,8 @@
       "date": "2025-09-09",
       "mergedAt": "2025-09-15",
       "category": "ai-tooling",
-      "summary": "Added comprehensive security-focused Claude Code expert agents and\nrefined existing agent descriptions across the canonical\ncommunity-maintained agents catalogue. 448 lines added across 3 files.\n",
-      "impact": "Merged into wshobson/agents — the canonical community collection of\n99 specialized AI agents, 67 focused plugins, 107 agent skills, and\n15 workflow orchestrators distributed through the Claude Code\nmarketplace and the Smithery namespace (`smithery.ai/skills?ns=wshobson`).\n2 thumbs-up reactions. Contribution badge surfaced on Chan's GitHub\nprofile via the canonical fork relationship.\n",
+      "summary": "Added three Claude Code agents for backend, frontend and mobile\nsecurity reviews. The pull request added 448 lines across three files.\n",
+      "impact": "@wshobson merged the three agent definitions into wshobson/agents\non 15 September 2025.\n",
       "reactions": 2,
       "comments": 2
     },
@@ -9621,7 +9621,7 @@
       "id": "copilotkit-2068-femtracker-demo",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-26",
+      "lastUpdated": "2026-12-17",
       "repo": "CopilotKit/CopilotKit",
       "repoUrl": "https://github.com/CopilotKit/CopilotKit",
       "type": "pull-request",
@@ -9634,7 +9634,7 @@
       "category": "ai-tooling",
       "relatedProjectId": "femtracker-agent",
       "summary": "Added the 8-agent FemTracker Agent demo (a women's-health AI tracker\nbuilt on CopilotKit + LangGraph) to CopilotKit's official `demos_2025`\nfolder. 341 lines added.\n",
-      "impact": "Merged by maintainer @tyler-slaton into CopilotKit/CopilotKit (37.5k\nGitHub stars as of 2026-09-24; 36.1k at the time of the 2026-05 review).\nPublic showcase of Chan's FemTracker Agent project\ninside the canonical CopilotKit demo collection that ships with the\nframework's example documentation.\n",
+      "impact": "@tylerslaton merged the FemTracker Agent demo into CopilotKit's\ncommunity collection at `community/demos_2025/femtracker-agent.md`.\nCopilotKit had 37.5k GitHub stars on 24 September 2026 and 36.1k\nat the time of the May 2026 review.\n",
       "reactions": 0,
       "comments": 4
     },
@@ -9642,7 +9642,7 @@
       "id": "copilotkit-2529-claude-code-mcp-docs",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-26",
+      "lastUpdated": "2026-12-17",
       "repo": "CopilotKit/CopilotKit",
       "repoUrl": "https://github.com/CopilotKit/CopilotKit",
       "type": "pull-request",
@@ -9653,8 +9653,8 @@
       "date": "2025-09-29",
       "mergedAt": "2025-10-09",
       "category": "ai-tooling",
-      "summary": "Added Claude Code-specific setup instructions to CopilotKit's official\nMCP server documentation page so developers using Claude Code (rather\nthan Cursor or Claude Desktop) get a first-class onboarding path. 62\nlines added.\n",
-      "impact": "Merged by maintainer @brandon-mcconnell into CopilotKit/CopilotKit.\nCloses a documentation gap that was actively blocking Claude Code\nadopters from integrating CopilotKit's MCP server features.\n",
+      "summary": "Added 62 lines to CopilotKit's MCP server guide, covering Claude\nCode setup commands, expected output and verification.\n",
+      "impact": "@brandonmcconnell merged the instructions into the shared guide\nat `docs/snippets/shared/guides/mcp-server-setup.mdx`.\n",
       "reactions": 0,
       "comments": 4
     },
@@ -10036,7 +10036,7 @@
       "title": "Outstanding Mentor Award",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "date": "2025-08",
       "awarder": "AI Hackathon Festival 2025 (AI Forum NZ, She Sharp, AUT)",
       "url": "https://www.linkedin.com/in/chanmeng666/details/honors/",
@@ -10058,7 +10058,7 @@
       "title": "UN Women FemTech Hackathon Outstanding Performer",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "date": "2025-03-10",
       "awarder": "FemTech Weekend (Beijing)",
       "url": "https://www.femtechweekend.com/",
@@ -10069,7 +10069,7 @@
       "title": "Dean's List — Top 5% Academic Performance",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "date": "2025-01-23",
       "awarder": "Lincoln University, Faculty of Environment, Society & Design",
       "url": "https://www.lincoln.ac.nz/",
@@ -10091,7 +10091,7 @@
       "title": "Excellence Award — FemTech China Women's Health Technology Challenge",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-06-04",
+      "lastUpdated": "2026-12-17",
       "date": "2024-12-01",
       "awarder": "FemTech China",
       "url": "https://femtechcn.com/",
@@ -10111,7 +10111,7 @@
       "url": "https://www.hackerrank.com/certificates/929c61379016",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "hackerrank-software-engineer-intern-2024",
@@ -10137,7 +10137,7 @@
       "url": "https://www.hackerrank.com/certificates/cfcaf3276ef6",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "hackerrank-problem-solving-intermediate-2024",
@@ -10189,7 +10189,7 @@
       "url": "https://www.hackerrank.com/certificates/77a6d9183c77",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "hackerrank-sql-intermediate-2024",
@@ -10411,7 +10411,7 @@
       "url": "https://www.linkedin.com/learning/certificates/92c0764f9b4cea702b1c1ca5d0e2585392f34109f720afeba2a74e7a34706290/",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "microsoft-generative-ai-career-skills-fundamentals-2024",
@@ -10424,7 +10424,7 @@
       "url": "https://www.linkedin.com/learning/certificates/187ecad3ed6cb0be31706c413b5f38ae1bd1d58272ad950e4fd19b5636ad5747/",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "microsoft-software-development-2024",
@@ -10556,7 +10556,7 @@
       "url": "https://verify.skilljar.com/c/jhiy9npytr2d",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-26"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "anthropic-ai-fluency-framework-foundations-2025",
@@ -10626,7 +10626,7 @@
       "url": "https://www.coursera.org/account/accomplishments/specialization/ZR0B96QLZXDM",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "github-professional-2024",
@@ -10640,7 +10640,7 @@
       "url": "https://www.linkedin.com/learning/certificates/edd123d9420ddbbdf2078c97c306975f88f1ac637a5bf6b46b104340d8b469a1/",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "docker-professional-2025",
@@ -10654,7 +10654,7 @@
       "url": "https://www.linkedin.com/learning/certificates/9ec9f12bd8974ef2ab60810d9d8c2790843862a9ca9e82ab1df93ff78bd2ffa0/",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-22"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "canonical-ubuntu-linux-2025",
@@ -10775,7 +10775,7 @@
       "date": "2025-02",
       "tier": "primary",
       "recency": "historical",
-      "lastUpdated": "2026-05-26"
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "iamremarkable-workshop-2026",
@@ -16206,7 +16206,7 @@
       "id": "cecilia-yin",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "reference": "I had the pleasure of mentoring Chan through the AWS SheBuilds program. She has a great mix of technical skills and a genuine passion for AI that shines through in everything she does. I always enjoyed our chats. She brings curiosity, positivity, and a genuine drive to grow. I'm excited to see where her journey takes her and wish her all the best for what's ahead.",
       "meta": {
         "x_brand": {
@@ -16241,7 +16241,7 @@
       "id": "paige-afanu-omopeju-afanu",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "reference": "I had the pleasure of working with Chan Meng on the website and application development for Sanicle.cloud, where she showcased her exceptional technical expertise. As a solo developer, she took on the monumental task of coding the entire website and parts of the platform from scratch, demonstrating not only her deep technical skills but also her ability to manage complex projects independently.\n\nChan's problem-solving abilities and attention to detail are remarkable. She consistently delivered high-quality work, and her coding proficiency was evident in every stage of the development process. She is also incredibly intelligent and driven, always eager to explore new technologies and methodologies, including the latest AI tools and AI agents, which speaks to her commitment to continuous learning and innovation.\n\nHer passion for technology and her ability to tackle challenging projects make her a valuable asset to any team or initiative. I highly recommend Chan for any opportunity that requires technical excellence and a forward-thinking approach to development.",
       "meta": {
         "x_brand": {
@@ -16259,14 +16259,14 @@
       "id": "gabrielle-j-hurst",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "reference": "Chan Meng is an outstanding Senior AI/ML Infrastructure Engineer whose work consistently combines speed, security, and strategic foresight.\n\nShe delivers complex, high-impact systems with precision and grace. She's integrated enterprise AI tools like IBM's watsonx, refining vector databases, or optimizing UX flows for production readiness.\n\nWhat truly sets Chan apart is her principled approach to software engineering. She embeds data privacy into the core architecture, ensuring that client agency, trust, and resilience are never afterthoughts.\n\nChan brings structure and calm to ambiguity, advocates for documentation and transparency, and fosters a culture of accountability and focus.\n\nDespite operating across time zones, she remains fully present, responsive, and proactive—turning potential collaboration friction into a model of asynchronous excellence.\n\nIn every sense, Chan is the kind of engineer who elevates those around her.",
       "meta": {
         "x_brand": {
           "relationship": "Remote Pilot & Product Marketing Manager at Houston Robotics (formerly Chief Experience Officer at Sanicle)",
           "linkedinRelationship": "Worked with Chan on the same team",
           "givenAt": "2025-05-25",
-          "linkedinUrl": "https://www.linkedin.com/in/gabby-h-159141202/",
+          "linkedinUrl": "https://www.linkedin.com/in/gabrielle-j-h-159141202/",
           "image": "/public/recommendations/Gabby-Hurst.jpeg",
           "featured": true
         }
@@ -16328,7 +16328,7 @@
       "id": "patricia-anthony",
       "tier": "primary",
       "recency": "recent",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-17",
       "reference": "I am pleased to recommend Chan Meng, who recently completed Master of Applied Computing with distinction at Lincoln Univesity, NZ. Throughout her studies, Chan Meng demonstrated excellent technical skills, a strong work ethic, and an inquisitive nature. She consistently excelled in both coursework and practical projects, approaching challenges with critical thinking and creativity.\n\nChan Meng is hardworking, detail-oriented, and highly motivated to expand her knowledge. Her ability to work independently and collaboratively, along with her excellent problem-solving skills, makes her a valuable asset in any setting.\n\nI have no doubt that Chan Meng will succeed in her future endeavours and I highly recommend her for any job opportunity in computing.\n\nSincerely,\nPatricia Anthony\nAsscociate Professor in Applied Computing\nLincoln University",
       "meta": {
         "x_brand": {
@@ -18475,6 +18475,6 @@
     "version": "v1.0.0",
     "lastModified": "2026-12-17",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-17T06:38:09.800Z"
+    "buildTimestamp": "2026-12-17T06:44:37.257Z"
   }
 }

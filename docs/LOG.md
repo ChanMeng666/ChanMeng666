@@ -656,3 +656,9 @@ docs/ecosystem/lineage.yaml, docs/ecosystem/archlang-context.md, docs/INDEX.md
 
 ## [2026-12-17] fix | Confine film staging and wiki outputs and preserve unrelated draft assets
 scripts/stage-distribution.mjs, scripts/build-wiki.mjs, scripts/lib/resolve-contained-path.mjs, schema/profile.schema.json, distribution/plan.yaml, distribution/README.md
+
+## [2026-12-17] fix | Review four awards, ten certificates, four recommendations, three merged contributions and the CopilotKit role. Align reviewer handles, contribution descriptions and a recommendation link with the source records
+data/profile/{10-career,25-contributions,30-recognition,50-references,90-meta}.yaml
+
+## [2026-12-17] fix | Report the merge month of upstream pull requests in the digital twin
+scripts/build-llms-twin.mjs, dist/llms-twin.txt, tests/contribution-dates.test.mjs

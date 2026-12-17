@@ -69,7 +69,7 @@ openSourceContributions:
   - id: wshobson-agents-62-security-agents
     tier: primary
     recency: recent
-    lastUpdated: "2026-05-26"
+    lastUpdated: "2026-12-17"
     repo: wshobson/agents
     repoUrl: https://github.com/wshobson/agents
     type: pull-request
@@ -81,23 +81,18 @@ openSourceContributions:
     mergedAt: "2025-09-15"
     category: ai-tooling
     summary: |
-      Added comprehensive security-focused Claude Code expert agents and
-      refined existing agent descriptions across the canonical
-      community-maintained agents catalogue. 448 lines added across 3 files.
+      Added three Claude Code agents for backend, frontend and mobile
+      security reviews. The pull request added 448 lines across three files.
     impact: |
-      Merged into wshobson/agents — the canonical community collection of
-      99 specialized AI agents, 67 focused plugins, 107 agent skills, and
-      15 workflow orchestrators distributed through the Claude Code
-      marketplace and the Smithery namespace (`smithery.ai/skills?ns=wshobson`).
-      2 thumbs-up reactions. Contribution badge surfaced on Chan's GitHub
-      profile via the canonical fork relationship.
+      @wshobson merged the three agent definitions into wshobson/agents
+      on 15 September 2025.
     reactions: 2
     comments: 2
 
   - id: copilotkit-2068-femtracker-demo
     tier: primary
     recency: recent
-    lastUpdated: "2026-05-26"
+    lastUpdated: "2026-12-17"
     repo: CopilotKit/CopilotKit
     repoUrl: https://github.com/CopilotKit/CopilotKit
     type: pull-request
@@ -114,18 +109,17 @@ openSourceContributions:
       built on CopilotKit + LangGraph) to CopilotKit's official `demos_2025`
       folder. 341 lines added.
     impact: |
-      Merged by maintainer @tyler-slaton into CopilotKit/CopilotKit (37.5k
-      GitHub stars as of 2026-09-24; 36.1k at the time of the 2026-05 review).
-      Public showcase of Chan's FemTracker Agent project
-      inside the canonical CopilotKit demo collection that ships with the
-      framework's example documentation.
+      @tylerslaton merged the FemTracker Agent demo into CopilotKit's
+      community collection at `community/demos_2025/femtracker-agent.md`.
+      CopilotKit had 37.5k GitHub stars on 24 September 2026 and 36.1k
+      at the time of the May 2026 review.
     reactions: 0
     comments: 4
 
   - id: copilotkit-2529-claude-code-mcp-docs
     tier: primary
     recency: recent
-    lastUpdated: "2026-05-26"
+    lastUpdated: "2026-12-17"
     repo: CopilotKit/CopilotKit
     repoUrl: https://github.com/CopilotKit/CopilotKit
     type: pull-request
@@ -137,14 +131,11 @@ openSourceContributions:
     mergedAt: "2025-10-09"
     category: ai-tooling
     summary: |
-      Added Claude Code-specific setup instructions to CopilotKit's official
-      MCP server documentation page so developers using Claude Code (rather
-      than Cursor or Claude Desktop) get a first-class onboarding path. 62
-      lines added.
+      Added 62 lines to CopilotKit's MCP server guide, covering Claude
+      Code setup commands, expected output and verification.
     impact: |
-      Merged by maintainer @brandon-mcconnell into CopilotKit/CopilotKit.
-      Closes a documentation gap that was actively blocking Claude Code
-      adopters from integrating CopilotKit's MCP server features.
+      @brandonmcconnell merged the instructions into the shared guide
+      at `docs/snippets/shared/guides/mcp-server-setup.mdx`.
     reactions: 0
     comments: 4
 

@@ -327,7 +327,7 @@ const contribs = (profile.openSourceContributions ?? []).filter(notArchive);
 if (contribs.length) {
   h3("Contributions to other open-source projects");
   for (const c of contribs) {
-    const s = scrubText(`${c.repo} #${c.number}, "${c.title}" (${c.state}, ${month(c.date)}): ${flat(c.summary)}`);
+    const s = scrubText(`${c.repo} #${c.number}, "${c.title}" (${c.state}, ${month(c.mergedAt ?? c.date)}): ${flat(c.summary)}`);
     if (s) out.push(`- ${s} ${c.url ?? ""}`.trim());
   }
   out.push("");

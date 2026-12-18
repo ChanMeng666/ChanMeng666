@@ -22,6 +22,18 @@ bottom row of up to three chips or figure pairs. The stage holds the product's
 interface, redrawn in vectors and running; a scene may carry one label of up to four
 words and nothing else that is not part of that interface.
 
+The ArchLang card's layout follows ArchLang's delegated ruling RM-D312 and card RM9.233,
+written into the redesign plan the owner told us to start on 2026-12-18. Its departure
+from this guide's "every card has an identity panel" rule is for this card only. The
+owner delegated that decision on 2026-12-19, and ArchLang's delegated ruling RM-D319
+records it: every other card keeps its panel. The card is also
+the hero of ArchLang's own README, which GitHub shows about 823 px wide, so 0.63 of its
+size. A static panel took a third of the width there, and its 10 px code lines rendered
+at about 6 px. The editor and the sheet now share the width, the wordmark signs the
+sheet's foot, and the still frame's foot carries the old panel's tagline and licence in
+one quiet line. No text on it is set below 16 px, which renders at about 10 px in that
+README.
+
 The stage is the whole idea. An animated name with drifting confetti is a
 business card. A card earns its place when the motion carries information: source
 code is typed and a floor plan compiles; an agent drafts, checks and fixes in passes;
@@ -29,7 +41,7 @@ a phone scrolls a feed and an orchestrator's log reacts.
 
 | Card | What the stage shows | Size | Loop |
 |---|---|---|---|
-| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle as the GLB passes four checks. | 615.3 KiB | 43.0 s |
+| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle beside a small copy of its plan and the 3D package's own label and limits lines. | 608.6 KiB | 43.0 s |
 | ArchCanvas | One studio session: brief, draft in passes, an edit in plain words, the agent's own advisory, a still of the product's 3D preview, and export | 179 KB | 29.2 s |
 | GAVIGO IRE | A phone playing the feed’s real videos and gameplay beside the orchestration log, each reacting to the other | 466 KB | 21.0 s |
 | She Sharp | A Slack sync, the visitor assistant's tool call, mentor matching, the mailing list's first send, the agent skills | 180 KB | 27.0 s |
@@ -57,7 +69,7 @@ profile on 2026-10-07, light and dark:
 | A nested `<svg>` with its own `viewBox` | Hover or click interaction |
 | `<image href="data:image/jpeg;base64,…">` | |
 | `@media (prefers-reduced-motion: reduce)` | |
-| Files up to the verified 619 KiB ceiling (ArchLang is 615.3 KiB) | |
+| Files up to the verified 619 KiB ceiling (ArchLang is 608.6 KiB) | |
 
 `data:image/webp` is not yet in the table: the ArchLang card's 3D scene is the
 first card to use it (frames rendered by `scripts/cards/archlang-3d-frames.mjs`
@@ -195,7 +207,8 @@ characters costs a few dozen paths per font.
   the id; shortening `displayReg-1a` to `_a01a`, with one unused weight dropped,
   took 34 KB off one card.
 - When a font lacks a character (a diameter sign, an arrow), fall back per glyph to
-  a second font **with the same units-per-em**.
+  a second font **with the same units-per-em**. Measure a run with the same fallback
+  it is drawn with, so a check that it clears its neighbour reads the real widths.
 - Outline the text of embedded drawings too. Compiler output arrives with `<text>`
   elements; a small rewriter turns each into a glyph run, honouring `text-anchor`,
   `font-weight`, `dominant-baseline` and `transform`.
@@ -325,8 +338,8 @@ services sheets. Both sheet views use the same vectors at different scales.
 | 15.5–18.5 | Plumbing sheet P-01 and bathroom detail |
 | 18.5–22.5 | Change one dimension |
 | 22.5–27 | Raise and clear a lint finding |
-| 27–39 | Build the GLB, raise the studio and turn it 360° |
-| 39–43 | Output formats and finished 3D view (also the reduced-motion still) |
+| 27–39 | Raise the studio and turn it 360°, beside a small copy of the plan and the 3D package's label and limits lines |
+| 39–43 | Output formats; the stage switches back to Plan and shows the studio's drawing; the tagline and licence in the foot (also the reduced-motion still) |
 
 - Two or three animations on screen at once. Everything else is still.
 - A scene holds for 4 to 6 seconds. A reader needs about a second to find the
@@ -365,14 +378,28 @@ sources, a film master, a system font.
   committed.
 - The README renders the committed file. Nothing above affects what a visitor sees.
 
-For the ArchLang card, `ARCHLANG_ROOT` defaults to the sibling `../archlang`.
-The committed 3D strip matches the studio gallery files at ArchLang commit
-`3ec237416` and `packages/archlang-3d` version 0.7.0 with its built CLI.
-`ARCHLANG_MEP_ROOT` defaults to `../archlang-mep` and may point directly to
-the installed npm package `archlang-mep@0.2.0` with its ArchLang peer.
-`npm run build:cards -- archlang` renders both services sheets from that same
-studio source. The card omits the sheet legends and schedules and uses eight of
-the eleven rise poses to fit the vectors. The full 5° turn is retained.
+For the ArchLang card, `ARCHLANG_ROOT` defaults to the sibling `../archlang`, and
+both the card and `scripts/cards/archlang-3d-frames.mjs` read it. What the card prints
+about the plans comes from that one checkout at build time: the gallery pair and its
+model, the two examples, the compiler that draws, describes and lints them (its built
+`dist/`, not this repo's installed copy), the 3D package's label and limits lines, and
+the community package's author and note (`site-shared/community.json`). The rest is
+typed in the generator, each string from an ArchLang surface that already says it: the
+`COPY` table (the brief and status lines, the scene labels, the formats line and its
+caption, the clean-lint verdict, the Plan | 3D switch, the tagline and licence), the
+"Community package: MEP" and "OUTPUT" labels, the room table's column heads, and the
+facts line's template. The committed card and 3D strip match
+ArchLang commit `b223a5b8d` (core 1.74.1) and `packages/archlang-3d` version 0.12.0
+with its built CLI. `ARCHLANG_MEP_ROOT` defaults to `../archlang-mep`; the services
+scene is drawn by `archlang-mep` 0.2.2 (its release commit `3674add`), with that same
+ArchLang build as its peer. `npm run build:cards -- archlang` renders both services
+sheets from the same studio source. The card omits the sheet legends and schedules
+and uses eight of the eleven rise poses to fit the vectors. The full 5° turn is
+retained. The 3D scene's words are the package's `PREVIEW_LABEL` and
+`PREVIEW_LIMITS`, read from that checkout's built `packages/archlang-3d/dist/browser.js`
+and set beside a small copy of the plan, as ArchLang's rule for a 3D preview asks. The
+build still runs the package's CLI on the studio and fails unless the checks the label
+names pass; their ids are not shown on the card.
 
 ## 10. Verify it
 
@@ -389,6 +416,10 @@ Looking at one frame in a browser is not verification.
 4. **The real host.** Push, open the profile, confirm each image decoded
    (`naturalWidth` is 1300) and capture it playing.
 5. **The project's own gates.** Schema, asset audit, copy lint.
+6. **Text at the width it is shown.** A card shown narrower than 1300 px is scaled
+   down with all its text: ArchLang's README shows its card at about 823 px, 0.63 of
+   its size. Measure each glyph run's rendered size there, and set nothing that lands
+   below 10 px; for that README the floor is 16 px in the file.
 
 ## 11. Mistakes worth not repeating
 

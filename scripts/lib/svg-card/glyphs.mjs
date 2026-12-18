@@ -75,8 +75,9 @@ export class GlyphSet {
     return { items, width: x - (glyphs.length ? tracking * font.unitsPerEm : 0), upm: font.unitsPerEm };
   }
 
-  measure(str, { font, size, tracking = 0 }) {
-    const { width, upm } = this.#layout(str, font, tracking);
+  // `fallback` as in text(), so a run that borrows a glyph measures as it draws.
+  measure(str, { font, size, tracking = 0, fallback }) {
+    const { width, upm } = this.#layout(str, font, tracking, fallback);
     return (width * size) / upm;
   }
 

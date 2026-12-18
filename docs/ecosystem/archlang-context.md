@@ -39,7 +39,7 @@ For one topic, run `node scripts/build-archlang-context.mjs --find feedback` fro
 - Read specs/README.md by topic and `node scripts/specs.mjs TERM` for dated decisions. Keep records append-only. Run `node scripts/specs.mjs --check`. Product tests never depend on lab files.
 
 ### chanmeng-social-ledger
-- Keep original feedback, receipts and per-stream cursors here. Read AGENTS.md before access. Check the person and thread with scripts/interactions.mjs before drafting. No sending from the ledger. Respect its push restriction. Keep private material out of public outputs.
+- Keep original feedback, receipts and per-stream cursors here. Read AGENTS.md before access. Check the person and thread with scripts/interactions.mjs before drafting. No sending from the ledger. Agents push and merge their own ledger commits to main with `node scripts/ledger-push.mjs` (owner ruling 2026-12-18); never force-push. Keep private material out of public outputs.
 
 ### chanmeng-marketing
 - Use calendar.yaml for publishing dates. Verify copy against the current product and positioning. Scheduling or drafting does not authorize sending.

@@ -21,7 +21,7 @@ test("the checked-in instructions and routing table reproduce without sibling re
     "hard rules", "ADRs", "budget", "size", "file limit", "baseline", "DNS", "Workers plan", "cpu_ms",
     "new public repos", "packages", "new syntax", "spec bytes", "ListAgents", "two executors", "4 GB",
     "No pull, install or checkout", "Never use git stash", ".claude-scratch", ".Codex-scratch", "claude-kept/",
-    "new issue and external PR", "Sonnet", "Opus", "never Fable", "Two rounds", "green CI",
+    "new issue and external PR", "Sonnet", "Opus", "never Fable", "Two rounds", "green CI", "Skipped legs", "identical tree",
     "latest main push", "train/*", "reviewed <full SHA>", "--match-head-commit", "sync:main", "rev-parse",
     "new-worktree.ps1", "remove-worktree.ps1", "junction", "npm run build", "check:quick", "docs:build",
     "npm run typecheck && npm run lint", "named test files", "--guard-tests", "One CI run", "gh pr ready",
@@ -43,6 +43,22 @@ test("startup is scoped, routing returns local names and private visibility", ()
   assert.equal(query.status, 0, query.stderr);
   const homes = query.stdout.trim().split("\n").flatMap((row) => JSON.parse(row).homes);
   assert.ok(homes.some((h) => h.localFolder === "chanmeng-social-ledger" && h.visibility === "private"));
+});
+
+test("translated terms preserve topic routing and failed searches keep stdout clean", () => {
+  for (const [term, folder] of [
+    ["生成耗时", "archcanvas-lab"], ["生成时间", "archcanvas-lab"], ["LATENCY", "archcanvas-lab"],
+    ["网友反馈", "chanmeng-social-ledger"], ["用户反馈", "chanmeng-social-ledger"], ["反馈", "chanmeng-social-ledger"],
+  ]) {
+    const result = cli("--find", term);
+    assert.equal(result.status, 0, result.stderr);
+    const rows = result.stdout.trim().split("\n").map((line) => JSON.parse(line));
+    assert.ok(rows.some((r) => r.homes.some((h) => h.localFolder === folder)), term);
+  }
+  const missing = cli("--find", "反馈", "zzz-no-topic");
+  assert.equal(missing.status, 1);
+  assert.equal(missing.stdout, "");
+  assert.match(missing.stderr, /--start FOLDER/);
 });
 
 test("bad and empty queries fail without rewriting the graph", () => {

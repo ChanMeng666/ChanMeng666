@@ -12,7 +12,7 @@ else (L2) is opened on demand, when its "read when" matches the task.
 |---|---|---|
 | `CLAUDE.md` | 195 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 670 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 673 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -102,9 +102,9 @@ Skills hold procedures and load when their description matches the task.
 | Skill | Lines | Use when | Also in the folder |
 |---|---|---|---|
 | `career-copy` (`.claude/skills/career-copy/SKILL.md`) | 87 | Use when a career fact changes and copy must change with it (new role, project, metric, title, date, award, recommendation), to strengthen or audit CV, ATS resume, LinkedIn profile or cover-letter copy, or to judge whether a claim is safe to make. Not for visuals or the code that renders surfaces. | references/surfaces.md (87) |
-| `linkedin-sync` (`.claude/skills/linkedin-sync/SKILL.md`) | 33 | Use to sync or refresh Chan's LinkedIn posts (her profile or the ArchCanvas company page) or before answering how her posts did when the register is older than her latest post. The procedure lives in the private repo chanmeng-social-ledger; this stub only says where. Not for writing posts or the profile copy (that is career-copy). | — |
+| `linkedin-sync` (`.claude/skills/linkedin-sync/SKILL.md`) | 14 | Locate the LinkedIn profile and ArchCanvas page registers or refresh stale captures. | — |
 | `suno-sync` (`.claude/skills/suno-sync/SKILL.md`) | 39 | Use to sync or refresh Chan's Suno songs and playlists (@chanmeng666 and @chanmeng) into the suno/ register, or before answering anything about her songs or albums when the register is older than her latest song. Not for making or publishing songs, nor for the README Suno cards. | — |
-| `x-sync` (`.claude/skills/x-sync/SKILL.md`) | 28 | Use to sync or refresh Chan's X (Twitter) posts (@chanmeng666) or before answering how her X posts did when the register is older than her latest post. The procedure lives in the private repo chanmeng-social-ledger; this stub only says where. Not for writing, posting or deleting posts. | — |
+| `x-sync` (`.claude/skills/x-sync/SKILL.md`) | 13 | Locate the X (Twitter) register or refresh stale captures. | — |
 
 Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 

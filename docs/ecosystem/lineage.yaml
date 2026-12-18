@@ -966,7 +966,7 @@ topicHomes:
     notes: "Product facts and rules live in the app's AGENTS.md and .claude/rules/."
   - topic: "ArchCanvas decision records and handoffs"
     homes:
-      - {repo: ChanMeng666/archcanvas-lab, path: specs/README.md, note: "index of the append-only dated specs; find the latest handoff by topic"}
+      - {repo: ChanMeng666/archcanvas-lab, path: specs/README.md, note: "index of the append-only dated specs; find the latest handoff by topic, including generation time and latency"}
     notes: ""
   - topic: "Evidence, experiments and eval records"
     homes:

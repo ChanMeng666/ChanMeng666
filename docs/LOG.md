@@ -695,3 +695,6 @@ scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.m
 
 ## [2026-12-19] change | ArchLang card rebuilt from ArchLang main: the current studio pair (its model, file, lines and areas), the examples and the compiler all read from that checkout, the 3D strip re-rendered from archlang-3d 0.12.0, the services scene from archlang-mep 0.2.2; the 3D scene sets the plan beside the preview with the package's label and limits lines; the still frame's foot carries the tagline and licence
 scripts/cards/{archlang,archlang-3d-frames}.mjs, scripts/cards/assets/archlang-3d/*, scripts/lib/svg-card/glyphs.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md
+
+## [2026-12-19] change | ArchLang card: the still frame (and reduced motion) switches back to Plan and shows the studio's drawing, so the 3D view appears only beside its plan and both lines; the services scenes' foot credits archlang-mep's author and says it is not a compliance check, read from ArchLang's community.json; the guide states RM-D312 as a delegated ruling and names the typed strings
+scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md

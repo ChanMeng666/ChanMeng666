@@ -20,8 +20,8 @@
 //             own viewer and turns a full circle, while the pane sets the plan beside it
 //             with the package's own label and limits lines; the build runs the package's
 //             CLI on the same file and fails unless the checks the label names pass
-//   outputs   the formats, and the tagline and licence in the foot; the 3D end view
-//             stays. This is the still frame
+//   outputs   the formats, and the tagline and licence in the foot; the stage switches
+//             back to Plan and shows the studio's drawing. This is the still frame
 //
 // The 3D picture is the only raster on the card, because a rendered building is a
 // picture by nature: frames the package's viewer drew (archlang-3d-frames.mjs). The
@@ -79,6 +79,7 @@ export const ARCHLANG_INPUTS = {
   cli3d: `${ARCH}/packages/archlang-3d/dist/cli.js`,
   pkg3d: `${ARCH}/packages/archlang-3d/package.json`,
   preview3d: `${ARCH}/packages/archlang-3d/dist/browser.js`, // the package's "./browser" entry: its PREVIEW_* lines
+  community: `${ARCH}/site-shared/community.json`, // the community package's author and ArchLang's note on it
   mep: `${MEP}/src/index.js`,
   mepPackage: `${MEP}/package.json`,
 };
@@ -411,9 +412,9 @@ export async function buildArchlangCard({ glyphs, root }) {
   const sheetGroup = (attrs, box, inner) => `<g ${attrs}><g clip-path="url(#sheet)"><g transform="${place(box).transform}">${inner(place(box).k)}</g></g></g>`;
   const FOOT = { font: "mono", size: TEXT, x: SHEET.x + 18, y: footY + 22, fallback: "symbols" };
   let footWidth = 0; // the longest foot line, which must clear the wordmark
-  const footText = (text, fill = SHEET_T.ink) => {
-    footWidth = Math.max(footWidth, glyphs.measure(text, FOOT)); // the glyphs' own advances, borrowed ones too
-    return glyphs.text(text, { ...FOOT, fill });
+  const footText = (text, fill = SHEET_T.ink, face = {}) => {
+    footWidth = Math.max(footWidth, glyphs.measure(text, { ...FOOT, ...face })); // the glyphs' own advances, borrowed ones too
+    return glyphs.text(text, { ...FOOT, ...face, fill });
   };
 
   const defs = [
@@ -575,11 +576,13 @@ export async function buildArchlangCard({ glyphs, root }) {
   // Keep one copy of the walls and fixtures for the plan, overlays and detail crops.
   const isAnnotation = (layer) => layer.id.startsWith("A-ANNO-");
   defs.push(`<g id="studio">${drawing.filter((l) => !isAnnotation(l)).map((l) => l.svg).join("")}</g>`);
+  // its dimensions and room labels, once: the figure scene and the still frame both show them
+  defs.push(`<g id="studioa">${drawing.filter(isAnnotation).map((l) => l.svg).join("")}</g>`);
   const fadePlan = rule(`0%,${p(SC.mep[0] - 0.3)}{opacity:1}${p(SC.mep[0] + 0.2)},100%{opacity:.38}`);
   sheets.push(sheetGroup(shown([[0, SC.mep[1]]]), studioBox, () => `<use class="${fadePlan}" href="#studio"/>`));
   sheets.push(
     sheetGroup(shown(studioWins), studioBox, (k) =>
-      drawing.filter(isAnnotation).map((l) => l.svg).join("") +
+      '<use href="#studioa"/>' +
       // each room outlined as its row of the table arrives
       rooms
         .map((rm, n) => `<rect ${span(t3 + 0.35 + n * 0.3, SC.figure[1] - 0.35, 0.2, 0.25)} x="${rm.bbox.x}" y="${rm.bbox.y}" width="${rm.bbox.w}" height="${rm.bbox.h}" fill="${PLUM}" fill-opacity=".1" stroke="${PLUM}" stroke-width="${Math.round(1.6 / k)}"/>`)
@@ -621,7 +624,7 @@ export async function buildArchlangCard({ glyphs, root }) {
     electrical: `${x0} ${kitchen.y - 250} ${winW} ${winH}`,
     plumbing: `${x0} ${Math.round(bath.y + bath.h / 2 - winH / 2)} ${winW} ${winH}`,
   };
-  for (const { name, number, result } of services) {
+  for (const { name, result } of services) {
     const electrical = name === "electrical";
     const win = electrical ? [mepStart, swap] : [swap, mepEnd];
     const layers = splitLayers(result.svg, name).layers.filter((l) => /^(E-|M-|P-)/.test(l.id));
@@ -636,8 +639,14 @@ export async function buildArchlangCard({ glyphs, root }) {
     panes.push(`<g ${shown([win])}>` +
       glyphs.text(file, { font: "displayMid", size: 22, x: E.x + 16, y: labelY + 34, fill: SHEET_T.ink }) +
       `<svg x="${DETAIL.x}" y="${DETAIL.y}" width="${DETAIL.w}" height="${DETAIL.h}" viewBox="${windows[name]}" overflow="hidden">${underlay}${overlay}</svg></g>`);
-    foots.push(`<g ${shown([win])}>${footText(`${planFile}  /  ${number}`)}</g>`);
   }
+  // Under both sheets, who made them and what they are not, in ArchLang's own words for the
+  // package (site-shared/community.json: its entry's author, and the note every entry carries).
+  const community = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.community), "utf8"));
+  const mepEntry = community.community?.find((c) => c.name === mepPackage.name);
+  const notCheck = community.entryNote?.match(/\b(not a compliance check)\b/)?.[1];
+  if (!mepEntry?.author || !notCheck) throw new Error("archlang card: community.json no longer names archlang-mep's author or says it is not a compliance check");
+  foots.push(`<g ${shown([SC.mep])}>${footText(`${mepEntry.name} by ${mepEntry.author}  ·  ${notCheck}`, SHEET_T.ink, { font: "displayReg" })}</g>`);
 
   // ── 6 · outputs (the still frame): the brief above, the formats, a caption ──
   const OUT = { y: BUB.y + BUB.h + 34 };
@@ -770,6 +779,7 @@ export async function buildArchlangCard({ glyphs, root }) {
 
   // ══ 6 · model: the same plan in archlang-3d's own viewer, and its GLB ═══════
   const [MS, ME] = SC.model;
+  const OS = SC.outputs[0];
   const manifest = JSON.parse(readFileSync(path.join(FRAMES_DIR, "manifest.json"), "utf8"));
   const pkg3d = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.pkg3d), "utf8")).version;
   if (manifest.planSha !== sha(planSrc) || manifest.archlang3d !== pkg3d)
@@ -864,7 +874,8 @@ export async function buildArchlangCard({ glyphs, root }) {
         const w = btnW[n];
         const tx = bx + (w - glyphs.measure(v.toUpperCase(), SW_FONT)) / 2;
         const ty = SW.y + SW.pad + 23;
-        const pressed = n === 0 ? `class="${rule(`0%,${p(PRESS)}{opacity:1}${p(PRESS + 0.15)},100%{opacity:0}`)}" opacity="0"` : on(PRESS, 0.15);
+        // pressed to 3D for the model scene, back to Plan for the still frame
+        const pressed = n === 0 ? shown([[0, PRESS + 0.15], [OS, T]], 0.15) : shown([[PRESS, OS]], 0.15);
         const out =
           glyphs.text(v.toUpperCase(), { ...SW_FONT, x: tx, y: ty, fill: SHEET_T.ink }) +
           `<g ${pressed}><rect x="${bx}" y="${SW.y + SW.pad}" width="${w}" height="${SW.h}" rx="2" fill="${SHEET_T.ink}"/>` +
@@ -874,8 +885,11 @@ export async function buildArchlangCard({ glyphs, root }) {
         return out;
       })
       .join("");
+  // The 3D view is shown only beside its plan and the package's two lines (the model scene);
+  // the still frame switches back to the plan: the same studio drawing, at sheet size.
   sheets.push(
-    `<g ${shown([[MS, T]])} clip-path="url(#sheet)"><rect x="${SHEET.x}" y="0" width="${SHEET.w}" height="${footY}" fill="${frames3d[0].box.ground}"/>${images.join("")}</g>` +
+    `<g ${shown([SC.model])} clip-path="url(#sheet)"><rect x="${SHEET.x}" y="0" width="${SHEET.w}" height="${footY}" fill="${frames3d[0].box.ground}"/>${images.join("")}</g>` +
+      sheetGroup(shown([SC.outputs]), studioBox, () => '<use href="#studio"/><use href="#studioa"/>') +
       `<g ${shown([[MS, T]], 0.2)}>${switchSvg}</g>`,
   );
   // The package's two lines for a surface that shows its preview (PREVIEW_LABEL, then

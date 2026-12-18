@@ -22,9 +22,10 @@ bottom row of up to three chips or figure pairs. The stage holds the product's
 interface, redrawn in vectors and running; a scene may carry one label of up to four
 words and nothing else that is not part of that interface.
 
-The ArchLang card departs from the identity-panel rule above, on the owner's approved
-plan for it (ArchLang ruling RM-D312 and card RM9.233: the logo shrinks to a corner and
-the story fills the frame); the owner is to confirm that departure here. The card is also
+The ArchLang card's layout follows ArchLang's delegated ruling RM-D312 and card RM9.233,
+written into the redesign plan the owner told us to start on 2026-12-18. Its departure
+from this guide's "every card has an identity panel" rule is for this card only and
+awaits the owner's confirmation. The card is also
 the hero of ArchLang's own README, which GitHub shows about 823 px wide, so 0.63 of its
 size. A static panel took a third of the width there, and its 10 px code lines rendered
 at about 6 px. The editor and the sheet now share the width, the wordmark signs the
@@ -39,7 +40,7 @@ a phone scrolls a feed and an orchestrator's log reacts.
 
 | Card | What the stage shows | Size | Loop |
 |---|---|---|---|
-| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle beside a small copy of its plan and the 3D package's own label and limits lines. | 607.7 KiB | 43.0 s |
+| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle beside a small copy of its plan and the 3D package's own label and limits lines. | 608.6 KiB | 43.0 s |
 | ArchCanvas | One studio session: brief, draft in passes, an edit in plain words, the agent's own advisory, a still of the product's 3D preview, and export | 179 KB | 29.2 s |
 | GAVIGO IRE | A phone playing the feed’s real videos and gameplay beside the orchestration log, each reacting to the other | 466 KB | 21.0 s |
 | She Sharp | A Slack sync, the visitor assistant's tool call, mentor matching, the mailing list's first send, the agent skills | 180 KB | 27.0 s |
@@ -67,7 +68,7 @@ profile on 2026-10-07, light and dark:
 | A nested `<svg>` with its own `viewBox` | Hover or click interaction |
 | `<image href="data:image/jpeg;base64,…">` | |
 | `@media (prefers-reduced-motion: reduce)` | |
-| Files up to the verified 619 KiB ceiling (ArchLang is 607.7 KiB) | |
+| Files up to the verified 619 KiB ceiling (ArchLang is 608.6 KiB) | |
 
 `data:image/webp` is not yet in the table: the ArchLang card's 3D scene is the
 first card to use it (frames rendered by `scripts/cards/archlang-3d-frames.mjs`
@@ -337,7 +338,7 @@ services sheets. Both sheet views use the same vectors at different scales.
 | 18.5–22.5 | Change one dimension |
 | 22.5–27 | Raise and clear a lint finding |
 | 27–39 | Raise the studio and turn it 360°, beside a small copy of the plan and the 3D package's label and limits lines |
-| 39–43 | Output formats and finished 3D view, the tagline and licence in the foot (also the reduced-motion still) |
+| 39–43 | Output formats; the stage switches back to Plan and shows the studio's drawing; the tagline and licence in the foot (also the reduced-motion still) |
 
 - Two or three animations on screen at once. Everything else is still.
 - A scene holds for 4 to 6 seconds. A reader needs about a second to find the
@@ -377,10 +378,16 @@ sources, a film master, a system font.
 - The README renders the committed file. Nothing above affects what a visitor sees.
 
 For the ArchLang card, `ARCHLANG_ROOT` defaults to the sibling `../archlang`, and
-both the card and `scripts/cards/archlang-3d-frames.mjs` read it. Everything the card
-prints comes from that one checkout at build time: the gallery pair and its model, the
-two examples, and the compiler that draws, describes and lints them (its built
-`dist/`, not this repo's installed copy). The committed card and 3D strip match
+both the card and `scripts/cards/archlang-3d-frames.mjs` read it. What the card prints
+about the plans comes from that one checkout at build time: the gallery pair and its
+model, the two examples, the compiler that draws, describes and lints them (its built
+`dist/`, not this repo's installed copy), the 3D package's label and limits lines, and
+the community package's author and note (`site-shared/community.json`). The rest is
+typed in the generator, each string from an ArchLang surface that already says it: the
+`COPY` table (the brief and status lines, the scene labels, the formats line and its
+caption, the clean-lint verdict, the Plan | 3D switch, the tagline and licence), the
+"Community package: MEP" and "OUTPUT" labels, the room table's column heads, and the
+facts line's template. The committed card and 3D strip match
 ArchLang commit `b223a5b8d` (core 1.74.1) and `packages/archlang-3d` version 0.12.0
 with its built CLI. `ARCHLANG_MEP_ROOT` defaults to `../archlang-mep`; the services
 scene is drawn by `archlang-mep` 0.2.2 (its release commit `3674add`), with that same

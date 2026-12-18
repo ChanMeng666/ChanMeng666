@@ -54,8 +54,6 @@ ArchLang is a programming language I designed for architecture: you write a floo
 • Hand-written lexer + recursive-descent parser in pure TypeScript with zero runtime dependencies — the same compiler runs in Node and in the browser.
 • Exports structured diagnostics instead of throwing, with lint / describe / repair pipelines for architectural-soundness checking and circulation analysis.
 • Ships a CLI with JSON output built for AI agents, plus VS Code / LSP tooling and a live browser playground.
-• People found it: 434 GitHub stars and 42 forks by 18 December 2026, a Show HN with 274 points and 70 comments, App Developer Magazine's App of the Day, and listings in the ChatGPT app directory, the Claude Connectors Directory and the official MCP Registry.
-• Others build on it: 12 outside GitHub projects use ArchLang, among them a published npm floor-plan widget and a Revit add-in that bundles the compiler, and 13 of 14 outside pull requests have been merged.
 • Published to npm as @chanmeng666/archlang with its own documentation site. A separate package, @chanmeng666/archlang-3d, raises the same source into a 3D preview — walls, openings, floors, stairs and furniture — and the playground switches to it with Plan | 3D.
 
 Stack: TypeScript, Node.js, Vite, CodeMirror 6, LSP, Vitest.

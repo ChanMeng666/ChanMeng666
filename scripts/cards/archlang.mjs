@@ -17,10 +17,11 @@
 //   change    a constant is scrubbed and every frame is its own compile
 //   check     a lint finding is raised, one line is typed, the finding clears
 //   model     the stage switches to 3D: the same plan rises in @chanmeng666/archlang-3d's
-//             own viewer and turns a full circle, while the pane says, in the package's
-//             own line, that it is checked against the plan; the build runs the package's
-//             CLI on the same file and fails unless those checks pass
-//   outputs   the formats; the 3D end view stays. This is the still frame
+//             own viewer and turns a full circle, while the pane sets the plan beside it
+//             with the package's own label and limits lines; the build runs the package's
+//             CLI on the same file and fails unless the checks the label names pass
+//   outputs   the formats, and the tagline and licence in the foot; the 3D end view
+//             stays. This is the still frame
 //
 // The 3D picture is the only raster on the card, because a rendered building is a
 // picture by nature: frames the package's viewer drew (archlang-3d-frames.mjs). The
@@ -32,9 +33,9 @@
 //
 // Nothing on the sheet is drawn by hand. The brief and the plan are a pair from
 // the ArchLang repo's agent gallery (docs/gallery/: the brief as given, the plan as
-// the agent delivered it), read from the sibling checkout; the other two plans are
-// examples shipped inside the npm package. All are compiled by the real compiler at
-// build time, and the build fails if one reports an error. Every line in the editor
+// the agent delivered it); the other two plans are examples. All are read from the
+// one ArchLang checkout and compiled by that checkout's built compiler at build time,
+// and the build fails if one reports an error. Every line in the editor
 // is cut from the file it names and keeps its line number. While the plan streams,
 // each element of the drawing appears with the line whose prefix of the file first
 // compiles to it (and keeps it), the way the docs home's hero paints the sheet from
@@ -44,7 +45,6 @@ import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { compile, describe, lint } from "@chanmeng666/archlang";
 
 import { outlineTextElements } from "../lib/svg-card/glyphs.mjs";
 import { extentOf, splitLayers } from "../lib/svg-card/plan.mjs";
@@ -65,7 +65,14 @@ const PAIR = "studio";
 const ARCH = process.env.ARCHLANG_ROOT ?? "../archlang";
 const GALLERY = `${ARCH}/docs/gallery`;
 const MEP = process.env.ARCHLANG_MEP_ROOT ?? "../archlang-mep";
+// The community package's release the services scene is drawn with (its own package.json says so).
+const MEP_VERSION = "0.2.2";
+// Everything the card prints comes from the one ArchLang checkout: the gallery pair, the two
+// examples and the compiler that draws and measures them (its built dist, not this repo's copy).
 export const ARCHLANG_INPUTS = {
+  core: `${ARCH}/dist/index.js`,
+  examples: `${ARCH}/examples/parametric.arch`,
+  laneway: `${ARCH}/examples/laneway-house.arch`,
   brief: `${GALLERY}/${PAIR}.brief.txt`,
   plan: `${GALLERY}/${PAIR}.arch`,
   list: `${GALLERY}/gallery.json`,
@@ -77,7 +84,7 @@ export const ARCHLANG_INPUTS = {
 };
 
 // Lines of the plan typed at reading speed; every other statement line streams in whole.
-const KEY_LINES = [/room id=r_main /, /wall id=w_north /, /door id=d_front /, /furniture bed /];
+const KEY_LINES = [/room id=main /, /walls from rooms /, /door on hall\.bottom /, /furniture double_bed /];
 const SCRUB = { file: "parametric", param: "H", from: 5000, to: 6000, step: 250, excerpt: [[/^\s*let WALL/, 3], [/^\s*for i in/, 4]] };
 // What PREVIEW_LABEL's "checked against the plan" means, as archlang-3d's payload.ts says it:
 // every 3D element comes from the plan's elements (V-SCH-01), every solid is closed (V-GEO-02).
@@ -101,6 +108,7 @@ const EXTENT = new Set(["A-FLOR", "L-SITE", "C-PROP", "A-WALL", "A-ANNO-DIMS"]);
 // The Compile Boundary tokens (archlang/playground/src/styles/tokens.css).
 const SRC = { bg: "#eceef2", surface: "#fbfbfc", fg: "#1a1d23", muted: "#5a616e", border: "rgba(0,0,0,.12)", rule: "#7f858f" };
 const SHEET_T = { paper: "#f5f2ea", panel: "#fbfaf5", ink: "#1c2430", muted: "#5b6470", hairline: "#cfc9bb", grid: "rgba(28,36,48,.07)" };
+const LINE_NO = "#6b7280"; // the editor's line numbers and "…": 4.7:1 on the pane's surface
 const PLUM = "#8052ff"; // graphics only
 const PLUM_DEEP = "#6b3ae0"; // plum as text
 const PLUM_LIGHT_SURFACE = "#6a3df0"; // the mark on a light ground
@@ -121,8 +129,9 @@ const COPY = {
   check: "It checks itself", // PS-D1 card title
   output: "SVG · PDF · DXF · PNG · GLB", // the film: "Export to SVG, DXF, PDF or PNG, and GLB for the 3D preview."
   caption: "You get a dimensioned drawing, and the same text gives the same file every time.", // docs home "How it works", step 3
-  rise: "3D preview", // @chanmeng666/archlang-3d, the package description's own words
-  // The 3D scene's words are the package's own PREVIEW_LEAD and PREVIEW_LABEL, read at build time.
+  identity: "Floor plans as code.", // the identity line (PS-D1), now the still frame's foot
+  licence: "MIT License", // the old identity panel's title block: LICENSE · MIT
+  // The 3D scene's words are the package's own PREVIEW_LABEL and PREVIEW_LIMITS, read at build time.
   views: ["Plan", "3D"], // playground index.html, the stage's Plan | 3D switch
   clean: "No soundness warnings — every room is reachable, bedrooms have windows, the building has an entrance.", // playground lint-panel.ts
 };
@@ -171,6 +180,9 @@ function display(lines, keepComments) {
 }
 
 const without = (all, no) => all.filter((_, i) => i + 1 !== no).join("\n");
+
+// The checkout's own compiler (ARCHLANG_INPUTS.core), loaded when the card is built.
+let compile, describe, lint;
 
 function compiled(source, what) {
   const res = compile(source);
@@ -272,8 +284,9 @@ function relativeGlyphs(defs) {
 }
 
 export async function buildArchlangCard({ glyphs, root }) {
-  const examples = `${root}/node_modules/@chanmeng666/archlang/examples`;
   const at = (f) => (path.isAbsolute(f) ? f : path.join(root, f));
+  ({ compile, describe, lint } = await import(pathToFileURL(at(ARCHLANG_INPUTS.core)).href));
+  const examples = path.dirname(at(ARCHLANG_INPUTS.examples));
   const model = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.list), "utf8")).find((e) => e.id === PAIR)?.model;
   if (!model) throw new Error(`archlang card: gallery.json has no "${PAIR}" entry`);
   const brief = readFileSync(at(ARCHLANG_INPUTS.brief), "utf8").trim();
@@ -351,6 +364,16 @@ export async function buildArchlangCard({ glyphs, root }) {
     return lines;
   };
 
+  // What of a line the pane shows: whole tokens only. A line too long for the pane stops
+  // at a token boundary and ends in "…", so no number is ever cut into another value.
+  const fitted = (text) => {
+    const toks = tokenize(text);
+    const end = (t) => t.col + t.text.length;
+    if (!toks.length || end(toks[toks.length - 1]) <= FIT) return { toks, end: toks.length ? end(toks[toks.length - 1]) : 0, more: null };
+    const kept = toks.filter((t) => end(t) <= FIT - 2);
+    const last = kept.length ? end(kept[kept.length - 1]) : 0;
+    return { toks: kept, end: last, more: last + 1 };
+  };
   // One row of the editor at baseline y. `typed` = { at, dur }: a cover the
   // colour of the pane steps off the row a character at a time; `shownAt` alone:
   // the row arrives whole, as a streamed line does.
@@ -358,15 +381,16 @@ export async function buildArchlangCard({ glyphs, root }) {
     const out = [];
     // one run per colour, all in one column grid: the face is monospaced, so a blank holds a column
     const no = String(line.no);
-    const runs = new Map([["#9aa1ad", uses(no, -12 / ADV - no.length)]]);
-    for (const tok of tokenize(line.text)) {
-      if (tok.col > FIT) continue; // past the pane's edge
+    const vis = fitted(line.text);
+    const runs = new Map([[LINE_NO, uses(no, -12 / ADV - no.length) + (vis.more === null ? "" : uses("…", vis.more))]]);
+    for (const tok of vis.toks) {
       if (swap && tok.col === swap.col) out.push(swap.svg(codeX + tok.col * ADV, y));
-      else runs.set(SYN[tok.kind], (runs.get(SYN[tok.kind]) || "") + uses(tok.text.slice(0, FIT + 1 - tok.col), tok.col));
+      else runs.set(SYN[tok.kind], (runs.get(SYN[tok.kind]) || "") + uses(tok.text, tok.col));
     }
+    if (swap && !vis.toks.some((tok) => tok.col === swap.col)) throw new Error(`archlang card: the scrubbed value on line ${line.no} is past the pane's edge`);
     out.unshift(`<g ${at1(codeX, y)}>${[...runs].map(([fill, u]) => `<g fill="${fill}">${u}</g>`).join("")}</g>`);
     if (typed) {
-      const chars = Math.min(line.text.length, FIT + 1);
+      const chars = vis.more === null ? vis.end : vis.more + 1;
       const w = (chars * ADV).toFixed(1);
       const name = rule(`0%,${p(typed.at)}{transform:translateX(0);animation-timing-function:steps(${chars},end)}${p(typed.at + typed.dur)},100%{transform:translateX(${w}px)}`, `transform:translateX(${w}px);`);
       out.push(`<rect class="${name}" x="${(codeX - 1).toFixed(1)}" y="${y - 17}" width="${codeW}" height="${LH}" fill="${SRC.surface}"/>`);
@@ -388,7 +412,7 @@ export async function buildArchlangCard({ glyphs, root }) {
   const FOOT = { font: "mono", size: TEXT, x: SHEET.x + 18, y: footY + 22, fallback: "symbols" };
   let footWidth = 0; // the longest foot line, which must clear the wordmark
   const footText = (text, fill = SHEET_T.ink) => {
-    footWidth = Math.max(footWidth, ([...text].length * ADV * TEXT) / SIZE); // a monospaced face
+    footWidth = Math.max(footWidth, glyphs.measure(text, FOOT)); // the glyphs' own advances, borrowed ones too
     return glyphs.text(text, { ...FOOT, fill });
   };
 
@@ -397,8 +421,6 @@ export async function buildArchlangCard({ glyphs, root }) {
     // the streaming pane scrolls: a row leaving the top is cut at the line above the newest rows
     `<clipPath id="edp"><rect x="${E.x + 1}" y="${E.y + E.head + 10}" width="${E.w - 2}" height="${E.h - E.head - 11}"/></clipPath>`,
     `<clipPath id="sheet"><rect x="${SHEET.x}" y="${SHEET.y}" width="${SHEET.w}" height="${footY}"/></clipPath>`,
-    // long statements run off the pane; they fade out rather than stop dead
-    `<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="${SRC.surface}" stop-opacity="0"/><stop offset="1" stop-color="${SRC.surface}"/></linearGradient>`,
   ];
   // `dims`: false drops the dimension layer (a plan whose dimensions would crowd the sheet at card size)
   const kept = (svg, prefix, dims = true) => {
@@ -524,7 +546,7 @@ export async function buildArchlangCard({ glyphs, root }) {
       `<g clip-path="url(#edp)"><g class="${scroll}">` +
       planRows.map((l, n) => row(l, planTop + n * LH, slots[n].key ? { typed: slots[n] } : {})).join("") +
       `<rect class="${veil}" x="${E.x + 1}" y="${planTop - 18}" width="${E.w - 2}" height="${planRows.length * LH + 24}" fill="${SRC.surface}"/>` +
-      `</g><rect x="${E.x + E.w - 34}" y="${E.y + E.head + 1}" width="33" height="${E.h - E.head - 2}" fill="url(#fade)"/></g>` +
+      "</g></g>" +
       "</g>",
   );
   panes.push(header(COPY.writtenBy(planFile, model), shown([[SC.plan[0], SC.figure[1]]])));
@@ -569,8 +591,8 @@ export async function buildArchlangCard({ glyphs, root }) {
   // Drop its off-plan legend and schedule before compiling. Keep the service pens,
   // dashed links and fixture positions, including in the enlarged detail at left.
   const mepPackage = JSON.parse(readFileSync(at(ARCHLANG_INPUTS.mepPackage), "utf8"));
-  if (mepPackage.name !== "archlang-mep" || mepPackage.version !== "0.2.0")
-    throw new Error("archlang card: the services sheets require archlang-mep 0.2.0");
+  if (mepPackage.name !== "archlang-mep" || mepPackage.version !== MEP_VERSION)
+    throw new Error(`archlang card: the services sheets require archlang-mep ${MEP_VERSION}`);
   const { designServices, buildSheets } = await import(pathToFileURL(at(ARCHLANG_INPUTS.mep)));
   const design = designServices(planSrc);
   for (const name of ["electrical", "plumbing"]) design[name] = design[name].filter((s) => !s.startsWith("mepnote "));
@@ -580,6 +602,25 @@ export async function buildArchlangCard({ glyphs, root }) {
   panes.push(header(mepPackage.name, shown([SC.mep])));
   panes.push(`<g ${shown([SC.mep])}>${label("Community package: MEP")}</g>`);
   const underlay = '<use href="#studio" opacity=".38"/>';
+  // Two windows onto the same vectors, each the pane's shape and the plan's full width: the
+  // top of the room the kitchen sink stands in (lights and switching), then the band through
+  // the middle of the room the WC stands in (water and drainage). The rooms are describe()'s.
+  const DETAIL = { x: E.x + 16, y: labelY + 46, w: E.w - 32, h: E.y + E.h - 8 - (labelY + 46) };
+  const roomOf = (category) => {
+    const id = studioFacts.furniture.find((f) => f.category === category)?.room;
+    const rm = rooms.find((x) => x.id === id);
+    if (!rm) throw new Error(`archlang card: ${planFile} has no room with a ${category} for the services detail`);
+    return rm.bbox;
+  };
+  const x0 = Math.min(...rooms.map((rm) => rm.bbox.x)) - 350;
+  const winW = Math.max(...rooms.map((rm) => rm.bbox.x + rm.bbox.w)) + 350 - x0;
+  const winH = Math.round((winW * DETAIL.h) / DETAIL.w);
+  const kitchen = roomOf("kitchen_sink");
+  const bath = roomOf("wc");
+  const windows = {
+    electrical: `${x0} ${kitchen.y - 250} ${winW} ${winH}`,
+    plumbing: `${x0} ${Math.round(bath.y + bath.h / 2 - winH / 2)} ${winW} ${winH}`,
+  };
   for (const { name, number, result } of services) {
     const electrical = name === "electrical";
     const win = electrical ? [mepStart, swap] : [swap, mepEnd];
@@ -590,16 +631,11 @@ export async function buildArchlangCard({ glyphs, root }) {
     defs.push(`<g id="${name}"><g class="${draw}">${ink}</g></g>`);
     const overlay = `<use href="#${name}"/>`;
     sheets.push(sheetGroup(shown([win]), studioBox, () => overlay));
-    // Two windows onto the same vectors: kitchenette lights, then bathroom pipes.
-    const detail = electrical ? "-100 -120 4650 2850" : "4700 3100 2850 1750";
     const file = `${name}.svg`;
-    // the detail keeps its window's proportions, so the pane shows that window and no more
-    const [, , vbW, vbH] = detail.split(" ").map(Number);
-    const dh = E.y + E.h - 8 - (labelY + 46);
-    const dw = Math.min(E.w - 32, Math.round((dh * vbW) / vbH));
+    if (!windows[name]) throw new Error(`archlang card: archlang-mep drew a ${name} sheet the card has no window for`);
     panes.push(`<g ${shown([win])}>` +
       glyphs.text(file, { font: "displayMid", size: 22, x: E.x + 16, y: labelY + 34, fill: SHEET_T.ink }) +
-      `<svg x="${E.x + 16}" y="${labelY + 46}" width="${dw}" height="${dh}" viewBox="${detail}" overflow="hidden">${underlay}${overlay}</svg></g>`);
+      `<svg x="${DETAIL.x}" y="${DETAIL.y}" width="${DETAIL.w}" height="${DETAIL.h}" viewBox="${windows[name]}" overflow="hidden">${underlay}${overlay}</svg></g>`);
     foots.push(`<g ${shown([win])}>${footText(`${planFile}  /  ${number}`)}</g>`);
   }
 
@@ -674,7 +710,7 @@ export async function buildArchlangCard({ glyphs, root }) {
       if (!hit || !rm) throw new Error(`archlang card: the ${finding.code} finding no longer points at a room the excerpt shows`);
       const uy = codeTop + hit.n * LH + 6;
       const lead = hit.line.text.match(/^\s*/)[0].length;
-      pane += `<path ${span(LINT_AT, FIX_AT, 0.25, 0.2)} d="M${(codeX + lead * ADV).toFixed(1)} ${uy}H${(codeX + Math.min(hit.line.text.length, FIT) * ADV).toFixed(1)}" stroke="${WARN}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+      pane += `<path ${span(LINT_AT, FIX_AT, 0.25, 0.2)} d="M${(codeX + lead * ADV).toFixed(1)} ${uy}H${(codeX + fitted(hit.line.text).end * ADV).toFixed(1)}" stroke="${WARN}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
       room = (k) => `<rect ${span(LINT_AT, FIX_AT, 0.25, 0.2)} x="${rm.bbox.x}" y="${rm.bbox.y}" width="${rm.bbox.w}" height="${rm.bbox.h}" fill="${WARN}" fill-opacity=".1" stroke="${WARN}" stroke-width="${(1.6 / k).toFixed(0)}" stroke-dasharray="${(5 / k).toFixed(0)} ${(3 / k).toFixed(0)}"/>`;
 
       // the playground's lint row (lint-panel.ts): its message and first hint (the finding's
@@ -682,7 +718,7 @@ export async function buildArchlangCard({ glyphs, root }) {
       // its clean verdict
       const R = { x: E.x + 14, y: codeTop + typedRow.n * LH + 14, h: 62, w: E.w - 28 };
       if (R.y + R.h > E.y + E.h - 6) throw new Error(`archlang card: the ${finding.code} row no longer fits under the excerpt`);
-      const hint = finding.hints[0];
+      const hint = finding.hints[0].replace(/`([^`]*)`/g, "$1"); // the hint without its Markdown code marks
       const wrapped = wrap(COPY.clean, R.w - 30, { font: "displayReg", size: TEXT });
       if (wrapped.length > 2 || glyphs.measure(finding.message, { font: "displayReg", size: 17 }) > R.w - 26 || glyphs.measure(hint, { font: "displayReg", size: TEXT }) > R.w - 26) throw new Error(`archlang card: the ${finding.code} row no longer fits the pane`);
       pane +=
@@ -721,13 +757,12 @@ export async function buildArchlangCard({ glyphs, root }) {
     const factsSvg = frames.every((f) => f.facts === frames[0].facts) ? footText(frames[0].facts) : frames.map((f) => `<g ${cut(f.from, f.to)}>${footText(f.facts)}</g>`).join("");
     foots.push(`<g ${shown([[S, END]])}>${factsSvg}</g>`);
 
-    const gaps = rows.filter((rw, n) => n && rw.n - rows[n - 1].n > 1).map((rw) => glyphs.text("…", { font: "mono", size: SIZE, x: codeX - 12, y: codeTop + (rw.n - 1) * LH, fill: "#9aa1ad", anchor: "end" }));
+    const gaps = rows.filter((rw, n) => n && rw.n - rows[n - 1].n > 1).map((rw) => glyphs.text("…", { font: "mono", size: SIZE, x: codeX - 12, y: codeTop + (rw.n - 1) * LH, fill: LINE_NO, anchor: "end" }));
     panes.push(header(what, shown([[S, END]])));
     panes.push(
       `<g ${shown([[S, END]])}>` +
         label(scene === SCRUB ? COPY.change : COPY.check) +
-        `<g clip-path="url(#ed)">${rows.map((rw) => row(rw.line, codeTop + rw.n * LH, { typed: rw.typed, swap: rw.swap })).join("")}${gaps.join("")}` +
-        `<rect x="${E.x + E.w - 34}" y="${codeTop - 18}" width="33" height="${10 * LH}" fill="url(#fade)"/></g>` +
+        `<g clip-path="url(#ed)">${rows.map((rw) => row(rw.line, codeTop + rw.n * LH, { typed: rw.typed, swap: rw.swap })).join("")}${gaps.join("")}</g>` +
         pane +
         "</g>",
     );
@@ -843,12 +878,15 @@ export async function buildArchlangCard({ glyphs, root }) {
     `<g ${shown([[MS, T]])} clip-path="url(#sheet)"><rect x="${SHEET.x}" y="0" width="${SHEET.w}" height="${footY}" fill="${frames3d[0].box.ground}"/>${images.join("")}</g>` +
       `<g ${shown([[MS, T]], 0.2)}>${switchSvg}</g>`,
   );
-  // The package's own line for a surface that shows its preview (PREVIEW_LABEL): its first
-  // sentence under the stage, the rest in the pane, read from the built package.
-  const { PREVIEW_LEAD, PREVIEW_LABEL } = await import(pathToFileURL(at(ARCHLANG_INPUTS.preview3d)).href);
-  if (typeof PREVIEW_LABEL !== "string" || !PREVIEW_LABEL.startsWith(`${PREVIEW_LEAD} `)) throw new Error("archlang card: archlang-3d's PREVIEW_LABEL no longer opens with PREVIEW_LEAD");
-  const previewSentence = PREVIEW_LABEL.slice(PREVIEW_LEAD.length + 1);
-  foots.push(`<g ${shown([[MS, T]])}>${footText(PREVIEW_LEAD)}</g>`);
+  // The package's two lines for a surface that shows its preview (PREVIEW_LABEL, then
+  // PREVIEW_LIMITS; ArchLang's .claude/rules/archlang-3d.md), read from the built package and
+  // set once, in the pane beside the plan. The foot keeps the plan's facts.
+  const { PREVIEW_LABEL, PREVIEW_LIMITS } = await import(pathToFileURL(at(ARCHLANG_INPUTS.preview3d)).href);
+  if (typeof PREVIEW_LABEL !== "string" || !PREVIEW_LABEL) throw new Error("archlang card: archlang-3d no longer exports PREVIEW_LABEL");
+  if (typeof PREVIEW_LIMITS !== "string" || !PREVIEW_LIMITS) throw new Error("archlang card: archlang-3d no longer exports PREVIEW_LIMITS");
+  foots.push(`<g ${shown([SC.model])}>${footText(factsLine(planSrc, studioFacts.totals))}</g>`);
+  // The still frame signs the sheet as the old identity panel did: the tagline (PS-D1) and the licence.
+  foots.push(`<g ${shown([SC.outputs])}>${footText(`${COPY.identity}  ·  ${COPY.licence}`, SHEET_T.muted)}</g>`);
 
   // The sentence is true of this build: the package's CLI writes the GLB of the same file,
   // and the checks the sentence names (every element from the plan, every solid closed) pass.
@@ -858,15 +896,24 @@ export async function buildArchlangCard({ glyphs, root }) {
   const results = report.verify?.results ?? [];
   if (!report.ok || report.verify.failed !== 0 || results.some((r) => !r.ok) || !SENTENCE_CHECKS.every((id) => results.some((r) => r.id === id && r.ok)))
     throw new Error(`archlang card: archlang3d build no longer passes the checks the pane's sentence states: ${JSON.stringify(report.verify)}`);
-  const SAY = { font: "displayReg", size: 20 };
-  const sayLines = wrap(previewSentence, E.w - 36, SAY);
-  const sayY = (n) => codeTop + 4 + n * 30;
-  if (sayY(sayLines.length - 1) > E.y + E.h - 14) throw new Error("archlang card: the 3D sentence no longer fits the pane");
+  // The pane: the plan (the same compiled drawing, small) on the left, the two lines beside it.
+  const PLANBOX = { x: E.x + 16, y: E.y + E.head + 16, w: 150, h: E.h - E.head - 32 };
+  const pk = Math.min(PLANBOX.w / studioBox.w, PLANBOX.h / studioBox.h);
+  const planInset = `<g transform="translate(${(PLANBOX.x - studioBox.x * pk).toFixed(1)} ${(PLANBOX.y + (PLANBOX.h - studioBox.h * pk) / 2 - studioBox.y * pk).toFixed(1)}) scale(${pk.toFixed(5)})"><use href="#studio"/></g>`;
+  const SAY = { font: "displayReg", size: TEXT };
+  const sayX = PLANBOX.x + PLANBOX.w + 18;
+  const sayW = E.x + E.w - 14 - sayX;
+  const sayLines = wrap(PREVIEW_LABEL, sayW, SAY);
+  const limitLines = wrap(PREVIEW_LIMITS, sayW, SAY);
+  const sayY = (n) => E.y + E.head + 32 + n * 22;
+  const limitY = (n) => sayY(sayLines.length) + 12 + n * 22;
+  if (limitY(limitLines.length - 1) > E.y + E.h - 10) throw new Error("archlang card: the 3D preview's two lines no longer fit the pane");
   panes.push(header(planFile, shown([SC.model])));
   panes.push(
     `<g ${shown([SC.model])}>` +
-      label(COPY.rise) +
-      sayLines.map((l, n) => `<g ${on(MS + 0.5 + n * 0.25, 0.3)}>${glyphs.text(l, { ...SAY, x: E.x + 16, y: sayY(n), fill: SHEET_T.ink })}</g>`).join("") +
+      planInset +
+      `<g ${on(MS + 0.5, 0.3)}>${sayLines.map((l, n) => glyphs.text(l, { ...SAY, x: sayX, y: sayY(n), fill: SHEET_T.ink })).join("")}</g>` +
+      `<g ${on(MS + 1.1, 0.3)}>${limitLines.map((l, n) => glyphs.text(l, { ...SAY, x: sayX, y: limitY(n), fill: SRC.muted })).join("")}</g>` +
       "</g>",
   );
 
@@ -890,7 +937,8 @@ export async function buildArchlangCard({ glyphs, root }) {
   if (markEnd < 8) throw new Error("archlang card: the wordmark lockup changed shape");
   const mark = inner.slice(0, markEnd).replace('fill="#111111"', `fill="${PLUM_LIGHT_SURFACE}"`);
   const word = inner.slice(markEnd).replace(/#111111/g, SHEET_T.ink);
-  const WM = { k: 0.1, w: 142, h: 19.8 }; // 1420×198 at a tenth
+  const [, , lockW, lockH] = lockup.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);
+  const WM = { k: 0.1, w: lockW * 0.1, h: lockH * 0.1 }; // the lockup's own box, at a tenth
   if (FOOT.x + footWidth > 1300 - 18 - WM.w - 16) throw new Error("archlang card: a foot line runs into the wordmark");
   const identity = `<g transform="translate(${1300 - 18 - WM.w} ${(footY + (SHEET.foot - WM.h) / 2).toFixed(1)}) scale(${WM.k})">${mark}${word}</g>`;
 
@@ -912,7 +960,7 @@ export async function buildArchlangCard({ glyphs, root }) {
   const css = `[class]{animation:${T}s linear infinite}` + [...rules.values()].map((x) => `@keyframes ${x.name}{${x.frames}}.${x.name}{${x.base}animation-name:${x.name}}`).join("");
 
   const svg = card({
-    title: `${model} turns a brief into ArchLang source for a ${tot.rooms}-room studio. Lights and switching links appear on the plan, followed by water supply and drainage lines. These preliminary sheets come from archlang-mep 0.2.0, an independent MIT community package by bytesCaleb. ArchLang's maintainers have not reviewed it. It is not a compliance check. One dimension changes, a lint finding clears, and the studio rises and turns in its 3D preview, checked against the plan.`,
+    title: `${model} turns a brief into ArchLang source for a ${tot.rooms}-room studio. Lights and switching links appear on the plan, followed by water supply and drainage lines. These preliminary sheets come from archlang-mep ${MEP_VERSION}, an independent MIT community package by bytesCaleb. ArchLang's maintainers have not reviewed it. It is not a compliance check. One dimension changes, a lint finding clears, and the studio rises and turns in its 3D preview, checked against the plan.`,
     css,
     defs: `${relativeGlyphs(glyphs.defs())}${[...alias.values()].map((a) => `<use id="${a.id}" href="#${a.glyph}" transform="scale(${COL} ${-COL})"/>`).join("")}${defs.join("")}`,
     body,

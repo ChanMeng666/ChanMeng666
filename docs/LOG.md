@@ -692,3 +692,6 @@ data/profile/{00-basics,70-linkedin}.yaml
 
 ## [2026-12-19] change | ArchLang card: the story fills the frame (the identity panel is gone; the wordmark signs the sheet's foot), no text below 16 px so it reads at the README's width, and the 3D scene shows archlang-3d's own line that the preview is checked against the plan instead of four check ids
 scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md
+
+## [2026-12-19] change | ArchLang card rebuilt from ArchLang main: the current studio pair (its model, file, lines and areas), the examples and the compiler all read from that checkout, the 3D strip re-rendered from archlang-3d 0.12.0, the services scene from archlang-mep 0.2.2; the 3D scene sets the plan beside the preview with the package's label and limits lines; the still frame's foot carries the tagline and licence
+scripts/cards/{archlang,archlang-3d-frames}.mjs, scripts/cards/assets/archlang-3d/*, scripts/lib/svg-card/glyphs.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md

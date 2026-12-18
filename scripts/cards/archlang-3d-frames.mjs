@@ -23,7 +23,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const arch = path.resolve(root, "../archlang");
+// The ArchLang checkout the card is built from (as the card reads it: ARCHLANG_ROOT, else beside this repo).
+const arch = path.resolve(root, process.env.ARCHLANG_ROOT ?? "../archlang");
 export const FRAMES_DIR = path.join(root, "scripts/cards/assets/archlang-3d");
 export const PLAN = path.join(arch, "docs/gallery/studio.arch");
 

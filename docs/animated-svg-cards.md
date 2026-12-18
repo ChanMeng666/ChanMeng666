@@ -22,6 +22,12 @@ bottom row of up to three chips or figure pairs. The stage holds the product's
 interface, redrawn in vectors and running; a scene may carry one label of up to four
 words and nothing else that is not part of that interface.
 
+The ArchLang card has no identity panel. It is also the hero of ArchLang's own README,
+which GitHub shows about 823 px wide, so 0.63 of its size. A static panel took a third of
+the width there, and its 10 px code lines rendered at about 6 px. Its stage now fills the
+frame: the editor and the sheet share the width, and the wordmark signs the sheet's foot.
+No text on it is set below 16 px, which renders at about 10 px in that README.
+
 The stage is the whole idea. An animated name with drifting confetti is a
 business card. A card earns its place when the motion carries information: source
 code is typed and a floor plan compiles; an agent drafts, checks and fixes in passes;
@@ -29,7 +35,7 @@ a phone scrolls a feed and an orchestrator's log reacts.
 
 | Card | What the stage shows | Size | Loop |
 |---|---|---|---|
-| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle as the GLB passes four checks. | 615.3 KiB | 43.0 s |
+| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle beside the 3D package's own line: checked against the plan. | 609.9 KiB | 43.0 s |
 | ArchCanvas | One studio session: brief, draft in passes, an edit in plain words, the agent's own advisory, a still of the product's 3D preview, and export | 179 KB | 29.2 s |
 | GAVIGO IRE | A phone playing the feed’s real videos and gameplay beside the orchestration log, each reacting to the other | 466 KB | 21.0 s |
 | She Sharp | A Slack sync, the visitor assistant's tool call, mentor matching, the mailing list's first send, the agent skills | 180 KB | 27.0 s |
@@ -57,7 +63,7 @@ profile on 2026-10-07, light and dark:
 | A nested `<svg>` with its own `viewBox` | Hover or click interaction |
 | `<image href="data:image/jpeg;base64,…">` | |
 | `@media (prefers-reduced-motion: reduce)` | |
-| Files up to the verified 619 KiB ceiling (ArchLang is 615.3 KiB) | |
+| Files up to the verified 619 KiB ceiling (ArchLang is 609.9 KiB) | |
 
 `data:image/webp` is not yet in the table: the ArchLang card's 3D scene is the
 first card to use it (frames rendered by `scripts/cards/archlang-3d-frames.mjs`
@@ -325,7 +331,7 @@ services sheets. Both sheet views use the same vectors at different scales.
 | 15.5–18.5 | Plumbing sheet P-01 and bathroom detail |
 | 18.5–22.5 | Change one dimension |
 | 22.5–27 | Raise and clear a lint finding |
-| 27–39 | Build the GLB, raise the studio and turn it 360° |
+| 27–39 | Raise the studio and turn it 360°, beside the 3D package's line that it is checked against the plan |
 | 39–43 | Output formats and finished 3D view (also the reduced-motion still) |
 
 - Two or three animations on screen at once. Everything else is still.
@@ -373,6 +379,10 @@ the installed npm package `archlang-mep@0.2.0` with its ArchLang peer.
 `npm run build:cards -- archlang` renders both services sheets from that same
 studio source. The card omits the sheet legends and schedules and uses eight of
 the eleven rise poses to fit the vectors. The full 5° turn is retained.
+The 3D scene's words are the package's `PREVIEW_LEAD` and `PREVIEW_LABEL`, read
+from that checkout's built `packages/archlang-3d/dist/browser.js`. The build still
+runs the package's CLI on the studio and fails unless the checks that line names
+pass; their ids are not shown on the card.
 
 ## 10. Verify it
 

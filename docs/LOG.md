@@ -689,3 +689,6 @@ data/profile/{21-projects-oss-primary,30-recognition}.yaml
 
 ## [2026-12-18] change | LinkedIn headline: "Anthropic Partner Network" replaced by "Maintainer in OpenAI's Codex for Open Source"; About rewritten shorter around a sourced Highlights list (Tam-AI-Ti, AI Agent Engineering and Full-Stack sections dropped). Live on LinkedIn (Chan, approved in chat)
 data/profile/{00-basics,70-linkedin}.yaml
+
+## [2026-12-19] change | ArchLang card: the story fills the frame (the identity panel is gone; the wordmark signs the sheet's foot), no text below 16 px so it reads at the README's width, and the 3D scene shows archlang-3d's own line that the preview is checked against the plan instead of four check ids
+scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md

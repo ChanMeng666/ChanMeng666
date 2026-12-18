@@ -12,7 +12,7 @@ else (L2) is opened on demand, when its "read when" matches the task.
 |---|---|---|
 | `CLAUDE.md` | 195 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 688 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 691 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -23,7 +23,7 @@ against `schema/profile.schema.json`. Find an entry with
 
 | Shard | Lines | Top-level keys (entries) | Purpose |
 |---|---|---|---|
-| `data/profile/00-basics.yaml` | 157 | basics (14 keys), builderTools (3) | BASICS — identity, summary, social profiles, builder tools … |
+| `data/profile/00-basics.yaml` | 161 | basics (14 keys), builderTools (3) | BASICS — identity, summary, social profiles, builder tools … |
 | `data/profile/10-career.yaml` | 2852 | work (13), volunteer (4), education (3) | CAREER — work roles, volunteer roles, education … |
 | `data/profile/20-projects-flagship.yaml` | 1398 | projects (4) | PROJECTS 1/4 — flagship band … |
 | `data/profile/21-projects-oss-primary.yaml` | 1200 | projects (7) | PROJECTS 2/4 — open source, primary band (visible in README table) … |
@@ -37,7 +37,7 @@ against `schema/profile.schema.json`. Find an entry with
 | `data/profile/47-agent-skills.yaml` | 511 | agentSkills (31) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
 | `data/profile/50-references.yaml` | 577 | references (27) | REFERENCES — testimonials & recommendations … |
 | `data/profile/60-network.yaml` | 1265 | organizations (35), collaborators (15) | NETWORK — organizations roster, collaborator graph … |
-| `data/profile/70-linkedin.yaml` | 2017 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
+| `data/profile/70-linkedin.yaml` | 2018 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
 | `data/profile/80-events.yaml` | 915 | events (23) | EVENTS — offline / in-person activities: talks, panels, hackathons mentored, workshops taught, community appearances. |
 | `data/profile/90-meta.yaml` | 773 | meta (4 keys) | META — build metadata, x_brand display configuration … |
 

@@ -30,7 +30,7 @@
   "banner": {
     "name": "Chan Meng",
     "pronouns": "She/Her",
-    "headline": "I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Anthropic Partner Network | Auckland, NZ",
+    "headline": "I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Maintainer in OpenAI's Codex for Open Source | Auckland, NZ",
     "location": "Auckland, Auckland, New Zealand",
     "currentEmployerBadge": "ArchCanvas",
     "educationBadge": "Lincoln University (NZ)",
@@ -40,32 +40,22 @@
     "websiteUrl": "https://chanmeng.org/?ref=linkedin"
   },
   "about": {
-    "lead": "I build AI products and the checks that keep them honest. The model proposes, and something that cannot be talked round decides — a compiler, a real browser, a checker, or a person with an approve button. I design the agent architecture, build the platform around it, and leave your team able to keep shipping after I've gone.\n\nI do my best work for founders who need speed, teams who need depth, and products built for people who aren't the Silicon Valley default. Right now I'm also my own client, as founder of ArchLang + ArchCanvas.",
+    "lead": "I build AI products and the checks that keep them honest. The AI suggests; something that can't be talked round decides: a compiler, a real browser, or a person who approves.",
     "sections": [
       {
+        "emoji": "✨",
+        "heading": "Highlights",
+        "body": "• Selected by OpenAI for Codex for Open Source as the maintainer of ArchLang (Dec 2026)\n• ArchLang: 434 GitHub stars, a 274-point Show HN, App Developer Magazine's App of the Day, and 12 outside projects building on it\n• Google News MCP, one of the earliest MCP servers: in DataCamp's Top 10 MCP servers and a PulseMCP Top Pick\n• FemTracker Agent merged into CopilotKit (37.5k★)\n• Spoke by video link at UN CSW 69, UN Headquarters (Mar 2025)\n• Outstanding Mentor Award, Aotearoa AI Hackathon Festival, 2025 and 2026\n• Master of Applied Computing with Distinction, Lincoln University; Dean's List, top 5%"
+      },
+      {
         "emoji": "🏗️",
-        "heading": "Founder — ArchLang + ArchCanvas",
-        "body": "ArchLang — open-source language for floor plans: write .arch, get a dimensioned drawing, architectural lint, and a 3D preview (@chanmeng666/archlang + archlang-3d). Playground: playground.archlang.uk.\nArchCanvas — the AI architectural designer I built on that language (archcanvas.uk): brief → one checkable plan you refine by talking."
-      },
-      {
-        "emoji": "🤖",
-        "heading": "AI Agent Engineering",
-        "body": "The part teams underestimate: retrieval (RAG, pgVector), memory, tool use, evaluations and model routing across Claude/OpenAI/Llama all have to hold together before an agent is trustworthy. Author of one of the earliest MCP servers (Google News MCP — a PulseMCP Top Pick). FemTracker Agent merged into CopilotKit (37.5k★)."
-      },
-      {
-        "emoji": "💻",
-        "heading": "Full-Stack Foundations",
-        "body": "The agent is never the whole product, so I build the rest of it too — Next.js, TypeScript, Drizzle/Postgres, Stripe, Kubernetes. Voice-first interfaces, bilingual UX and zero-downtime cloud migrations already shipped. GAVIGO IRE keeps the next game in a feed on standby and activates it as the viewer arrives."
-      },
-      {
-        "emoji": "🌿",
-        "heading": "Cultural-First Technology",
-        "body": "If your users aren't the default persona, this is why you'd call me. Tam-AI-Ti — an AI Financial Wellness Coach for Māori communities — encodes Te Whare Tapa Whā as a first-class domain model, not UI decoration: 351 solo commits, voice-first te reo Māori + English."
+        "heading": "What I'm building",
+        "body": "ArchLang is an open-source language for floor plans: write a plan as text and get a measured drawing, a list of problems and a 3D preview. ArchCanvas (archcanvas.uk) is the AI home designer built on it: describe your home, get one plan you can check and refine by talking."
       },
       {
         "emoji": "🤝",
-        "heading": "Work With Me — and Who to Send My Way",
-        "body": "Send someone my way if they're a founder who needs an AI product built properly the first time, a team that needs agent architecture they can still maintain once I'm gone, or an organisation that wants its engineers taught to build with AI rather than around it. Auckland-based, remote or in person. Master of Applied Computing with Distinction (Lincoln University NZ). Open to founding-team and senior AI engineering roles, client projects, and AI-tooling advice. Fastest way in: cal.com/chan-meng/30min"
+        "heading": "Work with me",
+        "body": "Founders who need an AI product built properly the first time, and teams who need agent architecture they can maintain after I leave. Auckland-based, remote or in person. Open to founding-team and senior AI engineering roles and client projects. 30 minutes: cal.com/chan-meng/30min"
       }
     ],
     "topSkills": [

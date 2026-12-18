@@ -38,7 +38,7 @@
   // that would split one fact across two files and make a bare `typst compile`
   // produce a different PDF. cv/build-ats-exports.mjs PARSES this line and
   // reuses it for the .docx core properties, so it stays one fact in one file.
-  date: datetime(year: 2026, month: 10, day: 15),
+  date: datetime(year: 2026, month: 12, day: 18),
   // NO keywords: on purpose. The 70-term list in chan-meng-cv.typ is plainly
   // legible in `pdfinfo` and reads as keyword stuffing to an AI screener —
   // the same class of anti-pattern cv/README.md already bans. Everything that
@@ -113,7 +113,7 @@
 // pages they share two lines. That is safe because the separator is an explicit
 // " | ": the failure mode measured in the designed CV was items running
 // together with nothing but whitespace between them
-// ("chanmeng.career@gmail.com +64 028 8510 9245 Auckland, New Zealand ...").
+// ("chanmeng.career@gmail.com +64 29 0453 7013 Auckland, New Zealand ...").
 #block(above: 0pt, below: 5pt, breakable: false, {
   text(size: 17pt, weight: "bold")[Chan Meng]
   linebreak()
@@ -123,7 +123,7 @@
 #block(above: 0pt, below: 7pt, breakable: false, {
   link("mailto:chanmeng.career@gmail.com")[chanmeng.career\@gmail.com]
   [ | ]
-  link("tel:+642885109245")[+64 28 8510 9245]
+  link("tel:+642904537013")[+64 29 0453 7013]
   [ | Auckland, New Zealand]
   linebreak()
   link("https://chanmeng.org/")[chanmeng.org]
@@ -175,7 +175,7 @@ Python, MCP and the Claude Agent SDK; UN CSW 69 speaker.
   location: "Auckland, New Zealand",
   arrangement: "Remote",
   bullets: (
-    [Scope: solo founder and engineer; live with payments and maintained. Building an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (91 npm releases, 279 diagnostic codes), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
+    [Scope: solo founder and engineer; live with payments and maintained. Building an AI design agent for architects and self-builders; invented ArchLang, the open-source language that compiles a floor plan into a dimensioned drawing (434 GitHub stars and a 274-point Show HN by Dec 2026, App Developer Magazine's App of the Day, used by 12 outside GitHub projects), so every plan is checked and an edit is exact; live at archcanvas.uk and archlang.uk.],
   ),
 )
 
@@ -379,6 +379,7 @@ Python, MCP and the Claude Agent SDK; UN CSW 69 speaker.
 // distinct awards. They may share a line, but never merge into one award.
 = AWARDS AND RECOGNITION
 
+- Selected for OpenAI's Codex for Open Source as the maintainer of ArchLang (Dec 2026).
 - UN CSW 69 Speaker (by video link), UN Headquarters, New York, Mar 2025 — drew IBM pilot interest and an endorsement from Sierra Leone's Minister of Gender and Children's Affairs.
 - Outstanding Mentor Award, Aotearoa AI Hackathon Festival, won in 2025 (1 of 14 mentors) and again in 2026, a second consecutive year; Excellence Award, FemTech China Women's Health Technology Challenge (Dec 2024); Outstanding Performer, UN Women FemTech Hackathon, Beijing (Mar 2025).
-- Community: 530+ GitHub stars on own repos, 27 LinkedIn recommendations. Open-source contribution: 2 merged, maintainer-approved pull requests to CopilotKit.
+- Community: 980+ GitHub stars on own repos, 27 LinkedIn recommendations. Open-source contribution: 2 merged, maintainer-approved pull requests to CopilotKit.

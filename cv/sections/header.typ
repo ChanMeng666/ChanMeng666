@@ -73,9 +73,9 @@
       h(space-pill-row)
       stat-pill("1,098", "newsletter subscribers")
       h(space-pill-row)
-      // GitHub numbers measured 2026-09-24 (00-basics.yaml reach.metrics): 537
-      // stars across own non-fork public repos, floored to 530+.
-      stat-pill-multi[#snum[530+] GitHub stars · #snum[237] followers]
+      // GitHub numbers measured 2026-12-18 (00-basics.yaml reach.metrics): 983
+      // stars across own non-fork public repos, floored to 980+.
+      stat-pill-multi[#snum[980+] GitHub stars · #snum[267] followers]
       h(space-pill-row)
       // The star count belongs to CopilotKit, not to Chan — EVIDENCE.md's
       // "CopilotKit's stars are context, not achievements". This pill sits
@@ -93,8 +93,8 @@
       contact-line("mail", "chanmeng.career\u{0040}gmail.com",
         target: "mailto:chanmeng.career@gmail.com")
       linebreak()
-      contact-line("phone", "+64 028 8510 9245",
-        target: "tel:+6402885109245")
+      contact-line("phone", "+64 29 0453 7013",
+        target: "tel:+642904537013")
       linebreak()
       contact-line("map-pin", "Auckland, New Zealand")
       linebreak()

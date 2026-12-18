@@ -2431,7 +2431,7 @@ orientation that later anchored Chan's work between China and NZ.
 ## Flagship Projects
 
 ### 1. ArchLang — Floor plans as code. Your AI writes ArchLang; the compiler draws a precise, dimensioned plan and tells it what's wrong.
-[tier=flagship · recency=active · updated=2026-10-15]
+[tier=flagship · recency=active · updated=2026-12-18]
 - **URL:** https://archlang.uk/
 - **Repository:** https://github.com/ChanMeng666/archlang
 - **Tech stack:** TypeScript 5.7 (ESM, zero runtime dependencies), Hand-written lexer + recursive-descent parser + expression evaluator, tsup (build), Biome 2.5 (lint/format), Vitest 2.1 + fast-check (property tests) + pixelmatch (visual regression), Optional lazy add-ons: @resvg/resvg-js (PNG), clipper2-wasm (geometry), pdfkit (PDF), LSP (hover/completion/rename/signature), VS Code extension (ChanMeng.archlang, TextMate grammar), Vite + CodeMirror 6 playground (100% client-side), VitePress docs, GitHub Action (renders ```arch fences to images)
@@ -2443,6 +2443,14 @@ orientation that later anchored Chan's work between China and NZ.
 - **CLI:** ~20 subcommands, all with --json + deterministic exit codes (0 ok / 1 IO / 2 source / 3 usage)
 - **Downstream:** the compiler engine behind ArchCanvas, which consumes frozen-API contracts (data-arch-id anchors, diffPlans()) verbatim
 - **3D preview:** Separate package @chanmeng666/archlang-3d 0.7.0: the same .arch source raised into a preview (walls, openings, floors, stairs, furniture), checked against the plan; playground Plan | 3D switch; GLB export
+- **GitHub:** 434 stars · 42 forks
+- **Hacker News:** Show HN reached 274 points and 70 comments
+- **Press:** App Developer Magazine, App of the Day: "ArchLang Turns Code Into Floor Plans" (2026-12-03); Freewares review after trying the playground (2026-12-03)
+- **AI directories:** Listed in the ChatGPT app directory, the Claude Connectors Directory and the official MCP Registry
+- **Downstream use:** 12 outside GitHub projects use it; 4 declare @chanmeng666/archlang in a package.json
+- **Contributors:** 14 outside pull requests from 6 contributors, 13 merged; 25 outside issues from 7 accounts
+- **npm downloads:** 3,562 core and 2,263 MCP-server downloads in the week of 3–9 Dec 2026
+- **OpenAI:** Selected for OpenAI's Codex for Open Source as ArchLang's maintainer
 **Summary:** ArchLang is a small language for floor plans: you describe walls, rooms, doors, windows, and furniture in plain text, and it compiles to a precise, dimensioned drawing — SVG, DXF, PDF, PNG, or a text-only plan. The same source always produces the identical drawing, so widening a bedroom is a one-number edit instead of re-drawing. It also checks whether a plan is actually livable (can you reach the bathroom? does a bedroom have a window?), raises that source into a 3D preview, and is the floor-plan engine behind the AI design agent ArchCanvas.
 
 **Impact:** Describe a floor plan in plain text — walls, rooms, doors, windows — and get a precise, dimensioned architectural drawing back. Change one number and exactly one thing moves. It also checks that a plan is actually livable, and powers ArchCanvas, an AI design agent.
@@ -2460,6 +2468,17 @@ Compilation is a returned value, not a side effect: `compile()` hands back `{ sv
 **Technical approach:** A pure-TypeScript, zero-runtime-dependency compiler: a hand-written lexer (line/col tracking), a recursive-descent parser that recovers rather than throwing, and a separate expression evaluator, all isomorphic so the same code runs in Node and in the browser — the playground sends nothing to a server. The heavy or native pieces (resvg for PNG raster, clipper2-wasm for polygon geometry, pdfkit for PDF) are **optional and lazily imported** behind bundler-ignore guards, so a browser bundle never tries to resolve them and a default install pulls none of them. Output determinism is enforced with property tests (fast-check) and visual-regression tests (pixelmatch). The diagnostic layer — 279 stable `E_*`/`W_*` codes (as of 1.69.0), each with a byte span and a suggested fix, surfaced as data and even as a self-describing error-SVG card — is the deliberate foundation of the agent story: an LLM can author a plan, read the structured errors, and self-correct in a tight loop without a human or an image in the middle.
 
 **Outcomes:** A complete, published language, released on npm as @chanmeng666/archlang (version 1.69.0 as of 2026-11-28, 91 published versions), with 35 architecture decision records. The surface area is unusually complete for a solo language project — 15 element kinds, 5 export formats, 8 lint-rule modules, a circulation analyzer, a repair pass, an intent-scoring channel, a ~20-command CLI, a full LSP, a VS Code extension, an optional MCP server (also hosted at mcp.archlang.uk), a client-side playground, a docs site, a published HuggingFace dataset of self-verifying repair trajectories, and a GitHub Action that renders every ```arch fence in a repo's Markdown. Most tellingly, it is already load-bearing: ArchCanvas's in-browser use of the core drove real hardening, proving the engine under a downstream product rather than in isolation.
+
+Since the Show HN on 2026-11-30 it has found an audience outside
+that product: 434 GitHub stars and 42 forks (2026-12-18, from 103 on
+2026-12-01), 274 points and 70 comments on Hacker News, App
+Developer Magazine's App of the Day (2026-12-03), and listings in the
+ChatGPT app directory, the Claude Connectors Directory and the
+official MCP Registry. Twelve outside GitHub projects use it (sample
+of 2026-12-16), among them a published npm floor-plan widget and a
+Revit add-in that bundles the compiler; 13 of 14 outside pull
+requests have been merged. In December 2026 OpenAI selected Chan for
+Codex for Open Source as its maintainer.
 
 **My role:** I invented the language and wrote everything — the language design, the hand-written lexer / parser / evaluator, the 279-code diagnostic system, all five export backends, the lint / circulation / repair / intent / suggest pipelines, the LSP and VS Code extension, the CodeMirror playground, the docs site, the MCP server, and the npm packaging. All of it is mine, written with AI coding agents. Outside users have since filed issues, and the first outside pull request (a PDF Unicode-font fix) was reviewed and merged on 2026-09-23.
 ### 2. ArchCanvas — An AI architectural designer that turns a natural-language brief into ONE strong, dimensioned floor plan — written as parametric ArchLang (Chan's own DSL), compiled to real dimensioned SVG, DXF and PDF and checked before it ships, with a 3D preview of that exact plan (orbit, storey by storey, interior and street eye-level views, GLB export) — then refined conversationally, for free, on an infinite zoomable canvas where edits morph in place. A stranger can start a design before signing up. Select-to-act editing, a review mode that overlays circulation and pins critique, and parametric sliders. Refinement mutates the plan in place — it never regenerates it.
@@ -2495,7 +2514,7 @@ Compilation is a returned value, not a side effect: `compile()` hands back `{ sv
 ## Notable Open Source Projects
 
 ### ArchLang — Floor plans as code. Your AI writes ArchLang; the compiler draws a precise, dimensioned plan and tells it what's wrong.
-[tier=flagship · recency=active · updated=2026-10-15]
+[tier=flagship · recency=active · updated=2026-12-18]
 - **URL:** https://archlang.uk/
 - **Repository:** https://github.com/ChanMeng666/archlang
 - **Tech stack:** TypeScript 5.7 (ESM, zero runtime dependencies), Hand-written lexer + recursive-descent parser + expression evaluator, tsup (build), Biome 2.5 (lint/format), Vitest 2.1 + fast-check (property tests) + pixelmatch (visual regression), Optional lazy add-ons: @resvg/resvg-js (PNG), clipper2-wasm (geometry), pdfkit (PDF), LSP (hover/completion/rename/signature), VS Code extension (ChanMeng.archlang, TextMate grammar), Vite + CodeMirror 6 playground (100% client-side), VitePress docs, GitHub Action (renders ```arch fences to images)
@@ -2517,6 +2536,17 @@ Compilation is a returned value, not a side effect: `compile()` hands back `{ sv
 **Technical approach:** A pure-TypeScript, zero-runtime-dependency compiler: a hand-written lexer (line/col tracking), a recursive-descent parser that recovers rather than throwing, and a separate expression evaluator, all isomorphic so the same code runs in Node and in the browser — the playground sends nothing to a server. The heavy or native pieces (resvg for PNG raster, clipper2-wasm for polygon geometry, pdfkit for PDF) are **optional and lazily imported** behind bundler-ignore guards, so a browser bundle never tries to resolve them and a default install pulls none of them. Output determinism is enforced with property tests (fast-check) and visual-regression tests (pixelmatch). The diagnostic layer — 279 stable `E_*`/`W_*` codes (as of 1.69.0), each with a byte span and a suggested fix, surfaced as data and even as a self-describing error-SVG card — is the deliberate foundation of the agent story: an LLM can author a plan, read the structured errors, and self-correct in a tight loop without a human or an image in the middle.
 
 **Outcomes:** A complete, published language, released on npm as @chanmeng666/archlang (version 1.69.0 as of 2026-11-28, 91 published versions), with 35 architecture decision records. The surface area is unusually complete for a solo language project — 15 element kinds, 5 export formats, 8 lint-rule modules, a circulation analyzer, a repair pass, an intent-scoring channel, a ~20-command CLI, a full LSP, a VS Code extension, an optional MCP server (also hosted at mcp.archlang.uk), a client-side playground, a docs site, a published HuggingFace dataset of self-verifying repair trajectories, and a GitHub Action that renders every ```arch fence in a repo's Markdown. Most tellingly, it is already load-bearing: ArchCanvas's in-browser use of the core drove real hardening, proving the engine under a downstream product rather than in isolation.
+
+Since the Show HN on 2026-11-30 it has found an audience outside
+that product: 434 GitHub stars and 42 forks (2026-12-18, from 103 on
+2026-12-01), 274 points and 70 comments on Hacker News, App
+Developer Magazine's App of the Day (2026-12-03), and listings in the
+ChatGPT app directory, the Claude Connectors Directory and the
+official MCP Registry. Twelve outside GitHub projects use it (sample
+of 2026-12-16), among them a published npm floor-plan widget and a
+Revit add-in that bundles the compiler; 13 of 14 outside pull
+requests have been merged. In December 2026 OpenAI selected Chan for
+Codex for Open Source as its maintainer.
 
 **My role:** I invented the language and wrote everything — the language design, the hand-written lexer / parser / evaluator, the 279-code diagnostic system, all five export backends, the lint / circulation / repair / intent / suggest pipelines, the LSP and VS Code extension, the CodeMirror playground, the docs site, the MCP server, and the npm packaging. All of it is mine, written with AI coding agents. Outside users have since filed issues, and the first outside pull request (a PDF Unicode-font fix) was reviewed and merged on 2026-09-23.
 ### echook — AI-operated hooks plugin for Claude Code, Cursor IDE, and Codex CLI — install, configure, and use with natural language only; grew from audio notifications into a context-window status line and richer session telemetry
@@ -3481,6 +3511,13 @@ Seismophone sibling.
 
 ## Awards & Honors
 
+- **Codex for Open Source — selected maintainer (ArchLang)** (OpenAI, 2026-12-04) -- https://developers.openai.com/community/codex-for-oss: Selected by **OpenAI** for **Codex for Open Source**, its programme that
+supports the people who maintain open-source projects, as the creator
+and maintainer of **ArchLang** (`projects[archlang]`), the open-source
+floor-plan language. The programme gives maintainers ChatGPT Pro, which
+includes Codex, for six months. The selection came days after
+ArchLang's Show HN (274 points) and App Developer Magazine's App of the
+Day. [tier=primary · recency=recent · updated=2026-12-18]
 - **Outstanding Mentor Award (2026)** (Aotearoa AI Hackathon Festival 2026 (AUT, She Sharp, AI Forum NZ, Fisher & Paykel Healthcare), 2026-08) -- https://www.linkedin.com/in/chanmeng666/details/honors/: Named an **Outstanding Mentor** at the **Aotearoa AI Hackathon
 Festival 2026**, held 7–8
 August 2026 at AUT City Campus and hosted by Auckland University of
@@ -4059,7 +4096,7 @@ delivery work once AI is in the toolchain. 87 registered, 51 attended.
 - **Weekly Pulse: Remote MCP, Images, Screen Recording** -- PulseMCP -- https://www.pulsemcp.com/posts/newsletter-remote-mcp-images-screen-recording [tier=secondary · recency=historical · updated=2026-05-18]
 - **FemTech Weekend × UN Women CSW69** -- FemTech Weekend (2025-04-16) -- https://chanmeng.org/blog/from-code-to-care-un [tier=flagship · recency=recent · updated=2026-11-01]
 - **Solved Bug: Authentication Redirect Issue in Sanicle-AI Platform** -- Vercel Community (2025-03) -- https://community.vercel.com/t/solved-bug-authentication-redirect-issue-in-sanicle-ai-platform/6818 [tier=archive · recency=historical · updated=2026-05-18]
-- **码农姐妹 — From Math Teacher to Full-Stack Developer** -- 小宇宙FM (Xiaoyuzhou) -- https://www.xiaoyuzhoufm.com/episode/67b2082405a90dfd0ddbcaa2 [tier=secondary · recency=historical · updated=2026-05-18]
+- **码农姐妹 — From Math Teacher to Full-Stack Developer** -- 小宇宙FM (Xiaoyuzhou) -- https://www.xiaoyuzhoufm.com/episode/67b2082405a90dfd0ddbcaa2 [tier=secondary · recency=historical · updated=2026-12-18]
 - **Femtech At Work — From Math Teacher to FemTech CTO (Greater China Edition, Ep 21)** -- Femtech At Work (2025-04-22) -- https://open.spotify.com/episode/0aNgDy0Qw6oQMXNxhszZv2 [tier=secondary · recency=historical · updated=2026-08-25]
 - **Decoding the Future** -- Spotify (English-language host show) -- https://open.spotify.com/show/0PDYYnZhKwV7PdWHeK7nbj [tier=secondary · recency=historical · updated=2026-05-18]
 - **Future Turing 未来图灵** -- Spotify (Chinese-language host show) -- https://open.spotify.com/show/201m2sZ5VNAEGKRBzf2ZZ4 [tier=secondary · recency=historical · updated=2026-05-18]

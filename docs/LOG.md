@@ -674,3 +674,15 @@ data/profile/30-recognition.yaml, docs/{INDEX,LOG}.md, dist/{profile,video-data}
 
 ## [2026-12-18] change | Explain how to load trusted local Claude Code permissions in a separate worktree.
 scripts/lib/archlang-rules.mjs, tests/archlang-context.test.mjs, docs/ecosystem/archlang-context.md, docs/{INDEX,LOG}.md
+
+## [2026-12-18] change | Public phone number on every CV is now +64 29 0453 7013
+cv/sections/header.typ, cv/chan-meng-cv-ats.typ, cv/variants/*.typ, cv/exports/*
+
+## [2026-12-18] add | ArchLang traction (434 stars, 42 forks, Show HN 274 points, App Developer Magazine App of the Day, AI directory listings, 12 outside projects, outside contributors, npm downloads) recorded and written onto the CVs and LinkedIn
+data/profile/{23-projects-oss-more,00-basics,70-linkedin}.yaml, cv/sections/{experience,header}.typ, cv/chan-meng-cv-ats.typ, cv/variants/*.typ, cv/extended.typ
+
+## [2026-12-18] add | OpenAI Codex for Open Source selection (2026-12-04, as ArchLang's maintainer): award, CV recognition, LinkedIn Experience under OpenAI worded as a programme selection
+data/profile/{30-recognition,70-linkedin}.yaml, evidence/src/recognition/openai-codex-for-open-source-2026-12-04.png, cv/sections/sidebar.typ, cv/chan-meng-cv-ats.typ, cv/variants/*.typ, cv/extended.typ
+
+## [2026-12-18] add | Google Jobs MCP Server listed on Tencent Cloud's MCP Plaza; 码农姐妹 episode reception (1,658 plays, 41 comments)
+data/profile/{21-projects-oss-primary,30-recognition}.yaml

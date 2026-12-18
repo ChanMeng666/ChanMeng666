@@ -126,6 +126,44 @@ linkedin:
       site: Cal.com
       url: https://cal.com/chan-meng/30min
   experience:
+    # A programme selection, recorded as an Experience entry under OpenAI at
+    # Chan's request (2026-12-18). Not mapped to work[]: the canonical record is
+    # awards[openai-codex-for-open-source-2026]. The description must keep the
+    # sentence saying it is a programme selection, not employment.
+    - company: OpenAI
+      links:
+        - https://developers.openai.com/community/codex-for-oss
+        - https://github.com/ChanMeng666/archlang
+        - https://archlang.uk/
+      positions:
+        - title: Open Source Maintainer, Codex for Open Source
+          dateRange: Dec 2026 - Present
+          location: Auckland, New Zealand · Remote
+          description: |-
+            OpenAI selected me for Codex for Open Source, its programme that supports the people who maintain open-source projects. My project is ArchLang, the open-source language for floor plans that I created and maintain: write a plan as text, and the compiler returns a dimensioned drawing, architectural checks and a 3D preview.
+
+            What I maintain: the compiler and its 279 diagnostic codes, the CLI, the LSP and VS Code extension, the MCP server listed in the ChatGPT app directory and the Claude Connectors Directory, and the review of outside contributions (13 of 14 outside pull requests merged by December 2026).
+
+            The selection came in the week after ArchLang's Show HN reached 274 points and App Developer Magazine made it App of the Day. The full traction is under ArchLang in my Projects section.
+
+            The programme supports this work with ChatGPT Pro and Codex. It is a programme selection, not employment at OpenAI.
+
+            Links: github.com/ChanMeng666/archlang · archlang.uk
+          skills:
+            - Open Source Maintenance
+            - Programming Language Design
+            - Compilers
+            - Model Context Protocol (MCP)
+            - OpenAI Codex
+          # Live 2026-12-18 in this order. The image is
+          # evidence/src/recognition/openai-codex-for-open-source-2026-12-04-email-crop.png
+          # (the email body cropped from the archived screenshot). Skills could
+          # not be attached: the profile is at LinkedIn's 100-skill cap.
+          media:
+            - OpenAI acceptance email: Codex for Open Source (4 Dec 2026)
+            - Codex for Open Source | OpenAI Developers
+            - 'ArchLang on GitHub: the open-source project I maintain'
+          mediaTotal: 3
     - company: ArchCanvas
       # title + dateRange are injected by build-linkedin-json.mjs from the
       # canonical work[id=archcanvas] (position "Founder & Sole Engineer",

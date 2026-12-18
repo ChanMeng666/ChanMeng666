@@ -117,17 +117,17 @@
         },
         {
           "label": "GitHub followers",
-          "value": "237",
+          "value": "267",
           "source": "https://github.com/ChanMeng666",
-          "asOf": "2026-09-24",
-          "note": "measured 2026-09-24 (gh api users/ChanMeng666)"
+          "asOf": "2026-12-18",
+          "note": "measured 2026-12-18 (gh api users/ChanMeng666); 237 on 2026-09-24"
         },
         {
           "label": "GitHub stars",
-          "value": "530+",
+          "value": "980+",
           "source": "https://github.com/ChanMeng666",
-          "asOf": "2026-09-24",
-          "note": "measured 537 across own non-fork public repos (gh api users/ChanMeng666/repos, 2026-09-24), published as a stable 530+; org/commercial repos are private"
+          "asOf": "2026-12-18",
+          "note": "measured 983 across own non-fork public repos (gh api users/ChanMeng666/repos, 2026-12-18), published as a stable 980+; 434 of them on archlang; 537 on 2026-09-24; org/commercial repos are private"
         }
       ]
     }
@@ -2794,6 +2794,10 @@
           "url": "https://glama.ai/mcp/servers/@ChanMeng666/server-google-jobs"
         },
         {
+          "label": "Tencent Cloud MCP Plaza (腾讯云 MCP 广场)",
+          "url": "https://developer.cloud.tencent.com/mcp/server/10574"
+        },
+        {
           "label": "mcp.so",
           "url": "https://mcp.so/server/server-google-jobs/ChanMeng666"
         },
@@ -2856,6 +2860,13 @@
         {
           "label": "Glama quality",
           "value": "A (license) · MIT"
+        },
+        {
+          "label": "Tencent Cloud",
+          "value": "Listed on Tencent Cloud's MCP Plaza (腾讯云 MCP 广场) as \"Google Jobs 搜索服务器\", credited \"By ChanMeng666\"",
+          "source": "https://developer.cloud.tencent.com/mcp/server/10574",
+          "asOf": "2026-12-18",
+          "note": "read in Chrome 2026-12-18; the page shows 2026-12-17 and 276 (views); Chinese-language translation of the README"
         },
         {
           "label": "Locales",
@@ -7473,7 +7484,7 @@
       "provenance": "personal",
       "tier": "flagship",
       "recency": "active",
-      "lastUpdated": "2026-10-15",
+      "lastUpdated": "2026-12-18",
       "meta": {
         "x_brand": {
           "featuredStack": [
@@ -7584,6 +7595,62 @@
           "value": "Separate package @chanmeng666/archlang-3d 0.7.0: the same .arch source raised into a preview (walls, openings, floors, stairs, furniture), checked against the plan; playground Plan | 3D switch; GLB export",
           "source": "https://www.npmjs.com/package/@chanmeng666/archlang-3d",
           "asOf": "2026-11-13"
+        },
+        {
+          "label": "GitHub",
+          "value": "434 stars · 42 forks",
+          "source": "https://github.com/ChanMeng666/archlang",
+          "asOf": "2026-12-18",
+          "note": "gh api repos/ChanMeng666/archlang, 2026-12-18; 103 stars / 17 forks on 2026-12-01, 385 / 35 on 2026-12-11"
+        },
+        {
+          "label": "Hacker News",
+          "value": "Show HN reached 274 points and 70 comments",
+          "source": "https://news.ycombinator.com/item?id=50706368",
+          "asOf": "2026-12-18",
+          "note": "posted 2026-11-30 21:08 UTC; HN API read 2026-12-18 (273 points on 2026-12-11); redistributed by 12 HN digest and reader sites"
+        },
+        {
+          "label": "Press",
+          "value": "App Developer Magazine, App of the Day: \"ArchLang Turns Code Into Floor Plans\" (2026-12-03); Freewares review after trying the playground (2026-12-03)",
+          "source": "https://appdevelopermagazine.com/App-of-the-Day-ArchLang-Turns-Code-Into-Floor-Plans/",
+          "asOf": "2026-12-03",
+          "note": "both unsolicited; the magazine's writer worked from published material and did not run the tool. Freewares: https://freewares.org/blog/archlang-review-describe-a-floor-plan-as-code-get-a-dimensioned-drawing-and-a-built-in-checker"
+        },
+        {
+          "label": "AI directories",
+          "value": "Listed in the ChatGPT app directory, the Claude Connectors Directory and the official MCP Registry",
+          "source": "https://claude.ai/directory/archlang",
+          "asOf": "2026-12-11",
+          "note": "ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_6acf8381cca08191bfb3eb7305fb6970 (live by 2026-12-08); Claude connector approved 2026-12-08; MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=archlang ; also the GitHub MCP Registry, Gemini CLI gallery, Glama (A), VS Code Marketplace and Open VSX; 13 of 24 curated-list PRs merged by 2026-12-11"
+        },
+        {
+          "label": "Downstream use",
+          "value": "12 outside GitHub projects use it; 4 declare @chanmeng666/archlang in a package.json",
+          "source": "https://github.com/search?q=%22%40chanmeng666%2Farchlang%22+path%3Apackage.json&type=code",
+          "asOf": "2026-12-18",
+          "note": "12 = sample of 2026-12-16 (9 found 2026-12-11 + 3 after), evidence ranging from authored plans to executable integration code: among them the published npm widget @webwriter/floor-plan, the Gestão BIM Revit add-in that bundles the compiler, the StimaCantiere estimator and Sketch2CAD. 4 = GitHub code search outside the owner account, 2026-12-18 (gerontec/archlang-section, two harshalsankala18-stack repos, raydalqta829-bot/ant-engine-experimental). A convenience sample, not a census; no paying deployment is claimed"
+        },
+        {
+          "label": "Contributors",
+          "value": "14 outside pull requests from 6 contributors, 13 merged; 25 outside issues from 7 accounts",
+          "source": "https://github.com/ChanMeng666/archlang/pulls?q=is%3Apr+-author%3AChanMeng666+-author%3Aapp%2Fdependabot",
+          "asOf": "2026-12-16",
+          "note": "listing requests and bots removed; 7 of the 14 PRs from one person, 18 of the 25 issues from two accounts. Four community packages are listed at https://archlang.uk/community.json (archlang-mep, @webwriter/floor-plan, archlang-section, archlang-roof)"
+        },
+        {
+          "label": "npm downloads",
+          "value": "3,562 core and 2,263 MCP-server downloads in the week of 3–9 Dec 2026",
+          "source": "https://api.npmjs.org/downloads/point/2026-12-03:2026-12-09/@chanmeng666/archlang",
+          "asOf": "2026-12-09",
+          "note": "registry counts include CI, rebuilds and repeat installs: never call them users. 27,788 core downloads 2026-06-01 → 2026-11-30; Open VSX 4,091 on 2026-12-11"
+        },
+        {
+          "label": "OpenAI",
+          "value": "Selected for OpenAI's Codex for Open Source as ArchLang's maintainer",
+          "source": "evidence/src/recognition/openai-codex-for-open-source-2026-12-04.png",
+          "asOf": "2026-12-04",
+          "note": "awards[openai-codex-for-open-source-2026]"
         }
       ],
       "status": "production",
@@ -7596,7 +7663,7 @@
         "productLogic": "You write `.arch` source. The coordinate model is integer millimetres with an SVG-convention origin; elements are placed either absolutely (`room 4000x3000 at (0,0)`) or **relationally** — `right-of`, `left-of`, `above`, `below` with `align` and `gap`, resolved by deterministic topological arithmetic so the layout stays consistent under edits. The language is genuinely programmable: `let` bindings, pure value-functions, `for`/`if`/`while`, arrays, string interpolation, optional metric unit suffixes (`4m`/`40cm`), and `import` + `component` for reuse — all expand-time and pure (no runtime, clock, or I/O), so output is byte-for-byte deterministic.\n\nCompilation is a returned value, not a side effect: `compile()` hands back `{ svg, errors, warnings, diagnostics, ast, scene }` and **never throws** on a bad plan — every diagnostic carries a byte span and a machine-applicable `fix`, and the SVG is simply left empty. On top of the compiler sit several analysis surfaces: a **lint** pass over eight architectural-soundness rules (reachability, door-swing collision, windowless bedroom, unenclosed wet room, too-narrow door…); a **circulation** analysis that models how a person actually walks the plan on a clearance-eroded nav grid (per-room walk distance, narrowest pinch, path circuitousness) with an optional route overlay; a deterministic **repair** pass that nudges furniture out of walls and door swings and emits a change log; an **intent** check that scores the plan against a written brief and returns a pass/fail exit code; and a **suggest** surface that emits candidate door/window statements to fix reachability problems. All of it is reachable from a ~20-subcommand CLI where every command supports `--json` and returns deterministic exit codes, plus an LSP, a VS Code extension, four render themes, accessibility annotations, and a fully client-side playground.\n",
         "businessLogic": "ArchLang is free and open-source, MIT, published on npm as `@chanmeng666/archlang`. Its strategic role is twofold. As an artifact it is a credential — an original programming language with a hand-written compiler, a 279-code diagnostic system, domain-specific static analysis, and full IDE tooling, built and versioned with engineering discipline (34 architecture decision records as of 2026-11-29, and 91 published npm versions). As infrastructure it is the **engine that makes a commercial product possible**: ArchCanvas (the AI design agent) depends on it, writing parametric ArchLang rather than freehand SVG so that its select-to-act editing, parametric sliders, and semantic diffs all work — capabilities that only exist because the underlying plan is a deterministic program. Agent access is designed CLI-first: a CLI costs zero context until it is called, whereas an MCP tool schema sits in an agent's window permanently. ArchLang still publishes an optional MCP server (`@chanmeng666/archlang-mcp`, on the official registry) so MCP-native hosts can discover it, but keeps the SDK quarantined in that one package so the core stays zero-dependency. Since 2026-10 the same server is also hosted at mcp.archlang.uk (ADR 0026), for hosts that take a URL and cannot start a local process; it is the only scripted Worker in the repository, and the two public sites stay static.\n",
         "technicalApproach": "A pure-TypeScript, zero-runtime-dependency compiler: a hand-written lexer (line/col tracking), a recursive-descent parser that recovers rather than throwing, and a separate expression evaluator, all isomorphic so the same code runs in Node and in the browser — the playground sends nothing to a server. The heavy or native pieces (resvg for PNG raster, clipper2-wasm for polygon geometry, pdfkit for PDF) are **optional and lazily imported** behind bundler-ignore guards, so a browser bundle never tries to resolve them and a default install pulls none of them. Output determinism is enforced with property tests (fast-check) and visual-regression tests (pixelmatch). The diagnostic layer — 279 stable `E_*`/`W_*` codes (as of 1.69.0), each with a byte span and a suggested fix, surfaced as data and even as a self-describing error-SVG card — is the deliberate foundation of the agent story: an LLM can author a plan, read the structured errors, and self-correct in a tight loop without a human or an image in the middle.\n",
-        "outcomes": "A complete, published language, released on npm as @chanmeng666/archlang (version 1.69.0 as of 2026-11-28, 91 published versions), with 35 architecture decision records. The surface area is unusually complete for a solo language project — 15 element kinds, 5 export formats, 8 lint-rule modules, a circulation analyzer, a repair pass, an intent-scoring channel, a ~20-command CLI, a full LSP, a VS Code extension, an optional MCP server (also hosted at mcp.archlang.uk), a client-side playground, a docs site, a published HuggingFace dataset of self-verifying repair trajectories, and a GitHub Action that renders every ```arch fence in a repo's Markdown. Most tellingly, it is already load-bearing: ArchCanvas's in-browser use of the core drove real hardening, proving the engine under a downstream product rather than in isolation.\n",
+        "outcomes": "A complete, published language, released on npm as @chanmeng666/archlang (version 1.69.0 as of 2026-11-28, 91 published versions), with 35 architecture decision records. The surface area is unusually complete for a solo language project — 15 element kinds, 5 export formats, 8 lint-rule modules, a circulation analyzer, a repair pass, an intent-scoring channel, a ~20-command CLI, a full LSP, a VS Code extension, an optional MCP server (also hosted at mcp.archlang.uk), a client-side playground, a docs site, a published HuggingFace dataset of self-verifying repair trajectories, and a GitHub Action that renders every ```arch fence in a repo's Markdown. Most tellingly, it is already load-bearing: ArchCanvas's in-browser use of the core drove real hardening, proving the engine under a downstream product rather than in isolation.\n\nSince the Show HN on 2026-11-30 it has found an audience outside\nthat product: 434 GitHub stars and 42 forks (2026-12-18, from 103 on\n2026-12-01), 274 points and 70 comments on Hacker News, App\nDeveloper Magazine's App of the Day (2026-12-03), and listings in the\nChatGPT app directory, the Claude Connectors Directory and the\nofficial MCP Registry. Twelve outside GitHub projects use it (sample\nof 2026-12-16), among them a published npm floor-plan widget and a\nRevit add-in that bundles the compiler; 13 of 14 outside pull\nrequests have been merged. In December 2026 OpenAI selected Chan for\nCodex for Open Source as its maintainer.\n",
         "myRole": "I invented the language and wrote everything — the language design, the hand-written lexer / parser / evaluator, the 279-code diagnostic system, all five export backends, the lint / circulation / repair / intent / suggest pipelines, the LSP and VS Code extension, the CodeMirror playground, the docs site, the MCP server, and the npm packaging. All of it is mine, written with AI coding agents. Outside users have since filed issues, and the first outside pull request (a PDF Unicode-font fix) was reviewed and merged on 2026-09-23.\n"
       },
       "_relatedProjects": [],
@@ -10021,6 +10088,17 @@
   ],
   "awards": [
     {
+      "id": "openai-codex-for-open-source-2026",
+      "title": "Codex for Open Source — selected maintainer (ArchLang)",
+      "tier": "primary",
+      "recency": "recent",
+      "lastUpdated": "2026-12-18",
+      "date": "2026-12-04",
+      "awarder": "OpenAI",
+      "url": "https://developers.openai.com/community/codex-for-oss",
+      "summary": "Selected by **OpenAI** for **Codex for Open Source**, its programme that\nsupports the people who maintain open-source projects, as the creator\nand maintainer of **ArchLang** (`projects[archlang]`), the open-source\nfloor-plan language. The programme gives maintainers ChatGPT Pro, which\nincludes Codex, for six months. The selection came days after\nArchLang's Show HN (274 points) and App Developer Magazine's App of the\nDay.\n"
+    },
+    {
       "id": "outstanding-mentor-award-2026",
       "title": "Outstanding Mentor Award (2026)",
       "tier": "primary",
@@ -10904,11 +10982,11 @@
       "name": "码农姐妹 — From Math Teacher to Full-Stack Developer",
       "tier": "secondary",
       "recency": "historical",
-      "lastUpdated": "2026-05-18",
+      "lastUpdated": "2026-12-18",
       "publisher": "小宇宙FM (Xiaoyuzhou)",
       "url": "https://www.xiaoyuzhoufm.com/episode/67b2082405a90dfd0ddbcaa2",
       "image": "/public/articles/from-math-teacher-to-full-stack-developer.jpg",
-      "summary": "Guest appearance on the 码农姐妹 (Coder Sisters) podcast,\ndiscussing Chan's career transition from mathematics teaching\nto full-stack engineering.\n",
+      "summary": "Guest appearance on the 码农姐妹 (Coder Sisters) podcast,\ndiscussing Chan's career transition from mathematics teaching\nto full-stack engineering (episode 24, 73 minutes). The episode\npage shows 1,658 plays and 41 listener comments (read on\n2026-12-18). Listeners respond to the career change and to how she\ncarried it out (\"强大的执行力，来自于极简主义的生活\"); some disagree\nwith her \"just execute\" view of learning.\n",
       "meta": {
         "x_brand": {
           "type": "podcastEpisode"
@@ -18475,6 +18553,6 @@
     "version": "v1.0.0",
     "lastModified": "2026-12-18",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-18T07:18:31.342Z"
+    "buildTimestamp": "2026-12-18T09:13:34.817Z"
   }
 }

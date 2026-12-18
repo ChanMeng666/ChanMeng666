@@ -112,6 +112,37 @@
   ],
   "experience": [
     {
+      "company": "OpenAI",
+      "links": [
+        "https://developers.openai.com/community/codex-for-oss",
+        "https://github.com/ChanMeng666/archlang",
+        "https://archlang.uk/"
+      ],
+      "positions": [
+        {
+          "title": "Open Source Maintainer, Codex for Open Source",
+          "dateRange": "Dec 2026 - Present",
+          "location": "Auckland, New Zealand · Remote",
+          "description": "OpenAI selected me for Codex for Open Source, its programme that supports the people who maintain open-source projects. My project is ArchLang, the open-source language for floor plans that I created and maintain: write a plan as text, and the compiler returns a dimensioned drawing, architectural checks and a 3D preview.\n\nWhat I maintain: the compiler and its 279 diagnostic codes, the CLI, the LSP and VS Code extension, the MCP server listed in the ChatGPT app directory and the Claude Connectors Directory, and the review of outside contributions (13 of 14 outside pull requests merged by December 2026).\n\nThe selection came in the week after ArchLang's Show HN reached 274 points and App Developer Magazine made it App of the Day. The full traction is under ArchLang in my Projects section.\n\nThe programme supports this work with ChatGPT Pro and Codex. It is a programme selection, not employment at OpenAI.\n\nLinks: github.com/ChanMeng666/archlang · archlang.uk",
+          "skills": [
+            "Open Source Maintenance",
+            "Programming Language Design",
+            "Compilers",
+            "Model Context Protocol (MCP)",
+            "OpenAI Codex"
+          ],
+          "media": [
+            {
+              "OpenAI acceptance email": "Codex for Open Source (4 Dec 2026)"
+            },
+            "Codex for Open Source | OpenAI Developers",
+            "ArchLang on GitHub: the open-source project I maintain"
+          ],
+          "mediaTotal": 3
+        }
+      ]
+    },
+    {
       "company": "ArchCanvas",
       "links": [
         "https://archcanvas.uk/",

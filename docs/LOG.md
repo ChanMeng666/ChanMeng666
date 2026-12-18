@@ -671,3 +671,6 @@ data/profile/30-recognition.yaml, docs/{INDEX,LOG}.md, dist/{profile,video-data}
 
 ## [2026-12-18] change | Route social refreshes through the current ledger procedures. Recognize feedback and generation-time queries and distinguish skipped steps from verified CI coverage.
 .claude/skills/{linkedin-sync,x-sync}/SKILL.md, docs/ecosystem/{lineage.yaml,archlang-context.md}, scripts/{build-archlang-context.mjs,lib/archlang-rules.mjs}, tests/archlang-context.test.mjs, docs/LOG.md
+
+## [2026-12-18] change | Explain how to load trusted local Claude Code permissions in a separate worktree.
+scripts/lib/archlang-rules.mjs, tests/archlang-context.test.mjs, docs/ecosystem/archlang-context.md, docs/{INDEX,LOG}.md

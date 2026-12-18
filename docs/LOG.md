@@ -665,3 +665,6 @@ scripts/build-llms-twin.mjs, dist/llms-twin.txt, tests/contribution-dates.test.m
 
 ## [2026-12-18] change | Route ArchLang work by repository and topic, check the shared rules against upstream manuals and list catalogued consumers only
 docs/ecosystem/{lineage.yaml,archlang-context.md}, scripts/{build-archlang-context.mjs,lib/archlang-rules.mjs,README.md}, tests/archlang-context.test.mjs, .claude/hooks/guard-generated.mjs, .github/workflows/validate-data.yml, docs/{INDEX,LOG}.md
+
+## [2026-12-18] fix | Classify the published Suno, npm trusted publishing and Vercel Blob articles as recent work. Keep the existing review dates.
+data/profile/30-recognition.yaml, docs/{INDEX,LOG}.md, dist/{profile,video-data}.json, README.md, llms.txt, llms-full.txt

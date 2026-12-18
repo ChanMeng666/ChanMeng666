@@ -229,12 +229,14 @@
     indent: 0pt,
     body-indent: 6pt,
   )
+  list.item[*OpenAI Codex for Open Source* — selected as ArchLang's maintainer (Dec 2026).]
   list.item[*UN CSW 69 Speaker* — UN HQ NYC, Mar 2025 · presented by video link · attracted *IBM pilot interest* and an endorsement from Sierra Leone's Minister of Gender and Children's Affairs.]
-  list.item[*Outstanding Mentor Award* — Aotearoa AI Hackathon Festival, *two years running* (2025: 1 of 14 expert mentors, 11 teams / 80+ participants · 2026: 12 teams, 125 registered, MC'd the opening).]
+  list.item[*Outstanding Mentor Award* — Aotearoa AI Hackathon Festival, *two years running* (2025: 1 of 14 expert mentors · 2026: 125 registered, MC'd the opening).]
   // FemTech China and FemTech Weekend are TWO DISTINCT organisations — separate
   // events, separate awards. Never combine them. (See data/profile/30-recognition.yaml awards[].)
-  list.item[*Excellence Award* — FemTech China (Women's Health Technology Challenge, Dec 2024).]
-  list.item[*UN Women FemTech Hackathon — Outstanding Performer* — FemTech Weekend, Beijing (Mar 2025).]
+  // Two awards from two organisations share one line (never merged into one)
+  // to keep the two-page budget when OpenAI's selection was added (2026-12-18).
+  list.item[*Excellence Award* — FemTech China (Dec 2024) · *Outstanding Performer* — UN Women FemTech Hackathon, FemTech Weekend, Beijing (Mar 2025).]
 }, gap: 4pt)
 
 

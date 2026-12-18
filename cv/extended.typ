@@ -247,7 +247,7 @@
   v(1fr)
   product-tile("/public/brands/archlang-logo.svg", [ArchLang],
     [A small language for floor plans: write walls and rooms in plain text, get back a precise dimensioned drawing, change one number and exactly one thing moves.],
-    [A zero-dependency TypeScript compiler exporting SVG, DXF, PDF, and PNG — and it checks whether a plan is actually livable. The engine behind ArchCanvas.],
+    [A zero-dependency TypeScript compiler that checks whether a plan is actually livable. By December 2026: 434 GitHub stars, a 274-point Show HN and App Developer Magazine's App of the Day.],
     "https://archlang.uk/", "archlang.uk", logo-h: build-logo-h)
   v(1fr)
   pagebreak()
@@ -674,11 +674,13 @@
     set par(leading: leading-body-x, justify: false)
     set list(marker: text(fill: accent, size: 6pt)[•], indent: 0pt, body-indent: 8pt, spacing: 11pt)
     list(
+      [*OpenAI, Codex for Open Source* — selected as ArchLang's maintainer, December 2026.],
       [*UN CSW69 Speaker* — UN HQ, New York, March 2025 · drew IBM pilot interest and an endorsement from Sierra Leone's Minister of Gender and Children's Affairs.],
       [*Outstanding Mentor Award, two years running* — AI Hackathon Festival 2025 (1 of 14 expert mentors, 11 teams / 80+ participants) and Aotearoa AI Hackathon Festival 2026 (125 registered participants, twelve teams), where I also MC'd the opening.],
       [*a11y-loop, being adopted by My Life My Voice* — the disability-led NZ organisation that set the accessible-UI challenge at the 2026 festival is taking up the open-source tool I built for it, for its own development team.],
-      [*UN Women FemTech Hackathon — Outstanding Performer* — FemTech Weekend, Beijing, March 2025.],
-      [*Excellence Award* — FemTech China, Women's Health Technology Challenge, December 2024.],
+      // Two awards from two unrelated organisations share one bullet (never
+      // merged into one award) since OpenAI's row was added, 2026-12-18.
+      [*UN Women FemTech Hackathon — Outstanding Performer* — FemTech Weekend, Beijing, March 2025 · *Excellence Award* — FemTech China, Women's Health Technology Challenge, December 2024.],
     )
   })
   v(0.4fr)

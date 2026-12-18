@@ -29,6 +29,32 @@ awards:
   # is not part of the award's official name (the prose gives that); it stays
   # because the title is rendered on several surfaces, and dropping it is a copy
   # change (career-copy skill).
+  # EVIDENCE (2026-12-18): the email "You can just build things, enjoy 6 months
+  # on us" from The Codex team <noreply@email.openai.com>, Fri 4 Dec 2026,
+  # addressed "Hi Chan Meng": "Thanks for maintaining open source projects …
+  # As part of Codex for Open Source, we're offering you 6 months of ChatGPT
+  # Pro". Screenshot: evidence/src/recognition/openai-codex-for-open-source-2026-12-04.png.
+  # The email does not name a project; Chan states the project is ArchLang
+  # (2026-12-18). Claim limits: a programme selection, never employment at
+  # OpenAI and never "OpenAI contributor"; no money value of the Pro plan.
+  # Chan asked for it on LinkedIn as an Experience entry under OpenAI
+  # (2026-12-18); that entry's text says it is a programme selection.
+  - id: openai-codex-for-open-source-2026
+    title: "Codex for Open Source — selected maintainer (ArchLang)"
+    tier: primary
+    recency: recent
+    lastUpdated: "2026-12-18"
+    date: "2026-12-04"
+    awarder: OpenAI
+    summary: |
+      Selected by **OpenAI** for **Codex for Open Source**, its programme that
+      supports the people who maintain open-source projects, as the creator
+      and maintainer of **ArchLang** (`projects[archlang]`), the open-source
+      floor-plan language. The programme gives maintainers ChatGPT Pro, which
+      includes Codex, for six months. The selection came days after
+      ArchLang's Show HN (274 points) and App Developer Magazine's App of the
+      Day.
+
   - id: outstanding-mentor-award-2026
     title: "Outstanding Mentor Award (2026)"
     tier: primary
@@ -916,14 +942,18 @@ publications:
     name: 码农姐妹 — From Math Teacher to Full-Stack Developer
     tier: secondary
     recency: historical
-    lastUpdated: "2026-05-18"
+    lastUpdated: "2026-12-18"
     publisher: 小宇宙FM (Xiaoyuzhou)
     url: https://www.xiaoyuzhoufm.com/episode/67b2082405a90dfd0ddbcaa2
     image: /public/articles/from-math-teacher-to-full-stack-developer.jpg
     summary: |
       Guest appearance on the 码农姐妹 (Coder Sisters) podcast,
       discussing Chan's career transition from mathematics teaching
-      to full-stack engineering.
+      to full-stack engineering (episode 24, 73 minutes). The episode
+      page shows 1,658 plays and 41 listener comments (read on
+      2026-12-18). Listeners respond to the career change and to how she
+      carried it out ("强大的执行力，来自于极简主义的生活"); some disagree
+      with her "just execute" view of learning.
     meta: { x_brand: { type: podcastEpisode } }
 
   - id: femtech-at-work-ep21

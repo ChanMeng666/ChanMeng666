@@ -47,7 +47,7 @@
     org-url: "https://archcanvas.uk/",
     dates: "Apr 2026 — Present",
     location: [Auckland, New Zealand · *Remote*],
-    summary: [Architects and self-builders describe a building in plain words and get back a dimensioned floor plan with a 3D preview. Plans drawn as pictures could not be checked, so the product now writes #link("https://github.com/ChanMeng666/archlang")[ArchLang] (*91 npm releases*, *279 diagnostic codes*). Every plan passes a compile-and-repair gate, an edit is exact rather than regenerated, and the codes each generation hits choose the compiler's next fixes.],
+    summary: [Architects and self-builders describe a building in plain words and get back a dimensioned floor plan with a 3D preview. Plans drawn as pictures could not be checked, so the product now writes #link("https://github.com/ChanMeng666/archlang")[ArchLang], an open-source compiler with *434 GitHub stars*, a *274-point Show HN* and *12 outside projects* using it (Dec 2026). Every plan passes a compile-and-repair gate, and an edit is exact rather than regenerated.],
 
     built: [#link("https://archcanvas.uk/")[archcanvas.uk] · #link("https://archlang.uk/")[archlang.uk]],
   )

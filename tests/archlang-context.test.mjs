@@ -20,7 +20,7 @@ test("the checked-in instructions and routing table reproduce without sibling re
     "AskUserQuestion", "each release", "each paid evaluation", "upgrade-specific waiver", "customer",
     "hard rules", "ADRs", "budget", "size", "file limit", "baseline", "DNS", "Workers plan", "cpu_ms",
     "new public repos", "packages", "new syntax", "spec bytes", "ListAgents", "two executors", "4 GB",
-    "No pull, install or checkout", "Never use git stash", ".claude-scratch", ".Codex-scratch", "claude-kept/",
+    "No pull, install or checkout", "Never use git stash", "claude --settings <trusted-primary>/.claude/settings.local.json", "Never commit local settings", ".claude-scratch", ".Codex-scratch", "claude-kept/",
     "new issue and external PR", "Sonnet", "Opus", "never Fable", "Two rounds", "green CI", "Skipped legs", "identical tree",
     "latest main push", "train/*", "reviewed <full SHA>", "--match-head-commit", "sync:main", "rev-parse",
     "new-worktree.ps1", "remove-worktree.ps1", "junction", "npm run build", "check:quick", "docs:build",

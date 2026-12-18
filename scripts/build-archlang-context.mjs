@@ -37,7 +37,13 @@ const isFork = (r) => r?.role === "listing-submission";
 // Read only the public routing table. No profile build, directory scan or generated output on lookup.
 const args = process.argv.slice(2);
 if (args[0] === "--find") {
-  const words = args.slice(1).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  // Translate search terms only. The public routing table still owns all destinations.
+  const aliases = new Map([
+    ["生成耗时", "generation time"], ["生成时间", "generation time"],
+    ["用户反馈", "feedback"], ["网友反馈", "feedback"], ["反馈", "feedback"],
+  ]);
+  const words = args.slice(1).map((s) => s.trim().toLowerCase()).filter(Boolean)
+    .map((word) => aliases.get(word) ?? word);
   if (!words.length) throw new Error("Usage: node scripts/build-archlang-context.mjs --find WORD [WORD ...]");
   let count = 0;
   for (const t of lin.topicHomes) {
@@ -51,7 +57,7 @@ if (args[0] === "--find") {
     fs.writeSync(1, JSON.stringify(row) + "\n");
     count++;
   }
-  if (!count) { console.error("No matching topic home."); process.exitCode = 1; }
+  if (!count) { console.error("No matching topic home. Try one term or --start FOLDER for repository search tools."); process.exitCode = 1; }
   process.exit(process.exitCode ?? 0);
 }
 if (args.length && args[0] !== "--start" && (args.length !== 1 || !["--check", "--check-rules"].includes(args[0]))) {

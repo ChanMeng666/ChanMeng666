@@ -1,28 +1,13 @@
 ---
 name: x-sync
-description: >-
-  Use to sync or refresh Chan's X (Twitter) posts (@chanmeng666) or before
-  answering how her X posts did when the register is older than her latest post.
-  The procedure lives in the private repo chanmeng-social-ledger; this stub only
-  says where. Not for writing, posting or deleting posts.
+description: Locate the X (Twitter) register or refresh stale captures.
 metadata:
   internal: true
 ---
 
-# X sync (moved)
+Read `x/README.md` and the register before answering. For a refresh,
+follow `.claude/skills/x-sync/SKILL.md` in the private `chanmeng-social-ledger`
+checkout. If unavailable, report the last capture and stop.
 
-Since 2026-11-16 the X capture, the tags and the publish of `x/posts.yaml` and
-`x/account.yaml` are done in the **private repo `chanmeng-social-ledger`**
-(laptop: `D:\github_repository\chanmeng-social-ledger`), skill
-`.claude/skills/x-sync/SKILL.md` there. Open that checkout and follow it.
-
-What stays true here:
-
-- `x/posts.yaml` and `x/account.yaml` are **generated**: never edit them in this
-  repo. `npm run check:export` fails on a hand edit.
-- The gated publish (`node scripts/publish-export.mjs --target <this checkout>`,
-  run in the ledger repo) is the only thing that writes them, and it pushes here
-  only after the canary test, the allowlist, the real-data privacy scan and the
-  checker all pass.
-- Read the register (`x/README.md` § The account register) before answering
-  anything about her X posts.
+Only the ledger's gated export writes these registers after canary,
+allowlist, privacy and integrity checks. No posting or deletion.

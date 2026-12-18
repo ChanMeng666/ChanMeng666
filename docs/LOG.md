@@ -668,3 +668,6 @@ docs/ecosystem/{lineage.yaml,archlang-context.md}, scripts/{build-archlang-conte
 
 ## [2026-12-18] fix | Classify the published Suno, npm trusted publishing and Vercel Blob articles as recent work. Keep the existing review dates.
 data/profile/30-recognition.yaml, docs/{INDEX,LOG}.md, dist/{profile,video-data}.json, README.md, llms.txt, llms-full.txt
+
+## [2026-12-18] change | Route social refreshes through the current ledger procedures. Recognize feedback and generation-time queries and distinguish skipped steps from verified CI coverage.
+.claude/skills/{linkedin-sync,x-sync}/SKILL.md, docs/ecosystem/{lineage.yaml,archlang-context.md}, scripts/{build-archlang-context.mjs,lib/archlang-rules.mjs}, tests/archlang-context.test.mjs, docs/LOG.md

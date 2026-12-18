@@ -943,8 +943,9 @@ topicHomes:
     notes: ""
   - topic: "Cards and their status"
     homes:
-      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/cards.md, note: "status is written only on each card's heading line; cards-index.md beside it is generated"}
-    notes: "v3.md and handoff.md cite card ids and carry no status."
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/cards.md, note: "active status lives in the heading, archived cards keep a closing line and cards-index.md is generated"}
+      - {repo: ChanMeng666/archlang-lab, path: index.json, note: "closed-cards packs contain archived acceptance criteria and delivery notes"}
+    notes: "Read current dependencies and status in the product before consulting an archived record."
   - topic: "Agent authoring, extension compatibility and BIM handoff"
     homes:
       - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/design/agent-design.md, note: "reproduction cases and acceptance criteria for AF27–AF42"}
@@ -982,10 +983,10 @@ topicHomes:
   - topic: "Competitor facts"
     homes:
       - {repo: ChanMeng666/archcanvas-growth, path: data/competitors.json, note: "one row per competitor"}
-    notes: "Prose cites the row id and does not restate the fact."
+    notes: "Cite the row by name and check last_verified."
   - topic: "Competitor trials and market research"
     homes:
-      - {repo: ChanMeng666/archcanvas-growth, path: research/index.json, note: "generated index of the dated research folders"}
+      - {repo: ChanMeng666/archcanvas-growth, path: research/index.json, note: "edit this catalog, follow corrected_by and superseded_by, regenerate research/README.md"}
     notes: ""
   - topic: "Eval and test data"
     homes:
@@ -1001,6 +1002,59 @@ topicHomes:
     homes:
       - {repo: ChanMeng666/archlang-lab, path: plans/archlang-dev-history/, note: "includes the history moved from archcanvas-growth archive/archlang/"}
     notes: ""
+  - topic: "ArchLang code, compiler API and test locations"
+    homes:
+      - {repo: ChanMeng666/archlang, path: docs/agents/module-map.md, note: "find a module, then edit its source"}
+      - {repo: ChanMeng666/archlang, path: docs/agents/public-surface.md, note: "exported symbols"}
+      - {repo: ChanMeng666/archlang, path: test/INDEX.md, note: "look up a test by invariant"}
+    notes: "Search generated maps by explicit path. Regenerate them from the product repository."
+  - topic: "ArchCanvas app behaviour and evaluation records"
+    homes:
+      - {repo: ChanMeng666/archcanvas, path: docs/ARCHITECTURE.md, note: "app boundaries, source and lockfile in this repository"}
+      - {repo: ChanMeng666/archcanvas, path: docs/benchmarks/README.md, note: "method and seeds"}
+      - {repo: ChanMeng666/archcanvas-lab, path: benchmarks/, note: "recorded runs and analyses"}
+      - {repo: ChanMeng666/archcanvas-lab, path: evidence/README.md, note: "evidence behind dated records"}
+    notes: "Product tests keep self-contained fixtures. A historical run grants no permission for another paid evaluation."
+  - topic: "User feedback, replies and outreach receipts"
+    homes:
+      - {repo: ChanMeng666/chanmeng-social-ledger, path: ledger/_index/feedback-by-theme.json, note: "follow the references to original interactions"}
+      - {repo: ChanMeng666/chanmeng-social-ledger, path: ledger/_index/open-archlang.md, note: "ArchLang follow-up"}
+      - {repo: ChanMeng666/chanmeng-social-ledger, path: ledger/_index/open-archcanvas.md, note: "ArchCanvas follow-up"}
+    notes: "Growth reads its ledger mount. Keep interaction records in the ledger and product decisions in the relevant product."
+  - topic: "Marketing calendar, distribution and campaign strategy"
+    homes:
+      - {repo: ChanMeng666/chanmeng-marketing, path: calendar.yaml, note: "posting schedule"}
+      - {repo: ChanMeng666/chanmeng-marketing, path: resources.yaml, note: "asset references"}
+      - {repo: ChanMeng666/archcanvas-growth, path: repo-index.json, note: "question_router for strategy, research and channel decisions"}
+    notes: "A calendar row does not establish publication or permission to send."
+  - topic: "ArchLang papers, experiments and reproduction"
+    homes:
+      - {repo: ChanMeng666/archlang-lab, path: paper/README.md}
+    notes: "The standalone archlang-paper repository is archived."
+  - topic: "ArchLang gallery and showcase sources"
+    homes:
+      - {repo: ChanMeng666/archlang-showcase, path: plans/, note: "gallery plans"}
+      - {repo: ChanMeng666/archlang, path: examples/showcase/, note: "compiler examples"}
+    notes: "The product site consumes the gallery export. Edit the original plan in its own collection."
+  - topic: "Public ArchCanvas product page and organisation profile"
+    homes:
+      - {repo: archcanvas/archcanvas, path: README.md, note: "public product home"}
+      - {repo: archcanvas/.github, path: profile/README.md, note: "organisation profile"}
+    notes: "Verify behaviour in the private app before changing public claims."
+  - topic: "Search visibility, SERP studies and data collection"
+    homes:
+      - {repo: ChanMeng666/serpdata-api-test, path: scripts/arch-study/, note: "collection and classification code"}
+      - {repo: ChanMeng666/archcanvas-growth, path: research/index.json, note: "find the dated SERP study and its data"}
+    notes: "Store study results with the research pack. Keep the collection code separate."
+  - topic: "Guide films, shared audio and portfolio placement"
+    homes:
+      - {repo: ChanMeng666/film-archlang-guide, path: README.md, note: "ArchLang guide sources and build"}
+      - {repo: ChanMeng666/film-archcanvas-guide, path: README.md, note: "ArchCanvas guide sources and build"}
+      - {repo: ChanMeng666/promo-audio-bank, path: manifest.json, note: "shared assets and provenance"}
+      - {repo: ChanMeng666/ChanMeng666, path: data/profile/45-showcase.yaml, note: "featured product films"}
+      - {repo: ChanMeng666/ChanMeng666, path: data/profile/46-films.yaml, note: "filmography and selection for the films page"}
+      - {repo: ChanMeng666/2d-portfolio, path: src/data/films.json, note: "downstream copy of the generated filmography"}
+    notes: "Keep production inputs in the film projects. Update the portfolio feed at its source."
 nonGitAssets:
   - { id: technest-curriculum, path: "ai-programming-teaching-project/static/pdfs/technest", kind: typst-project, entity: technest, feeds: ChanMeng666/ai-programming-teaching-project, visibility: not-published, note: "Typst project that compiled the TechNest 2026 PDF handouts (curriculum outline, eight weekly lectures, capstone spec). The course lives in the teaching repo (Chan, 2026-10-15): the lessons as versioned_docs/version-2026-technest and the compiled handouts as static/pdfs/technest (commit fd09dd1, 2026-04-27). The Typst source is not kept as its own repository or folder." }
 openQuestions: []

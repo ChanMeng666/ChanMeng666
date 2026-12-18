@@ -686,3 +686,6 @@ data/profile/{30-recognition,70-linkedin}.yaml, evidence/src/recognition/openai-
 
 ## [2026-12-18] add | Google Jobs MCP Server listed on Tencent Cloud's MCP Plaza; 码农姐妹 episode reception (1,658 plays, 41 comments)
 data/profile/{21-projects-oss-primary,30-recognition}.yaml
+
+## [2026-12-18] change | LinkedIn headline: "Anthropic Partner Network" replaced by "Maintainer in OpenAI's Codex for Open Source"; About rewritten shorter around a sourced Highlights list (Tam-AI-Ti, AI Agent Engineering and Full-Stack sections dropped). Live on LinkedIn (Chan, approved in chat)
+data/profile/{00-basics,70-linkedin}.yaml

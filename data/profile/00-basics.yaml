@@ -28,7 +28,11 @@ basics:
   # the positioning sentence (meta.x_brand.valueProposition.tagline) verbatim;
   # the searchable keywords after it are unchanged. Current length 175.
   # PRIOR (183, 2026-09-02 to 2026-11-19): I help founders and teams ship AI agents that survive production | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Anthropic Partner Network | Auckland, NZ
-  headline: I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Anthropic Partner Network | Auckland, NZ
+  # 2026-12-18 (Chan): "Anthropic Partner Network" replaced by the OpenAI
+  # Codex for Open Source selection (awards: openai-codex-for-open-source-2026),
+  # worded as her role in it, never as OpenAI employment.
+  # PRIOR (175, 2026-11-19 to 2026-12-18): I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Anthropic Partner Network | Auckland, NZ
+  headline: "I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Maintainer in OpenAI's Codex for Open Source | Auckland, NZ"
   image: /public/brands/chan-monkey-logo-black.svg
   # Two addresses on purpose (2026-11-19, docs/STATE.md Contact addresses):
   # `email` is the job-application address and is read by the CVs only (the

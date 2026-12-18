@@ -12,5 +12,5 @@
 **Headline:**
 
 ```
-I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Anthropic Partner Network | Auckland, NZ
+I build AI products and the checks that keep them honest | Founder, ArchCanvas + ArchLang | AI Agent Architect & Full-Stack Engineer | Maintainer in OpenAI's Codex for Open Source | Auckland, NZ
 ```

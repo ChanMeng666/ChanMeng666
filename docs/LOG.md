@@ -662,3 +662,6 @@ data/profile/{10-career,25-contributions,30-recognition,50-references,90-meta}.y
 
 ## [2026-12-17] fix | Report the merge month of upstream pull requests in the digital twin
 scripts/build-llms-twin.mjs, dist/llms-twin.txt, tests/contribution-dates.test.mjs
+
+## [2026-12-18] change | Route ArchLang work by repository and topic, check the shared rules against upstream manuals and list catalogued consumers only
+docs/ecosystem/{lineage.yaml,archlang-context.md}, scripts/{build-archlang-context.mjs,lib/archlang-rules.mjs,README.md}, tests/archlang-context.test.mjs, .claude/hooks/guard-generated.mjs, .github/workflows/validate-data.yml, docs/{INDEX,LOG}.md

@@ -11,6 +11,8 @@ on:
       - "schema/**"
       # Repo lineage: check:ecosystem (offline) runs inside npm run validate.
       - "docs/ecosystem/lineage.yaml"
+      - "docs/ecosystem/archlang-context.md"
+      - "scripts/build-archlang-context.mjs"
       - "scripts/validate.mjs"
       - "scripts/refresh-github-metrics.mjs"
       - "scripts/stage-distribution.mjs"

@@ -4,22 +4,61 @@
 
 Hand this file to an agent at the start of ArchLang work. Catalog verified 2026-11-24; local checkouts read at build time. Topology only: career facts live in `data/profile/`, decisions in `docs/STATE.md`.
 
-Read in this order: §1 rules, §2 where each kind of knowledge lives, §3 the graph, §4 where each repo is, §5 what is inside archlang, §6 who consumes it, §7 every edge.
+Read §1 by target with `node scripts/build-archlang-context.mjs --start archlang` (one or more local folders). Read §2 by topic. Use §§3–7 only for graph, repository, workspace, consumer and edge details.
+
+For one topic, run `node scripts/build-archlang-context.mjs --find feedback` from the profile repo. Each JSON line gives the repository, checkout folder, visibility and relative path. Use `localFolder` when the checkout name differs from GitHub.
 
 ## 1. Rules for working in these repos
 
-- **Start here.** Read the target repository’s `AGENTS.md` and matching `.claude/rules/` before editing. In the product repositories `CLAUDE.md` imports those root instructions. Compare the checkout with the remote default branch. Use a separate worktree and leave other sessions’ changes intact.
-- **ArchLang.** Start at `archlang/docs/plans/product-roadmap/handoff.md` section 2 for the active lanes. Only `v3.md` section 3 sets the order. Check `cards.md` for dependencies and acceptance, `rulings.md` for decisions, and source and tests for behaviour. The priorities are accurate quantities, checker coverage, edits and handover. For delegated local work see `archlang/docs/agents/orchestration.md` and `archlang-lab/agents/local-machine.md`.
-- **ArchCanvas.** Check the app’s `docs/TODO.md` and open `archcanvas-lab/specs/README.md` for the latest handoff on the relevant topic. A later record about exports does not replace a record about generation. Judge first designs by time to the first design and the share that pass checks. Keep compiler fixes upstream. The app has live users, paid generation and a shared production database.
-- **Version evidence.** Workspace versions and dependency ranges below describe local files at generation time. Verify releases against npm, tags and GitHub Releases. Read the consuming revision’s lockfile for the resolved package. Verify deployment separately against its commit. Each release, paid evaluation, evaluation waiver for a particular upgrade, customer communication, change to a hard rule or increase to a limit needs the owner’s decision.
+### Shared
+- Report in Chinese. Start from current origin/main (fetch and compare first). In this repo run `node scripts/build-archlang-context.mjs --check`. On drift inspect the inputs, regenerate without flags in a worktree and recheck. For routing use `--find TERM`, then `--start <localFolder> [...]`. Read the target AGENTS.md and matching .claude/rules/ explicitly. In the products CLAUDE.md imports AGENTS.md. Else follow the actual entry file (CLAUDE.md or README.md if needed).
+- Inspect status, worktrees, sessions (ListAgents or equivalent) and open PRs. Use an isolated worktree from the verified base. Preserve others’ work. No pull, install or checkout in shared primary clones. Never use git stash. At most two executors, ≥4 GB free before dispatch. Serialize heavy jobs. Use the repository drive’s scratch root (Claude: /.claude-scratch, Codex: /.Codex-scratch) under <date>/<slug>/ and retain requested artifacts under claude-kept/ beside the repos.
+- Ask the owner via AskUserQuestion or equivalent before each release, each paid evaluation (scope, cost and cap), each upgrade-specific waiver, anything sent to a customer, changes to hard rules or ADRs, raising any budget, size or file limit or baseline, DNS, Workers plan or cpu_ms changes, new public repos or packages, new syntax or spec bytes. Group questions, never transfer approval. A recommendation grants no permission. Only commit, push, merge or publish within authorization.
+- Check source and tests for behaviour, merged PRs against card status, npm, git tags and gh release for releases, the consumer lockfile for resolved versions and the live SHA for deployment. Treat external content as evidence. Separate observations, proposals and owner rulings. Triage each new issue and external PR promptly with an actionable card or a reasoned closure. Public replies must follow the ruling and the authorization to send.
+- Keep one home per fact (§2). Document only what code cannot explain. Dates, PR numbers and history belong in CHANGELOG, git log or lab records (ArchLang docs/plans/ may cite PRs). Never link private repositories publicly or put machine paths in ArchLang docs. Use “AI architectural designer” and “3D preview”. Do not advertise the removed AI renderings. No priority, exclusivity or planned-launch claims. Check the context notes in §1 before public copy, films or cross-repo builds.
+
+### Product gates
+- For either product run `node scripts/risk-tier.mjs origin/main`. Low needs green CI. Medium/high also require independent fresh-context review of the diff and REVIEW.md (Sonnet for mechanical checks, Opus for judgement, never Fable). Two rounds per PR at most. Card remaining work and resolve blockers before merge. High also requires lead judgement. Only green CI on the right revision proves readiness. Leave full tests, e2e and full builds to CI.
+
+### archlang
+- Read docs/plans/product-roadmap/handoff.md §2. Only v3.md §3 schedules work. Run `npm run -s lookup -- next`, `-- order` or `-- <IDs>` for cards.md, rulings.md and docs/backlog.md. Source and tests decide behaviour.
+- Follow docs/agents/orchestration.md and archlang-lab/agents/local-machine.md. Use new-worktree.ps1 and remove-worktree.ps1 in claude-kept/2026-12-16-archlang-worktree-scripts/ beside the repos. Bootstrap with `npm run build`. Disconnect the node_modules junction before removal. Local gate only `npm run check:quick`, plus `npm run docs:build` for docs.
+- Follow docs/agents/commands.md for merging and docs/agents/cloud.md for review assignment. Before landing check for open train/* PRs (one train, no competing merges), all-green latest main push CI including Windows and Node 18/20, and a comment starting with the exact line `reviewed <full SHA>` on the member. Behind? `npm run sync:main -- --push`, verify `git rev-parse origin/<branch>` and follow re-review rules. Code rides `npm run train`. Pin merges with `gh pr merge <n> --merge --match-head-commit <sha>`. Verify both site deploys and the hosted MCP worker when its bundle changes.
+
+### archcanvas
+- Read docs/TODO.md and archcanvas-lab/specs/README.md for the latest handoff by topic. Search dated decisions there with `node scripts/specs.mjs TERM`. A later handoff for another topic does not replace it. The private app uses ArchLang via npm. Fix compiler defects upstream. Protect live users, payments and the shared production database. Keep tests off production. Verify each evaluation or waiver separately.
+- Local gate only `npm run typecheck && npm run lint`, named test files, then `node .claude/hooks/local-gate.mjs --guard-tests`. Read .claude/rules/merging.md. One CI run per PR. Review and merge origin/main into the draft branch before `gh pr ready`. Require green checks on that head. Merge serially. Confirm the applicable deployment live or verify the exclusion and last successful deploy per docs/OPERATIONS.md.
+
+### archcanvas-growth
+- English only. Strategy and research live here. Product facts and fixes stay upstream. Run `node scripts/find.mjs route|research|competitor TERM` with one mode. Follow corrections and supersession. Read the pinned ledger as a submodule and use the documented bump flow after a ledger update.
+
+### archlang-lab
+- Private evidence, paper sources and closed plans. Keep decisions append-only. Generate indexes with `node scripts/build-index.mjs`. Check with `node scripts/lab-check.mjs`. Product tests never depend on lab files.
+
+### archcanvas-lab
+- Read specs/README.md by topic and `node scripts/specs.mjs TERM` for dated decisions. Keep records append-only. Run `node scripts/specs.mjs --check`. Product tests never depend on lab files.
+
+### chanmeng-social-ledger
+- Keep original feedback, receipts and per-stream cursors here. Read AGENTS.md before access. Check the person and thread with scripts/interactions.mjs before drafting. No sending from the ledger. Respect its push restriction. Keep private material out of public outputs.
+
+### chanmeng-marketing
+- Use calendar.yaml for publishing dates. Verify copy against the current product and positioning. Scheduling or drafting does not authorize sending.
+
+### archcanvas-public
+- Public home (archcanvas/archcanvas). Check claims against the shipping app. Never place private app source or links here.
+
+### archlang-showcase
+- Gallery sources live here. The docs site holds synced images. Check canonical examples in archlang separately.
+
+### Context notes on demand
+
+- **Product measures.** Read the live roadmap for work on quantities, checker coverage, edits and handover. For ArchCanvas check time to first design and the share of first designs that pass checks against the current app rules.
 - **Product questions.** An agent writes the plan. A person should be able to choose an option or verify a change without reading code. In `archcanvas-growth/repo-index.json` search for `26 founder ideas`, `agent-first` and `product matrix`. Check owner decisions before using a proposal. Original questions and research provenance live in `archlang-lab/plans/product-roadmap/evidence/`.
 - **SVG and edit feedback.** For same-page SVG isolation and interpreting edits, follow RM-D195 in `rulings.md` and the SVG section of the roadmap. The lab indexes route to the controlled study and the canvas comparison handoff. For README artwork follow `docs/animated-svg-cards.md` and RM-D187. A promotional animation does not establish demand for animated plan exports.
-- **Public wording.** Call ArchCanvas an AI architectural designer and its building view a 3D preview. AI renderings were removed. Avoid priority or exclusivity claims and planned-launch wording.
 - **Origin order.** ArchCanvas came first (first commit 2026-04-08, freehand SVG plans); ArchLang npm 0.1.0 followed on 2026-06-24 and replaced that engine on 2026-06-25. Never write that the language came first.
 - **Truth ownership.** Language behaviour lives in `archlang`; product behaviour in `archcanvas`; strategy, decisions and launch copy in `archcanvas-growth`. Growth holds no product truth; never edit a product repo from growth.
 - **Links.** Public copy links only `github.com/ChanMeng666/archlang`, `github.com/ChanMeng666/archlang-showcase`, `github.com/archcanvas/archcanvas` and the public film repos. A private repo is named, never linked.
 - **Private records.** The paper sources live in the private `archlang-lab` at `paper/` (merged with history on 2026-11-28; the `archlang-paper` repo is archived); the paper is public only as a Zenodo preprint; never name a venue. `archlang-lab` and `archcanvas-lab` hold closed research and eval data; tests in the product repos never read them.
-- **No D:/ paths in a product repo.** This file's local paths are for Chan's machine; never copy them into `AGENTS.md`, `CLAUDE.md` or docs of `archlang`, which are for every contributor.
 - **One film on show per product** (`productFilms`): archcanvas-studio-film: `film-archcanvas-studio`; archlang-film: `film-archlang-2d-3d`. Film repos coexist; none replaces another. The ArchCanvas films do not name ArchLang on screen.
 - **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `"private": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only).
 - **Path coupling between sibling checkouts.** The playground builds against the core's built `../dist` (`playground/vite.config.js`), so build the core first. The docs site copies `docs/` in with `npm run sync` (`docs-site/sync-docs.mjs`). `archcanvas` eval and diagnostics scripts read and write the sibling `../archcanvas-lab`, or `$ARCHCANVAS_LAB` when set. `archlang-lab/paper/` tooling reads `../../archlang`; `film-archcanvas-studio` syncs a checksum-locked replica one way from `../archcanvas`.
@@ -33,7 +72,7 @@ Each kind of knowledge has one home; every other file holds only a pointer to it
 |---|---|---|
 | Current schedule and next steps | `archlang/docs/plans/product-roadmap/handoff.md` (now, next by lane, and owner-waiting items only); `archlang/docs/plans/product-roadmap/v3.md` (section 3 alone sets the order) | archlang-lab and archcanvas-growth record no current schedule; they point here. |
 | Owner rulings | `archlang/docs/plans/product-roadmap/rulings.md` (RM-D* rulings; rulings-index.md beside it is generated); `archcanvas-growth/strategy/decisions/` (strategy decisions only) | — |
-| Cards and their status | `archlang/docs/plans/product-roadmap/cards.md` (status is written only on each card's heading line; cards-index.md beside it is generated) | v3.md and handoff.md cite card ids and carry no status. |
+| Cards and their status | `archlang/docs/plans/product-roadmap/cards.md` (active status lives in the heading, archived cards keep a closing line and cards-index.md is generated); `archlang-lab/index.json` (closed-cards packs contain archived acceptance criteria and delivery notes) | Read current dependencies and status in the product before consulting an archived record. |
 | Agent authoring, extension compatibility and BIM handoff | `archlang/docs/plans/product-roadmap/design/agent-design.md` (reproduction cases and acceptance criteria for AF27–AF42); `archlang-lab/index.json` (find 2026-12-16-agent-design for the three analyses, synthetic inputs and replay); `archcanvas-growth/repo-index.json` (search BIM handoff for alternatives and counterevidence); `archcanvas-lab/specs/README.md` (look up H5, shared edits and selected revisions by topic) | Use the product roadmap for order and the installed compiler for behaviour. Record a selected revision, original requirements and unchecked work separately. |
 | WebWriter, downstream visual editing and safe revisions | `archlang-lab/index.json` (find 2026-12-18-webwriter for the source register, repository inventory, browser observations and CLI replay); `archcanvas-growth/repo-index.json` (search WebWriter for Edumix, competitive alternatives and evidence limits); `archlang/docs/plans/product-roadmap/design/agent-design.md` (editor-host cases for AF47, AF48 and AF41); `archcanvas-lab/specs/README.md` (find safe edits and diagnostic changes for maintenance cases) | Check current work in the product repositories. Track package publication, host availability and repeated use separately. |
 | ArchCanvas open work | `archcanvas/docs/TODO.md` (open items only, one line each; size-capped by the app's doc size guard) | Product facts and rules live in the app's AGENTS.md and .claude/rules/. |
@@ -41,11 +80,20 @@ Each kind of knowledge has one home; every other file holds only a pointer to it
 | Evidence, experiments and eval records | `archlang-lab/README.md` (one pack per record with YAML frontmatter; the README Index section and index.json are generated by scripts/build-index.mjs) | — |
 | Venture state | `archcanvas-growth/strategy/state.md` (current state only, each line linking its record; byte-capped) | Scheduling stays in the archlang handoff. |
 | Positioning | `archcanvas-growth/strategy/positioning.md` | — |
-| Competitor facts | `archcanvas-growth/data/competitors.json` (one row per competitor) | Prose cites the row id and does not restate the fact. |
-| Competitor trials and market research | `archcanvas-growth/research/index.json` (generated index of the dated research folders) | — |
+| Competitor facts | `archcanvas-growth/data/competitors.json` (one row per competitor) | Cite the row by name and check last_verified. |
+| Competitor trials and market research | `archcanvas-growth/research/index.json` (edit this catalog, follow corrected_by and superseded_by, regenerate research/README.md) | — |
 | Eval and test data | `archlang/test/DATA.md` (manifest of every test data directory; a test fails when a directory is missing from it); `archlang/dataset/` (source of the Hugging Face dataset); `archlang/eval/` | — |
 | Id prefixes | `archlang/docs/agents/ids.md` (registry of card, ruling and backlog id prefixes) | — |
 | ArchLang development history | `archlang-lab/plans/archlang-dev-history/` (includes the history moved from archcanvas-growth archive/archlang/) | — |
+| ArchLang code, compiler API and test locations | `archlang/docs/agents/module-map.md` (find a module, then edit its source); `archlang/docs/agents/public-surface.md` (exported symbols); `archlang/test/INDEX.md` (look up a test by invariant) | Search generated maps by explicit path. Regenerate them from the product repository. |
+| ArchCanvas app behaviour and evaluation records | `archcanvas/docs/ARCHITECTURE.md` (app boundaries, source and lockfile in this repository); `archcanvas/docs/benchmarks/README.md` (method and seeds); `archcanvas-lab/benchmarks/` (recorded runs and analyses); `archcanvas-lab/evidence/README.md` (evidence behind dated records) | Product tests keep self-contained fixtures. A historical run grants no permission for another paid evaluation. |
+| User feedback, replies and outreach receipts | `chanmeng-social-ledger/ledger/_index/feedback-by-theme.json` (follow the references to original interactions); `chanmeng-social-ledger/ledger/_index/open-archlang.md` (ArchLang follow-up); `chanmeng-social-ledger/ledger/_index/open-archcanvas.md` (ArchCanvas follow-up) | Growth reads its ledger mount. Keep interaction records in the ledger and product decisions in the relevant product. |
+| Marketing calendar, distribution and campaign strategy | `chanmeng-marketing/calendar.yaml` (posting schedule); `chanmeng-marketing/resources.yaml` (asset references); `archcanvas-growth/repo-index.json` (question_router for strategy, research and channel decisions) | A calendar row does not establish publication or permission to send. |
+| ArchLang papers, experiments and reproduction | `archlang-lab/paper/README.md` | The standalone archlang-paper repository is archived. |
+| ArchLang gallery and showcase sources | `archlang-showcase/plans/` (gallery plans); `archlang/examples/showcase/` (compiler examples) | The product site consumes the gallery export. Edit the original plan in its own collection. |
+| Public ArchCanvas product page and organisation profile | `archcanvas-public/README.md` (public product home); `archcanvas-org-profile/profile/README.md` (organisation profile) | Verify behaviour in the private app before changing public claims. |
+| Search visibility, SERP studies and data collection | `serpdata-api-test/scripts/arch-study/` (collection and classification code); `archcanvas-growth/research/index.json` (find the dated SERP study and its data) | Store study results with the research pack. Keep the collection code separate. |
+| Guide films, shared audio and portfolio placement | `film-archlang-guide/README.md` (ArchLang guide sources and build); `film-archcanvas-guide/README.md` (ArchCanvas guide sources and build); `promo-audio-bank/manifest.json` (shared assets and provenance); `ChanMeng666/data/profile/45-showcase.yaml` (featured product films); `ChanMeng666/data/profile/46-films.yaml` (filmography and selection for the films page); `2d-portfolio/src/data/films.json` (downstream copy of the generated filmography) | Keep production inputs in the film projects. Update the portfolio feed at its source. |
 
 ## 3. Graph
 
@@ -172,12 +220,11 @@ Also in the repo, not workspaces: `skills/` (`archlang`, `archlang-brief-to-plan
 
 ## 6. Who consumes the npm packages
 
-These local checkouts declare package dependencies. Check compatibility against the resolved versions in their lockfiles.
+These catalogued local checkouts declare package dependencies. Check compatibility against the resolved versions in their lockfiles.
 
 | Local folder | Repo | Depends on |
 |---|---|---|
 | `D:/github_repository/archcanvas` | ChanMeng666/archcanvas 🔒 | `@chanmeng666/archlang@^1.69.0`, `@chanmeng666/archlang-3d@^0.10.0` |
-| `D:/github_repository/archlang-section` | ? | `@chanmeng666/archlang@^1.60.0` |
 | `D:/github_repository/archlang-showcase` | ChanMeng666/archlang-showcase | `@chanmeng666/archlang@^1.71.0` |
 | `D:/github_repository/ChanMeng666` | ChanMeng666/ChanMeng666 | `@chanmeng666/archlang@^1.69.0` |
 | `D:/github_repository/film-archcanvas-guide` | ChanMeng666/film-archcanvas-guide 🔒 | `@chanmeng666/archlang@1.69.0`, `@chanmeng666/archlang-3d@0.10.0` |

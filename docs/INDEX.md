@@ -30,14 +30,14 @@ against `schema/profile.schema.json`. Find an entry with
 | `data/profile/22-projects-oss-webapps.yaml` | 1496 | projects (15) | PROJECTS 3/4 — open source, collapsible: web applications … |
 | `data/profile/23-projects-oss-more.yaml` | 4211 | projects (100) | PROJECTS 4/4 — open source, collapsible: AI / creative / ML / branding / games + commissioned tail … |
 | `data/profile/25-contributions.yaml` | 568 | openSourceContributions (23) | OPEN SOURCE CONTRIBUTIONS — PRs, issues, upstream work … |
-| `data/profile/30-recognition.yaml` | 1926 | awards (8), certificates (53), publications (78) | RECOGNITION — awards, certificates, publications & media … |
+| `data/profile/30-recognition.yaml` | 1927 | awards (8), certificates (53), publications (78) | RECOGNITION — awards, certificates, publications & media … |
 | `data/profile/40-skills.yaml` | 401 | skills (6), domains (5), languages (4), interests (3) | SKILLS — technical stack, problem domains, languages, interests … |
 | `data/profile/45-showcase.yaml` | 461 | showcaseCapabilities (7), showcase (11), productFilms (13) | SHOWCASE — craft evidence beyond code … |
 | `data/profile/46-films.yaml` | 773 | filmCollections (10), films (91) | FILMS — every finished film Chan has made, one row per film … |
 | `data/profile/47-agent-skills.yaml` | 511 | agentSkills (31) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
 | `data/profile/50-references.yaml` | 577 | references (27) | REFERENCES — testimonials & recommendations … |
 | `data/profile/60-network.yaml` | 1265 | organizations (35), collaborators (15) | NETWORK — organizations roster, collaborator graph … |
-| `data/profile/70-linkedin.yaml` | 2007 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
+| `data/profile/70-linkedin.yaml` | 2017 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
 | `data/profile/80-events.yaml` | 915 | events (23) | EVENTS — offline / in-person activities: talks, panels, hackathons mentored, workshops taught, community appearances. |
 | `data/profile/90-meta.yaml` | 773 | meta (4 keys) | META — build metadata, x_brand display configuration … |
 

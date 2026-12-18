@@ -132,6 +132,7 @@ linkedin:
     # sentence saying it is a programme selection, not employment.
     - company: OpenAI
       links:
+        - https://developers.openai.com/community/codex-for-oss
         - https://github.com/ChanMeng666/archlang
         - https://archlang.uk/
       positions:
@@ -154,6 +155,15 @@ linkedin:
             - Compilers
             - Model Context Protocol (MCP)
             - OpenAI Codex
+          # Live 2026-12-18 in this order. The image is
+          # evidence/src/recognition/openai-codex-for-open-source-2026-12-04-email-crop.png
+          # (the email body cropped from the archived screenshot). Skills could
+          # not be attached: the profile is at LinkedIn's 100-skill cap.
+          media:
+            - OpenAI acceptance email: Codex for Open Source (4 Dec 2026)
+            - Codex for Open Source | OpenAI Developers
+            - 'ArchLang on GitHub: the open-source project I maintain'
+          mediaTotal: 3
     - company: ArchCanvas
       # title + dateRange are injected by build-linkedin-json.mjs from the
       # canonical work[id=archcanvas] (position "Founder & Sole Engineer",

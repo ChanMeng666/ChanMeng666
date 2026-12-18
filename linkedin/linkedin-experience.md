@@ -4,7 +4,7 @@
 # LinkedIn — Experience
 
 ## OpenAI
-**Links:** <https://github.com/ChanMeng666/archlang> · <https://archlang.uk/>
+**Links:** <https://developers.openai.com/community/codex-for-oss> · <https://github.com/ChanMeng666/archlang> · <https://archlang.uk/>
 
 ### Open Source Maintainer, Codex for Open Source
 
@@ -24,6 +24,7 @@ Links: github.com/ChanMeng666/archlang · archlang.uk
 ```
 
 **Skills:** Open Source Maintenance, Programming Language Design, Compilers, Model Context Protocol (MCP), OpenAI Codex
+**Media:** `[object Object]` · `Codex for Open Source | OpenAI Developers` · `ArchLang on GitHub: the open-source project I maintain`
 
 ## ArchCanvas
 **Links:** <https://archcanvas.uk/> · <https://github.com/ChanMeng666/archlang> · <https://playground.archlang.uk>

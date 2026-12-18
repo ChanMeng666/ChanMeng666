@@ -24,8 +24,9 @@ words and nothing else that is not part of that interface.
 
 The ArchLang card's layout follows ArchLang's delegated ruling RM-D312 and card RM9.233,
 written into the redesign plan the owner told us to start on 2026-12-18. Its departure
-from this guide's "every card has an identity panel" rule is for this card only and
-awaits the owner's confirmation. The card is also
+from this guide's "every card has an identity panel" rule is for this card only. The
+owner delegated that decision on 2026-12-19, and ArchLang's delegated ruling RM-D319
+records it: every other card keeps its panel. The card is also
 the hero of ArchLang's own README, which GitHub shows about 823 px wide, so 0.63 of its
 size. A static panel took a third of the width there, and its 10 px code lines rendered
 at about 6 px. The editor and the sheet now share the width, the wordmark signs the

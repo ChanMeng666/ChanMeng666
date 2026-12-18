@@ -698,3 +698,6 @@ scripts/cards/{archlang,archlang-3d-frames}.mjs, scripts/cards/assets/archlang-3
 
 ## [2026-12-19] change | ArchLang card: the still frame (and reduced motion) switches back to Plan and shows the studio's drawing, so the 3D view appears only beside its plan and both lines; the services scenes' foot credits archlang-mep's author and says it is not a compliance check, read from ArchLang's community.json; the guide states RM-D312 as a delegated ruling and names the typed strings
 scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.md
+
+## [2026-12-19] decision | ArchLang card keeps its layout without an identity panel: the owner delegated the decision in chat, ArchLang's delegated ruling RM-D319 records it, for this card only; every other card keeps its panel
+docs/animated-svg-cards.md

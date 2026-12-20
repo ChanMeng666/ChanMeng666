@@ -946,6 +946,14 @@ topicHomes:
       - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/cards.md, note: "active status lives in the heading, archived cards keep a closing line and cards-index.md is generated"}
       - {repo: ChanMeng666/archlang-lab, path: index.json, note: "closed-cards packs contain archived acceptance criteria and delivery notes"}
     notes: "Read current dependencies and status in the product before consulting an archived record."
+  - topic: "AI-native ArchLang product philosophy, positioning, development strategy and delegated revisions"
+    homes:
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/design/agent-design.md, note: "follow design/ai-native.md for task authority, selection, counterexamples and independent handoff"}
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/v3.md, note: "section 3 orders work. Get current status with lookup next and card ids"}
+      - {repo: ChanMeng666/archlang-lab, path: index.json, note: "find 2026-12-20-ai-native for the original report, sources, replay and interactive example"}
+      - {repo: ChanMeng666/archcanvas-growth, path: repo-index.json, note: "search AI-native for the founder decision, positioning and alternative workflows"}
+      - {repo: ChanMeng666/archcanvas-lab, path: specs/README.md, note: "search AI-native for selected-parent and brief-coverage maintenance cases"}
+    notes: "Separate an approved direction from shipped behaviour. Check current product rules, open work and receiving versions."
   - topic: "Agent authoring, extension compatibility and BIM handoff"
     homes:
       - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/design/agent-design.md, note: "reproduction cases and acceptance criteria for AF27–AF42"}

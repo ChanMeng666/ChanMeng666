@@ -701,3 +701,6 @@ scripts/cards/archlang.mjs, public/cards/archlang.svg, docs/animated-svg-cards.m
 
 ## [2026-12-19] decision | ArchLang card keeps its layout without an identity panel: the owner delegated the decision in chat, ArchLang's delegated ruling RM-D319 records it, for this card only; every other card keeps its panel
 docs/animated-svg-cards.md
+
+## [2026-12-20] add | Route AI-native ArchLang product strategy and delegated revisions
+docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md

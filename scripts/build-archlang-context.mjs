@@ -39,6 +39,9 @@ const args = process.argv.slice(2);
 if (args[0] === "--find") {
   // Translate search terms only. The public routing table still owns all destinations.
   const aliases = new Map([
+    ["ai本位", "ai-native"], ["ai 本位", "ai-native"], ["ai原生", "ai-native"], ["ai native", "ai-native"],
+    ["产品哲学", "product philosophy"], ["产品定位", "positioning"], ["发展策略", "development strategy"],
+    ["自主改图", "delegated revisions"], ["代理接手", "delegated revisions"],
     ["生成耗时", "generation time"], ["生成时间", "generation time"],
     ["用户反馈", "feedback"], ["网友反馈", "feedback"], ["反馈", "feedback"],
   ]);
@@ -344,7 +347,7 @@ function contextNotes(films) {
   const show = films.map((f) => `${f.id ?? f.projectId}: \`${short(f.filmRepo)}\``).join("; ");
   return [
     "- **Product measures.** Read the live roadmap for work on quantities, checker coverage, edits and handover. For ArchCanvas check time to first design and the share of first designs that pass checks against the current app rules.",
-    "- **Product questions.** An agent writes the plan. A person should be able to choose an option or verify a change without reading code. In `archcanvas-growth/repo-index.json` search for `26 founder ideas`, `agent-first` and `product matrix`. Check owner decisions before using a proposal. Original questions and research provenance live in `archlang-lab/plans/product-roadmap/evidence/`.",
+    "- **Product questions.** Use `--find AI-native` for delegated tasks and handoff. Agents can work within the given goals and permissions. A person can inspect, redirect or take over without reading code. Check the implementation before claiming automatic selection. In `archcanvas-growth/repo-index.json` search for `26 founder ideas`, `agent-first` and `product matrix`. Check owner decisions before using a proposal. Original questions and research provenance live in `archlang-lab/plans/product-roadmap/evidence/`.",
     "- **SVG and edit feedback.** For same-page SVG isolation and interpreting edits, follow RM-D195 in `rulings.md` and the SVG section of the roadmap. The lab indexes route to the controlled study and the canvas comparison handoff. For README artwork follow `docs/animated-svg-cards.md` and RM-D187. A promotional animation does not establish demand for animated plan exports.",
     "- **Origin order.** ArchCanvas came first (first commit 2026-04-08, freehand SVG plans); ArchLang npm 0.1.0 followed on 2026-06-24 and replaced that engine on 2026-06-25. Never write that the language came first.",
     "- **Truth ownership.** Language behaviour lives in `archlang`; product behaviour in `archcanvas`; strategy, decisions and launch copy in `archcanvas-growth`. Growth holds no product truth; never edit a product repo from growth.",

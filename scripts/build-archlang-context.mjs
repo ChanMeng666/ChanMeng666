@@ -42,6 +42,8 @@ if (args[0] === "--find") {
     ["ai本位", "ai-native"], ["ai 本位", "ai-native"], ["ai原生", "ai-native"], ["ai native", "ai-native"],
     ["产品哲学", "product philosophy"], ["产品定位", "positioning"], ["发展策略", "development strategy"],
     ["自主改图", "delegated revisions"], ["代理接手", "delegated revisions"],
+    ["模组", "mod ecosystem"], ["社区扩展", "community extensions"], ["扩展", "extension"],
+    ["已完成卡片", "completed card"], ["旧卡", "completed card"], ["后续卡", "card follow-ups"],
     ["生成耗时", "generation time"], ["生成时间", "generation time"],
     ["用户反馈", "feedback"], ["网友反馈", "feedback"], ["反馈", "feedback"],
   ]);

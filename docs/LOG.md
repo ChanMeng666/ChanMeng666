@@ -704,3 +704,6 @@ docs/animated-svg-cards.md
 
 ## [2026-12-20] add | Route AI-native ArchLang product strategy and delegated revisions
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md
+
+## [2026-12-20] add | Route community extension and completed card questions
+docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md

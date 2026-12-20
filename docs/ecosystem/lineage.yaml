@@ -954,6 +954,14 @@ topicHomes:
       - {repo: ChanMeng666/archcanvas-growth, path: repo-index.json, note: "search AI-native for the founder decision, positioning and alternative workflows"}
       - {repo: ChanMeng666/archcanvas-lab, path: specs/README.md, note: "search AI-native for selected-parent and brief-coverage maintenance cases"}
     notes: "Separate an approved direction from shipped behaviour. Check current product rules, open work and receiving versions."
+  - topic: "ArchLang mod ecosystem, community extensions and completed card follow-ups"
+    homes:
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/v3.md, note: "section 3, extension-work. See design/extension-handoff.md for scope and links. Start at the latest handoff"}
+      - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/cards.md, note: "look up previous and successor IDs separately. Preserve completed records"}
+      - {repo: ChanMeng666/archlang, path: docs-site/extend.md, note: "current extension surfaces and limitations. Verify against implementation and consuming versions"}
+      - {repo: ChanMeng666/archlang-lab, path: index.json, note: "find 2026-12-20-extension-handoff for the audit, source revision and offline replay"}
+      - {repo: ChanMeng666/archcanvas-growth, path: repo-index.json, note: "search mod ecosystem for decision boundaries and independent reuse criteria"}
+    notes: "Distinguish the current extension API from research proposals, compatibility evidence and adoption."
   - topic: "Agent authoring, extension compatibility and BIM handoff"
     homes:
       - {repo: ChanMeng666/archlang, path: docs/plans/product-roadmap/design/agent-design.md, note: "reproduction cases and acceptance criteria for AF27–AF42"}

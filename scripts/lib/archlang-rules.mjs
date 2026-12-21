@@ -26,6 +26,7 @@ const routes = {
   "chanmeng-social-ledger": ["Keep original feedback, receipts and per-stream cursors here. Read AGENTS.md before access. Check the person and thread with scripts/interactions.mjs before drafting. No sending from the ledger. Agents push and merge their own ledger commits to main with `node scripts/ledger-push.mjs` (owner ruling 2026-12-18); never force-push. Keep private material out of public outputs."],
   "chanmeng-marketing": ["Use calendar.yaml for publishing dates. Verify copy against the current product and positioning. Scheduling or drafting does not authorize sending."],
   "archcanvas-public": ["Public home (archcanvas/archcanvas). Check claims against the shipping app. Never place private app source or links here."],
+  "archlang-kitchen": ["Read README.md and CONTRIBUTING.md. In an isolated checkout use `npm ci --ignore-scripts` and `npm test`. Edit report.html or the generator, then `npm run demo` for index.html. Kitchen is a public MIT repository. Its private flag prevents npm publication."],
   "archlang-showcase": ["Gallery sources live here. The docs site holds synced images. Check canonical examples in archlang separately."],
 };
 export function rules(folders = []) {

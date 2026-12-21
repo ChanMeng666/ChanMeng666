@@ -42,6 +42,7 @@ if (args[0] === "--find") {
     ["ai本位", "ai-native"], ["ai 本位", "ai-native"], ["ai原生", "ai-native"], ["ai native", "ai-native"],
     ["产品哲学", "product philosophy"], ["产品定位", "positioning"], ["发展策略", "development strategy"],
     ["自主改图", "delegated revisions"], ["代理接手", "delegated revisions"],
+    ["厨房", "kitchen"], ["专业工具", "specialist tools"], ["独立专业设计工具", "specialist tools"],
     ["模组", "mod ecosystem"], ["社区扩展", "community extensions"], ["扩展", "extension"],
     ["已完成卡片", "completed card"], ["旧卡", "completed card"], ["后续卡", "card follow-ups"],
     ["生成耗时", "generation time"], ["生成时间", "generation time"],
@@ -353,12 +354,12 @@ function contextNotes(films) {
     "- **SVG and edit feedback.** For same-page SVG isolation and interpreting edits, follow RM-D195 in `rulings.md` and the SVG section of the roadmap. The lab indexes route to the controlled study and the canvas comparison handoff. For README artwork follow `docs/animated-svg-cards.md` and RM-D187. A promotional animation does not establish demand for animated plan exports.",
     "- **Origin order.** ArchCanvas came first (first commit 2026-04-08, freehand SVG plans); ArchLang npm 0.1.0 followed on 2026-06-24 and replaced that engine on 2026-06-25. Never write that the language came first.",
     "- **Truth ownership.** Language behaviour lives in `archlang`; product behaviour in `archcanvas`; strategy, decisions and launch copy in `archcanvas-growth`. Growth holds no product truth; never edit a product repo from growth.",
-    "- **Links.** Public copy links only `github.com/ChanMeng666/archlang`, `github.com/ChanMeng666/archlang-showcase`, `github.com/archcanvas/archcanvas` and the public film repos. A private repo is named, never linked.",
+    "- **Links.** Public copy links only `github.com/ChanMeng666/archlang`, `github.com/ChanMeng666/archlang-showcase`, `github.com/ChanMeng666/archlang-kitchen`, `github.com/archcanvas/archcanvas` and the public film repos. A private repo is named, never linked.",
     "- **Private records.** The paper sources live in the private `archlang-lab` at `paper/` (merged with history on 2026-11-28; the `archlang-paper` repo is archived); the paper is public only as a Zenodo preprint; never name a venue. `archlang-lab` and `archcanvas-lab` hold closed research and eval data; tests in the product repos never read them.",
     `- **One film on show per product** (\`productFilms\`): ${show}. Film repos coexist; none replaces another. The ArchCanvas films do not name ArchLang on screen.`,
     "- **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `\"private\": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only).",
     "- **Path coupling between sibling checkouts.** The playground builds against the core's built `../dist` (`playground/vite.config.js`), so build the core first. The docs site copies `docs/` in with `npm run sync` (`docs-site/sync-docs.mjs`). `archcanvas` eval and diagnostics scripts read and write the sibling `../archcanvas-lab`, or `$ARCHCANVAS_LAB` when set. `archlang-lab/paper/` tooling reads `../../archlang`; `film-archcanvas-studio` syncs a checksum-locked replica one way from `../archcanvas`.",
-    "- **Licences.** `archlang`, `archlang-showcase` and the public film repos: MIT (film media CC BY 4.0, per each repo's `LICENSE-MEDIA.md`). `archcanvas/archcanvas`: the product is all rights reserved; its Markdown docs and `examples/**/*.arch` with their compiled SVGs are CC BY 4.0. `archcanvas` (the app) is proprietary.",
+    "- **Licences.** `archlang`, `archlang-showcase`, `archlang-kitchen` and the public film repos: MIT (film media CC BY 4.0, per each repo's `LICENSE-MEDIA.md`). `archcanvas/archcanvas`: the product is all rights reserved; its Markdown docs and `examples/**/*.arch` with their compiled SVGs are CC BY 4.0. `archcanvas` (the app) is proprietary.",
   ];
 }
 

@@ -15869,6 +15869,21 @@
       "summary": "Directs the post-production of a video-podcast or interview recording from raw camera files to finished films: speech recognition with speaker labels, cue-level fine cut, proofread subtitles, audio mix, branded motion graphics, covers, SRT and chapters, QC, and optional uncut, fast-cut and Shorts editions, on a config-driven ffmpeg and headless-browser pipeline that runs without a GPU."
     },
     {
+      "id": "chanmeng-repo-context-cleanup",
+      "scope": "released",
+      "repo": "ChanMeng666/chanmeng-repo-context-cleanup",
+      "repoPublic": true,
+      "category": "engineering-quality",
+      "skills": [
+        "chanmeng-repo-context-cleanup"
+      ],
+      "license": "MIT",
+      "install": "/plugin marketplace add ChanMeng666/chanmeng-repo-context-cleanup, then /plugin install chanmeng-repo-context-cleanup@chanmeng-repo-context-cleanup",
+      "marketplace": "chanmeng-repo-context-cleanup",
+      "localFolder": "chanmeng-repo-context-cleanup",
+      "summary": "Periodic, guarded cleanup of software projects so AI coding agents waste no context: measures tracked text, audits agent instruction files, docs, plans, comments and agent memory, slims, moves and archives them through reviewed PRs, and adds guards so the cleanup cannot grow back."
+    },
+    {
       "id": "a11y-loop",
       "scope": "product",
       "repo": "ChanMeng666/a11y-loop",
@@ -18553,6 +18568,6 @@
     "version": "v1.0.0",
     "lastModified": "2026-12-21",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-21T21:49:01.403Z"
+    "buildTimestamp": "2026-12-21T22:17:08.877Z"
   }
 }

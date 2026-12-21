@@ -710,3 +710,6 @@ docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/
 
 ## [2026-12-22] change | ArchLang graph: 13 new listing forks, 2 deleted forks removed, showcase described as historic and original buildings, showcase sync and paper-merge edges, tsdraft clone noted
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
+
+## [2026-12-22] add | Catalog complete again: chanmeng-repo-context-cleanup (skill row too) and ehr-rehearsal added, three private overlay repos, AIAnytime listing fork deleted; ArchLang shared rules tightened (same safeguards, procedures left to each repo manual); CLAUDE.md lists twin.md
+docs/ecosystem/lineage.yaml, data/profile/47-agent-skills.yaml, scripts/lib/archlang-rules.mjs, docs/ecosystem/archlang-context.md, CLAUDE.md, .claude/rules/cv.md, .claude/rules/projects.md

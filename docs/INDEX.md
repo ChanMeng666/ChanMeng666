@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 195 | always: the schema, hard rules and workflow |
+| `CLAUDE.md` | 196 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 712 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 715 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -34,7 +34,7 @@ against `schema/profile.schema.json`. Find an entry with
 | `data/profile/40-skills.yaml` | 401 | skills (6), domains (5), languages (4), interests (3) | SKILLS — technical stack, problem domains, languages, interests … |
 | `data/profile/45-showcase.yaml` | 461 | showcaseCapabilities (7), showcase (11), productFilms (13) | SHOWCASE — craft evidence beyond code … |
 | `data/profile/46-films.yaml` | 773 | filmCollections (10), films (91) | FILMS — every finished film Chan has made, one row per film … |
-| `data/profile/47-agent-skills.yaml` | 511 | agentSkills (31) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
+| `data/profile/47-agent-skills.yaml` | 527 | agentSkills (32) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
 | `data/profile/50-references.yaml` | 577 | references (27) | REFERENCES — testimonials & recommendations … |
 | `data/profile/60-network.yaml` | 1265 | organizations (35), collaborators (15) | NETWORK — organizations roster, collaborator graph … |
 | `data/profile/70-linkedin.yaml` | 2018 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
@@ -47,7 +47,7 @@ Other knowledge files:
 |---|---|---|
 | `data/brand.yaml` | 856 | Chan Meng's personal visual + verbal design system. |
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
-| `docs/ecosystem/lineage.yaml` | 1258 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
+| `docs/ecosystem/lineage.yaml` | 1261 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
 | `schema/profile.schema.json` | 1469 | ChanMeng666 Profile Data Schema … |
 
@@ -110,7 +110,7 @@ Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 
 | Rule | Lines | Applies to | Purpose |
 |---|---|---|---|
-| `.claude/rules/cv.md` | 33 | `cv/**` | Rules for the CVs and cover letters |
+| `.claude/rules/cv.md` | 32 | `cv/**` | Rules for the CVs and cover letters |
 | `.claude/rules/data-profile.md` | 83 | `data/profile/**` | Rules for the profile shards |
 | `.claude/rules/projects.md` | 48 | `data/profile/20-projects-flagship.yaml`, `data/profile/21-projects-oss-primary.yaml`, `data/profile/22-projects-oss-webapps.yaml`, `data/profile/23-projects-oss-more.yaml`, `data/profile/60-network.yaml`, `data/profile/90-meta.yaml` | Rules for projects and the README buckets |
 | `.claude/rules/readme-art.md` | 47 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |

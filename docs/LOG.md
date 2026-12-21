@@ -707,3 +707,6 @@ docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/
 
 ## [2026-12-20] add | Route community extension and completed card questions
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md
+
+## [2026-12-22] change | ArchLang graph: 13 new listing forks, 2 deleted forks removed, showcase described as historic and original buildings, showcase sync and paper-merge edges, tsdraft clone noted
+docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md

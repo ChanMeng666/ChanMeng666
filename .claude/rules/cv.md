@@ -15,7 +15,6 @@ Read `cv/README.md` (build, word blacklist, ATS rules) and `cv/TYPST_PITFALLS.md
 These also carry titles and dates; **no gate covers them yet** (audit 2026-10-16). Grep them whenever a title or date changes:
 - `cv/extended.typ` (the 22-page extended CV)
 - `cv/cover-letter/EVIDENCE.md`
-- `data/profile/60-network.yaml`, the `organizations[].meta.x_brand.context` strings ("Founding Principal Engineer (Oct 2025 — Sep 2026)" style)
 - `docs/ecosystem/lineage.yaml`, the `chanRole` column
 - `docs/stories/*.md`, the `role:` front matter
 

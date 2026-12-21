@@ -86,6 +86,7 @@ Area rules, loaded by path:
 | `.claude/rules/readme-art.md` | cards, banners, pills, templates |
 | `.claude/rules/cv.md` | `cv/`: fact copies, Typst traps, site sync steps |
 | `.claude/rules/registers.md` | `x/`, `linkedin/`, `suno/`, `youtube/`, `distribution/` |
+| `.claude/rules/twin.md` | `data/voice.yaml` and the digital twin's generated text: voice, hard limits, guards |
 
 ## Workflow
 
@@ -152,7 +153,7 @@ and `public/brand-system.html`. Assets drawn from it, and how to rebuild each:
 | Asset | Source | Rebuild |
 |---|---|---|
 | README art | `scripts/readme-art/` | `npm run build:art` |
-| CVs | `cv/*.typ` | `pwsh cv/build.ps1`, then the site sync below |
+| CVs | `cv/*.typ` | `pwsh cv/build.ps1`, then the site sync above (§ CVs) |
 | Media kit | `media-kit/` | `pwsh media-kit/build.ps1` |
 | X header, YouTube banner, LinkedIn cover and cards, X media | `x/header/`, `youtube/banner/`, `linkedin/linkedin-services/`, `x/media/` (HTML) | `node scripts/export-{x-header,youtube-banner,linkedin-cards,x-media}.mjs`; `node scripts/check-youtube-banner-safe.mjs` gates the banner; dither textures from `node scripts/dither-svg.mjs` |
 | Product OG covers | `og-covers/` | read `og-covers/README.md` first: it writes into other repos |

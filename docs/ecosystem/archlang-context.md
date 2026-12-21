@@ -2,7 +2,7 @@
 
 # ArchLang project graph (agent context)
 
-Hand this file to an agent at the start of ArchLang work. Catalog verified 2026-11-24; local checkouts read at build time. Topology only: career facts live in `data/profile/`, decisions in `docs/STATE.md`.
+Hand this file to an agent at the start of ArchLang work. Catalog verified 2026-12-22; local checkouts read at build time. Topology only: career facts live in `data/profile/`, decisions in `docs/STATE.md`.
 
 Read §1 by target with `node scripts/build-archlang-context.mjs --start archlang` (one or more local folders). Read §2 by topic. Use §§3–7 only for graph, repository, workspace, consumer and edge details.
 
@@ -63,7 +63,7 @@ For one topic, run `node scripts/build-archlang-context.mjs --find feedback` fro
 - **Links.** Public copy links only `github.com/ChanMeng666/archlang`, `github.com/ChanMeng666/archlang-showcase`, `github.com/ChanMeng666/archlang-kitchen`, `github.com/archcanvas/archcanvas` and the public film repos. A private repo is named, never linked.
 - **Private records.** The paper sources live in the private `archlang-lab` at `paper/` (merged with history on 2026-11-28; the `archlang-paper` repo is archived); the paper is public only as a Zenodo preprint; never name a venue. `archlang-lab` and `archcanvas-lab` hold closed research and eval data; tests in the product repos never read them.
 - **One film on show per product** (`productFilms`): archcanvas-studio-film: `film-archcanvas-studio`; archlang-film: `film-archlang-2d-3d`. Film repos coexist; none replaces another. The ArchCanvas films do not name ArchLang on screen.
-- **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `"private": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only).
+- **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `"private": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only). The `tsdraft` folder beside the repos is a clone of the third-party `Surfside-Software/tsdraft` (not Chan's work, not in the catalog): the CAD library studied under RM-D378 (`docs/plans/product-roadmap/design/tsdraft.md`), with evidence in archlang-lab and archcanvas-growth. Read it, never commit to it.
 - **Path coupling between sibling checkouts.** The playground builds against the core's built `../dist` (`playground/vite.config.js`), so build the core first. The docs site copies `docs/` in with `npm run sync` (`docs-site/sync-docs.mjs`). `archcanvas` eval and diagnostics scripts read and write the sibling `../archcanvas-lab`, or `$ARCHCANVAS_LAB` when set. `archlang-lab/paper/` tooling reads `../../archlang`; `film-archcanvas-studio` syncs a checksum-locked replica one way from `../archcanvas`.
 - **Licences.** `archlang`, `archlang-showcase`, `archlang-kitchen` and the public film repos: MIT (film media CC BY 4.0, per each repo's `LICENSE-MEDIA.md`). `archcanvas/archcanvas`: the product is all rights reserved; its Markdown docs and `examples/**/*.arch` with their compiled SVGs are CC BY 4.0. `archcanvas` (the app) is proprietary.
 
@@ -119,16 +119,16 @@ flowchart LR
     ChanMeng666_archlang_lab["archlang-lab 🔒"]
     ChanMeng666_archcanvas_lab["archcanvas-lab 🔒"]
   end
-  subgraph Showcase["Showcase"]
+  subgraph Showcase_and_examples["Showcase and examples"]
     ChanMeng666_archlang_showcase["archlang-showcase"]
-  end
-  subgraph Other["Other"]
     ChanMeng666_archlang_kitchen["archlang-kitchen"]
-    ChanMeng666_promo_audio_bank["promo-audio-bank 🔒"]
   end
   subgraph Public_product_home["Public product home"]
     archcanvas_archcanvas["archcanvas/archcanvas"]
     archcanvas__github["archcanvas/.github"]
+  end
+  subgraph Other["Other"]
+    ChanMeng666_promo_audio_bank["promo-audio-bank 🔒"]
   end
   films_ChanMeng666_archcanvas["archcanvas films (4):<br/>archcanvas-hero-and-shorts 🔒<br/>archcanvas-zoom-out<br/>archcanvas-studio<br/>archcanvas-guide 🔒"]
   films_ChanMeng666_archlang["archlang films (8):<br/>archlang-narrated-demo 🔒<br/>archlang-one-take<br/>archlang-in-chatgpt<br/>archlang-explainer-and-shorts<br/>archlang-drawing-stands-up<br/>archlang-2d-3d<br/>archlang-playground<br/>archlang-guide 🔒"]
@@ -157,9 +157,11 @@ flowchart LR
   ChanMeng666_serpdata_api_test -->|data-for| ChanMeng666_archcanvas_growth
   ChanMeng666_archcanvas_growth -->|companion-of| films_ChanMeng666_archcanvas
   ChanMeng666_archlang_paper -->|documents| ChanMeng666_archlang
+  ChanMeng666_archlang_lab -->|successor-of| ChanMeng666_archlang_paper
   ChanMeng666_archlang_lab -->|documents| ChanMeng666_archlang
   ChanMeng666_archcanvas_lab -->|data-for| ChanMeng666_archcanvas
   ChanMeng666_archlang_showcase -->|showcases| ChanMeng666_archlang
+  ChanMeng666_archlang_showcase -->|data-for| ChanMeng666_archlang
   ChanMeng666_archlang_kitchen -->|depends-on| ChanMeng666_archlang
   films_ChanMeng666_archlang -->|promotes| ChanMeng666_archlang
   films_ChanMeng666_archlang -->|companion-of| ChanMeng666_archlang_paper
@@ -169,7 +171,7 @@ flowchart LR
   ChanMeng666_promo_audio_bank -->|extends| films_ChanMeng666_archlang
   ChanMeng666_promo_audio_bank -->|extends| films_ChanMeng666_archcanvas
   archcanvas_archcanvas -->|companion-of| ChanMeng666_archlang
-  forks["9 listing forks (not her projects)"]
+  forks["20 listing forks (not her projects)"]
   forks -.->|listing-submission-for| ChanMeng666_archlang
 ```
 
@@ -187,7 +189,7 @@ flowchart LR
 | archlang-paper | `D:/github_repository/archlang-paper` (missing) | `ChanMeng666/archlang-paper` (private: never link) | paper, archived | done | ArchLang papers plus reproduction scripts; merged into archlang-lab paper/ with full history on 2026-11-28 and archived |
 | archlang-lab | `D:/github_repository/archlang-lab` | `ChanMeng666/archlang-lab` (private: never link) | research | maintained | Closed ArchLang programme research, audits, spikes and research scripts moved out of the public repo; its tests never read it |
 | archcanvas-lab | `D:/github_repository/archcanvas-lab` | `ChanMeng666/archcanvas-lab` (private: never link) | research | maintained | ArchCanvas recorded eval runs and the append-only dated decision records moved out of the product repo; its tests never read it |
-| archlang-showcase | `D:/github_repository/archlang-showcase` | [ChanMeng666/archlang-showcase](https://github.com/ChanMeng666/archlang-showcase) | showcase | maintained | Gallery of famous/TV/game floor plans written in .arch Live: https://archlang.uk/showcase |
+| archlang-showcase | `D:/github_repository/archlang-showcase` | [ChanMeng666/archlang-showcase](https://github.com/ChanMeng666/archlang-showcase) | showcase | maintained | Gallery of historic and original buildings written in .arch, each with floor plans, social cards and a 3D preview Live: https://archlang.uk/showcase |
 | archlang-kitchen | `D:/github_repository/archlang-kitchen` | [ChanMeng666/archlang-kitchen](https://github.com/ChanMeng666/archlang-kitchen) | tool | maintained | Offline kitchen layout example with editable scoring and standard ArchLang output |
 | film-archlang-narrated-demo | not cloned | `ChanMeng666/film-archlang-narrated-demo` (private: never link) | demo | done | Narrated 4:47 Remotion demo film of ArchLang 1.36.0; unlisted YouTube; accompanies the paper's tool demo; keep venue details out of public material |
 | archcanvas/archcanvas | `D:/github_repository/archcanvas-public` | [archcanvas/archcanvas](https://github.com/archcanvas/archcanvas) | docs | maintained | Public ArchCanvas product home: examples, docs, roadmap; not the application source Live: https://archcanvas.uk |
@@ -268,9 +270,11 @@ film-archcanvas-zoom-out --promotes--> archcanvas   # Zoom Out film of the canva
 film-archcanvas-studio --promotes--> archcanvas   # npm run sync:replica from ../archcanvas, checksum-locked
 archcanvas-growth --companion-of--> film-archcanvas-studio   # editorial authority for all three promo repos
 archlang-paper --documents--> archlang   # tooling reads sibling ../archlang
+archlang-lab --successor-of--> archlang-paper   # paper sources merged into archlang-lab paper/ with full history on 2026-11-28; archlang-paper archived
 archlang-lab --documents--> archlang   # closed programme research moved out of archlang docs/plans at 79e91d4e (2026-11-04)
 archcanvas-lab --data-for--> archcanvas   # archcanvas eval and diagnostics scripts read and write ../archcanvas-lab/benchmarks/data; data moved out at 01edfd10 (2026-11-04)
 archlang-showcase --showcases--> archlang   # npm dependency; shard relatedProjectIds [archlang]
+archlang-showcase --data-for--> archlang   # archlang scripts/sync-showcase.ts reads the sibling ../archlang-showcase checkout (or ARCHLANG_SHOWCASE_DIR) into the docs-site /showcase page
 archlang-kitchen --depends-on--> archlang   # package.json and lockfile pin the public compiler. layout.mjs and service.mjs independently read standard plans.
 archlang-showcase --deployed-as--> archlang.uk/showcase   # homepageUrl
 film-archlang-narrated-demo --promotes--> archlang   # README: demo film of ArchLang 1.36.0; footage from tag v1.36.0
@@ -298,7 +302,7 @@ film-archcanvas-studio --data-for--> 2d-portfolio   # archcanvas-studio-30s.mp4 
 archcanvas/archcanvas --companion-of--> archlang   # README links the ArchLang repo and npm package @chanmeng666/archlang (README scan 2026-10-03); the ArchLang README calls itself the floor-plan engine behind ArchCanvas
 ```
 
-Listing forks (`ownProject: false`, never her projects; each kept only for its PR, deleted once the PR closes): awesome-openclaw-skills → archlang; Awesome-AIGC4AEC → archlang; awesome-claude-skills → archlang; mcp-registry → archlang; awesome-aec-mcp → archlang; awesome-generative-ai → archlang; awesome-typescript → archlang; awesome-remote-mcp-servers → archlang; awesome-cad → archlang.
+Listing forks (`ownProject: false`, never her projects; each kept only for its PR, deleted once the PR closes): Awesome-AIGC4AEC → archlang; awesome-claude-skills → archlang; mcp-registry → archlang; awesome-aec-mcp → archlang; awesome-generative-ai → archlang; awesome-typescript → archlang; awesome-remote-mcp-servers → archlang; awesome-vibecading → archlang; awesome-real-estate → archlang; awesome-remote-mcp-servers-sylviangth → archlang; awesome-claude-skills-karanb192 → archlang; awesome-programming-languages → archlang; wiki → archlang; Awesome-AEC-AI-Tools → archlang; awesome-cad-agent → archlang; awesome-construction-mcp-servers → archlang; Awesome-MCP-Servers → archlang; awesome-remote-mcp-servers-1 → archlang; awesome-mcp-servers-1 → archlang; Awesome-MCP-Servers-2 → archlang.
 
 Relation types used here:
 
@@ -309,6 +313,7 @@ Relation types used here:
 - `documents`: paper, docs or report for to
 - `markets`: growth / go-to-market workspace for to
 - `promotes`: promo film / marketing asset for to
+- `successor-of`: from (newer generation) replaces to
 - `showcases`: demo or examples of to
 - `deployed-as`: from is deployed at url:... (live domain)
 - `derived-from-template`: from was generated or generalised from to

@@ -63,7 +63,7 @@ For one topic, run `node scripts/build-archlang-context.mjs --find feedback` fro
 - **Links.** Public copy links only `github.com/ChanMeng666/archlang`, `github.com/ChanMeng666/archlang-showcase`, `github.com/ChanMeng666/archlang-kitchen`, `github.com/archcanvas/archcanvas` and the public film repos. A private repo is named, never linked.
 - **Private records.** The paper sources live in the private `archlang-lab` at `paper/` (merged with history on 2026-11-28; the `archlang-paper` repo is archived); the paper is public only as a Zenodo preprint; never name a venue. `archlang-lab` and `archcanvas-lab` hold closed research and eval data; tests in the product repos never read them.
 - **One film on show per product** (`productFilms`): archcanvas-studio-film: `film-archcanvas-studio`; archlang-film: `film-archlang-2d-3d`. Film repos coexist; none replaces another. The ArchCanvas films do not name ArchLang on screen.
-- **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `"private": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only). The `tsdraft` folder beside the repos is a clone of the third-party `Surfside-Software/tsdraft` (not Chan's work, not in the catalog): the CAD library studied under RM-D378 (`docs/plans/product-roadmap/design/tsdraft.md`), with evidence in archlang-lab and archcanvas-growth. Read it, never commit to it.
+- **Do not confuse.** `archcanvas/archcanvas` (folder `archcanvas-public`) is the public product home, not the app; the app is the private `ChanMeng666/archcanvas`. `docs-site/` and `playground/` are workspaces of `archlang`, not repos, and the playground is not ArchCanvas. The gallery sources are in `archlang-showcase`; the docs-site `/showcase` images are synced copies. `"private": true` in the showcase `package.json` only means not published to npm: the repo is public MIT. The `.arch` keyword `paper` is a sheet size, unrelated to `archlang-paper`. `chanmeng-readme-showcase` and the career-shard id `app-promo-studio` are unrelated projects (name collisions only).
 - **Path coupling between sibling checkouts.** The playground builds against the core's built `../dist` (`playground/vite.config.js`), so build the core first. The docs site copies `docs/` in with `npm run sync` (`docs-site/sync-docs.mjs`). `archcanvas` eval and diagnostics scripts read and write the sibling `../archcanvas-lab`, or `$ARCHCANVAS_LAB` when set. `archlang-lab/paper/` tooling reads `../../archlang`; `film-archcanvas-studio` syncs a checksum-locked replica one way from `../archcanvas`.
 - **Licences.** `archlang`, `archlang-showcase`, `archlang-kitchen` and the public film repos: MIT (film media CC BY 4.0, per each repo's `LICENSE-MEDIA.md`). `archcanvas/archcanvas`: the product is all rights reserved; its Markdown docs and `examples/**/*.arch` with their compiled SVGs are CC BY 4.0. `archcanvas` (the app) is proprietary.
 
@@ -118,6 +118,7 @@ flowchart LR
     ChanMeng666_archlang_paper["archlang-paper 🔒"]
     ChanMeng666_archlang_lab["archlang-lab 🔒"]
     ChanMeng666_archcanvas_lab["archcanvas-lab 🔒"]
+    ChanMeng666_plan_handoff_bench["plan-handoff-bench"]
   end
   subgraph Showcase_and_examples["Showcase and examples"]
     ChanMeng666_archlang_showcase["archlang-showcase"]
@@ -191,6 +192,7 @@ flowchart LR
 | archcanvas-lab | `D:/github_repository/archcanvas-lab` | `ChanMeng666/archcanvas-lab` (private: never link) | research | maintained | ArchCanvas recorded eval runs and the append-only dated decision records moved out of the product repo; its tests never read it |
 | archlang-showcase | `D:/github_repository/archlang-showcase` | [ChanMeng666/archlang-showcase](https://github.com/ChanMeng666/archlang-showcase) | showcase | maintained | Gallery of historic and original buildings written in .arch, each with floor plans, social cards and a 3D preview Live: https://archlang.uk/showcase |
 | archlang-kitchen | `D:/github_repository/archlang-kitchen` | [ChanMeng666/archlang-kitchen](https://github.com/ChanMeng666/archlang-kitchen) | tool | maintained | Offline kitchen layout example with editable scoring and standard ArchLang output |
+| plan-handoff-bench | `D:/github_repository/plan-handoff-bench` | [ChanMeng666/plan-handoff-bench](https://github.com/ChanMeng666/plan-handoff-bench) | research | building | Offline benchmark prototype: can a recipient verify a requested floor-plan change and catch unintended edits made by another tool? Synthetic tasks, a Python reference judge and its tests |
 | film-archlang-narrated-demo | not cloned | `ChanMeng666/film-archlang-narrated-demo` (private: never link) | demo | done | Narrated 4:47 Remotion demo film of ArchLang 1.36.0; unlisted YouTube; accompanies the paper's tool demo; keep venue details out of public material |
 | archcanvas/archcanvas | `D:/github_repository/archcanvas-public` | [archcanvas/archcanvas](https://github.com/archcanvas/archcanvas) | docs | maintained | Public ArchCanvas product home: examples, docs, roadmap; not the application source Live: https://archcanvas.uk |
 | archcanvas/.github | `D:/github_repository/archcanvas-org-profile` | [archcanvas/.github](https://github.com/archcanvas/.github) | docs | done | GitHub org profile README for the archcanvas organisation |
@@ -276,6 +278,7 @@ archcanvas-lab --data-for--> archcanvas   # archcanvas eval and diagnostics scri
 archlang-showcase --showcases--> archlang   # npm dependency; shard relatedProjectIds [archlang]
 archlang-showcase --data-for--> archlang   # archlang scripts/sync-showcase.ts reads the sibling ../archlang-showcase checkout (or ARCHLANG_SHOWCASE_DIR) into the docs-site /showcase page
 archlang-kitchen --depends-on--> archlang   # package.json and lockfile pin the public compiler. layout.mjs and service.mjs independently read standard plans.
+plan-handoff-bench --studies--> ext: floor-plan handoffs between design tools   # README and SPEC.md: tool-independent protocol, judge needs no ArchLang package
 archlang-showcase --deployed-as--> archlang.uk/showcase   # homepageUrl
 film-archlang-narrated-demo --promotes--> archlang   # README: demo film of ArchLang 1.36.0; footage from tag v1.36.0
 film-archlang-narrated-demo --companion-of--> archlang-paper   # README: accompanies the tool-demonstration paper, which lives under archlang-paper/demo/ (since 2026-11-28 archlang-lab paper/demo/)
@@ -315,6 +318,7 @@ Relation types used here:
 - `promotes`: promo film / marketing asset for to
 - `successor-of`: from (newer generation) replaces to
 - `showcases`: demo or examples of to
+- `studies`: crawl/study copy of an external site or app
 - `deployed-as`: from is deployed at url:... (live domain)
 - `derived-from-template`: from was generated or generalised from to
 - `renamed-from`: from was previously named to (old name redirects)

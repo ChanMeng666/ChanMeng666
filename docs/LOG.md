@@ -713,3 +713,6 @@ docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/
 
 ## [2026-12-22] add | Catalog complete again: chanmeng-repo-context-cleanup (skill row too) and ehr-rehearsal added, three private overlay repos, AIAnytime listing fork deleted; ArchLang shared rules tightened (same safeguards, procedures left to each repo manual); CLAUDE.md lists twin.md
 docs/ecosystem/lineage.yaml, data/profile/47-agent-skills.yaml, scripts/lib/archlang-rules.mjs, docs/ecosystem/archlang-context.md, CLAUDE.md, .claude/rules/cv.md, .claude/rules/projects.md
+
+## [2026-12-22] remove | x-sync and linkedin-sync skill rows and stubs retired: only Grok Bot syncs X (X API) and LinkedIn (its virtual-computer browser) into the private ledger (Chan, 2026-12-22)
+data/profile/47-agent-skills.yaml, .claude/skills/x-sync/, .claude/skills/linkedin-sync/, x/README.md, linkedin/README.md, docs/STATE.md, distribution/README.md, distribution/plan.yaml, CLAUDE.md

@@ -13,9 +13,8 @@ Read `account.yaml` first (what the profile shows, how the account has been run,
 `posts.yaml` (the `summary` block, then every thread in full, newest first).
 
 **`account.yaml` and `posts.yaml` are generated** (since 2026-11-16) from the private repo
-`chanmeng-social-ledger`: capture, tags and the gated publish all happen there, in its **`x-sync`
-skill** (the stub [`.claude/skills/x-sync/`](../.claude/skills/x-sync/SKILL.md) here points to it).
-Sync after a posting session and before each monthly review (`x-strategy.md` §8).
+`chanmeng-social-ledger`: capture, tags and the gated publish all happen there. Only Grok Bot
+syncs X, through the X API (Chan, 2026-12-22); other agents read the register and never refresh it.
 
 Rules:
 

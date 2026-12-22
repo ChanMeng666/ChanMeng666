@@ -28,7 +28,7 @@ Nothing is typed twice. The build joins:
 
 So a figure in `status.yaml` is only as fresh as its register (`registersAsOf`).
 A post made after a register's date is unknown here until the register is synced
-(`x-sync` and `linkedin-sync` skills, `npm run capture:youtube`).
+(X and LinkedIn: by Grok Bot only, through the private ledger; YouTube: `npm run capture:youtube`).
 
 ## Commands
 

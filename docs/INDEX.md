@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 197 | always: the schema, hard rules and workflow |
+| `CLAUDE.md` | 198 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 721 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 724 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -23,7 +23,7 @@ against `schema/profile.schema.json`. Find an entry with
 
 | Shard | Lines | Top-level keys (entries) | Purpose |
 |---|---|---|---|
-| `data/profile/00-basics.yaml` | 161 | basics (14 keys), builderTools (3) | BASICS — identity, summary, social profiles, builder tools … |
+| `data/profile/00-basics.yaml` | 164 | basics (14 keys), builderTools (3) | BASICS — identity, summary, social profiles, builder tools … |
 | `data/profile/10-career.yaml` | 2852 | work (13), volunteer (4), education (3) | CAREER — work roles, volunteer roles, education … |
 | `data/profile/20-projects-flagship.yaml` | 1398 | projects (4) | PROJECTS 1/4 — flagship band … |
 | `data/profile/21-projects-oss-primary.yaml` | 1200 | projects (7) | PROJECTS 2/4 — open source, primary band (visible in README table) … |
@@ -61,7 +61,7 @@ Other knowledge files:
 | `cv/cover-letter/README.md` | 22 | cv/cover-letter/ — the cover-letter kit | writing a cover letter |
 | `cv/cover-letter/TEMPLATE.md` | 91 | Cover-letter template — five moves | drafting a cover letter (the five-move skeleton) |
 | `cv/exports/README.md` | 17 | cv/exports/ — manual-upload deliverables | uploading a CV to a job portal, or touching cv/exports/ |
-| `distribution/README.md` | 70 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
+| `distribution/README.md` | 69 | distribution/ — where each film is published, and the posting calendar | what is due to post; drafting or publishing a film post; editing plan.yaml |
 | `docs/animated-svg-cards.md` | 472 | Animated SVG project cards: a field guide | making or changing a README project card |
 | `docs/answers/2026-10-16-entries-kept-off-visitor-surfaces.md` | 73 | Entries kept off visitor-facing surfaces | — |
 | `docs/answers/README.md` | 64 | Filed answers | — |
@@ -92,7 +92,7 @@ Other knowledge files:
 | `scripts/README.md` | 70 | scripts/ | finding which script does what, and how to run it |
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
 | `x/README.md` | 86 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
-| `x/x-strategy.md` | 533 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
+| `x/x-strategy.md` | 527 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
 | `youtube/README.md` | 135 | youtube/ — Channel register, transcripts and banner | checking YouTube metadata, transcript scope, visibility, playlists or the banner |
 
 ## Skills and rules

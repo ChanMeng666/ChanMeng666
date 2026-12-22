@@ -6,7 +6,7 @@ What to post, where, on which day. Chan posts by hand; nothing here is posted fo
 How to run it with Claude Code, and what each column means: [README.md](./README.md).
 Where every film stands on every platform: [status.yaml](./status.yaml).
 
-Plan as of 2026-10-12. Registers read: YouTube 2026-12-07, X 2026-12-15, LinkedIn 2026-12-15, ArchCanvas page 2026-12-15.
+Registers read: YouTube 2026-12-07, X 2026-12-15, LinkedIn 2026-12-15, ArchCanvas page 2026-12-15.
 A post made after those dates is not known here until its register is synced.
 
 ## The schedule
@@ -16,12 +16,12 @@ A post made after those dates is not known here until its register is synced.
 | Date | Day | Film | Platform | Cut | File to upload | Draft | Status |
 |---|---|---|---|---|---|---|---|
 | 2026-12-17 | Thursday | GAVIGO IRE product film | LinkedIn (personal) | 60 s, 16:9 | `_staging/08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4` | `drafts/gavigo-ire-film.yaml#linkedin` | skipped |
+| 2026-12-17 | Thursday | GAVIGO IRE product film | X | 30 s, 16:9 | `_staging/08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4` | `drafts/gavigo-ire-film.yaml#x` | posted |
 
 - GAVIGO IRE product film: Chan, 2026-12-17, not posted and never rescheduled
 
 ## Not yet published and not scheduled here
 
-- GAVIGO IRE product film: X
 - ArchLang, the tutorial promo: LinkedIn (personal)
 - ArchLang, the tutorial promo: X
 - A floor plan in ChatGPT whose numbers hold: LinkedIn (personal)
@@ -65,7 +65,7 @@ A post made after those dates is not known here until its register is synced.
 | ArchLang film | published 2026-10-06 | — | published | — | — | — |
 | echook film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-01 | published 2026-11-01 | — |
 | a11y-loop launch film | published 2026-10-20 | — | published | published 2026-10-20 | published 2026-11-24 | — |
-| GAVIGO IRE product film | published 2026-10-06 | published 2026-10-07 | published | skipped | **to do** | — |
+| GAVIGO IRE product film | published 2026-10-06 | published 2026-10-07 | published | skipped | planned 2026-12-17 | — |
 | CORDE Mobile product film | published 2026-10-06 | published 2026-10-07 | published | published 2026-11-17 | published 2026-11-17 | — |
 | She Sharp product film | published 2026-10-06 | published 2026-10-07 | published | — | — | — |
 | Tam-AI-Ti product film | published 2026-10-06 | published 2026-10-06 | published | published 2026-11-10 | published 2026-11-10 | — |
@@ -83,7 +83,7 @@ A post made after those dates is not known here until its register is synced.
 | a11y-loop, the narrated film | published 2026-07-28 | — | published | published 2026-08-11 | — | — |
 | ArchLang one-take film | published 2026-10-23 | — | published | published 2026-10-24 | published 2026-10-24 | — |
 | ArchLang explainer film | published 2026-11-07 | published 2026-11-07 | published | — | — | — |
-| ArchLang: The drawing stands up | published 2026-11-07 | published 2026-11-07 | published | — | — | — |
+| ArchLang: The drawing stands up | published 2026-11-07 | published 2026-11-07 | published | published 2026-12-15 | published 2026-12-15 | — |
 | ArchLang narrated demo | published 2026-11-06 | — | published | — | — | — |
 | ArchLang, the tutorial | published 2026-12-01 | — | — | — | — | — |
 | ArchLang, the tutorial promo | published 2026-12-01 | published 2026-12-01 | — | **to do** | **to do** | — |

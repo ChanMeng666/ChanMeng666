@@ -100,7 +100,7 @@ profile shard. Never feed local research or transcript directories into a build.
 | LinkedIn, ArchCanvas page | `linkedin/company/archcanvas/`; generated | Grok Bot only, same capture and publish |
 | Suno (two accounts) | `suno/accounts.yaml`, `suno/songs.yaml`; lyrics in `suno/words.yaml` | `suno-sync` skill |
 
-| Film distribution (all platforms) | `distribution/status.yaml`, `distribution/calendar.md`; the plan is `distribution/plan.yaml` | Dates: `chanmeng-marketing/calendar.yaml`, exported; policy and `posted` by hand, then `npm run build:distribution` |
+| Film distribution (all platforms) | `distribution/status.yaml`, `distribution/calendar.md`; the plan is `distribution/plan.yaml` | Dates and `posted`: exported from `chanmeng-marketing/calendar.yaml` (`cal.mjs export`); policy by hand, then `npm run build:distribution` |
 
 Current figures are in each register's `summary`, not here.
 

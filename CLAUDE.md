@@ -38,7 +38,8 @@ transcript directories into a public build.
 - **Knowledge**, edited by hand or by an agent: the shards, `data/brand.yaml`,
   `docs/stories/*.md`, `docs/ecosystem/lineage.yaml`, the hand-kept register
   files (`suno/curation.yaml`, `suno/accounts.yaml`, `youtube/channel.yaml`,
-  `distribution/plan.yaml`), the hand-written CV `.typ` files.
+  `distribution/plan.yaml` except its exported `posted` and `schedule`), the
+  hand-written CV `.typ` files.
 - **Derived**, generated: everything in the first paragraph above. Never edit it.
 - `npm run build:wiki` writes `wiki/`, a local, gitignored Obsidian view of
   every entity.

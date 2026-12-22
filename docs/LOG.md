@@ -719,3 +719,6 @@ data/profile/47-agent-skills.yaml, .claude/skills/x-sync/, .claude/skills/linked
 
 ## [2026-12-22] add | plan-handoff-bench catalogued (public research prototype, archlang-archcanvas); tsdraft note dropped after its local clone was deleted
 docs/ecosystem/lineage.yaml, scripts/build-archlang-context.mjs, docs/ecosystem/archlang-context.md
+
+## [2026-12-22] change | Film `posted` rows in distribution/plan.yaml are exported from the private marketing calendar with `schedule` (no hand-kept rows; plan `asOf` dropped; 2 missing ArchLang film posts added, 6 bookkeeping notes dropped); cadence and weekday rhythm point at the marketing resources map; LinkedIn follower count checked against the generated register
+distribution/plan.yaml, distribution/README.md, distribution/status.yaml, distribution/calendar.md, scripts/build-distribution.mjs, scripts/check-linkedin-sync.mjs, data/profile/00-basics.yaml, x/x-strategy.md, docs/STATE.md, .claude/rules/registers.md, CLAUDE.md

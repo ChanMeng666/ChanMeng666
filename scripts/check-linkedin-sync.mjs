@@ -12,11 +12,14 @@
 // edits an award title in awards[] but not the block, or removes a work entry a
 // block experience maps to). Exits non-zero with a clear report on any divergence.
 //
+// Also: the LinkedIn follower count in basics.reach and the CV header equals the generated register.
+//
 // Run:  node scripts/check-linkedin-sync.mjs   (also wired into `npm run validate`)
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { loadProfile } from "./lib/load-profile.mjs";
+import yaml from "js-yaml";
 
 const repoRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const profile = loadProfile();
@@ -189,6 +192,25 @@ for (const r of ln?.recommendations?.received ?? []) {
 if (ln && "languages" in ln) err("`linkedin.languages` should be removed — languages are injected from the top-level languages[].");
 if (ln?.banner && ("name" in ln.banner || "headline" in ln.banner || "pronouns" in ln.banner))
   err("`linkedin.banner` should not carry name/headline/pronouns — they are injected from basics.");
+
+// --- follower count: the LinkedIn register (linkedin/account.yaml, generated from the private
+// social ledger, which owns follower counts) is the source; basics.reach and the CV header pill
+// copy it. Both must show the register's number (a historical maximum on every surface). ---
+{
+  const account = yaml.load(readFileSync(path.join(repoRoot, "linkedin", "account.yaml"), "utf8"))?.account;
+  const want = account?.counts?.followers;
+  const metric = (profile.basics?.reach?.metrics ?? []).find((m) => m.label === "LinkedIn followers");
+  if (typeof want !== "number") err("linkedin/account.yaml has no account.counts.followers.");
+  else if (!metric) err("basics.reach.metrics has no \"LinkedIn followers\" entry.");
+  else {
+    const shown = want.toLocaleString("en-US");
+    if (metric.value !== shown)
+      err(`LinkedIn followers drift: data/profile/00-basics.yaml reach says ${metric.value}, linkedin/account.yaml (as of ${account.asOf}) says ${shown}. Copy the register's number and asOf into 00-basics.yaml and cv/sections/header.typ.`);
+    const header = readFileSync(path.join(repoRoot, "cv", "sections", "header.typ"), "utf8");
+    if (!header.includes(`#snum[${shown}] LinkedIn followers`))
+      err(`LinkedIn followers drift: cv/sections/header.typ does not show #snum[${shown}] LinkedIn followers (linkedin/account.yaml).`);
+  }
+}
 
 // --- report ---
 if (warnings.length) for (const w of warnings) console.warn(`  ⚠ ${w}`);

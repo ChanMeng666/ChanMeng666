@@ -9,7 +9,7 @@ publishes it through her browser (§ "Running the calendar").
 
 | File | What it is | Edited by |
 |---|---|---|
-| [`plan.yaml`](./plan.yaml) | Which platforms each kind of film is meant for, the posts already made, the schedule, where staged files come from | hand |
+| [`plan.yaml`](./plan.yaml) | Which platforms each kind of film is meant for, the posts already made, the schedule, where staged files come from | hand, except `posted` and `schedule`: exported from the private calendar |
 | [`status.yaml`](./status.yaml) | Every film on every platform: published, planned, to do, or not meant for it | generated |
 | [`calendar.md`](./calendar.md) | The film schedule week by week, and the whole matrix as one table | generated |
 | `_staging/<nn>-<film>/` | The video files to upload, downloaded from GitHub (`docs/film-masters.md`) when no film repo is checked out. Keep unrelated draft assets here until their owners remove them | generated, **local only** |
@@ -57,9 +57,8 @@ The build also checks the local drafts when they are present: an X post over
   policy.
 - **ArchCanvas and ArchLang** copy stays in the private `archcanvas-growth`
   repository; their dates are in the one calendar.
-- **Two films a week, Tuesday and Thursday** (Chan, 2026-10-12). LinkedIn's
-  Monday, Wednesday and Friday belong to the ArchCanvas calendar. X goes out on
-  the same day.
+- **Cadence**: which weekdays films go out is written once, in the private
+  `chanmeng-marketing/resources.yaml` (`cadence`).
 - **Copy** comes from a source Chan has already cleared: the film's published
   YouTube description first, then `data/profile/`. The rules of each product
   still hold (GAVIGO's approved figures only; CORDE does not endorse the film;
@@ -67,4 +66,4 @@ The build also checks the local drafts when they are present: an X post over
 
 ## Running the calendar
 
-Moved on 2026-10-31. Every date, for films and everything else, is in the private `chanmeng-marketing` repository (`calendar.yaml`), and the daily run is its `/today` skill. The film rows under `schedule:` in `plan.yaml` are exported from there. A new film still starts as a row in `46-films.yaml`; it then appears in `status.yaml` as "to do", and gets a calendar row and a draft in that repository.
+Moved on 2026-10-31. Every date, for films and everything else, is in the private `chanmeng-marketing` repository (`calendar.yaml`), and the daily run is its `/today` skill. The film rows under `schedule:` and `posted:` in `plan.yaml` are exported from there (`node scripts/cal.mjs export`): a post goes to `posted` once its calendar row has the post's URL and the X or LinkedIn register has the post; until the register sync, it stays a `schedule` row with status `posted`. Nobody types a `posted` row by hand. A new film still starts as a row in `46-films.yaml`; it then appears in `status.yaml` as "to do", and gets a calendar row and a draft in that repository.

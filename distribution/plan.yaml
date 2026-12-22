@@ -1,7 +1,9 @@
 # =============================================================================
 # FILM DISTRIBUTION PLAN — where each finished film is published, and when
 # =============================================================================
-# HAND-EDITED. This is the only file in distribution/ a person or Claude edits.
+# HAND-EDITED, except `posted` and `schedule`: `node scripts/cal.mjs export` in the
+# private chanmeng-marketing repo writes those two from its calendar. This is the
+# only file in distribution/ a person or an agent edits.
 # `npm run build:distribution` reads it with the filmography
 # (data/profile/46-films.yaml) and the platform registers (youtube/, x/,
 # linkedin/) and writes status.yaml (film x platform matrix) and calendar.md.
@@ -14,8 +16,9 @@
 #     with per-film exceptions in `overrides`.
 #   - A social post that already carries a film: `posted` below, one row per
 #     post, pointing at the post's id in the X or LinkedIn register. Dates and
-#     counts are read from the register, not typed here.
-#   - A post still to make: `schedule` below.
+#     counts are read from the register, not typed here. Generated: a calendar
+#     row's posted URL, once the register has that post.
+#   - A post still to make: `schedule` below. Generated from the calendar's dates.
 #
 # This repo is public. Draft post text is NOT kept in a tracked file: it lives
 # in the private chanmeng-marketing repo until Chan has posted it, after which
@@ -24,7 +27,6 @@
 # =============================================================================
 
 schemaVersion: 1
-asOf: "2026-10-12"
 
 platforms:
   youtube:       { name: YouTube, account: "@ChanMeng666", register: youtube/videos.yaml }
@@ -77,7 +79,7 @@ overrides:
   - film: archcanvas-studio-film
     add: [linkedin-page]
     owner: archcanvas-growth
-    note: "ArchCanvas and ArchLang posts are scheduled in the private archcanvas-growth repo (marketing/content/calendar.md), not here"
+    note: "ArchCanvas and ArchLang posts are scheduled in the private chanmeng-marketing calendar (calendar.yaml), not here"
   - film: archlang-film
     owner: archcanvas-growth
     note: "Scheduled with the ArchCanvas and ArchLang content, not here"
@@ -164,57 +166,62 @@ overrides:
 
 # Social posts that already carry a film. `post` is the id in the platform's
 # register; `via` says how the film appears in the post.
+# GENERATED from chanmeng-marketing/calendar.yaml and its calendar-archive/ (node scripts/cal.mjs export):
+# the posted URL on a calendar row, once the X or LinkedIn register has the post. Do not edit here.
 posted:
-  - { film: technest-anniversary-message, platform: linkedin, post: "7529323546968276993", via: native-video, cut: "92 s, 9:16", note: "Posted 2026-11-20; found at the 2026-12-01 check" }
-  - { film: a11y-loop-launch-film, platform: x, post: "2124964439401378016", via: youtube-link, cut: "64 s, 16:9", note: "Posted on 2026-11-24 as a YouTube link; added here at the monthly review of 2026-12-01" }
-  - { film: ai-programming-school-film, platform: linkedin, post: "7528587442149572609", via: native-video, cut: "60 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
-  - { film: ai-programming-school-film, platform: x, post: "2123195844564578317", via: native-video, cut: "30 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
-  - { film: corde-mobile-film, platform: linkedin, post: "7528330529054556160", via: native-video, cut: "60 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
-  - { film: corde-mobile-film, platform: x, post: "2122564807962583072", via: native-video, cut: "30 s, 16:9", note: "Added here at the monthly review of 2026-12-01" }
-  - { film: archlang-plan-to-3d, platform: linkedin, post: "7526950702426800130", via: native-video, cut: "196 s, 16:9", note: "Posted on 2026-11-13 on her word, ahead of its 2026-12-10 slot and a third LinkedIn post that day; subtitles uploaded with the video, links in the first comment" }
-  - { film: archlang-plan-to-3d, platform: x, post: "2121084644208869652", via: native-video, cut: "196 s, 16:9", note: "Posted by hand on 2026-11-13 and pinned. A 196.5 s native upload, although `constraints.x` says over 140 s goes as a YouTube link: re-check that constraint" }
-  - { film: tam-ai-ti-film, platform: linkedin, post: "7525711912052080640", via: native-video, cut: "60 s, 16:9", note: "Posted on 2026-11-10, ahead of its 2026-11-12 slot; links in the first comment" }
-  - { film: tam-ai-ti-film, platform: x, post: "2119946791118618759", via: native-video, cut: "30 s, 16:9", note: "Posted on 2026-11-10, ahead of its 2026-11-12 slot; links in a reply" }
-  - { film: archlang-in-chatgpt-film, platform: linkedin, post: "7522604250691129344", via: native-video, cut: "82 s, 16:9", note: "Posted on 2026-11-01 on her word, a second post that day" }
-  - { film: archlang-in-chatgpt-film, platform: x, post: "2116838542509003102", via: native-video, cut: "82 s, 16:9", note: "Posted on 2026-11-01 on her word, a second post that day" }
-  - { film: echook-film, platform: linkedin, post: "7522517947337228288", via: native-video, cut: "60 s, 16:9", note: "Posted on 2026-11-01, ahead of its 2026-11-05 slot; links in the first comment" }
-  - { film: echook-film, platform: x, post: "2116752736226361412", via: native-video, cut: "60 s, 16:9", note: "Posted on 2026-11-01, ahead of its 2026-11-05 slot" }
-  - { film: eatropolis-film, platform: linkedin, post: "7522120495622770688", via: native-video, cut: "60 s, 16:9", note: "Posted on 2026-10-31, ahead of its 2026-11-03 slot; links in the first comment" }
-  - { film: eatropolis-film, platform: x, post: "2116358676613374324", via: native-video, cut: "30 s, 16:9", note: "Posted on 2026-10-31, ahead of its 2026-11-03 slot" }
-  - { film: archcanvas-studio-film, platform: linkedin-page, post: "7522121480231555072", via: native-video, cut: "15 s" }
-  - { film: archcanvas-studio-film, platform: linkedin, post: "7522122813948825600", via: reshare, cut: "15 s", note: "Reshare of the ArchCanvas page's post, not a native upload" }
-  - { film: archlang-one-take-film, platform: linkedin, post: "7519520020922552320", via: native-video, cut: "32 s, 16:9" }
-  - { film: archlang-one-take-film, platform: x, post: "2113755566334247202", via: native-video, cut: "32 s, 16:9" }
-  - { film: chan-meng-showreel, platform: linkedin, post: "7518257065660919809", via: native-video, cut: "112.5 s, 16:9" }
-  - { film: chan-meng-showreel, platform: x, post: "2112491529579425996", via: native-video, cut: "112.5 s, 16:9", note: "Chan posted the full 112.5 s cut, not the 55 s cut the schedule named (the X register reads 112,500 ms)" }
-  - { film: a11y-loop-launch-film, platform: linkedin, post: "7518202494695493632", via: native-video, cut: "64 s, 16:9", note: "Posted on 2026-10-20, ahead of its 2026-11-12 slot; links in the first comment" }
-  - { film: chan-meng-intro, platform: x, post: "2104838939353964848", via: native-video, cut: "64 s, 16:9" }
-  - { film: chan-meng-intro, platform: linkedin, post: "7510604261312081922", via: native-video, cut: "64 s, 16:9" }
-  - { film: chan-meng-monkey-sting, platform: x, post: "2104816112890482878", via: native-video, cut: "12 s, 16:9" }
-  - { film: chan-meng-monkey-sting, platform: linkedin, post: "7510578557501304832", via: native-video, cut: "12 s, 16:9" }
-  - { film: archcanvas-studio-film, platform: x, post: "2101913504966164915", via: native-video, cut: "120 s, 9:16" }
-  - { film: archcanvas-studio-film, platform: x, post: "2103302844887843169", via: native-video, cut: "60 s, 9:16" }
-  - { film: archcanvas-studio-film, platform: x, post: "2104347619799794139", via: native-video, cut: "30 s, 9:16" }
-  - { film: archcanvas-studio-film, platform: linkedin-page, post: "7507675519014879232", via: native-video, cut: "120 s" }
-  - { film: archcanvas-studio-film, platform: linkedin-page, post: "7509068305861672961", via: native-video, cut: "60 s" }
-  - { film: archcanvas-studio-film, platform: linkedin-page, post: "7510108568793096192", via: native-video, cut: "30 s" }
-  - { film: archcanvas-studio-film, platform: linkedin, post: "7507678365529800704", via: reshare, cut: "120 s", note: "Reshare of the ArchCanvas page's post, not a native upload" }
-  - { film: a11y-loop-film, platform: linkedin, post: "7492769690893635584", via: youtube-link, cut: "2 min 59 s", note: "Posted when the film was the one on show; the launch film replaced it on 2026-10-20" }
-  - { film: echook-first-film, platform: linkedin, post: "7427973506908409856", via: native-video, cut: "57 s", note: "Posted when the film was new; the film is no longer the one on show" }
+  - {film: archlang-drawing-stands-up, platform: linkedin, post: '7538449031447085056', via: native-video, cut: '32 s, 16:9'}
+  - {film: archlang-drawing-stands-up, platform: x, post: '2132684157918863584', via: native-video, cut: '32 s, 16:9'}
+  - {film: a11y-loop-launch-film, platform: x, post: '2124964439401378016', via: youtube-link, cut: '64 s, 16:9'}
+  - {film: technest-anniversary-message, platform: linkedin, post: '7529323546968276993', via: native-video, cut: '92 s, 9:16'}
+  - {film: ai-programming-school-film, platform: x, post: '2123195844564578317', via: native-video, cut: '30 s, 16:9'}
+  - {film: ai-programming-school-film, platform: linkedin, post: '7528587442149572609', via: native-video, cut: '60 s, 16:9'}
+  - {film: corde-mobile-film, platform: linkedin, post: '7528330529054556160', via: native-video, cut: '60 s, 16:9'}
+  - {film: corde-mobile-film, platform: x, post: '2122564807962583072', via: native-video, cut: '30 s, 16:9'}
+  - {film: archlang-plan-to-3d, platform: linkedin, post: '7526950702426800130', via: native-video, cut: '196 s, 16:9', note: 'Posted on 2026-11-13 on her word, ahead of its 2026-12-10 slot and a third LinkedIn post that day; subtitles uploaded with the video, links in the first comment'}
+  - {film: archlang-plan-to-3d, platform: x, post: '2121084644208869652', via: native-video, cut: '196 s, 16:9', note: 'Posted by hand on 2026-11-13 and pinned. A 196.5 s native upload, although `constraints.x` says over 140 s goes as a YouTube link: re-check that constraint'}
+  - {film: tam-ai-ti-film, platform: linkedin, post: '7525711912052080640', via: native-video, cut: '60 s, 16:9', note: 'Posted on 2026-11-10, ahead of its 2026-11-12 slot; links in the first comment'}
+  - {film: tam-ai-ti-film, platform: x, post: '2119946791118618759', via: native-video, cut: '30 s, 16:9', note: 'Posted on 2026-11-10, ahead of its 2026-11-12 slot; links in a reply'}
+  - {film: archlang-in-chatgpt-film, platform: linkedin, post: '7522604250691129344', via: native-video, cut: '82 s, 16:9', note: 'Posted on 2026-11-01 on her word, a second post that day'}
+  - {film: echook-film, platform: linkedin, post: '7522517947337228288', via: native-video, cut: '60 s, 16:9', note: 'Posted on 2026-11-01, ahead of its 2026-11-05 slot; links in the first comment'}
+  - {film: archlang-in-chatgpt-film, platform: x, post: '2116838542509003102', via: native-video, cut: '82 s, 16:9', note: 'Posted on 2026-11-01 on her word, a second post that day'}
+  - {film: echook-film, platform: x, post: '2116752736226361412', via: native-video, cut: '60 s, 16:9', note: 'Posted on 2026-11-01, ahead of its 2026-11-05 slot'}
+  - {film: archcanvas-studio-film, platform: linkedin, post: '7522122813948825600', via: reshare, cut: 15 s, note: 'Reshare of the ArchCanvas page''s post, not a native upload'}
+  - {film: archcanvas-studio-film, platform: linkedin-page, post: '7522121480231555072', via: native-video, cut: 15 s}
+  - {film: eatropolis-film, platform: linkedin, post: '7522120495622770688', via: native-video, cut: '60 s, 16:9', note: 'Posted on 2026-10-31, ahead of its 2026-11-03 slot; links in the first comment'}
+  - {film: eatropolis-film, platform: x, post: '2116358676613374324', via: native-video, cut: '30 s, 16:9', note: 'Posted on 2026-10-31, ahead of its 2026-11-03 slot'}
+  - {film: archlang-one-take-film, platform: linkedin, post: '7519520020922552320', via: native-video, cut: '32 s, 16:9'}
+  - {film: archlang-one-take-film, platform: x, post: '2113755566334247202', via: native-video, cut: '32 s, 16:9'}
+  - {film: chan-meng-showreel, platform: linkedin, post: '7518257065660919809', via: native-video, cut: '112.5 s, 16:9'}
+  - {film: a11y-loop-launch-film, platform: linkedin, post: '7518202494695493632', via: native-video, cut: '64 s, 16:9', note: 'Posted on 2026-10-20, ahead of its 2026-11-12 slot; links in the first comment'}
+  - {film: chan-meng-showreel, platform: x, post: '2112491529579425996', via: native-video, cut: '112.5 s, 16:9', note: 'Chan posted the full 112.5 s cut, not the 55 s cut the schedule named (the X register reads 112,500 ms)'}
+  - {film: chan-meng-intro, platform: linkedin, post: '7510604261312081922', via: native-video, cut: '64 s, 16:9'}
+  - {film: chan-meng-monkey-sting, platform: linkedin, post: '7510578557501304832', via: native-video, cut: '12 s, 16:9'}
+  - {film: chan-meng-intro, platform: x, post: '2104838939353964848', via: native-video, cut: '64 s, 16:9'}
+  - {film: chan-meng-monkey-sting, platform: x, post: '2104816112890482878', via: native-video, cut: '12 s, 16:9'}
+  - {film: archcanvas-studio-film, platform: linkedin-page, post: '7510108568793096192', via: native-video, cut: 30 s}
+  - {film: archcanvas-studio-film, platform: x, post: '2104347619799794139', via: native-video, cut: '30 s, 9:16'}
+  - {film: archcanvas-studio-film, platform: linkedin-page, post: '7509068305861672961', via: native-video, cut: 60 s}
+  - {film: archcanvas-studio-film, platform: x, post: '2103302844887843169', via: native-video, cut: '60 s, 9:16'}
+  - {film: archcanvas-studio-film, platform: linkedin, post: '7507678365529800704', via: reshare, cut: 120 s, note: 'Reshare of the ArchCanvas page''s post, not a native upload'}
+  - {film: archcanvas-studio-film, platform: linkedin-page, post: '7507675519014879232', via: native-video, cut: 120 s}
+  - {film: archcanvas-studio-film, platform: x, post: '2101913504966164915', via: native-video, cut: '120 s, 9:16'}
+  - {film: a11y-loop-film, platform: linkedin, post: '7492769690893635584', via: youtube-link, cut: 2 min 59 s, note: Posted when the film was the one on show; the launch film replaced it on 2026-10-20}
+  - {film: echook-first-film, platform: linkedin, post: '7427973506908409856', via: native-video, cut: 57 s, note: Posted when the film was new; the film is no longer the one on show}
 
-# Posts still to make. One row per post. Two films a week (Chan, 2026-10-12),
-# on Tuesday and Thursday: LinkedIn's Monday, Wednesday and Friday belong to
-# the ArchCanvas calendar. X goes out the same day as LinkedIn.
+# Posts still to make. One row per post. The cadence (which weekdays films go
+# out) is written once, in chanmeng-marketing/resources.yaml.
 #   status: draft     text exists in chanmeng-marketing/drafts/, not yet approved
 #           approved  Chan approved that exact text
-#           posted    live; move the row to `posted` above once the register
-#                     has the post (X and LinkedIn registers: Grok Bot's sync)
-#           skipped   decided against; keep the row and say why in `note`
+#           posted    live, but the register does not have the post yet (X and
+#                     LinkedIn registers: Grok Bot's sync); the next export
+#                     moves it to `posted` above
+#           skipped   decided against; the row stays and says why in `note`
 #   asset:  file under distribution/_staging/ (see README for how it is filled)
 #   draft:  file under chanmeng-marketing/drafts/ and the key inside it
 # GENERATED from chanmeng-marketing/calendar.yaml (node scripts/cal.mjs export). Do not edit dates here.
 schedule:
   - {date: '2026-12-17', film: gavigo-ire-film, platform: linkedin, cut: '60 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4, draft: gavigo-ire-film.yaml#linkedin, status: skipped, note: 'Chan, 2026-12-17, not posted and never rescheduled'}
+  - {date: '2026-12-17', film: gavigo-ire-film, platform: x, cut: '30 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4, draft: gavigo-ire-film.yaml#x, status: posted}
 
 # Where each staged file comes from: path under distribution/_staging/ ->
 # path under D:/github_repository (the film repo's own render). The staged

@@ -137,17 +137,11 @@ One-to-one, no orphans.
 - **Ship-note reflex:** whenever you ship or fix something real, that's a post.
   The backlog fills itself if you post from the commit log.
 
-### Sample week
+### Weekly rhythm
 
-| Day | Original post | Reply window | Notes |
-|-----|---------------|--------------|-------|
-| Mon | P1 insight (agent architecture) | 20 min | Start the week on the lead pillar |
-| Tue | P2 thread (founding-engineer proof) | 20 min | Threads best Tue–Thu |
-| Wed | P4 demo clip / GIF | 20 min | Highest-reach day for visual |
-| Thu | P1 or P3 insight | 20 min | Quote-repost an ecosystem post |
-| Fri | P4 teach-the-build | 20 min | Lighter, shareable, community-facing |
-| Sat | — (reply-only) | 20 min | Engage, don't broadcast |
-| Sun | Optional: repurpose the week's LinkedIn post | 20 min | Low-effort, see §7 |
+Which theme goes on which weekday, on X and LinkedIn, is written once: `cadence` in the private
+`chanmeng-marketing/resources.yaml`. Dates are only in its `calendar.yaml`. The pillars above say what
+a post is about; the rhythm there says which day it takes.
 
 ### NZT → US/EU posting windows
 

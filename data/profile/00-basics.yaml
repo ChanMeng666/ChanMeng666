@@ -87,7 +87,10 @@ basics:
 
   # Headline reach / social-proof metrics — point-in-time counts surfaced as
   # pills at the top of the CV (cv/sections/header.typ) and reusable by other
-  # derivatives. Refresh the values + `asOf` when updated. NOTE: the chanmeng.org
+  # derivatives. Refresh the values + `asOf` when updated. LinkedIn followers
+  # copy linkedin/account.yaml (generated from the social ledger, which owns
+  # follower counts); scripts/check-linkedin-sync.mjs fails when they differ.
+  # GitHub counts have no ledger source: measured with gh api. NOTE: the chanmeng.org
   # "newsletter subscribers" is the "Decoding the Future" LinkedIn newsletter
   # (Chan's ruling 2026-09-24), NOT the chanmeng.org Resend list, which had 22
   # active contacts on the same date.

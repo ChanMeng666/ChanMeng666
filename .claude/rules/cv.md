@@ -8,7 +8,7 @@ paths:
 Read `cv/README.md` (build, word blacklist, ATS rules) and `cv/TYPST_PITFALLS.md` before editing a `.typ` file. This file adds only what those two do not say.
 
 ## Where a career fact is copied
-`CLAUDE.md` names the four places a title, date, metric or award lives. The CV-side copies:
+`AGENTS.md` names the four places a title, date, metric or award lives. The CV-side copies:
 - `cv/sections/*.typ`: hand-written prose for the two-page CV. Dates are checked against `10-career.yaml` by `npm run check:cv` (error); titles and org URLs only warn (`scripts/check-cv-sync.mjs:1-16`).
 - `cv/chan-meng-cv-ats.typ`: its own copy on purpose. Also parsed by `scripts/lib/parse-ats-resume.mjs` into `cv/exports/*.{docx,txt}`, so keep each `role-line(...)` call one argument per line (`check-cv-sync.mjs:17-25`).
 

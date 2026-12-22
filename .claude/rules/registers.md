@@ -27,7 +27,7 @@ Each folder's `README.md` is the full rulebook; read it first. What follows hold
 
 ## Posting and distribution
 - What is posted on a platform is Chan's to change. Claude never deletes or edits a published post, answers other people or changes a setting.
-- Posting through her Chrome follows the rule in `CLAUDE.md`; each post and each platform needs its own yes (`docs/STATE.md`, Posting through Chrome row). Steps: `distribution/README.md` § Running the calendar.
+- Posting through her Chrome follows the rule in `AGENTS.md`; each post and each platform needs its own yes (`docs/STATE.md`, Posting through Chrome row). Steps: `distribution/README.md` § Running the calendar.
 - Every date lives in the private `chanmeng-marketing/calendar.yaml`; `cal.mjs export` writes the film rows into `plan.yaml`, both `schedule` and `posted` (from the posted URL on each calendar row, once the register has the post). In `distribution/`, edit `plan.yaml` only for policy, overrides and assets, then run `npm run build:distribution`.
 - Draft text lives in the private `chanmeng-marketing` repo, never here: a commit to this repo is a publication. `distribution/_staging/` is local and gitignored.
 

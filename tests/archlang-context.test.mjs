@@ -19,14 +19,20 @@ test("the checked-in instructions and routing table reproduce without sibling re
   for (const boundary of [
     "AskUserQuestion", "each release", "each paid evaluation", "upgrade-specific waiver", "customer",
     "hard rules", "ADRs", "budget", "size", "file limit", "baseline", "DNS", "Workers plan", "cpu_ms",
-    "new public repos", "packages", "new syntax", "spec bytes", "ListAgents", "two executors", "4 GB",
-    "No pull, install or checkout", "Never use git stash", "claude --settings <trusted-primary>/.claude/settings.local.json", "Never commit local settings", ".claude-scratch", ".Codex-scratch", "claude-kept/",
+    "new public repos", "packages", "new syntax", "spec bytes", "Report in Chinese", "cloud session",
+    "cloud-setup.sh", "CLOUD_SIBLINGS", "CHANMENG_ROOT", "`claude/`", "`codex/`", "`grok/`", "draft PR",
+    "Never use git stash", "never force-push", "briefs repeat the repo's hook rules", "Never commit local settings",
+    "private overlays or secrets", "Push before the session ends",
     "new issue and external PR", "Sonnet", "Opus", "never Fable", "Two rounds", "green CI", "Skipped legs", "identical tree",
     "latest main push", "train/*", "reviewed <full SHA>", "--match-head-commit", "sync:main", "rev-parse",
-    "new-worktree.ps1", "remove-worktree.ps1", "junction", "npm run build", "check:quick", "docs:build",
+    "npm run build", "check:quick", "docs:build",
     "npm run typecheck && npm run lint", "named test files", "--guard-tests", "One CI run", "gh pr ready",
     "AI architectural designer", "3D preview", "docs/plans/", "machine paths", "private repositories",
   ]) assert.ok(all.includes(boundary), boundary);
+  // The owner's-machine rules retired with the move to cloud work (2026-12-22) stay gone.
+  for (const retired of ["new-worktree.ps1", "remove-worktree.ps1", "junction", "4 GB", "two executors", "ListAgents", "claude-kept", "primary clones"]) {
+    assert.ok(!all.includes(retired), retired);
+  }
 });
 
 test("startup is scoped, routing returns local names and private visibility", () => {

@@ -32,7 +32,7 @@ surfaces that earn it, each in that surface's register.
    ATS resume have no slack. Never copy a sentence between surfaces.
 5. **Gates:** `npm run check:copy -- --strict`, then `npm run check`. If a CV
    `.typ` changed: `node cv/build.mjs`, `python cv/verify-ats-exports.py` (not
-   in CI), then the site sync in `CLAUDE.md` § CVs.
+   in CI), then the site sync in `AGENTS.md` § CVs.
 6. `npm run reviewed -- "<section.id>" --apply` for each entry actually re-read.
 
 | Fact | Shard | Surfaces that may earn it |
@@ -71,7 +71,7 @@ word to it.
   brand, a logo or programme beside her name with no stated contribution,
   adjacent work relabelled as the fashionable thing.
 - **Outcomes before duties**, one idea per sentence, no self-diminishers.
-- **Reach counts at their historical maximum** (`CLAUDE.md`).
+- **Reach counts at their historical maximum** (`AGENTS.md`).
 - Three tests a script cannot run: would she say it to a hiring manager's face;
   does it back up what a referrer just said about her; after the intro, does the
   reader know who to send her way.

@@ -12,7 +12,7 @@
 //
 // Scope: the role-line(...) calls in TWO hand-curated Typst surfaces —
 //   1. cv/sections/experience.typ  (the designed 2-page CV)
-//   2. cv/chan-meng-cv-ats.typ     (the plain ATS resume; see CLAUDE.md
+//   2. cv/chan-meng-cv-ats.typ     (the plain ATS resume; see AGENTS.md
 //      "Facts live in FOUR places")
 // The ATS resume's local role-line() helper (cv/ats-components.typ)
 // deliberately keeps the SAME named parameters and the same one-argument-per-

@@ -185,7 +185,7 @@ const FACTS = [
   { key: "reach.githubStars", reach: "GitHub stars", rule: /^([\d,]+\+?)/, cast: "string" },
   { key: "reach.linkedinFollowers", reach: "LinkedIn followers", rule: /^([\d,]+)/, cast: "string" },
   { key: "reach.newsletter", reach: "newsletter subscribers", rule: /^([\d,]+)/, cast: "string" },
-  // The historical maximum (CLAUDE.md): worded on screen as "27 recommendations".
+  // The historical maximum (AGENTS.md): worded on screen as "27 recommendations".
   { key: "reach.recommendations", reach: "LinkedIn recommendations", rule: /^(\d+)$/, cast: "int" },
 
   // — computed —

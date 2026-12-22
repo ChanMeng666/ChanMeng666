@@ -6,7 +6,7 @@ recruiter LLM as a second, competing resume. Never link to this directory from
 `README.md`, `data/profile/90-meta.yaml`, `llms.txt` or a CV, and never copy
 its files to the site.
 
-All three files are the ATS resume, built by `pwsh cv/build.ps1` from
+All three files are the ATS resume, built by `node cv/build.mjs` from
 `cv/chan-meng-cv-ats.typ`. The `.docx` and `.txt` are generated: never
 hand-edit them; fix the `.typ`, rebuild, commit all three together.
 

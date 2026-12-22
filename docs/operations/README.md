@@ -4,9 +4,9 @@ What happens to a repo or a deployment after it is built: archive, make private,
 delete, retire a hosted site, publish to npm.
 
 Operational specifics (droplet, account scopes, token names, backup locations,
-closed payment accounts) live only in the local-only, gitignored
-`docs/operations/hosting.private.md`. Read it when present; never copy its
-contents into tracked files.
+closed payment accounts) live only in `docs/operations/hosting.private.md`, kept
+in the private companion repo `ChanMeng666-private` at the same path (gitignored
+here). Read it when present; never copy its contents into tracked files.
 
 ## How decisions are made
 
@@ -54,6 +54,14 @@ GitHub can answer 422 right after a state flip: retry after a short wait.
    without that field.
 5. Stars on the repo drop out of the public count (accepted, 2026-10-03).
 6. Lineage update and `check:ecosystem -- --live`.
+
+### Make a repo public
+
+1. Scan the whole git history, not only HEAD (gitleaks plus a content review): a
+   public repo publishes every past commit (2026-10-19).
+2. If the history holds anything sensitive, keep it private unless Chan approves a
+   rewrite (a force push needs her explicit yes).
+3. Lineage update and `check:ecosystem -- --live`.
 
 ### Delete a repo
 
@@ -183,7 +191,7 @@ for the project where it was found. Specifics: the private file.
   `awesome-aec-mcp`, `awesome-generative-ai`, `awesome-mcp-servers`,
   `awesome-typescript`, `awesome-a11y` and the four of 2026-11-06) exists only
   to submit her project for listing. Delete each fork once its PR is merged or
-  closed, or all of them on **2026-11-14**, in one confirmation. `reveal.js` is a
+  closed (Chan, 2026-11-17: keep waiting, no deadline). `reveal.js` is a
   real customised fork: keep.
 - **Never delete the Coolify deploy SSH key.** Its comment says it was formerly a
   fanfic-lab key; it is what deploys ArchCanvas and Vitex. Details in the private
@@ -202,7 +210,7 @@ for the project where it was found. Specifics: the private file.
 
 ## Folders deliberately without a GitHub repo
 
-- `D:\github_repository\obsidian`: personal notes, not a project.
+- `obsidian` (a folder in the owner's local workspace): personal notes, not a project.
 
 ## Pending
 
@@ -210,4 +218,4 @@ As of 2026-11-17 (checked against docs/STATE.md § Open items). Seismophone was 
 
 | Item | Due |
 |---|---|
-| Delete the five listing forks once their PRs close (or all at once, one confirmation) | by 2026-11-14 |
+| Delete each listing fork once its PR is merged or closed | the PRs (no deadline; Chan, 2026-11-17) |

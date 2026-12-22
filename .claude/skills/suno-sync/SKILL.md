@@ -17,7 +17,7 @@ Rules for the files: `suno/README.md`.
   Never add a cookie, token or sign-in, and never point it at an account that
   is not hers.
 - **One capture per sync** (about 15 requests). If it fails, read the status
-  code and `D:\github_repository\github-readme-suno-cards\docs\agents\current-state.md`
+  code and `docs/agents/current-state.md` in the sibling `github-readme-suno-cards` repo
   before running again.
 - Never type a song or a count into a file. If the capture breaks, fix
   `scripts/capture-suno.mjs`.

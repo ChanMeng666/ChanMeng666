@@ -1618,7 +1618,7 @@ projects:
     recency: deprecated
     meta:
       x_brand:
-        # Verified from package.json at D:/github_repository/forward-with-her-mentorship-program:
+        # Verified from package.json in the forward-with-her-mentorship-program repo:
         # next 15.0.2 + react 19 RC + typescript 5 + three 0.149 + tailwindcss 3.4 +
         # wrangler (deploy → Cloudflare Pages). Capped at 5 (build.mjs slice);
         # typescript dropped as the least distinctive of the six.

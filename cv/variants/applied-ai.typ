@@ -34,7 +34,7 @@
   //
   // Bump this BY HAND when the resume's CONTENT changes — it is the document's
   // revision date, not the build's wall clock. Do NOT switch to `auto`, and do
-  // NOT move it to a `typst compile --creation-timestamp` flag in build.ps1:
+  // NOT move it to a `typst compile --creation-timestamp` flag in build.mjs:
   // that would split one fact across two files and make a bare `typst compile`
   // produce a different PDF. cv/build-ats-exports.mjs PARSES this line and
   // reuses it for the .docx core properties, so it stays one fact in one file.

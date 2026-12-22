@@ -3,7 +3,7 @@
 // Two-page Typst CV with balanced two-column layout
 // (narrative LEFT 61.8%, structured RIGHT 38.2%, full-width header).
 // Source of truth: ../data/profile/*.yaml.
-// Build: pwsh ./build.ps1 → ../public/chan-meng-cv.pdf.
+// Build: node ./build.mjs → ../public/chan-meng-cv.pdf.
 // ─────────────────────────────────────────────────────────────────────────────
 
 #import "theme.typ": *

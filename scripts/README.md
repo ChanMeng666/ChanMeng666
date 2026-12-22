@@ -15,7 +15,7 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `audit-assets.mjs` | Audits /public assets referenced from the data + derived-product surfaces | `npm run audit` | npm |
 | `build-archlang-context.mjs` | Builds docs/ecosystem/archlang-context.md: the ArchLang / ArchCanvas repo graph as one file an agent can be handed at the start of ArchLang work. | `npm run build:archlang-context` | npm |
 | `build-brand.mjs` | Build pipeline for the personal brand design system. | `npm run build:brand` | npm |
-| `build-distribution.mjs` | Emit distribution/status.yaml and distribution/calendar.md — where every finished film is published, where it is not yet, and what is scheduled. | `npm run build:distribution`, `npm run check:distribution`, `npm run calendar` | npm |
+| `build-distribution.mjs` | Emit distribution/status.yaml and distribution/calendar.md — where every finished film is published, where it is not yet, and what is scheduled. | `npm run build:distribution`, `npm run check:distribution` | npm |
 | `build-echook-strip.mjs` | Build the feature strip the echook README shows. | `node scripts/build-echook-strip.mjs` | named in code: `scripts/cards/echook-strip.mjs` |
 | `build-films-data.mjs` | Emit dist/films.json — the films chanmeng.org/films shows. | `npm run build:films-data` | npm |
 | `build-kb-index.mjs` | Generate docs/INDEX.md and scripts/README.md: the map of what this repo knows and the index of its scripts. | `npm run build:index`, `npm run check:index` | npm |
@@ -32,6 +32,7 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `build-voice.mjs` | Validate data/voice.yaml and emit dist/voice.json, the voice pack the chanmeng.org digital twin reads. | `npm run build:twin`, `npm run check:twin` | npm |
 | `build-wiki.mjs` | Generate wiki/: a local, Obsidian-browsable view of the profile shards, one page per entity. | `npm run build:wiki` | npm |
 | `build.mjs` | Build pipeline: data/profile/*.yaml -> README.md, llms.txt, llms-full.txt, dist/profile.json. | `npm run build` | npm |
+| `calendar.mjs` | Npm run calendar: rebuild the film distribution plan, then print today's run from the one marketing calendar in the private sibling repo chanmeng-marketing (<workspace root>/chanmeng-marketing, see lib/workspace.mjs). | `npm run calendar` | npm |
 | `capture-blog.mjs` | Capture the published posts on chanmeng.org/blog from its RSS feed, into blog/capture/latest.json. | `npm run capture:blog` | npm |
 | `capture-linkedin-screenshots.mjs` | Capture production screenshots of Chan's live projects for manual upload to the matching LinkedIn project sections. | `node scripts/capture-linkedin-screenshots.mjs` | run by hand; named in `linkedin/screenshots/README.md` |
 | `capture-suno.mjs` | Capture Chan's two Suno accounts as Suno's public API shows them, into … | `npm run capture:suno` | npm |
@@ -39,7 +40,7 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `check-copy.mjs` | Career-copy linter — the prose gate. | `npm run check:copy` | npm |
 | `check-cv-catalog.mjs` | Gate for cv/catalog.yaml, the one file that says which CV to send. | `npm run check:cv-catalog` | npm |
 | `check-cv-sync.mjs` | CV anchor-fact drift guard. | `npm run check:cv` | npm |
-| `check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional local-only lineage.private.yaml overlay). | `npm run validate`, `npm run check:ecosystem` | npm |
+| `check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional private lineage.private.yaml overlay, resolved by lib/workspace.mjs: the private repo ChanMeng666-private at the same relative path). | `npm run validate`, `npm run check:ecosystem` | npm |
 | `check-export.mjs` | Check:export - verifies the generated public registers. | `npm run check:export` | npm |
 | `check-freshness.mjs` | Staleness budget / review-SLA checker for the profile data. | `npm run check:freshness` | npm |
 | `check-linkedin-sync.mjs` | Drift guard for the LinkedIn data store. | `npm run validate` | npm |
@@ -48,10 +49,10 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 | `check-wikilinks.mjs` | Check every `[[wikilink]]` in the tracked markdown under docs/ (stories and answers included, `_private/` never read) and warn about orphan story files. | `npm run check:wikilinks` | npm |
 | `check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | `node scripts/check-youtube-banner-safe.mjs` | run by hand; named in `CLAUDE.md`, `youtube/README.md` |
 | `dither-svg.mjs` | The v2 ordered dither (Bayer 8×8) as a static SVG texture, for banners and cards that are HTML pages rather than readme-art drawings (data/brand.yaml › signatures.closingReveal: "the v2 ordered dither"). | `node scripts/dither-svg.mjs` | run by hand; named in `CLAUDE.md`, `docs/LOG.md` |
-| `export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | `node scripts/export-linkedin-cards.mjs` | named in code: `og-covers/render.mjs`, `og-covers/template.mjs` |
+| `export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | `node scripts/export-linkedin-cards.mjs` | named in code: `og-covers/template.mjs` |
 | `export-x-header.mjs` | Render the X (Twitter) profile header to PNG. | `node scripts/export-x-header.mjs` | run by hand; named in `x/README.md` |
 | `export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | `node scripts/export-x-media.mjs` | run by hand; named in `x/README.md` |
-| `export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | `node scripts/export-youtube-banner.mjs` | named in code: `scripts/check-youtube-banner-safe.mjs`, `scripts/export-youtube-crops.mjs` |
+| `export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | `node scripts/export-youtube-banner.mjs` | named in code: `scripts/export-youtube-crops.mjs` |
 | `export-youtube-crops.mjs` | Render the three device crops of the exported YouTube banner PNG so you can see what each surface actually shows. | `node scripts/export-youtube-crops.mjs` | run by hand; named in `youtube/README.md` |
 | `lint-kb.mjs` | Knowledge-base lint: the one place that knows every cross-reference field and every per-surface display declaration. | `npm run lint:kb` | npm |
 | `make-brand-mark.mjs` | Wrap a brand logo in the standard README "mark" card. | `node scripts/make-brand-mark.mjs` | named in code: `scripts/audit-assets.mjs` |
@@ -65,6 +66,6 @@ workflow (it may be run or only mentioned there); **run by hand** is named only 
 ## Subdirectories
 
 - `scripts/cards/` (15 modules): One module per README project card, run by `npm run build:cards`
-- `scripts/lib/` (19 modules): Shared modules: the profile and brand loaders, copy surfaces, ATS and Typst parsers, triage pages
+- `scripts/lib/` (21 modules): Shared modules: the profile and brand loaders, copy surfaces, ATS and Typst parsers, triage pages
 - `scripts/lib/svg-card/` (4 modules): The animated-card kit: shell, glyph outlining, film frames, layout plan
 - `scripts/readme-art/` (5 modules): Banners, pills, the film wall and story art, run by `npm run build:art`

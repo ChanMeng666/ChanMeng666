@@ -18,8 +18,8 @@ answer cites them and says what follows. When it disagrees with them, the answer
 | `docs/answers/<YYYY-MM-DD>-<slug>.md` | yes | One answer, neutral wording only; the date is the day it was asked |
 | `docs/answers/_private/<YYYY-MM-DD>-<slug>.md` | **no** | The candid version of an answer, or an answer that needs a private source |
 
-`docs/answers/_private/` is gitignored by the repo-wide `**/_private/` rule. It cannot hold
-a tracked placeholder, so it is created on first use. Nothing from it goes into a tracked
+`docs/answers/_private/` is gitignored by the repo-wide `**/_private/` rule; it lives in the
+private companion repo `ChanMeng666-private` at the same path. Nothing from it goes into a tracked
 file, a commit message or generated output.
 
 ## Format

@@ -43,6 +43,22 @@ products a push to `deployBranch` is a production deploy. Wiring the
   site that asks for the same.
 - `autoDeploy: false` marks a product deployed by hand (no push-to-deploy).
 
+## Deploy gotchas (products deployed by hand)
+
+- OpenNext Cloudflare apps: `deploy` often runs only `opennextjs-cloudflare deploy`.
+  Run `npm run build:worker` first, or it ships the stale `.open-next`; `next build`
+  alone is not enough.
+- A stale `.next` can bake old metadata into prerendered HTML: delete `.next` and
+  `.open-next` before rebuilding if the live `og:image` looks old.
+- Wiring: App Router → `metadataBase` + `openGraph.images` + `twitter` in the
+  `metadata` export; static `index.html` → `og:`/`twitter:` meta tags with absolute
+  URLs. GitHub Pages subpath sites need an absolute `og:image`. A gulp site: edit
+  `index.src.html`, never the built `index.html`.
+- Geist has no CJK glyphs: use the English name and tagline (CJK inside a logo SVG
+  is fine).
+- After a deploy, re-scrape each link in LinkedIn Post Inspector; X caches link
+  cards for days.
+
 ## State (2026-12-02)
 
 - The template is the Atelier version (2026-12-01, handles and initials

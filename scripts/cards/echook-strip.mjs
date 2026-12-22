@@ -9,6 +9,7 @@
 //
 // The still frame is the agent's view: the one moment worth keeping if it cannot move.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { pct } from "../lib/svg-card/shell.mjs";
 import { ECHOOK_INPUTS, statusRowDrawer } from "./echook.mjs";

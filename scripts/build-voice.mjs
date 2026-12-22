@@ -34,6 +34,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { siblingDir } from "./lib/workspace.mjs";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
@@ -45,7 +46,7 @@ const SRC = path.join(repoRoot, "data", "voice.yaml");
 const OUT = path.join(repoRoot, "dist", "voice.json");
 const CHECK = process.argv.includes("--check");
 const OFFLINE = process.argv.includes("--offline");
-const SITE_ROOT = path.resolve(process.env.PORTFOLIO_DIR || path.join(repoRoot, "..", "2d-portfolio"));
+const SITE_ROOT = path.resolve(process.env.PORTFOLIO_DIR || siblingDir("2d-portfolio"));
 
 const errors = [];
 const notes = [];

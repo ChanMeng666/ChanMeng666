@@ -19,6 +19,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { siblingDir } from "./lib/workspace.mjs";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
@@ -127,7 +128,7 @@ for (const s of plan.schedule ?? []) {
 }
 
 // ---- drafts and staged files (local only; checked when present) -------------
-const draftsDir = path.resolve(DIR, "..", "..", "chanmeng-marketing", "drafts");
+const draftsDir = path.join(siblingDir("chanmeng-marketing"), "drafts");
 const stagingDir = path.join(DIR, "_staging");
 const haveDrafts = fs.existsSync(draftsDir);
 const haveStaging = fs.existsSync(stagingDir);

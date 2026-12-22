@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { loadProfile } from "./lib/load-profile.mjs";
+import { workspaceRoot } from "./lib/workspace.mjs";
 import { GlyphSet } from "./lib/svg-card/glyphs.mjs";
 import { FONTS } from "./lib/svg-card/shell.mjs";
 
@@ -19,8 +20,10 @@ const outDir = path.join(root, "public", "cards");
 // project id → the module that draws it, the prefix of its `*_FONTS` and
 // `*_INPUTS` exports, and its builder. A module is imported only when its card
 // is built, so one card's file cannot break the build of another.
-// `*_INPUTS` lists what the card reads from OUTSIDE this repo: a card whose
-// outside inputs are missing is skipped, and its committed SVG is left as it is.
+// `*_INPUTS` lists what the card reads from OUTSIDE this repo: sibling checkouts
+// under the workspace root (CHANMENG_ROOT, default: the parent folder; see
+// lib/workspace.mjs). A card whose outside inputs are missing is skipped, and
+// its committed SVG is left as it is.
 // The id must be a projects[].id in data/profile.
 const CARDS = {
   archlang: { file: "archlang", prefix: "ARCHLANG", build: "buildArchlangCard" },
@@ -54,7 +57,8 @@ for (const id of ids) {
   const at = (f) => (path.isAbsolute(f) ? f : path.join(root, f));
   const missing = inputs.filter((f) => !fs.existsSync(at(f)));
   if (missing.length) {
-    console.log(`– public/cards/${id}.svg  kept as committed (not found: ${missing.join(", ")})`);
+    const repos = [...new Set(missing.map((f) => path.relative(workspaceRoot(), at(f)).split(/[\\/]/)[0]))];
+    console.log(`– public/cards/${id}.svg  kept as committed: clone ${repos.join(", ")} into ${workspaceRoot()} to rebuild it (not found: ${missing.join(", ")})`);
     continue;
   }
   const project = profile.projects.find((p) => p.id === id);

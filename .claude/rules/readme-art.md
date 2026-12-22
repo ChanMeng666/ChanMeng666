@@ -45,3 +45,5 @@ Sources are `file:line` as of 2026-10-16.
 - Never put a Handlebars comment between the impact headline and the sub-projects conditional: its newline survives as a stray blank line inside the card (`project-cards.hbs:39-41`).
 - Never nest a Handlebars comment inside a block comment: the inner close-marker ends the outer one early and the rest of the file stops parsing (`project-cards.hbs:41-43`).
 - Templates render generated files (README.md, llms). Edit the template or the shard, never the output.
+- `footer.hbs` takes the cover path from `dist/brand/tokens.json`: running `scripts/build.mjs` alone after a `brand.yaml` edit renders it empty; run `npm run build:brand` first (`npm run build` does).
+- GitHub Pages serves this repo as a project site (since 2026-06-13): every absolute link into it carries `/ChanMeng666/` (`https://chanmeng666.github.io/ChanMeng666/public/brand-system.html`). `.nojekyll` serves `dist/` and `public/` as committed; the root `index.html` redirects to chanmeng.org.

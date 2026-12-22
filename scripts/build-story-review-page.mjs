@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // build-story-review-page.mjs — the decision page for the story review.
 //
-// Reads docs/stories/_private/_review.json (gitignored; written by the editor
+// Reads docs/stories/_private/_review.json (private: resolved through
+// lib/workspace.mjs, normally the ChanMeng666-private repo; written by the editor
 // pass over docs/stories/) and writes a self-contained HTML page where Chan
 // decides each item herself. The page holds private material (chat evidence,
-// client security findings), so it is written into the gitignored folder and
+// client security findings), so it is written into that private folder and
 // opened locally, never published.
 //
 // Usage:
@@ -27,16 +28,15 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { privatePath } from "./lib/workspace.mjs";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const inFile = arg("--in", path.join(repoRoot, "docs/stories/_private/_review.json"));
-const outFile = arg("--out", path.join(repoRoot, "docs/stories/_private/review.html"));
+const inFile = arg("--in", privatePath("docs/stories/_private/_review.json"));
+const outFile = arg("--out", privatePath("docs/stories/_private/review.html"));
 
 const DEFAULT_OPTIONS = {
   q: ["Answered in the note", "Leave open"],
@@ -197,4 +197,4 @@ tally();
 `;
 
 fs.writeFileSync(outFile, html);
-console.log(`wrote ${path.relative(repoRoot, outFile)} (${items.length} items)`);
+console.log(`wrote ${outFile} (${items.length} items)`);

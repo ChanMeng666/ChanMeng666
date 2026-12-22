@@ -10,6 +10,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { workspaceRoot } from "./lib/workspace.mjs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
@@ -133,7 +134,7 @@ export function stageDistribution(repoRoot, { dry = false, localRoot = path.dirn
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const dry = process.argv.includes("--dry-run");
-  const localRoot = process.env.FILM_REPO_ROOT || path.dirname(repoRoot);
+  const localRoot = process.env.FILM_REPO_ROOT || workspaceRoot();
   const { copied, downloaded, kept, missing, bytes } = stageDistribution(repoRoot, { dry, localRoot });
   console.log(`stage-distribution${dry ? " (dry run)" : ""}: ${copied} copied, ${downloaded} downloaded, ${kept} already there, ${missing} missing; ${(bytes / 1048576).toFixed(0)} MB staged`);
   if (missing) process.exitCode = 1;

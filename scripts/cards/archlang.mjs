@@ -45,6 +45,7 @@ import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { outlineTextElements } from "../lib/svg-card/glyphs.mjs";
 import { extentOf, splitLayers } from "../lib/svg-card/plan.mjs";
@@ -62,9 +63,9 @@ export const ARCHLANG_FONTS = {
 // docs home's hero pair too: three rooms read at card size, and its brief is one
 // short paragraph.
 const PAIR = "studio";
-const ARCH = process.env.ARCHLANG_ROOT ?? "../archlang";
+const ARCH = process.env.ARCHLANG_ROOT ?? `${WORKSPACE}/archlang`;
 const GALLERY = `${ARCH}/docs/gallery`;
-const MEP = process.env.ARCHLANG_MEP_ROOT ?? "../archlang-mep";
+const MEP = process.env.ARCHLANG_MEP_ROOT ?? `${WORKSPACE}/archlang-mep`;
 // The community package's release the services scene is drawn with (its own package.json says so).
 const MEP_VERSION = "0.2.2";
 // Everything the card prints comes from the one ArchLang checkout: the gallery pair, the two

@@ -32,6 +32,7 @@
 //   building and shrunk to 384 x 300. Re-cut it when that still is re-captured.
 import { existsSync, readFileSync } from "node:fs";
 import { compile, describe, lint } from "@chanmeng666/archlang";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { outlineTextElements } from "../lib/svg-card/glyphs.mjs";
 import { extentOf, splitLayers } from "../lib/svg-card/plan.mjs";
@@ -51,7 +52,7 @@ const SOURCES = {
   base: "scripts/cards/assets/archcanvas/townhouse.arch",
   edit: "scripts/cards/assets/archcanvas/townhouse-edit.arch",
 };
-const SHOWCASE = "../archcanvas/scripts/showcase/two-storey-townhouse.arch";
+const SHOWCASE = `${WORKSPACE}/archcanvas/scripts/showcase/two-storey-townhouse.arch`;
 
 // What lint() returns for the edited plan, in source order. The card shows the
 // real list whatever it is; this pin only makes a change loud, so the edit

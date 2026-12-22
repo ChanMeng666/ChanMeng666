@@ -21,12 +21,19 @@ These also carry titles and dates; **no gate covers them yet** (audit 2026-10-16
 ## Typst traps
 - `check:cv` is not comment-aware. Never write `role-line` followed by `(` inside a comment in a CV `.typ` file: it is parsed as an entry.
 - A bare `~` in markup is a non-breaking space, so `~85%` loses its tilde. Write `\~85%`. Audit with `rg '~\d' cv/**/*.typ` (`cv/TYPST_PITFALLS.md:90-95`).
+- A `block` with `height: 100%` inside a grid cell takes the whole page, not the cell (2026-12-01).
+- To recolour an SVG mark, read it as text and swap the colour before decoding: `image(bytes(read(path).replace(old, new)), format: "svg")` (2026-12-01).
+
+## Copy
+- Keep standard technical terms (RAG, MCP, GKE, Vectorize, pgvector, Next.js…): recruiters who screen AI CVs know them. Add the plain-English outcome, domain or scale beside the term; never replace it with a gloss or define it (2026-05-31).
+- The designed two-page CV stays lean: before adding a line, take one out. The header carries one tagline only (motto removed 2026-11-29). Add no new sections; enrich the existing ones (2026-06-07).
+- Labelled STAR form (Background / Responsibilities / Action / Result) goes only in the ATS resume or a `cv/variants/` file, never in the designed CV (2026-11-29).
 
 ## Build and site sync
-- `pwsh cv/build.ps1` (needs typst) builds the two-page CV, the extended CV, the ATS resume and every role variant in `cv/variants/`. It is not part of `npm run build`.
+- `node cv/build.mjs` (needs typst) builds the two-page CV, the extended CV, the ATS resume and every role variant in `cv/variants/`. It is not part of `npm run build`.
 - Which CV is sent where is decided only in `cv/catalog.yaml`: the designed CV for people, a role variant from `cv/variants/` for a portal, the ATS resume when no variant fits or a portal needs `.docx` / `.txt`. Never add a selection table anywhere else. `cv/exports/` is never web-served and nothing in it is copied to the site.
 - **A rebuild is not finished until the site is synced** (`cv/README.md:11-26`):
-  1. Copy only `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf` to `D:/github_repository/2d-portfolio/public/`.
+  1. Copy only `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf` to `../2d-portfolio/public/` (the sibling `2d-portfolio` checkout, relative to this repo).
   2. In the same commit, bump `PREVIEW_V` in that repo's `src/app/cv/page.tsx`. Without the bump Cloudflare serves the old CV for hours and it looks fine.
   3. Push: push is the deploy. Verify by `sha256sum`, not size.
 - Do not rename `public/chan-meng-cv.pdf`: the README "Resume" pill links to it.

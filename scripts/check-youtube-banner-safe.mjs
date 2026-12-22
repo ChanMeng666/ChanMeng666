@@ -9,42 +9,22 @@
 //         → exits 0 if all five elements sit inside the safe area AND the
 //           text→composition gutter stays above 60px; exits 1 otherwise.
 //
-// Tooling: uses the playwright-core that ships with the globally-installed
-// `@playwright/cli` (CLI > MCP), matching export-youtube-banner.mjs.
+// Tooling: playwright-core from this repo's devDependencies, with the Chromium
+// that scripts/lib/chromium.mjs picks (works on Windows, macOS and Linux).
 
 import { createRequire } from "node:module";
+import { chromium, chromeExecutable } from "./lib/chromium.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(
-  "D:/npm-global/node_modules/@playwright/cli/node_modules/playwright-core",
-);
 
 const repoRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const dir = path.join(repoRoot, "youtube", "banner");
 
-// Browsers live under PLAYWRIGHT_BROWSERS_PATH (falls back to the default
-// %LOCALAPPDATA%/ms-playwright). Pick the newest installed chromium-* build,
-// same as the sibling render script.
-const browsersRoot =
-  process.env.PLAYWRIGHT_BROWSERS_PATH ||
-  path.join(process.env.LOCALAPPDATA || "", "ms-playwright");
+// Browser: scripts/lib/chromium.mjs (CHROME_PATH, else the newest cached chromium-* build, else Playwright's own).
 const fs = require("node:fs");
-const newestChromium = fs
-  .readdirSync(browsersRoot)
-  .filter((d) => /^chromium-\d+$/.test(d))
-  .sort((a, b) => Number(a.split("-")[1]) - Number(b.split("-")[1]))
-  .pop();
-if (!newestChromium) {
-  throw new Error(`No chromium-* build found under ${browsersRoot}`);
-}
-const CHROME = path.join(
-  browsersRoot,
-  newestChromium,
-  "chrome-win64",
-  "chrome.exe",
-);
+const CHROME = chromeExecutable();
 const browser = await chromium.launch({ executablePath: CHROME });
 const context = await browser.newContext({ deviceScaleFactor: 2 });
 const page = await context.newPage();

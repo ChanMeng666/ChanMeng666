@@ -20,7 +20,7 @@ const RULES = [
   [/^public\/cv-llms\.txt$/, "data/profile/*.yaml or cv/build-llms-txt.mjs", "npm run build:cv-geo"],
   [/^public\/cv\.jsonld$/, "data/profile/*.yaml or cv/build-jsonld.mjs", "npm run build:cv-geo"],
   [/^cv\/tokens\.typ$/, "data/brand.yaml", "npm run build:brand"],
-  [/^cv\/exports\/[^/]+\.(docx|txt|pdf)$/, "cv/chan-meng-cv-ats.typ", "pwsh cv/build.ps1 (docx/txt alone: npm run build:ats-exports)"],
+  [/^cv\/exports\/[^/]+\.(docx|txt|pdf)$/, "cv/chan-meng-cv-ats.typ", "node cv/build.mjs (docx/txt alone: npm run build:ats-exports)"],
   [/^docs\/INDEX\.md$/, "shard headers, doc headings and package.json", "npm run build:index"],
   [/^docs\/ecosystem\/archlang-context\.md$/, "docs/ecosystem/lineage.yaml, productFilms in 45-showcase.yaml, or scripts/lib/archlang-rules.mjs for operating rules and scripts/build-archlang-context.mjs for context notes", "npm run build:archlang-context"],
   [/^scripts\/README\.md$/, "each script's header comment and package.json", "npm run build:index"],

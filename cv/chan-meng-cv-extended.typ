@@ -1,6 +1,6 @@
 // Chan Meng — EXTENDED CV, «Subtraction / Addition» 22-page magazine.
 // Image-led personal-brand magazine: minimalist × independent developer.
-// Build: pwsh cv/build.ps1 → public/chan-meng-cv-extended.pdf.
+// Build: node cv/build.mjs → public/chan-meng-cv-extended.pdf.
 #import "theme-extended.typ": *
 #import "extended.typ": *
 

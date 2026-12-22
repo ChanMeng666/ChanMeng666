@@ -23,7 +23,9 @@ questions" in that file, not silently corrected.
 | `docs/stories/_private/<projectId>/notes.md` | **no** | Detail too internal for a public file: private-repo paths and commits, client-internal figures, names not cleared |
 | `docs/stories/_private/_inbox/` | **no** | Raw exports Chan hands over (Slack, WhatsApp, WeChat, LinkedIn DMs) before they are sifted |
 
-`docs/stories/_private/` is gitignored. Nothing from it goes into a tracked file,
+`docs/stories/_private/` is gitignored here and lives in the private companion repo
+`ChanMeng666-private` at the same path (raw `.mbox` mail exports stay on the owner's
+machine only). Nothing from it goes into a tracked file,
 a commit message or generated output.
 
 ## Story file schema
@@ -131,7 +133,7 @@ bar: `[[projects/echook|echook]]`. Never link into `_private/`.
 in `docs/` against the shards and fails on a broken one. It also warns about a
 story file whose name is no project, work or organisation id.
 
-`wiki/` is a local, gitignored view of the shards built by
+`wiki/` is a local, gitignored view of the shards (in any session) built by
 `npm run build:wiki`: one page per entry, with links, backlinks, guards and the
 shard line. It opens as an Obsidian vault. Edit the shard, never the page.
 

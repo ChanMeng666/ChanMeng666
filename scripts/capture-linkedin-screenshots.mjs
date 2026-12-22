@@ -6,27 +6,18 @@
 //   node scripts/capture-linkedin-screenshots.mjs            # all projects
 //   node scripts/capture-linkedin-screenshots.mjs eatropolis sunostats   # subset
 //
-// Tooling: reuses the playwright-core that ships with the globally-installed
-// @playwright/cli, pointed at the on-disk Chromium build (see export-linkedin-
-// cards.mjs for the version-pin rationale).
+// Tooling: playwright-core from this repo's devDependencies, with the Chromium
+// that scripts/lib/chromium.mjs picks (works on Windows, macOS and Linux).
 
-import { createRequire } from "node:module";
+import { chromium, chromeExecutable } from "./lib/chromium.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(
-  "D:/npm-global/node_modules/@playwright/cli/node_modules/playwright-core",
-);
-
 const repoRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const outRoot = path.join(repoRoot, "linkedin", "screenshots");
 
-const CHROME = path.join(
-  process.env.LOCALAPPDATA || "",
-  "ms-playwright/chromium-1223/chrome-win64/chrome.exe",
-);
+const CHROME = chromeExecutable();
 
 // Each target: homepage auto-section shots + a full-page reference, plus any
 // extra named routes (verified per-load; skipped on HTTP >= 400).

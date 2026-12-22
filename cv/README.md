@@ -4,10 +4,10 @@
 CV, what each is for and the steps that pick one for a job description; no
 other file decides it. `npm run check:cv-catalog` keeps it true.
 
-`pwsh cv/build.ps1` builds everything; read the script for inputs and outputs.
+`node cv/build.mjs` builds everything; read the script for inputs and outputs.
 It does not check its own prerequisites: Typst 0.14+ and Node.js 22+ on PATH,
 and `npm ci` done. `cv/verify-ats-exports.py` also needs poppler on PATH
-(here: `D:\tools\poppler\poppler-26.02.0\Library\bin`) and `pypdf`.
+(`apt-get install poppler-utils` on Linux) and `pypdf`.
 
 Before editing any `.typ`, read [`TYPST_PITFALLS.md`](./TYPST_PITFALLS.md).
 Do not rename `public/chan-meng-cv.pdf`: the README "Resume" pill links to it.
@@ -18,7 +18,7 @@ chanmeng.org/cv serves the two public PDFs from a separate repo, and nothing
 syncs them.
 
 1. Copy exactly `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf`
-   to `D:/github_repository/2d-portfolio/public/`. Never copy anything from
+   to the sibling checkout `../2d-portfolio/public/`. Never copy anything from
    `cv/exports/`.
 2. In the same commit, bump `PREVIEW_V` in that repo's `src/app/cv/page.tsx`.
    The page embeds `<file>?v=${PREVIEW_V}` and each Cloudflare colo caches 4 h

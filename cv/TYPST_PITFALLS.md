@@ -137,7 +137,7 @@ render, since hairlines and underlined links only show misplaced on a render.
 
 ## Done, for a layout edit to the designed CV
 
-`pwsh cv/build.ps1` exits 0 · 2 pages · a 180 ppi PNG shows a visible gap
+`node cv/build.mjs` exits 0 · 2 pages · a 180 ppi PNG shows a visible gap
 between each title line and its org/context line, bullet gaps clearly larger
 than wrapped-line gaps, and no orphaned quote source or single line ·
 `npm run check:copy` clean of banned words.

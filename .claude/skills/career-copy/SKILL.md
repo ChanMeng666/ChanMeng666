@@ -31,7 +31,7 @@ surfaces that earn it, each in that surface's register.
    rules). Decide what comes out before what goes in: the two-page CV and the
    ATS resume have no slack. Never copy a sentence between surfaces.
 5. **Gates:** `npm run check:copy -- --strict`, then `npm run check`. If a CV
-   `.typ` changed: `pwsh cv/build.ps1`, `python cv/verify-ats-exports.py` (not
+   `.typ` changed: `node cv/build.mjs`, `python cv/verify-ats-exports.py` (not
    in CI), then the site sync in `CLAUDE.md` § CVs.
 6. `npm run reviewed -- "<section.id>" --apply` for each entry actually re-read.
 

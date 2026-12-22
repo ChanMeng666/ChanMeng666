@@ -37,6 +37,7 @@
 // (AI_PROGRAMMING_INPUTS); where they are absent the card is not rebuilt and
 // the committed SVG stands.
 import { readdirSync, readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { wrap } from "../lib/svg-card/film.mjs";
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
@@ -46,8 +47,8 @@ export const AI_PROGRAMMING_FONTS = {
   medium: "scripts/cards/fonts/gavigo/Inter-500.ttf",
   mono: "cv/fonts/JetBrainsMono-Regular.ttf",
 };
-const SITE = "../ai-programming-teaching-project";
-const PROMO = "../ai-programming-teaching-promo";
+const SITE = `${WORKSPACE}/ai-programming-teaching-project`;
+const PROMO = `${WORKSPACE}/ai-programming-teaching-promo`;
 export const AI_PROGRAMMING_INPUTS = {
   answer: `${PROMO}/src/data/chat-answer.json`,
   capstones: `${PROMO}/src/data/capstones.json`,

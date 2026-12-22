@@ -21,10 +21,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 // The ArchLang checkout the card is built from (as the card reads it: ARCHLANG_ROOT, else beside this repo).
-const arch = path.resolve(root, process.env.ARCHLANG_ROOT ?? "../archlang");
+const arch = path.resolve(root, process.env.ARCHLANG_ROOT ?? `${WORKSPACE}/archlang`);
 export const FRAMES_DIR = path.join(root, "scripts/cards/assets/archlang-3d");
 export const PLAN = path.join(arch, "docs/gallery/studio.arch");
 

@@ -1,7 +1,7 @@
 # cv/cover-letter/ — the cover-letter kit
 
 Hand-used, not built: there is deliberately no cover-letter PDF and no slot in
-`cv/build.ps1`, because a letter is written per application.
+`cv/build.mjs`, because a letter is written per application.
 
 - [`TEMPLATE.md`](./TEMPLATE.md): the five-move skeleton. Copy it, fill the
   slots, delete the guidance.

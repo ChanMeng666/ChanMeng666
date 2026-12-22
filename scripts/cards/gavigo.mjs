@@ -42,6 +42,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { card, pct } from "../lib/svg-card/shell.mjs";
 
@@ -54,15 +55,15 @@ export const GAVIGO_FONTS = {
   mono: "cv/fonts/JetBrainsMono-Regular.ttf",
 };
 export const GAVIGO_INPUTS = {
-  copy: "../gavigo-promo-film/src/copy.ts",
-  strings: "../gavigo-promo-film/src/replica/strings.ts",
-  catalog: "../gavigo-promo-film/src/data/catalog.json",
-  videos: "../gavigo-promo-film/src/data/videos.json",
-  gameplay: "../gavigo-promo-film/src/data/gameplay.json",
-  videoA: "../gavigo-promo-film/public/videos/16646786.mp4",
-  videoB: "../gavigo-promo-film/public/videos/18131601.mp4",
-  clumsyBird: "../gavigo-promo-film/public/gameplay/clumsy-bird.mp4",
-  deadAgain: "../gavigo-promo-film/public/gameplay/dead-again.mp4",
+  copy: `${WORKSPACE}/gavigo-promo-film/src/copy.ts`,
+  strings: `${WORKSPACE}/gavigo-promo-film/src/replica/strings.ts`,
+  catalog: `${WORKSPACE}/gavigo-promo-film/src/data/catalog.json`,
+  videos: `${WORKSPACE}/gavigo-promo-film/src/data/videos.json`,
+  gameplay: `${WORKSPACE}/gavigo-promo-film/src/data/gameplay.json`,
+  videoA: `${WORKSPACE}/gavigo-promo-film/public/videos/16646786.mp4`,
+  videoB: `${WORKSPACE}/gavigo-promo-film/public/videos/18131601.mp4`,
+  clumsyBird: `${WORKSPACE}/gavigo-promo-film/public/gameplay/clumsy-bird.mp4`,
+  deadAgain: `${WORKSPACE}/gavigo-promo-film/public/gameplay/dead-again.mp4`,
 };
 // The phone's content area, and how each kind of footage is fitted to it.
 const FRAME = { w: 154, h: 268 };

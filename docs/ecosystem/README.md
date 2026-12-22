@@ -8,9 +8,10 @@ typed relations, non-git assets, the ArchLang / ArchCanvas topic homes
 judgement fields. This file holds only the rules and notes the catalog does not
 carry.
 
-- **Private overlay.** Repos with sensitive names live only in the local-only,
-  gitignored `docs/ecosystem/lineage.private.yaml`. Read it when present; never
-  copy its contents or repo names into tracked files.
+- **Private overlay.** Repos with sensitive names live only in
+  `docs/ecosystem/lineage.private.yaml`, kept in the private companion repo at the
+  same path (gitignored here; scripts find it through `scripts/lib/workspace.mjs`).
+  Read it when present; never copy its contents or repo names into tracked files.
 - **ArchLang / ArchCanvas family:** [archlang-context.md](archlang-context.md), generated
   (`npm run build:archlang-context`); hand it to the agent for ArchLang work.
 - **Repo lifecycle procedures:** `docs/operations/README.md`. Priorities and

@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import { privatePath } from "./workspace.mjs";
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -68,10 +69,10 @@ function scanSurfaces({ repoRoot, portfolioDir }) {
 }
 
 export function buildVisibilityPage({ repoRoot, profile, repos, localMap, portfolioDir, generatedAt }) {
-  // ---------------- lineage (+ local private overlay) ----------------
+  // ---------------- lineage (+ private overlay, via lib/workspace.mjs) ----------------
   const readY = (f) => (fs.existsSync(f) ? yaml.load(fs.readFileSync(f, "utf8")) : {});
   const lin = readY(path.join(repoRoot, "docs", "ecosystem", "lineage.yaml"));
-  const linP = readY(path.join(repoRoot, "docs", "ecosystem", "lineage.private.yaml"));
+  const linP = readY(privatePath("docs/ecosystem/lineage.private.yaml"));
   const linRepos = new Map([...(lin.repos ?? []), ...(linP.repos ?? [])].map((r) => [lc(r.repo), r]));
   const relations = [...(lin.relations ?? []), ...(linP.relations ?? [])];
 

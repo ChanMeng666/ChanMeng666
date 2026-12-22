@@ -34,6 +34,7 @@
 // absent the card is not rebuilt and the committed SVG stands. The build makes
 // no network call and never starts the server.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
 
@@ -43,10 +44,10 @@ export const GOOGLE_NEWS_FONTS = {
   mono: "cv/fonts/JetBrainsMono-Regular.ttf",
 };
 export const GOOGLE_NEWS_INPUTS = {
-  source: "../server-google-news/src/index.ts",
-  manifest: "../server-google-news/manifest.json",
-  readme: "../server-google-news/README.md",
-  logo: "../server-google-news/public/server-google-news.svg",
+  source: `${WORKSPACE}/server-google-news/src/index.ts`,
+  manifest: `${WORKSPACE}/server-google-news/manifest.json`,
+  readme: `${WORKSPACE}/server-google-news/README.md`,
+  logo: `${WORKSPACE}/server-google-news/public/server-google-news.svg`,
 };
 
 // The fills of the product's logo file; the build checks each is still there.

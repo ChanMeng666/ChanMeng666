@@ -224,7 +224,7 @@ schedule:
   - {date: '2026-12-17', film: gavigo-ire-film, platform: x, cut: '30 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4, draft: gavigo-ire-film.yaml#x, status: posted}
 
 # Where each staged file comes from: path under distribution/_staging/ ->
-# path under D:/github_repository (the film repo's own render). The staged
+# path under the workspace root (CHANMENG_ROOT; the film repo's own render). The staged
 # copies are local and gitignored; `npm run stage:distribution` refreshes them
 # and preserves unrelated draft files. Each folder also gets the
 # vertical cut where one exists, as the alternative upload.
@@ -242,7 +242,7 @@ assets:
   09-she-sharp-lesmills-promo/lesmills_30s_16x9.mp4: she-sharp-promo-video-event-lesmills-03-september-2026/out/she-sharp-lesmills-2026-09-03_landscape_1920x1080.mp4
   09-she-sharp-lesmills-promo/lesmills_30s_9x16.mp4: she-sharp-promo-video-event-lesmills-03-september-2026/out/she-sharp-lesmills-2026-09-03_vertical_1080x1920.mp4
   10-a11y-loop-launch-film/a11y-loop-launch_64s_16x9.mp4: film-a11y-loop-launch/out/2026-10-promo-film-v6.mp4
-  # Archived 2026-11-24 when these film repos were removed from D:/github_repository: the final films,
+  # Archived 2026-11-24 when these film repos were removed from the owner's local workspace: the final films,
   # downloaded from each repo's release (docs/film-masters.md). Kept here as the local record.
   17-archcanvas-hero-and-shorts/hero-16x9.mp4: film-archcanvas-hero-and-shorts/renders/hero-16x9.mp4
   17-archcanvas-hero-and-shorts/hero-9x16.mp4: film-archcanvas-hero-and-shorts/renders/hero-9x16.mp4

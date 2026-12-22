@@ -201,7 +201,7 @@ export function buildDocument(model) {
     description:
       "Single-column ATS resume. GENERATED from cv/chan-meng-cv-ats.typ by " +
       "cv/build-ats-exports.mjs — do not edit by hand; edit the .typ and run " +
-      "pwsh cv/build.ps1.",
+      "node cv/build.mjs.",
     // NO `keywords:` — see the header note.
     styles: {
       default: {

@@ -405,7 +405,7 @@ Each surface **inherits** the brand tokens and **may override** when constraints
 
 **Adding a token.** Edit `data/brand.yaml`. Run `npm run validate` to catch schema mistakes. Run `npm run build:brand` to run the WCAG contrast gate and regenerate `dist/brand/tokens.{css,json}`, the standard-format `design-tokens.json` / `theme.css` / `variables.css` / `DESIGN.md`, `cv/tokens.typ`, the token tables in this document, and `public/brand-system.html`.
 
-**Changing a hex.** Same as above — but read the diff carefully. A color change ripples through every emitted artifact, and the contrast gate will block the build if it puts unreadable color where copy goes. The CV PDF regenerates on the next `pwsh cv/build.ps1`.
+**Changing a hex.** Same as above — but read the diff carefully. A color change ripples through every emitted artifact, and the contrast gate will block the build if it puts unreadable color where copy goes. The CV PDF regenerates on the next `node cv/build.mjs`.
 
 **Proposing a new signature.** Add it under `signatures.*` in `brand.yaml`. Update the relevant `$defs` in `schema/brand.schema.json` if it doesn't match an existing shape (e.g. `bannerSpec` now carries optional `gradientType` + `colors`). Document it in §8 with a *use when* / *do not use when* pair.
 

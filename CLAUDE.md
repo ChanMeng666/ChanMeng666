@@ -10,7 +10,8 @@ repo `chanmeng-social-ledger` and listed in `export-manifest.json`; `suno/songs.
 `suno/words.yaml`) are **generated**: edit the source, then build.
 
 **Read `docs/STATE.md` first**: what Chan has decided and which projects must
-not be shown where. Its candid half is the gitignored `docs/STATE.private.md`.
+not be shown where. Its candid half is `docs/STATE.private.md` in the private
+companion repo `ChanMeng666-private` (same path; gitignored here, see § Cloud sessions).
 This repo is public: nothing from a `*.private.*` file or a `_private/`
 directory goes into a tracked file, a commit message or generated output, and
 tracked wording states decisions, not motives.
@@ -34,7 +35,7 @@ transcript directories into a public build.
 ## Knowledge base layout
 
 - **Raw sources**, immutable: `evidence/`, `suno/capture/*.json`, screenshots,
-  and the local-only `docs/stories/_private/`. Never edit or move them.
+  and the private `docs/stories/_private/`. Never edit or move them.
 - **Knowledge**, edited by hand or by an agent: the shards, `data/brand.yaml`,
   `docs/stories/*.md`, `docs/ecosystem/lineage.yaml`, the hand-kept register
   files (`suno/curation.yaml`, `suno/accounts.yaml`, `youtube/channel.yaml`,
@@ -96,10 +97,10 @@ Area rules, loaded by path:
   `npm run lint:kb` checks references, `show:` leaks and metric provenance.
 - Not part of `npm run build`, run by hand when their inputs change:
   `npm run build:cards`, `npm run build:art`, `npm run build:distribution`,
-  `pwsh cv/build.ps1`, the Suno and YouTube captures (X and LinkedIn are synced
+  `npm run build:cv`, the Suno and YouTube captures (X and LinkedIn are synced
   only by Grok Bot, through the private ledger).
 - Multi-entry edits that need Chan's per-entry review are staged in
-  `data/_intake/{topic}-wave-{N}-{YYYY-MM}.md` first.
+  `data/_intake/{topic}-wave-{N}-{YYYY-MM}.md` (private companion repo) first.
 - **Hooks.** Project hooks in `.claude/settings.json` block edits to generated
   files and run `npm run validate` after a shard edit (`.claude/hooks/README.md`).
 - **Log.** Every change that alters a decision, a fact or a display rule, or
@@ -131,13 +132,13 @@ Area rules, loaded by path:
 
 **Which CV to send for a job is decided only in `cv/catalog.yaml`** (eight
 CVs, the steps that pick one from a job description; `npm run check:cv-catalog`).
-`pwsh cv/build.ps1` (needs typst) builds all of them: the two-page CV, the
+`npm run build:cv` (`node cv/build.mjs`, needs typst) builds all of them: the two-page CV, the
 22-page extended CV, the ATS resume and the role variants. Rules: `cv/README.md`,
 `cv/TYPST_PITFALLS.md`, `.claude/rules/cv.md`.
 
 **A rebuild is not finished until the site is synced.** Copy
 `public/chan-meng-cv.pdf` and `public/chan-meng-cv-extended.pdf` (only those) to
-`D:/github_repository/2d-portfolio/public/`, bump `PREVIEW_V` in
+the sibling checkout `../2d-portfolio/public/`, bump `PREVIEW_V` in
 `src/app/cv/page.tsx` in the same commit, and push: push is the deploy. Without
 the bump Cloudflare serves the old CV for hours and it looks fine.
 
@@ -155,8 +156,8 @@ and `public/brand-system.html`. Assets drawn from it, and how to rebuild each:
 | Asset | Source | Rebuild |
 |---|---|---|
 | README art | `scripts/readme-art/` | `npm run build:art` |
-| CVs | `cv/*.typ` | `pwsh cv/build.ps1`, then the site sync above (§ CVs) |
-| Media kit | `media-kit/` | `pwsh media-kit/build.ps1` |
+| CVs | `cv/*.typ` | `npm run build:cv`, then the site sync above (§ CVs) |
+| Media kit | `media-kit/` | `npm run build:media-kit` |
 | X header, YouTube banner, LinkedIn cover and cards, X media | `x/header/`, `youtube/banner/`, `linkedin/linkedin-services/`, `x/media/` (HTML) | `node scripts/export-{x-header,youtube-banner,linkedin-cards,x-media}.mjs`; `node scripts/check-youtube-banner-safe.mjs` gates the banner; dither textures from `node scripts/dither-svg.mjs` |
 | Product OG covers | `og-covers/` | read `og-covers/README.md` first: it writes into other repos |
 
@@ -181,18 +182,45 @@ badges.
 - **Posting through Chrome** happens only after Chan has seen the exact text
   and said yes in the chat that day.
 - **Repo lineage**: `docs/ecosystem/lineage.yaml` (sensitive repos only in the
-  gitignored `lineage.private.yaml`). When a repo is created, archived,
+  private `lineage.private.yaml`). When a repo is created, archived,
   renamed, transferred or deleted, update it and run
   `npm run check:ecosystem -- --live`. Fill `positioning`, `stage` and
   `showcase` yourself for every repo, without asking her (delegated
   2026-11-17); a `resolved:` entry quoting her wins.
 - **Repo and hosting operations**: `docs/operations/README.md` (specifics in the
-  gitignored `hosting.private.md`). Chan decides, through the triage page
+  private `hosting.private.md`). Chan decides, through the triage page
   (`node scripts/build-triage-page.mjs`), with nothing preselected.
   - Delete a repo only after a second confirmation.
   - Never delete the Coolify deploy SSH key. Keep the Eatropolis deploy token.
   - Take no action on client-org billing.
   - npm publishing needs her browser auth: prepare the package, she publishes.
-- **chanmeng.org** is the separate repo `D:/github_repository/2d-portfolio`.
+- **chanmeng.org** is the separate private repo `2d-portfolio` (sibling checkout `../2d-portfolio`).
   Changing which film a product shows means editing `productFilms` and the site
   in the same piece of work.
+
+## Cloud sessions
+
+Agents work in cloud sessions (Linux, no local files, no machine memory). Sibling
+repos are folders next to this one: the workspace root is `CHANMENG_ROOT`, default
+the parent folder (`scripts/lib/workspace.mjs`).
+
+- **Attach** `ChanMeng666-private` (the private files above, at the same paths, and
+  `knowledge/`: read its `README.md` first) and `chanmeng-ops` (how cloud agents
+  work across repos). Then run `bash scripts/cloud-setup.sh`: `npm ci`, and it
+  clones or fast-forwards the siblings in `CLOUD_SIBLINGS` (default
+  `ChanMeng666-private chanmeng-marketing`). `--typst` installs Typst for the PDFs,
+  `--playwright` Chromium for the PNG exporters.
+- **Private files** resolve through `CHANMENG_PRIVATE_ROOT`, else the sibling
+  `ChanMeng666-private`, else the old in-repo copies. Edit them there, never here.
+  They stay optional: without them, checks run on the public records only.
+- **Which sibling each command needs.** `npm run check` and `npm run build`: none
+  (`check:ecosystem` adds the overlay when present). `npm run check:ecosystem --
+  --live`: the overlay and `gh` logged in as the owner (REST only).
+  `npm run calendar`: `chanmeng-marketing`. `npm run build:archlang-context`
+  (and `--check`): the ArchLang checkouts, else it reads GitHub. `npm run
+  build:cards`: each card's source repo (a card whose sources are absent is kept
+  as committed); `og-covers/`: the target product repos; the CV site sync and
+  `build-voice`/`lint-kb` site checks: `2d-portfolio`.
+- **Owner-only**, in no session: X and LinkedIn syncs (Grok Bot, through the private
+  ledger), posting through Chrome, npm publishing, repo deletion or visibility
+  changes, and the raw `.mbox` mail exports, which stay on her machine.

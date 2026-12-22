@@ -11,7 +11,7 @@
 //
 // This script WRITES ITS OWN FILES rather than printing to stdout like
 // cv/build-jsonld.mjs and cv/build-llms-txt.mjs. Those are piped through
-// PowerShell's `| Out-File` in cv/build.ps1, which would (a) decode a .docx as
+// PowerShell's `| Out-File` (the old cv/build.ps1), which would (a) decode a .docx as
 // text and corrupt the ZIP, and (b) rejoin lines with CRLF.
 
 import fs from "node:fs";

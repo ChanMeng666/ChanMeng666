@@ -32,8 +32,8 @@
 #
 # SOURCE OF TRUTH for every She Sharp date, venue, roster and attendance figure
 # below: the She Sharp site's own event data —
-#   D:\github_repository\she-sharp\lib\data\json\shesharp_events_v3.json  (historical)
-#   D:\github_repository\she-sharp\lib\data\json\events-custom.json       (2026)
+#   she-sharp repo: lib/data/json/shesharp_events_v3.json  (historical)
+#   she-sharp repo: lib/data/json/events-custom.json       (2026)
 # merged by lib/data/events.ts. Reconciled 2026-08-25, and every 2026 entry
 # re-checked against it on 2026-09-04 (date, venue, organiser chain, url slug
 # and the registered/attended line). Entries whose facts came back unchanged and

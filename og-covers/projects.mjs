@@ -4,7 +4,8 @@
 //
 // Fields:
 //   id          stable slug (also used by `--only`)
-//   repoDir     absolute path to the project repo
+//   repoDir     absolute path to the project repo: a sibling checkout under the
+//               workspace root (CHANMENG_ROOT, default: the parent of this repo)
 //   publicDir   static dir served at site root (where og-cover.png lands)
 //   siteUrl     production origin (for the og:image absolute URL when wiring tags)
 //   name        Geist Bold headline
@@ -24,10 +25,12 @@
 // Retired 2026-10-03 (deployments taken down, entries removed): free-period-website,
 // html-brick-game, kaboom-rpg-adventure. Add an entry back only if the site returns.
 
+import { siblingDir } from "../scripts/lib/workspace.mjs";
+
 export const projects = [
   {
     id: "fanfic-lab",
-    repoDir: "D:/github_repository/fanfic-lab",
+    repoDir: siblingDir("fanfic-lab"),
     publicDir: "public",
     siteUrl: "https://www.fanfic-lab.tech",
     name: "FanFic Lab",
@@ -43,7 +46,7 @@ export const projects = [
   },
   {
     id: "gradient-svg-generator",
-    repoDir: "D:/github_repository/gradient-svg-generator",
+    repoDir: siblingDir("gradient-svg-generator"),
     publicDir: "public",
     siteUrl: "https://gradient-svg-generator.vercel.app",
     name: "Gradient SVG Generator",
@@ -59,7 +62,7 @@ export const projects = [
   },
   {
     id: "library-os",
-    repoDir: "D:/github_repository/library-os",
+    repoDir: siblingDir("library-os"),
     publicDir: "public",
     siteUrl: "https://libraryos.live",
     name: "LibraryOS",
@@ -81,7 +84,7 @@ export const projects = [
     // `github-readme-suno-cards` folder (which is the private research repo
     // `suno-research-private`). Deployed on a separate Vercel account.
     id: "github-readme-suno-cards",
-    repoDir: "D:/github_repository/github-readme-suno-cards-public",
+    repoDir: siblingDir("github-readme-suno-cards-public"),
     publicDir: "apps/web/public",
     siteUrl: "https://github-readme-suno-cards.vercel.app",
     name: "Suno Music Cards",
@@ -100,7 +103,7 @@ export const projects = [
   },
   {
     id: "vitex",
-    repoDir: "D:/github_repository/easy-resume",
+    repoDir: siblingDir("easy-resume"),
     publicDir: "public",
     siteUrl: "https://www.vitex.org.nz",
     name: "Vitex",
@@ -116,7 +119,7 @@ export const projects = [
   },
   {
     id: "image-generator",
-    repoDir: "D:/github_repository/image-generator",
+    repoDir: siblingDir("image-generator"),
     publicDir: "public",
     siteUrl: "https://image-generator.chanmeng-dev.workers.dev",
     name: "AI Image Generator",
@@ -134,7 +137,7 @@ export const projects = [
   },
   {
     id: "archcanvas",
-    repoDir: "D:/github_repository/archcanvas",
+    repoDir: siblingDir("archcanvas"),
     publicDir: "public",
     siteUrl: "https://archcanvas.chanmeng.org",
     name: "ArchCanvas",
@@ -149,7 +152,7 @@ export const projects = [
   },
   {
     id: "she-sharp",
-    repoDir: "D:/github_repository/she-sharp",
+    repoDir: siblingDir("she-sharp"),
     publicDir: "public",
     // Canonical OG domain is the Vercel deploy: shesharp.org.nz is a separate
     // Cloudflare site that does not serve this deployment's assets.
@@ -169,7 +172,7 @@ export const projects = [
   },
   {
     id: "femtech-weekend-website",
-    repoDir: "D:/github_repository/femtech-weekend-website",
+    repoDir: siblingDir("femtech-weekend-website"),
     publicDir: "static",
     siteUrl: "https://www.femtechweekend.com",
     name: "FemTech Weekend",
@@ -191,7 +194,7 @@ export const projects = [
   // ── Wave 2: flagship / private web apps ──
   {
     id: "tam-ai-ti",
-    repoDir: "D:/github_repository/tam-ai-ti-web",
+    repoDir: siblingDir("tam-ai-ti-web"),
     publicDir: "public",
     siteUrl: "https://tamaiti.whiri-ai.com",
     name: "TAM AI TI",
@@ -209,7 +212,7 @@ export const projects = [
   },
   {
     id: "gavigo-ire",
-    repoDir: "D:/github_repository/gavigo",
+    repoDir: siblingDir("gavigo"),
     publicDir: "frontend/public",
     siteUrl: "https://ire.gavigo.com",
     name: "Gavigo IRE",
@@ -228,7 +231,7 @@ export const projects = [
   },
   {
     id: "linkedin-jobs-search",
-    repoDir: "D:/github_repository/linkedin-jobs-search",
+    repoDir: siblingDir("linkedin-jobs-search"),
     publicDir: "public",
     siteUrl: "https://linkedin-jobs-search.chanmeng-dev.workers.dev",
     name: "LinkedIn Jobs Search",
@@ -248,7 +251,7 @@ export const projects = [
   // ── Wave 3: remaining deployed apps + games (+ 2 SVG-og fixes) ──
   {
     id: "sunostats",
-    repoDir: "D:/github_repository/sunostats",
+    repoDir: siblingDir("sunostats"),
     publicDir: "public",
     siteUrl: "https://sunostats.chanmeng.org",
     name: "SunoStats",
@@ -263,7 +266,7 @@ export const projects = [
   },
   {
     id: "chinese-redefine",
-    repoDir: "D:/github_repository/chinese-redefine",
+    repoDir: siblingDir("chinese-redefine"),
     publicDir: "public",
     siteUrl: "https://chinese-redefine.chanmeng-dev.workers.dev",
     name: "Chinese Redefine",
@@ -281,7 +284,7 @@ export const projects = [
   },
   {
     id: "agrihire-solutions",
-    repoDir: "D:/github_repository/agrihire-solutions",
+    repoDir: siblingDir("agrihire-solutions"),
     publicDir: "public",
     siteUrl: "https://agrihire.chanmeng.org",
     name: "AgriHire Solutions",
@@ -297,7 +300,7 @@ export const projects = [
   },
   {
     id: "ai-hackathon-assistant",
-    repoDir: "D:/github_repository/ai-hackathon-assistant",
+    repoDir: siblingDir("ai-hackathon-assistant"),
     publicDir: "public",
     siteUrl: "https://ai-hackathon-assistant.chanmeng-dev.workers.dev",
     name: "AI Hackathon 2025",
@@ -312,7 +315,7 @@ export const projects = [
   },
   {
     id: "forward-with-her-mentorship-program",
-    repoDir: "D:/github_repository/forward-with-her-mentorship-program",
+    repoDir: siblingDir("forward-with-her-mentorship-program"),
     publicDir: "public",
     siteUrl: "https://forward-with-her-mentorship-program.pages.dev",
     name: "Forward with Her",
@@ -330,7 +333,7 @@ export const projects = [
   },
   {
     id: "send-joy",
-    repoDir: "D:/github_repository/send-joy",
+    repoDir: siblingDir("send-joy"),
     publicDir: "public",
     siteUrl: "https://sendjoy.chanmeng-dev.workers.dev",
     name: "SendJoy",
@@ -347,7 +350,7 @@ export const projects = [
   },
   {
     id: "leviathan",
-    repoDir: "D:/github_repository/leviathan",
+    repoDir: siblingDir("leviathan"),
     publicDir: "packages/client/public",
     siteUrl: "https://leviathan-client.vercel.app",
     name: "Leviathan",
@@ -365,7 +368,7 @@ export const projects = [
   // css-tower-defense (towerdefense.chanmeng.org) retired 2026-10-07: repo archived, deployment taken down.
   {
     id: "ai-human-game",
-    repoDir: "D:/github_repository/ai-human-game",
+    repoDir: siblingDir("ai-human-game"),
     publicDir: "public",
     siteUrl: "https://ai-human-game.chanmeng-dev.workers.dev",
     name: "AI vs Human",
@@ -383,7 +386,7 @@ export const projects = [
   },
   {
     id: "journey-of-reincarnation",
-    repoDir: "D:/github_repository/journey-of-reincarnation",
+    repoDir: siblingDir("journey-of-reincarnation"),
     publicDir: "public",
     siteUrl: "https://journey-of-reincarnation.pages.dev",
     name: "Journey of Reincarnation",
@@ -400,7 +403,7 @@ export const projects = [
   },
   {
     id: "otherworld-god-farmer",
-    repoDir: "D:/github_repository/otherworld-god-farmer",
+    repoDir: siblingDir("otherworld-god-farmer"),
     publicDir: "public",
     siteUrl: "https://otherworld-god-farmer.pages.dev",
     name: "Otherworld God-Farmer",

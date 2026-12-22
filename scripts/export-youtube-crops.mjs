@@ -7,18 +7,13 @@
 //         → writes youtube/banner/crops/crop-desktop.png (2560×424),
 //           crop-tablet.png (1855×424), crop-mobile.png (1546×424)
 //
-// Tooling: uses the playwright-core that ships with the globally-installed
-// `@playwright/cli` (CLI > MCP), matching export-youtube-banner.mjs.
+// Tooling: playwright-core from this repo's devDependencies, with the Chromium
+// that scripts/lib/chromium.mjs picks (works on Windows, macOS and Linux).
 
-import { createRequire } from "node:module";
+import { chromium, chromeExecutable } from "./lib/chromium.mjs";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-
-const require = createRequire(import.meta.url);
-const { chromium } = require(
-  "D:/npm-global/node_modules/@playwright/cli/node_modules/playwright-core",
-);
 
 const repoRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pngPath = path.join(repoRoot, "youtube", "banner", "youtube-banner.png");
@@ -34,26 +29,8 @@ const CROPS = [
   { name: "crop-mobile.png", x: 507, y: 508, w: 1546, h: 424 },
 ];
 
-// Browsers live under PLAYWRIGHT_BROWSERS_PATH (falls back to the default
-// %LOCALAPPDATA%/ms-playwright). Pick the newest installed chromium-* build,
-// same as the sibling render scripts.
-const browsersRoot =
-  process.env.PLAYWRIGHT_BROWSERS_PATH ||
-  path.join(process.env.LOCALAPPDATA || "", "ms-playwright");
-const newestChromium = fs
-  .readdirSync(browsersRoot)
-  .filter((d) => /^chromium-\d+$/.test(d))
-  .sort((a, b) => Number(a.split("-")[1]) - Number(b.split("-")[1]))
-  .pop();
-if (!newestChromium) {
-  throw new Error(`No chromium-* build found under ${browsersRoot}`);
-}
-const CHROME = path.join(
-  browsersRoot,
-  newestChromium,
-  "chrome-win64",
-  "chrome.exe",
-);
+// Browser: scripts/lib/chromium.mjs (CHROME_PATH, else the newest cached chromium-* build, else Playwright's own).
+const CHROME = chromeExecutable();
 
 const browser = await chromium.launch({ executablePath: CHROME });
 

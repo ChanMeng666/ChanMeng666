@@ -114,15 +114,19 @@ const RAW_SOURCES = [
 ];
 
 // Gitignored overlays and working files. Named so an agent knows they may exist; never read.
+// Private ones live in the companion repo ChanMeng666-private at the same path (lib/workspace.mjs).
 const LOCAL_ONLY = [
-  ["docs/STATE.private.md", "Candid half of docs/STATE.md"],
-  ["docs/ecosystem/lineage.private.yaml", "Lineage rows for sensitive repos"],
-  ["docs/operations/*.private.md", "Hosting and operations specifics"],
-  ["youtube/*.private.yaml", "Unlisted and private video inventory"],
-  ["linkedin/*.private.yaml, linkedin/capture/*.private.json", "LinkedIn impressions"],
-  ["distribution/drafts/", "Draft post text not yet approved"],
-  ["distribution/_staging/", "Staged video files"],
+  ["docs/STATE.private.md", "Candid half of docs/STATE.md (private repo)"],
+  ["docs/ecosystem/lineage.private.yaml", "Lineage rows for sensitive repos (private repo)"],
+  ["docs/operations/*.private.md", "Hosting and operations specifics (private repo)"],
+  ["docs/_private/, docs/answers/_private/", "Research dumps; candid filed answers (private repo)"],
+  ["youtube/*.private.yaml, youtube/_private/", "Unlisted and private video inventory; transcripts (private repo)"],
+  ["linkedin/*.private.yaml, linkedin/capture/*.private.json", "LinkedIn impressions (none: they stay in the private ledger repo)"],
+  ["distribution/drafts/", "Draft post text not yet approved (none: drafts live in chanmeng-marketing)"],
+  ["distribution/_staging/", "Staged video files (machine-local; npm run stage:distribution regenerates them)"],
+  ["wiki/", "Obsidian view of the shards (machine-local; npm run build:wiki)"],
 ];
+const PRIVATE_REPO_PATHS = new Set(["docs/stories/_private/", "data/_intake/"]);
 
 // Subdirectories of scripts/, one line each.
 const SCRIPT_DIRS = {
@@ -581,7 +585,8 @@ const renderIndex = () => {
   out.push("## Raw sources");
   out.push("");
   out.push("Evidence the knowledge layer is built from. Declared here, not listed; never edit a");
-  out.push("capture by hand. Local-only paths are gitignored: nothing in them goes into a tracked file.");
+  out.push("capture by hand. Private paths are gitignored here and live in the private companion repo");
+  out.push("ChanMeng666-private at the same path: nothing in them goes into a tracked file.");
   out.push("");
   out.push("| Path | Status | Holds |");
   out.push("|---|---|---|");
@@ -592,12 +597,14 @@ const renderIndex = () => {
       const n = FILES.filter((f) => re.test(f)).length;
       status = n ? `tracked (${n} files)` : "none tracked";
     } else if (under(p).length) status = "tracked";
+    else if (PRIVATE_REPO_PATHS.has(p)) status = "private repo";
     else if (isIgnored(p)) status = "local-only";
     else status = "nothing tracked";
     out.push(`| ${code(p)} | ${status} | ${cell(what)} |`);
   }
   out.push("");
-  out.push("Local-only overlays and working files (gitignored; may be absent on this machine):");
+  out.push("Private overlays and working files (gitignored here; scripts find the private ones through");
+  out.push("`scripts/lib/workspace.mjs`: `CHANMENG_PRIVATE_ROOT`, else the sibling `ChanMeng666-private`):");
   out.push("");
   for (const [p, what] of LOCAL_ONLY) out.push(`- ${p.split(", ").map(code).join(", ")}: ${what}`);
   out.push("");

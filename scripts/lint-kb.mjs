@@ -15,7 +15,7 @@
 //      linkedin the `linkedin:` copy in 70-linkedin.yaml (keys starting "_" are
 //               markers, skipped) + linkedin/linkedin-*.md
 //      site     films: dist/films.json. Everything else: the sibling repo
-//               ../2d-portfolio (src/, comments stripped, its films.json copy
+//               2d-portfolio in the workspace root (lib/workspace.mjs; src/, comments stripped, its films.json copy
 //               excluded). Its blog posts (content/*.mdx) are not scanned:
 //               a published post is a dated record (docs/STATE.md, Blog posts
 //               on chanmeng.org); one info line gives the count of mentions.
@@ -61,10 +61,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { loadProfile } from "./lib/load-profile.mjs";
+import { siblingDir } from "./lib/workspace.mjs";
 import { generatedOrgContext, orgRelatedEntry } from "./lib/org-context.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const siteRoot = path.resolve(repoRoot, "..", "2d-portfolio");
+const siteRoot = siblingDir("2d-portfolio");
 const WARN_ONLY = process.argv.includes("--warn-only");
 const SHOW_TERMS = process.argv.includes("--terms");
 const STRICT_PROVENANCE = process.argv.includes("--strict-provenance");
@@ -532,7 +533,7 @@ for (const x of METRICS) {
 }
 if (provenanceMisses.length) {
   const say = STRICT_PROVENANCE ? err : warn;
-  say(`metric-provenance: ${provenanceMisses.length} visitor-facing metric(s) lack source or asOf, listed below (backfill staged in data/_intake/metrics-provenance-wave-1-2026-10.md)${STRICT_PROVENANCE ? "" : "; an error under --strict-provenance"}`);
+  say(`metric-provenance: ${provenanceMisses.length} visitor-facing metric(s) lack source or asOf, listed below (backfill staged in the private data/_intake/metrics-provenance-wave-1-2026-10.md)${STRICT_PROVENANCE ? "" : "; an error under --strict-provenance"}`);
   for (const l of provenanceMisses) say(`metric-provenance: ${l}`);
 }
 if (provenanceHidden) warn(`metric-provenance: ${provenanceHidden} metric(s) on no visitor-facing page lack source or asOf (always a warning)`);

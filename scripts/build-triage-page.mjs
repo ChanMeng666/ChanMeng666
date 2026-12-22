@@ -28,6 +28,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { siblingDir } from "./lib/workspace.mjs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import yaml from "js-yaml";
@@ -117,7 +118,7 @@ if (argOf("--mode") === "repos") {
 // ---------------------------------------------------------------------------
 // --mode visibility — archive / public->private triage over ALL repos (active +
 // archived, public + private, forks, allowlisted org repos).
-//   node scripts/build-triage-page.mjs --mode visibility --repos-json repos-full.json //     --local-map local-map.json [--portfolio-dir D:/github_repository/2d-portfolio] --out triage.html
+//   node scripts/build-triage-page.mjs --mode visibility --repos-json repos-full.json //     --local-map local-map.json [--portfolio-dir <workspace>/2d-portfolio] --out triage.html
 // repos-full.json is the collector dump (REST fields + commit/PR/Pages/npm facts).
 // Rendered by scripts/lib/triage-visibility-page.mjs (+ triage-visibility-client.js).
 // ---------------------------------------------------------------------------
@@ -133,7 +134,7 @@ if (argOf("--mode") === "visibility") {
     profile: loadProfile(),
     repos: need("--repos-json"),
     localMap: need("--local-map"),
-    portfolioDir: argOf("--portfolio-dir") ?? path.resolve(repoRoot, "..", "2d-portfolio"),
+    portfolioDir: argOf("--portfolio-dir") ?? siblingDir("2d-portfolio"),
     generatedAt: new Date().toISOString().slice(0, 10),
   });
   process.stderr.write(`[triage:visibility] ${JSON.stringify(stats, null, 1)}

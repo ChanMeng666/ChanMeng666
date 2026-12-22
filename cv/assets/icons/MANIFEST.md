@@ -14,7 +14,7 @@ brand value available if an icon ever needs it; none currently do.
 - **Simple Icons** (brand marks) ship a single `<path>` with no fill (defaults
   to black); baked by adding `fill="#FC5000"` on the root `<svg>`.
 
-Generated in scratch (`D:\.claude-scratch\2026-07-24\cv-rev2\`, `npm i
+Generated in a scratch folder (2026-07-24, not kept; `npm i
 lucide-static simple-icons`); only the baked outputs below live in the repo.
 
 | File | Library | Version | License | Original glyph | Baked color |

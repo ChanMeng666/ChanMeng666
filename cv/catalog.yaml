@@ -22,7 +22,7 @@
 # AFTER SENDING: record the id (e.g. `applied-ai`) in the application's
 # `resume` field and keep a copy of the exact file sent, as the job-search
 # repo's apply runbook says. Never send `extended` to a portal, and never edit
-# a PDF by hand: change the .typ and rebuild (`pwsh cv/build.ps1`). Some
+# a PDF by hand: change the .typ and rebuild (`node cv/build.mjs`). Some
 # portals show the uploaded filename to recruiters: upload a copy named
 # `Chan-Meng-Resume.pdf` (or .docx) and keep the in-repo names.
 #

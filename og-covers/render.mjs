@@ -9,24 +9,16 @@
 //   node og-covers/render.mjs                       # all manifest entries
 //   node og-covers/render.mjs --only fanfic-lab,library-os
 //
-// Tooling mirrors scripts/export-linkedin-cards.mjs: the playwright-core that
-// ships with the global @playwright/cli, pointed at the on-disk full Chromium to
-// dodge the version-mismatch download prompt. Browsers live under
-// PLAYWRIGHT_BROWSERS_PATH (falls back to the default %LOCALAPPDATA%/ms-playwright);
-// the newest installed chromium-* build is picked at runtime, see below.
+// Tooling: playwright-core from this repo's devDependencies, with the Chromium
+// that scripts/lib/chromium.mjs picks (works on Windows, macOS and Linux).
 
-import { createRequire } from "node:module";
+import { chromium, chromeExecutable } from "../scripts/lib/chromium.mjs";
 import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderHtml, isDark } from "./template.mjs";
 import { projects } from "./projects.mjs";
-
-const require = createRequire(import.meta.url);
-const { chromium } = require(
-  "D:/npm-global/node_modules/@playwright/cli/node_modules/playwright-core",
-);
 
 const repoRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const brandsDir = path.join(repoRoot, "public", "brands");
@@ -53,6 +45,10 @@ const monkeyWhite = await dataUri(path.join(brandsDir, "chan-meng-monkey-white-t
 
 const jobs = [];
 for (const p of selected) {
+  if (!fsSync.existsSync(p.repoDir)) {
+    console.log(`- ${p.id}: skipped, no checkout at ${p.repoDir} (clone it into the workspace root first)`);
+    continue;
+  }
   const logoUri = p.logo ? await dataUri(path.join(p.repoDir, p.logo)) : null;
   const markUri = isDark(p.bg) ? monkeyWhite : monkeyBlack;
   const html = renderHtml({ ...p, logoDataUri: logoUri, markDataUri: markUri });
@@ -65,29 +61,8 @@ for (const p of selected) {
   jobs.push({ id: p.id, htmlPath, outPath });
 }
 
-// 2. Screenshot each surface.
-// The CLI's playwright-core pins a browser build that may differ from what's
-// installed on disk; point at an on-disk full Chromium to avoid a
-// version-mismatch download prompt. Browsers live under PLAYWRIGHT_BROWSERS_PATH
-// (falls back to the default %LOCALAPPDATA%/ms-playwright). Pick the newest
-// installed chromium-* build so this keeps working as builds roll forward.
-const browsersRoot =
-  process.env.PLAYWRIGHT_BROWSERS_PATH ||
-  path.join(process.env.LOCALAPPDATA || "", "ms-playwright");
-const newestChromium = fsSync
-  .readdirSync(browsersRoot)
-  .filter((d) => /^chromium-\d+$/.test(d))
-  .sort((a, b) => Number(a.split("-")[1]) - Number(b.split("-")[1]))
-  .pop();
-if (!newestChromium) {
-  throw new Error(`No chromium-* build found under ${browsersRoot}`);
-}
-const CHROME = path.join(
-  browsersRoot,
-  newestChromium,
-  "chrome-win64",
-  "chrome.exe",
-);
+// Browser: scripts/lib/chromium.mjs (CHROME_PATH, else the newest cached chromium-* build, else Playwright's own).
+const CHROME = chromeExecutable();
 const browser = await chromium.launch({ executablePath: CHROME });
 const context = await browser.newContext({ deviceScaleFactor: 2 });
 const page = await context.newPage();

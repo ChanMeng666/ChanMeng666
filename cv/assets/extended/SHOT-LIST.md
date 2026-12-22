@@ -24,7 +24,7 @@ What Chan can supply to finish and upgrade the 22-page
   `cv/extended.typ` at the same path/filename — no code change needed. (For a
   logo → screenshot upgrade you also change that one path in the `photo-grid`
   tuple.)
-- **Rebuild + verify:** `pwsh cv/build.ps1`, then confirm the PDF is still
+- **Rebuild + verify:** `node cv/build.mjs`, then confirm the PDF is still
   22 pages and ≤ 10 MB.
 
 ---

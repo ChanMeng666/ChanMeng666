@@ -44,6 +44,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
 
@@ -58,17 +59,17 @@ export const A11Y_LOOP_FONTS = {
 
 // Read at build time from the sibling checkouts; never copied into this repo.
 export const A11Y_LOOP_INPUTS = {
-  skill: "../a11y-loop/skill/a11y-loop/SKILL.md",
-  readme: "../a11y-loop/README.md",
-  before: "../a11y-loop/demo/before/index.html",
-  beforeCss: "../a11y-loop/demo/before/style.css",
-  after: "../a11y-loop/demo/after/index.html",
-  afterCss: "../a11y-loop/demo/after/style.css",
-  contrast: "../a11y-loop/src/lib/contrast-math.js",
-  culori: "../a11y-loop/node_modules/culori/package.json",
-  auditBefore: "../a11y-loop-promo-video/src/data/cli-audit-before.json",
-  auditAfter: "../a11y-loop-promo-video/src/data/cli-audit-after.json",
-  diff: "../a11y-loop-promo-video/src/data/cli-diff.json",
+  skill: `${WORKSPACE}/a11y-loop/skill/a11y-loop/SKILL.md`,
+  readme: `${WORKSPACE}/a11y-loop/README.md`,
+  before: `${WORKSPACE}/a11y-loop/demo/before/index.html`,
+  beforeCss: `${WORKSPACE}/a11y-loop/demo/before/style.css`,
+  after: `${WORKSPACE}/a11y-loop/demo/after/index.html`,
+  afterCss: `${WORKSPACE}/a11y-loop/demo/after/style.css`,
+  contrast: `${WORKSPACE}/a11y-loop/src/lib/contrast-math.js`,
+  culori: `${WORKSPACE}/a11y-loop/node_modules/culori/package.json`,
+  auditBefore: `${WORKSPACE}/a11y-loop-promo-video/src/data/cli-audit-before.json`,
+  auditAfter: `${WORKSPACE}/a11y-loop-promo-video/src/data/cli-audit-after.json`,
+  diff: `${WORKSPACE}/a11y-loop-promo-video/src/data/cli-diff.json`,
 };
 
 // The site's tokens (custom.css, :root and .dark).

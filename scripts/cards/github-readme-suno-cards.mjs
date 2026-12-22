@@ -59,13 +59,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import opentype from "opentype.js";
 
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..").replace(/\\/g, "/");
-const PRODUCT = "../github-readme-suno-cards-public";
+const PRODUCT = `${WORKSPACE}/github-readme-suno-cards-public`;
 const ASSETS = "scripts/cards/assets/github-readme-suno-cards";
 const SYSTEM = "C:/Windows/Fonts";
 

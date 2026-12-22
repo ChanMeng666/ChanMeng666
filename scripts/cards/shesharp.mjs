@@ -26,6 +26,7 @@
 // ffmpeg. Where the film studio checkout is absent the card is not rebuilt and
 // the committed SVG stands.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { wrap } from "../lib/svg-card/film.mjs";
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
@@ -41,8 +42,8 @@ export const SHESHARP_FONTS = {
   mono: "cv/fonts/JetBrainsMono-Regular.ttf",
 };
 export const SHESHARP_INPUTS = {
-  strings: "../she-sharp-promo-studio/src/core/strings.ts",
-  copy: "../she-sharp-promo-studio/src/core/copy.ts",
+  strings: `${WORKSPACE}/she-sharp-promo-studio/src/core/strings.ts`,
+  copy: `${WORKSPACE}/she-sharp-promo-studio/src/core/copy.ts`,
 };
 
 // She Sharp Editorial tokens, and the code-pane ground the film replica uses.

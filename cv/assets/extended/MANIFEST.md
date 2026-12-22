@@ -11,20 +11,20 @@ Source repos and folders are external and read-only:
 - `C:\Users\0\Downloads\photo\` (Chan's own photo library, supplied 2026-07-26)
 
 The one-off `sharp` compressor lives in scratch
-(`D:\.claude-scratch\2026-07-24\cv-extended-magazine\compress.mjs`) and is **not**
+(a scratch folder from 2026-07-24, not kept) and is **not**
 committed; only the outputs below land in the repo.
 
 | Output file | Source (absolute) | Serves page |
 |---|---|---|
 | `open-cebu-boat.jpg` | `C:\Users\0\Downloads\photo\cebu.JPG` (6000×4000 original) | p2 opening note |
-| `min-empty-room.jpg` | `D:\github_repository\2d-portfolio\public\blog\minimalist-lifestyle-journey\13.png` | pp5–7 "A Minimalist" |
+| `min-empty-room.jpg` | `2d-portfolio/public/blog/minimalist-lifestyle-journey/13.png` | pp5–7 "A Minimalist" |
 | ~~`min-foam-mat.jpg`~~ | `…\minimalist-lifestyle-journey\16.png` | **retired 2026-07-26 (wave 4)** — see "Retired" below |
 | `min-room-panorama.jpg` | `C:\Users\0\Downloads\photo\China - Minimalism-2.png` (supplied by Chan 2026-07-26) | p5 "A Minimalist" — establishing frame |
-| `min-one-bag.jpg` | `D:\github_repository\2d-portfolio\public\blog\minimalist-lifestyle-journey\26.png` | pp5–7 "A Minimalist" |
-| ~~`min-suitcase.jpg`~~ | `D:\github_repository\2d-portfolio\public\blog\minimalist-lifestyle-journey\08.png` | **retired 2026-07-26** — see "Retired" below |
-| `min-city-livingroom.jpg` | `D:\github_repository\2d-portfolio\public\blog\minimalist-lifestyle-journey\22.png` | pp5–7 "A Minimalist" |
-| `min-desk.jpg` | `D:\github_repository\2d-portfolio\public\blog\minimalist-lifestyle-journey\24.png` | pp5–7 "A Minimalist" |
-| `namechange-hero.jpg` | `D:\github_repository\2d-portfolio\public\blog\threw-away-my-old-name\01.png` | pp5–7 "A Minimalist" (chapter hero / title card) |
+| `min-one-bag.jpg` | `2d-portfolio/public/blog/minimalist-lifestyle-journey/26.png` | pp5–7 "A Minimalist" |
+| ~~`min-suitcase.jpg`~~ | `2d-portfolio/public/blog/minimalist-lifestyle-journey/08.png` | **retired 2026-07-26** — see "Retired" below |
+| `min-city-livingroom.jpg` | `2d-portfolio/public/blog/minimalist-lifestyle-journey/22.png` | pp5–7 "A Minimalist" |
+| `min-desk.jpg` | `2d-portfolio/public/blog/minimalist-lifestyle-journey/24.png` | pp5–7 "A Minimalist" |
+| `namechange-hero.jpg` | `2d-portfolio/public/blog/threw-away-my-old-name/01.png` | pp5–7 "A Minimalist" (chapter hero / title card) |
 | ~~`teach-banana-1.jpg`~~ | `…peyvand-academy-13-june-2026-photo-6.webp` | **retired 2026-07-26 (wave 4)** — see "Retired" below |
 | ~~`teach-banana-2.jpg`~~ | `…peyvand-academy-13-june-2026-photo-2.webp` | **retired 2026-07-26** — see "Retired" below |
 | `teach-westlake-hackathon.jpg` | `C:\Users\0\Downloads\photo\Teaching.png` (supplied by Chan 2026-07-26) | p16 Teaching |
@@ -213,7 +213,7 @@ mop, bucket, bare right wall, and tiled floor are all untouched. No inpainting o
 retouching of any kind was done. The 1.3375 result also lands within 0.0008 of
 its row-mate `min-empty-room`'s 1.3383, so the p5 top row aligns exactly.
 Both candidate renders are kept for Chan in
-`D:\.claude-scratch\2026-07-26\cv-w4\`.
+a scratch folder from 2026-07-26 on the owner's machine.
 
 **`teach-westlake-hackathon.jpg`** (p16, left) — supplied by Chan 2026-07-26,
 **included at Chan's explicit direction, 2026-07-26; her event, her call on

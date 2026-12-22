@@ -30,6 +30,7 @@
 // site's own dish images, committed in scripts/cards/assets/eatropolis/ and
 // named by dish slug.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { wrap } from "../lib/svg-card/film.mjs";
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
@@ -41,7 +42,7 @@ export const EATROPOLIS_FONTS = {
   serif: "scripts/cards/fonts/eatropolis/Italiana-400.ttf",
   mono: "cv/fonts/JetBrainsMono-Regular.ttf",
 };
-const PRODUCT = "../eatropolis-promo-film/src/product";
+const PRODUCT = `${WORKSPACE}/eatropolis-promo-film/src/product`;
 export const EATROPOLIS_INPUTS = {
   tokens: `${PRODUCT}/tokens.json`,
   dishes: `${PRODUCT}/dishes.json`,

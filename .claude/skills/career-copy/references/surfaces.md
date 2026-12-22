@@ -48,7 +48,7 @@ First person, present tense, magazine; the brand document, not the hiring one.
 - A caption describes only what is visible in that frame.
 - Life detail stays only where it bridges to product taste or engineering.
 - Every recommender appears; trim quotes, never drop people.
-- What may never appear: the local-only `docs/STATE.private.md`.
+- What may never appear: the private `docs/STATE.private.md` (companion repo, same path).
 
 ## LinkedIn (`70-linkedin.yaml`)
 

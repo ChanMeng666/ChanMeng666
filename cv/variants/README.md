@@ -35,5 +35,5 @@ word, so one file serves both intermediate and senior postings.
 
 ## Build
 
-`pwsh cv/build.ps1` compiles every `.typ` here into `exports/`; `npm run check:cv-catalog` then
+`node cv/build.mjs` compiles every `.typ` here into `exports/`; `npm run check:cv-catalog` then
 checks each file is listed in `../catalog.yaml` and is still two pages.

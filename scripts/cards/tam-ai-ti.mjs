@@ -36,6 +36,7 @@
 // (TAM_AI_TI_INPUTS); where one is absent the card is not rebuilt and the
 // committed SVG stands.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { wrap } from "../lib/svg-card/film.mjs";
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
@@ -48,15 +49,15 @@ export const TAM_AI_TI_FONTS = {
   uiBold: "scripts/cards/fonts/tam-ai-ti/Inter-700.ttf",
 };
 export const TAM_AI_TI_INPUTS = {
-  copy: "../tamaiti-promo-studio/src/copy.ts",
-  strings: "../tamaiti-promo-studio/src/replica/strings.ts",
-  demo: "../tamaiti-promo-studio/src/replica/demo.ts",
-  product: "../tamaiti-promo-studio/src/replica/data/product.generated.json",
-  replicaUi: "../tamaiti-promo-studio/src/replica/ui.tsx",
-  replicaCalendar: "../tamaiti-promo-studio/src/replica/screens/Maramataka.tsx",
-  lockup: "../tam-ai-ti-web/public/tam-ai-ti-logo-with-brand.svg",
-  house: "../tam-ai-ti-web/app/journal/manual/components/TeWhareHouse.tsx",
-  houseFields: "../tam-ai-ti-web/app/journal/manual/config/field-definitions.ts",
+  copy: `${WORKSPACE}/tamaiti-promo-studio/src/copy.ts`,
+  strings: `${WORKSPACE}/tamaiti-promo-studio/src/replica/strings.ts`,
+  demo: `${WORKSPACE}/tamaiti-promo-studio/src/replica/demo.ts`,
+  product: `${WORKSPACE}/tamaiti-promo-studio/src/replica/data/product.generated.json`,
+  replicaUi: `${WORKSPACE}/tamaiti-promo-studio/src/replica/ui.tsx`,
+  replicaCalendar: `${WORKSPACE}/tamaiti-promo-studio/src/replica/screens/Maramataka.tsx`,
+  lockup: `${WORKSPACE}/tam-ai-ti-web/public/tam-ai-ti-logo-with-brand.svg`,
+  house: `${WORKSPACE}/tam-ai-ti-web/app/journal/manual/components/TeWhareHouse.tsx`,
+  houseFields: `${WORKSPACE}/tam-ai-ti-web/app/journal/manual/config/field-definitions.ts`,
 };
 
 // The product's tokens: its globals.css theme and the Tailwind families its

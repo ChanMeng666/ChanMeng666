@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 198 | always: the schema, hard rules and workflow |
-| `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 724 | to see what changed recently; append an entry after a change |
+| `CLAUDE.md` | 226 | always: the schema, hard rules and workflow |
+| `docs/STATE.md` | 151 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 727 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -47,7 +47,7 @@ Other knowledge files:
 |---|---|---|
 | `data/brand.yaml` | 856 | Chan Meng's personal visual + verbal design system. |
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
-| `docs/ecosystem/lineage.yaml` | 1265 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
+| `docs/ecosystem/lineage.yaml` | 1269 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
 | `schema/profile.schema.json` | 1469 | ChanMeng666 Profile Data Schema … |
 
@@ -67,12 +67,12 @@ Other knowledge files:
 | `docs/answers/README.md` | 64 | Filed answers | — |
 | `docs/answers/TEMPLATE.md` | 25 | The question, shortened to a title | — |
 | `docs/brand/DESIGN.md` | 428 | Chan Meng — Personal Brand & Design System | drawing anything in the Caldera brand system (colour, type, voice) |
-| `docs/ecosystem/README.md` | 66 | Repo lineage (ecosystem map) | a repo is created, archived, renamed, transferred or deleted; editing lineage.yaml |
-| `docs/ecosystem/archlang-context.md` | 326 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
+| `docs/ecosystem/README.md` | 67 | Repo lineage (ecosystem map) | a repo is created, archived, renamed, transferred or deleted; editing lineage.yaml |
+| `docs/ecosystem/archlang-context.md` | 328 | ArchLang project graph (agent context) | working across the ArchLang / ArchCanvas repos; hand it to the agent for ArchLang work (generated) |
 | `docs/film-masters.md` | 501 | Film masters: where each one lives | — |
 | `docs/github-theme-aware-assets.md` | 31 | Theme-aware visual assets — this repo's status | an image may break on GitHub's light or dark canvas |
-| `docs/operations/README.md` | 213 | Repo lifecycle and hosting operations | archiving, deleting or making a repo private; retiring a hosted site; npm publishing; a vendor account shared across projects (OpenAI, Stripe, vendor dashboards) |
-| `docs/stories/README.md` | 157 | Project stories | writing or editing a project story |
+| `docs/operations/README.md` | 221 | Repo lifecycle and hosting operations | archiving, deleting or making a repo private; retiring a hosted site; npm publishing; a vendor account shared across projects (OpenAI, Stripe, vendor dashboards) |
+| `docs/stories/README.md` | 159 | Project stories | writing or editing a project story |
 | `docs/stories/a11y-loop.md` | 392 | Story. a11y-loop: Creator and sole developer | preparing an interview or cover letter about this project |
 | `docs/stories/ai-programming-teaching-project.md` | 370 | Story. AI Programming Education Platform: Creator, developer and instructor | preparing an interview or cover letter about this project |
 | `docs/stories/archcanvas.md` | 381 | Story. ArchCanvas: Founder and sole engineer | preparing an interview or cover letter about this project |
@@ -89,7 +89,7 @@ Other knowledge files:
 | `docs/stories/tam-ai-ti.md` | 374 | Story. Tam-AI-Ti: Sole developer (full-stack, AI, deployment and maintenance) | preparing an interview or cover letter about this project |
 | `linkedin/README.md` | 101 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
 | `media-kit/README.md` | 29 | Speaker & Media Kit | rebuilding the speaker and media kit PDF |
-| `scripts/README.md` | 70 | scripts/ | finding which script does what, and how to run it |
+| `scripts/README.md` | 71 | scripts/ | finding which script does what, and how to run it |
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
 | `x/README.md` | 86 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 527 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
@@ -108,12 +108,12 @@ Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 
 | Rule | Lines | Applies to | Purpose |
 |---|---|---|---|
-| `.claude/rules/cv.md` | 32 | `cv/**` | Rules for the CVs and cover letters |
-| `.claude/rules/data-profile.md` | 83 | `data/profile/**` | Rules for the profile shards |
-| `.claude/rules/projects.md` | 48 | `data/profile/20-projects-flagship.yaml`, `data/profile/21-projects-oss-primary.yaml`, `data/profile/22-projects-oss-webapps.yaml`, `data/profile/23-projects-oss-more.yaml`, `data/profile/60-network.yaml`, `data/profile/90-meta.yaml` | Rules for projects and the README buckets |
-| `.claude/rules/readme-art.md` | 47 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |
-| `.claude/rules/recognition-linkedin.md` | 40 | `data/profile/30-recognition.yaml`, `data/profile/70-linkedin.yaml`, `data/profile/80-events.yaml` | Rules for awards, publications, LinkedIn copy and events |
-| `.claude/rules/registers.md` | 32 | `x/**`, `linkedin/**`, `suno/**`, `youtube/**`, `distribution/**` | Rules for the platform registers and film distribution |
+| `.claude/rules/cv.md` | 39 | `cv/**` | Rules for the CVs and cover letters |
+| `.claude/rules/data-profile.md` | 91 | `data/profile/**` | Rules for the profile shards |
+| `.claude/rules/projects.md` | 52 | `data/profile/20-projects-flagship.yaml`, `data/profile/21-projects-oss-primary.yaml`, `data/profile/22-projects-oss-webapps.yaml`, `data/profile/23-projects-oss-more.yaml`, `data/profile/60-network.yaml`, `data/profile/90-meta.yaml` | Rules for projects and the README buckets |
+| `.claude/rules/readme-art.md` | 49 | `scripts/cards/**`, `scripts/readme-art/**`, `scripts/build-readme-cards.mjs`, `scripts/build-readme-art.mjs`, `public/cards/**`, `public/readme/**`, `templates/**` | Rules for README cards, banners, pills and templates |
+| `.claude/rules/recognition-linkedin.md` | 44 | `data/profile/30-recognition.yaml`, `data/profile/70-linkedin.yaml`, `data/profile/80-events.yaml` | Rules for awards, publications, LinkedIn copy and events |
+| `.claude/rules/registers.md` | 39 | `x/**`, `linkedin/**`, `suno/**`, `youtube/**`, `distribution/**` | Rules for the platform registers and film distribution |
 | `.claude/rules/twin.md` | 17 | `data/voice.yaml`, `scripts/build-voice.mjs`, `scripts/build-llms-twin.mjs`, `scripts/check-llms-twin.mjs`, `scripts/lib/twin-guards.mjs` | Rules for the digital twin's voice and knowledge |
 
 ## Platform registers
@@ -146,27 +146,31 @@ Chan's to change. Generated registers are rebuilt by their sync skill or npm scr
 ## Raw sources
 
 Evidence the knowledge layer is built from. Declared here, not listed; never edit a
-capture by hand. Local-only paths are gitignored: nothing in them goes into a tracked file.
+capture by hand. Private paths are gitignored here and live in the private companion repo
+ChanMeng666-private at the same path: nothing in them goes into a tracked file.
 
 | Path | Status | Holds |
 |---|---|---|
-| `docs/stories/_private/` | local-only | Story layer: architecture diagrams, private evidence, raw exports |
-| `data/_intake/` | local-only | Multi-entry edits staged for Chan's per-entry review |
+| `docs/stories/_private/` | private repo | Story layer: architecture diagrams, private evidence, raw exports |
+| `data/_intake/` | private repo | Multi-entry edits staged for Chan's per-entry review |
 | `evidence/` | tracked | Collage sources rendered into public/evidence/collages/ |
 | `linkedin/screenshots/` | tracked | Production screenshots for LinkedIn project sections |
 | `x/screenshots/` | tracked | Screenshots of the X profile |
 | `*/capture/latest.json` | tracked (2 files) | Last capture of each live platform; registers are built from it |
 | `archive/` | nothing tracked | Archived material |
 
-Local-only overlays and working files (gitignored; may be absent on this machine):
+Private overlays and working files (gitignored here; scripts find the private ones through
+`scripts/lib/workspace.mjs`: `CHANMENG_PRIVATE_ROOT`, else the sibling `ChanMeng666-private`):
 
-- `docs/STATE.private.md`: Candid half of docs/STATE.md
-- `docs/ecosystem/lineage.private.yaml`: Lineage rows for sensitive repos
-- `docs/operations/*.private.md`: Hosting and operations specifics
-- `youtube/*.private.yaml`: Unlisted and private video inventory
-- `linkedin/*.private.yaml`, `linkedin/capture/*.private.json`: LinkedIn impressions
-- `distribution/drafts/`: Draft post text not yet approved
-- `distribution/_staging/`: Staged video files
+- `docs/STATE.private.md`: Candid half of docs/STATE.md (private repo)
+- `docs/ecosystem/lineage.private.yaml`: Lineage rows for sensitive repos (private repo)
+- `docs/operations/*.private.md`: Hosting and operations specifics (private repo)
+- `docs/_private/`, `docs/answers/_private/`: Research dumps; candid filed answers (private repo)
+- `youtube/*.private.yaml`, `youtube/_private/`: Unlisted and private video inventory; transcripts (private repo)
+- `linkedin/*.private.yaml`, `linkedin/capture/*.private.json`: LinkedIn impressions (none: they stay in the private ledger repo)
+- `distribution/drafts/`: Draft post text not yet approved (none: drafts live in chanmeng-marketing)
+- `distribution/_staging/`: Staged video files (machine-local; npm run stage:distribution regenerates them)
+- `wiki/`: Obsidian view of the shards (machine-local; npm run build:wiki)
 
 ## Scripts
 
@@ -184,16 +188,18 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `build:brand` | `node scripts/build-brand.mjs` |
 | `build:cards` | `node scripts/build-readme-cards.mjs` |
 | `build:collages` | `node scripts/render-collages.mjs` |
+| `build:cv` | `node cv/build.mjs` |
 | `build:cv-geo` | `node cv/build-llms-txt.mjs data/profile --out public/cv-llms.txt && node cv/build-jsonld.mjs data/profile --out public/cv.jsonld` |
 | `build:distribution` | `node scripts/build-distribution.mjs` |
 | `build:films-data` | `node scripts/build-films-data.mjs` |
 | `build:index` | `node scripts/build-kb-index.mjs` |
 | `build:linkedin` | `node scripts/build-linkedin-json.mjs && node scripts/build-linkedin-md.mjs` |
+| `build:media-kit` | `node media-kit/build.mjs` |
 | `build:suno` | `node scripts/build-suno-register.mjs` |
 | `build:twin` | `node scripts/build-voice.mjs --offline && node scripts/build-llms-twin.mjs` |
 | `build:video-data` | `node scripts/build-video-data.mjs` |
 | `build:wiki` | `node scripts/build-wiki.mjs` |
-| `calendar` | `node scripts/build-distribution.mjs && node ../chanmeng-marketing/scripts/cal.mjs today` |
+| `calendar` | `node scripts/calendar.mjs` |
 
 ### Check
 
@@ -257,6 +263,7 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `scripts/build-voice.mjs` | Validate data/voice.yaml and emit dist/voice.json, the voice pack the chanmeng.org digital twin reads. | npm |
 | `scripts/build-wiki.mjs` | Generate wiki/: a local, Obsidian-browsable view of the profile shards, one page per entity. | npm |
 | `scripts/build.mjs` | Build pipeline: data/profile/*.yaml -> README.md, llms.txt, llms-full.txt, dist/profile.json. | npm |
+| `scripts/calendar.mjs` | Npm run calendar: rebuild the film distribution plan, then print today's run from the one marketing calendar in the private sibling repo chanmeng-marketing (<workspace root>/chanmeng-marketing, see lib/workspace.mjs). | npm |
 | `scripts/capture-blog.mjs` | Capture the published posts on chanmeng.org/blog from its RSS feed, into blog/capture/latest.json. | npm |
 | `scripts/capture-linkedin-screenshots.mjs` | Capture production screenshots of Chan's live projects for manual upload to the matching LinkedIn project sections. | run by hand; named in `linkedin/screenshots/README.md` |
 | `scripts/capture-suno.mjs` | Capture Chan's two Suno accounts as Suno's public API shows them, into … | npm |
@@ -264,7 +271,7 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `scripts/check-copy.mjs` | Career-copy linter — the prose gate. | npm |
 | `scripts/check-cv-catalog.mjs` | Gate for cv/catalog.yaml, the one file that says which CV to send. | npm |
 | `scripts/check-cv-sync.mjs` | CV anchor-fact drift guard. | npm |
-| `scripts/check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional local-only lineage.private.yaml overlay). | npm |
+| `scripts/check-ecosystem.mjs` | Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional private lineage.private.yaml overlay, resolved by lib/workspace.mjs: the private repo ChanMeng666-private at the same relative path). | npm |
 | `scripts/check-export.mjs` | Check:export - verifies the generated public registers. | npm |
 | `scripts/check-freshness.mjs` | Staleness budget / review-SLA checker for the profile data. | npm |
 | `scripts/check-linkedin-sync.mjs` | Drift guard for the LinkedIn data store. | npm |
@@ -273,10 +280,10 @@ is editing the tree. The per-script index, with how to run each one, is `scripts
 | `scripts/check-wikilinks.mjs` | Check every `[[wikilink]]` in the tracked markdown under docs/ (stories and answers included, `_private/` never read) and warn about orphan story files. | npm |
 | `scripts/check-youtube-banner-safe.mjs` | Assert the YouTube banner keeps every visible element inside the all-device safe area. | run by hand; named in `CLAUDE.md`, `youtube/README.md` |
 | `scripts/dither-svg.mjs` | The v2 ordered dither (Bayer 8×8) as a static SVG texture, for banners and cards that are HTML pages rather than readme-art drawings (data/brand.yaml › signatures.closingReveal: "the v2 ordered dither"). | run by hand; named in `CLAUDE.md`, `docs/LOG.md` |
-| `scripts/export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | named in code: `og-covers/render.mjs`, `og-covers/template.mjs` |
+| `scripts/export-linkedin-cards.mjs` | Render the LinkedIn brand surfaces (testimonial cards, profile cover, Featured CTA cards) to PNG. | named in code: `og-covers/template.mjs` |
 | `scripts/export-x-header.mjs` | Render the X (Twitter) profile header to PNG. | run by hand; named in `x/README.md` |
 | `scripts/export-x-media.mjs` | Render X (Twitter) inline media (e.g. the pinned-post product lineup) to PNG. | run by hand; named in `x/README.md` |
-| `scripts/export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | named in code: `scripts/check-youtube-banner-safe.mjs`, `scripts/export-youtube-crops.mjs` |
+| `scripts/export-youtube-banner.mjs` | Render the YouTube channel banner to PNG. | named in code: `scripts/export-youtube-crops.mjs` |
 | `scripts/export-youtube-crops.mjs` | Render the three device crops of the exported YouTube banner PNG so you can see what each surface actually shows. | run by hand; named in `youtube/README.md` |
 | `scripts/lint-kb.mjs` | Knowledge-base lint: the one place that knows every cross-reference field and every per-surface display declaration. | npm |
 | `scripts/make-brand-mark.mjs` | Wrap a brand logo in the standard README "mark" card. | named in code: `scripts/audit-assets.mjs` |

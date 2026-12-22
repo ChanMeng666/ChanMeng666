@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional local-only
-// lineage.private.yaml overlay).
+// Repo-lineage gate: docs/ecosystem/lineage.yaml (+ optional private
+// lineage.private.yaml overlay, resolved by lib/workspace.mjs: the private repo
+// ChanMeng666-private at the same relative path).
 //
 //   node scripts/check-ecosystem.mjs           offline structural checks
-//   node scripts/check-ecosystem.mjs --live    also compare against GitHub (needs `gh`)
+//   node scripts/check-ecosystem.mjs --live    also compare against GitHub (needs `gh`; REST only)
 //
 // Offline mode never requires the private overlay (CI has none); when it is
 // present it is merged in and checked too. This is topology only: it is not
@@ -14,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { loadProfile } from "./lib/load-profile.mjs";
+import { privatePath } from "./lib/workspace.mjs";
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const dir = path.join(root, "docs", "ecosystem");
@@ -22,7 +24,7 @@ const errors = [];
 const err = (m) => errors.push(m);
 
 const pub = yaml.load(fs.readFileSync(path.join(dir, "lineage.yaml"), "utf8"));
-const privPath = path.join(dir, "lineage.private.yaml");
+const privPath = privatePath("docs/ecosystem/lineage.private.yaml");
 const priv = fs.existsSync(privPath) ? yaml.load(fs.readFileSync(privPath, "utf8")) : null;
 
 const pubRepos = pub.repos ?? [];
@@ -250,19 +252,28 @@ for (const q of [...(pub.openQuestions ?? []), ...(priv?.openQuestions ?? [])])
   for (const x of q.affects ?? []) if (!repoKeys.has(x)) err(`openQuestion ${q.id}: affects unknown repo ${x}`);
 
 // ---- live drift
+// REST only (`gh api`): GraphQL is blocked in some cloud sessions.
 function gh(args) {
   return JSON.parse(execFileSync("gh", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
 }
 if (live) {
   const owner = pub.scope.personalAccount;
-  const list = gh(["repo", "list", owner, "--limit", "500", "--json", "name,isArchived,isPrivate"]);
-  const liveMap = new Map(list.map((r) => [`${owner}/${r.name}`, r]));
+  // /user/repos lists private repos too; it must run as the owner's own login.
+  let login = null;
+  try { login = gh(["api", "user"]).login; } catch { /* an app or CI token has no user */ }
+  if (login?.toLowerCase() !== owner.toLowerCase()) {
+    console.error(`check-ecosystem --live: gh must be authenticated as ${owner} (got ${login ?? "no user"}); private repos are invisible otherwise`);
+    process.exit(1);
+  }
+  const pages = gh(["api", "--paginate", "--slurp", "user/repos?affiliation=owner&per_page=100"]);
+  const list = pages.flat().filter((r) => r.owner?.login?.toLowerCase() === owner.toLowerCase());
+  const liveMap = new Map(list.map((r) => [`${owner}/${r.name}`, { isArchived: r.archived, isPrivate: r.private }]));
   for (const key of pub.scope.orgRepoAllowlist) {
     // Still Chan's work, but her access ended with the engagement: nothing to compare.
     if (allRepos.find((r) => r.repo === key)?.accessRevoked) continue;
     try {
-      const j = gh(["repo", "view", key, "--json", "isArchived,isPrivate"]);
-      liveMap.set(key, j);
+      const j = gh(["api", `repos/${key}`]);
+      liveMap.set(key, { isArchived: j.archived, isPrivate: j.private });
     } catch {
       err(`live: allowlisted org repo ${key} cannot be viewed (renamed, deleted or no access)`);
     }

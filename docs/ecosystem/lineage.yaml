@@ -1,11 +1,13 @@
 # Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile).
 # Human + agent entry point: docs/ecosystem/README.md. Validate: npm run check:ecosystem [-- --live].
-# Private repos are described only in docs/ecosystem/lineage.private.yaml (gitignored, local-only).
+# Private repos are described only in the overlay docs/ecosystem/lineage.private.yaml, kept in the private
+# companion repo at that path (resolved by scripts/lib/workspace.mjs; never committed here).
 # Endpoint forms in relations: owner/name (a repo in this catalog), external:owner/name or external:<label>,
 # url:https://..., entity:<id>, asset:<id> (see nonGitAssets). A relation "from" is always a repo.
 schemaVersion: 1
 lastVerified: "2026-12-22"
-localRoot: "D:/github_repository"
+# localFolder values are folder names in the workspace root: CHANMENG_ROOT, default the parent of this repo.
+localRoot: ".."
 scope:
   personalAccount: ChanMeng666
   orgRepoAllowlist:
@@ -214,7 +216,7 @@ families:
     timeline:
       - {date: "2026-10-02", event: Round-2 triage archived many of these, repos: [ChanMeng666/bilibili-nightmine]}
       - {date: "2026-11-13", event: "chanmeng-video-podcast-editor created (private): video-podcast post-production skill generalised from one full production", repos: [ChanMeng666/chanmeng-video-podcast-editor]}
-    privateRepoCount: 9
+    privateRepoCount: 11
   - id: upstream-forks
     entity: external-upstreams
     name: Forks of external projects
@@ -1263,3 +1265,5 @@ revisions:
   - {date: "2026-12-22", kind: "repo-added", subject: "chanmeng-repo-context-cleanup, ehr-rehearsal", old: "not in the catalog", new: "released skill in claude-skills (row in 47-agent-skills.yaml); private standalone developer tool in personal-workspaces", evidence: "gh repo view (createdAt, visibility, description); README; ehr-rehearsal has one commit and names no other repo"}
   - {date: "2026-12-22", kind: "repo-added", subject: "three private overlay repos", old: "not in the catalog", new: "one assignment, its private records and its explainer film, in the local overlay (names are sensitive); personal-workspaces privateRepoCount +3", evidence: "gh repo view and READMEs, 2026-12-22"}
   - {date: "2026-12-22", kind: "repo-added", subject: "plan-handoff-bench", old: "not in the catalog", new: "public research prototype under archlang-archcanvas, studies tool-independent floor-plan handoffs", evidence: "gh repo view and README, 2026-12-22"}
+  - {date: "2026-12-22", kind: "repo-added", subject: "two private overlay repos", old: "not in the catalog", new: "two private repos for the move to cloud agents, in the overlay (names are sensitive); personal-workspaces privateRepoCount +2", evidence: "gh api repos/<owner>/<name>, 2026-12-22"}
+  - {date: "2026-12-22", kind: "local-root", subject: "localRoot", old: "an absolute path on the owner's Windows machine", new: "\"..\": the workspace root, the parent of this repo unless CHANMENG_ROOT is set (scripts/lib/workspace.mjs), so cloud sessions resolve sibling folders", evidence: "scripts/lib/workspace.mjs; scripts/build-archlang-context.mjs"}

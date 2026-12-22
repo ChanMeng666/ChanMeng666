@@ -22,11 +22,12 @@
 // person or company: its values are options the form itself offers. No face,
 // no partner logo, no price.
 import { readFileSync, readdirSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
 
 const SYSTEM = "C:/Windows/Fonts";
-const SITE = "../femtech-weekend-website";
+const SITE = `${WORKSPACE}/femtech-weekend-website`;
 export const FEMTECH_FONTS = {
   display: `${SYSTEM}/georgia.ttf`,
   body: `${SYSTEM}/segoeui.ttf`,

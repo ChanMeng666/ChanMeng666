@@ -39,6 +39,7 @@
 // The film is NOT in this repo (CORDE_INPUTS); where it is absent the card is
 // not rebuilt and the committed SVG stands.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import opentype from "opentype.js";
 
@@ -53,15 +54,15 @@ export const CORDE_FONTS = {
   mono: "scripts/cards/fonts/corde/NotoSansMono-500.ttf",
 };
 export const CORDE_INPUTS = {
-  captions: "../corde-promo-studio/src/data/captions.json",
-  strings: "../corde-promo-studio/src/replica/strings.gen.json",
-  screens: "../corde-promo-studio/src/replica/screens.gen.json",
-  fixtures: "../corde-promo-studio/src/replica/fixtures.ts",
-  tokens: "../corde-promo-studio/src/replica/tokens.ts",
-  iconMap: "../corde-promo-studio/src/replica/glyphs.gen.json",
-  icons: "../corde-promo-studio/public/fonts/MaterialCommunityIcons.ttf",
-  logotype: "../corde-promo-studio/public/brand/CORDE_Logotype_Black.png",
-  clearance: "../corde-promo-studio/docs/copy-clearance.md",
+  captions: `${WORKSPACE}/corde-promo-studio/src/data/captions.json`,
+  strings: `${WORKSPACE}/corde-promo-studio/src/replica/strings.gen.json`,
+  screens: `${WORKSPACE}/corde-promo-studio/src/replica/screens.gen.json`,
+  fixtures: `${WORKSPACE}/corde-promo-studio/src/replica/fixtures.ts`,
+  tokens: `${WORKSPACE}/corde-promo-studio/src/replica/tokens.ts`,
+  iconMap: `${WORKSPACE}/corde-promo-studio/src/replica/glyphs.gen.json`,
+  icons: `${WORKSPACE}/corde-promo-studio/public/fonts/MaterialCommunityIcons.ttf`,
+  logotype: `${WORKSPACE}/corde-promo-studio/public/brand/CORDE_Logotype_Black.png`,
+  clearance: `${WORKSPACE}/corde-promo-studio/docs/copy-clearance.md`,
 };
 
 // The NativeBase shades the app uses and the colours its screens hard-code

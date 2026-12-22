@@ -23,10 +23,17 @@ Each folder's `README.md` is the full rulebook; read it first. What follows hold
 - Tags are Claude's by delegation (2026-10-07, 2026-10-08); Chan may overrule any of them.
 - Counts are historical maximums: a rebuild never lowers one, and none is lowered by hand.
 - `suno/accounts.yaml` is hand-maintained and checked against the capture. (`x/account.yaml` and `linkedin/**/account.yaml` are generated, see above.)
-- LinkedIn impressions never enter this repo (they stay in the private ledger repo). YouTube unlisted and private video ids stay in the gitignored `youtube/channel.private.yaml`.
+- LinkedIn impressions never enter this repo (they stay in the private ledger repo). YouTube unlisted and private video ids stay in the private `youtube/channel.private.yaml` (companion repo, same path).
 
 ## Posting and distribution
 - What is posted on a platform is Chan's to change. Claude never deletes or edits a published post, answers other people or changes a setting.
 - Posting through her Chrome follows the rule in `CLAUDE.md`; each post and each platform needs its own yes (`docs/STATE.md`, Posting through Chrome row). Steps: `distribution/README.md` § Running the calendar.
 - Every date lives in the private `chanmeng-marketing/calendar.yaml`; `cal.mjs export` writes the film rows into `plan.yaml`, both `schedule` and `posted` (from the posted URL on each calendar row, once the register has the post). In `distribution/`, edit `plan.yaml` only for policy, overrides and assets, then run `npm run build:distribution`.
 - Draft text lives in the private `chanmeng-marketing` repo, never here: a commit to this repo is a publication. `distribution/_staging/` is local and gitignored.
+
+## Live profile edits and visuals
+- Adding a LinkedIn position pre-ticks an option that replaces her headline with "<title> at <company>" and moves the intro's current-position badge. Untick every pre-ticked box before saving, then compare the live headline and badge with `banner.headline` (2026-12-18).
+- LinkedIn cover: the round profile photo covers the bottom left on desktop; keep key text upper or centre-left. A Featured "Add link" item always shows the destination's OG image; to show a custom card, post it as image + link and feature the post.
+- X header: the avatar circle reaches further right than it looks; text in the y 340–430 band (CSS px of the 1500×500 header) starts at x ≥ 430.
+- X's profile editor prefixes bare domains in the bio with `http://` and counts them toward 160: delete the prefixes in the field; X still displays bare domains. X caches link cards for days.
+- CSS `mask: url(file.svg)` does not render from `file://` in these HTML sources: inline the SVG (2026-12-01).

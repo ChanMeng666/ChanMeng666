@@ -43,6 +43,7 @@
 // The product and film checkouts are NOT in this repo (ECHOOK_INPUTS); where
 // either is absent the card is not rebuilt and the committed SVG stands.
 import { readFileSync } from "node:fs";
+import { WORKSPACE } from "../lib/workspace.mjs";
 
 import { wrap } from "../lib/svg-card/film.mjs";
 import { CARD, card, pct } from "../lib/svg-card/shell.mjs";
@@ -56,14 +57,14 @@ export const ECHOOK_FONTS = {
   emoji: "scripts/cards/fonts/echook/NotoEmoji-400.ttf",
 };
 export const ECHOOK_INPUTS = {
-  baked: "../film-echook-terminal/src/replica/data/product.generated.json",
-  tokens: "../film-echook-terminal/src/replica/tokens.ts",
-  copy: "../film-echook-terminal/src/copy.ts",
-  demo: "../film-echook-terminal/src/replica/demo.ts",
-  logo: "../claude-code-audio-hooks/public/echook-logo.svg",
-  readme: "../claude-code-audio-hooks/README.md",
-  manifest: "../claude-code-audio-hooks/plugins/audio-hooks/.claude-plugin/plugin.json",
-  licence: "../claude-code-audio-hooks/LICENSE",
+  baked: `${WORKSPACE}/film-echook-terminal/src/replica/data/product.generated.json`,
+  tokens: `${WORKSPACE}/film-echook-terminal/src/replica/tokens.ts`,
+  copy: `${WORKSPACE}/film-echook-terminal/src/copy.ts`,
+  demo: `${WORKSPACE}/film-echook-terminal/src/replica/demo.ts`,
+  logo: `${WORKSPACE}/claude-code-audio-hooks/public/echook-logo.svg`,
+  readme: `${WORKSPACE}/claude-code-audio-hooks/README.md`,
+  manifest: `${WORKSPACE}/claude-code-audio-hooks/plugins/audio-hooks/.claude-plugin/plugin.json`,
+  licence: `${WORKSPACE}/claude-code-audio-hooks/LICENSE`,
 };
 
 const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });

@@ -7,8 +7,9 @@ topology in `docs/ecosystem/lineage.yaml`, procedures in
 file is stale: fix it. Update it when she changes a priority, a project's fate
 or a display rule.
 
-The reasons behind some decisions and her priorities in her own words are in the
-gitignored `docs/STATE.private.md`. Read it when present; never copy from it.
+The reasons behind some decisions and her priorities in her own words are in
+`docs/STATE.private.md`, kept in the private companion repo `ChanMeng666-private`
+at the same path (gitignored here). Read it when present; never copy from it.
 
 ## What Chan is doing now
 
@@ -83,8 +84,8 @@ LinkedIn copy.
 ## Questions about reach, adoption or recordings
 
 Start with the relevant platform README and the display rules in `docs/STATE.md`.
-For owner-only research on this machine, follow the local handoff in
-`docs/STATE.private.md` if available. A clean clone has only the public records.
+For owner-only research, follow the handoff in the private `docs/STATE.private.md`
+if available. A clone of this repo alone has only the public records.
 Keep the dated source, scope and measurement window with each claim. Distinguish
 an author's announcement, an independent recommendation and a downstream dependency.
 Check the original public evidence and the applicable display rule before editing a

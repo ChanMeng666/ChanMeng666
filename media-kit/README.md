@@ -1,7 +1,7 @@
 # Speaker & Media Kit
 
 A landscape PDF for event organisers and journalists: `public/chan-meng-media-kit.pdf`
-(A4 landscape), built by `pwsh media-kit/build.ps1` (needs typst; fonts are vendored in
+(A4 landscape), built by `node media-kit/build.mjs` (needs typst; fonts are vendored in
 `cv/fonts` and `media-kit/fonts`, so no system font is needed).
 
 - **Every fact comes from `data/profile/*.yaml`**, and the look is locked to the CV through

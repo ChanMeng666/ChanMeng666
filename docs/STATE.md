@@ -97,7 +97,7 @@ profile shard. Never feed local research or transcript directories into a build.
 |---|---|---|
 | YouTube | [Channel and transcript guide](../youtube/README.md). Curated register in `youtube/channel.yaml`, published public metadata in `youtube/videos.yaml`, non-public links in the ignored register. | Update the curated register after Studio changes, then run `npm run capture:youtube` for public metadata. Transcript checks are separate. |
 | X | `x/account.yaml`, then `x/posts.yaml` (`summary` first); generated | Grok Bot only, through the X API (Chan, 2026-12-22), into the private repo `chanmeng-social-ledger`; its gated `publish-export` writes these files |
-| LinkedIn profile | `linkedin/account.yaml`, `linkedin/posts.yaml`; full text in `posts/<year>.yaml`; generated | Grok Bot only, in its virtual-computer browser (Chan, 2026-12-22); same repo and publish (at most one own-posts capture a week: ledger repo `docs/LINKEDIN-LIMITS.md`) |
+| LinkedIn profile | `linkedin/account.yaml`, `linkedin/posts.yaml`; full text in `posts/<year>.yaml`; generated | Grok Bot only, in its virtual-computer browser (Chan, 2026-12-22); same repo and publish (rules: ledger repo `docs/LINKEDIN-LIMITS.md`) |
 | LinkedIn, ArchCanvas page | `linkedin/company/archcanvas/`; generated | Grok Bot only, same capture and publish |
 | Suno (two accounts) | `suno/accounts.yaml`, `suno/songs.yaml`; lyrics in `suno/words.yaml` | `suno-sync` skill |
 

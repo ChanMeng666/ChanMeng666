@@ -37,7 +37,7 @@ Sources are `file:line` as of 2026-10-16.
 - The only real failure is ink on transparency. An asset with its own background plate is fine. Render it on both light and dark before calling anything broken (`docs/github-theme-aware-assets.md`).
 
 ## Own visuals only
-- README visuals: the rule is in `CLAUDE.md`. Chan's own live tools are github-visitor-counter and github-readme-suno-cards.
+- README visuals: the rule is in `AGENTS.md`. Chan's own live tools are github-visitor-counter and github-readme-suno-cards.
 - gradient-svg-generator is not embedded anywhere. Do not bring it back.
 
 ## Templates (`templates/**/*.hbs`)

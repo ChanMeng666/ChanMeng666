@@ -21,7 +21,7 @@ Sources are `file:line` as of 2026-10-16. If a line has drifted, grep the quoted
 
 ## Publications
 - The research papers' repo is private: never link it (`30-recognition.yaml:986`).
-- Papers under review are never added here (`30-recognition.yaml:987-989`). The venue rule is in `CLAUDE.md`.
+- Papers under review are never added here (`30-recognition.yaml:987-989`). The venue rule is in `AGENTS.md`.
 - A published article is finished work: `recent` for about 12 months, then `historical`, never `active` (2026-11-01). `active` caps its review at 3 months for nothing.
 - A summary that says "Article reports" must match the article. Check the live page; a wider claim needs its own source.
 
@@ -32,7 +32,7 @@ Sources are `file:line` as of 2026-10-16. If a line has drifted, grep the quoted
 - A LinkedIn title that differs from `work[].position` on purpose needs `_titleCurated: true`, with a comment saying why (`70-linkedin.yaml:424-430`).
 - `scripts/check-linkedin-sync.mjs` (part of `npm run validate`) asserts the remaining duplicated facts agree with the main sections (`70-linkedin.yaml:21-22`).
 - "What's Shipping in AI" at chanmeng.org is a different publication from the retired LinkedIn Newsletter; never merge the two (`70-linkedin.yaml:33`).
-- Titles and narrative here are hand-written, so this file is one of the places a fact lives: see the facts rule in `CLAUDE.md`.
+- Titles and narrative here are hand-written, so this file is one of the places a fact lives: see the facts rule in `AGENTS.md`.
 - Length targets under the 2,000 cap: 900–1,500 characters per Experience entry, 600–1,100 per Projects entry. A sentence that could sit unchanged in either section belongs in one only (2026-06-01).
 - Services and other hire-me copy open with what a client gets (outcomes, deliverables, "what you get when we work together"), not titles or employers; credentials come later as proof. Not for the CV or README, where titles and chronology are the genre (2026-05-31).
 

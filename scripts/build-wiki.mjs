@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generate wiki/: a local, Obsidian-browsable view of the profile shards, one page per entity.
 //
-//   wiki/index.md              the hubs, with counts, and pointers back to docs/INDEX.md and CLAUDE.md
+//   wiki/index.md              the hubs, with counts, and pointers back to docs/INDEX.md and AGENTS.md
 //   wiki/<list>.md             a hub per list (projects grouped by tier then status, and so on)
 //   wiki/<list>/<id>.md        one page per entry: frontmatter, summary, Links, Backlinks, Source
 //   wiki/guards.md             every entry with a guard comment or a visibility flag set to hide it
@@ -554,7 +554,7 @@ for (const list of entityLists) {
     "",
     "A local, generated view of `data/profile/*.yaml`: one page per entity, a hub per list, links",
     "and backlinks computed from the cross-reference fields. It is gitignored and rebuilt by",
-    "`npm run build:wiki`. The map of the whole repo is `docs/INDEX.md`; the rules are in `CLAUDE.md`;",
+    "`npm run build:wiki`. The map of the whole repo is `docs/INDEX.md`; the rules are in `AGENTS.md`;",
     "the decisions, including what must not be shown where, are in `docs/STATE.md`.",
     "",
     "## Hubs",

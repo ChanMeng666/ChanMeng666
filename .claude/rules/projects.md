@@ -44,7 +44,7 @@ Derived from current membership 2026-10-16; Chan may overrule.
 
 ## Narrative copy
 - GitHub README Suno Cards: the local folder is the private repo. Take public facts from `ChanMeng666/github-readme-suno-cards`, because its tags and commits differ. Say "GitHub Action": no Marketplace listing was found on 2026-11-01.
-- Copy limits (no pricing, no dev stats, no private-repo links) are in `CLAUDE.md`. The CORDE commit share is a decided exception, with its basis stated (`docs/STATE.md`, CORDE row).
+- Copy limits (no pricing, no dev stats, no private-repo links) are in `AGENTS.md`. The CORDE commit share is a decided exception, with its basis stated (`docs/STATE.md`, CORDE row).
 - A private repo is recorded without `repoUrl`, with a guard that says why (example `20-projects-flagship.yaml:35`). Naming it as plain text, labelled private, is fine for provenance. An expired demo loses its link and becomes `status: archived` (2026-06-12).
 - The commit-count ban covers `narrative.impactHeadline` and README section copy. Commit counts may stay in `metrics:` and `narrative.outcomes`; delivery speed ("solo-built in 9 days") and usage or scale numbers are welcome (2026-07-17).
 - README dedup works on the data: when a role and a project card share a fact, the card keeps the product stats and the role's `impactHeadline` keeps role facts only. Never delete a YAML entry to dedupe the README; `llms-full.txt` and `dist/profile.json` keep the full record.

@@ -76,7 +76,7 @@ The two polymorphic references found on 2026-10-16 are fixed: `organizations[lin
 
 ## Editing
 - Comments may be edited freely. A copy change (title, date, metric, award, narrative) goes through the `career-copy` skill, which also updates the other copies.
-- `lastUpdated` and reach counts: rules in `CLAUDE.md`. Never bulk-bump `lastUpdated` (`80-events.yaml:38-43`).
+- `lastUpdated` and reach counts: rules in `AGENTS.md`. Never bulk-bump `lastUpdated` (`80-events.yaml:38-43`).
 - `provenance` is the project's origin: `client`, `personal`, `coursework`, `bootcamp` or `hackathon`, judged from evidence. A shut-down project is `status: archived` + `recency: deprecated`, never a provenance.
 - `dist/video-data.json`: each fact is a regex over a metric's prose and the build fails when it stops matching. Fix the rule or the claim; never loosen the regex. `\b` is ASCII-only, so it never matches after te reo or 中文.
 - No HTML in `entity`: `build.mjs` splits it on " — " (`20-projects-flagship.yaml:41-43`).

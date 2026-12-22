@@ -27,7 +27,7 @@ For one topic, run `node scripts/build-archlang-context.mjs --find feedback` fro
 
 ### archcanvas
 - Live users, payments and a shared production database: keep tests off production. Open work: docs/TODO.md; latest handoff per topic: archcanvas-lab/specs/README.md (`node scripts/specs.mjs TERM`); a later handoff on another topic does not replace it. The app uses ArchLang via npm, so fix compiler defects upstream. Verify each evaluation or waiver separately.
-- Session gate: `npm run typecheck && npm run lint`, named test files, then `node .claude/hooks/local-gate.mjs --guard-tests`. Merging: .claude/rules/merging.md. One CI run per PR: review and merge origin/main into the draft, then `gh pr ready`; merge serially on green checks for that head and confirm the deployment live (docs/OPERATIONS.md).
+- Session gate: `npm run typecheck && npm run lint`, named test files, then `node .claude/hooks/local-gate.mjs --guard-tests`. Merging: .claude/rules/merging.md. One CI run per PR: review and merge origin/main into the draft, verify its head, then mark it ready (REST where GraphQL is blocked); merge serially on green checks for that head and confirm the deployment live (docs/OPERATIONS.md).
 
 ### archcanvas-growth
 - English only. Strategy and research; product facts and fixes stay upstream. Route with `node scripts/find.mjs route|research|competitor TERM` (one mode) and follow corrections and supersession. The ledger is a pinned read-only submodule; bump it with the documented flow after a ledger update.

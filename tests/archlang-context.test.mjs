@@ -26,7 +26,7 @@ test("the checked-in instructions and routing table reproduce without sibling re
     "new issue and external PR", "Sonnet", "Opus", "never Fable", "Two rounds", "green CI", "Skipped legs", "identical tree",
     "latest main push", "train/*", "reviewed <full SHA>", "--match-head-commit", "sync:main", "rev-parse",
     "npm run build", "check:quick", "docs:build",
-    "npm run typecheck && npm run lint", "named test files", "--guard-tests", "One CI run", "gh pr ready",
+    "npm run typecheck && npm run lint", "named test files", "--guard-tests", "One CI run", "mark it ready",
     "AI architectural designer", "3D preview", "docs/plans/", "machine paths", "private repositories",
   ]) assert.ok(all.includes(boundary), boundary);
   // The owner's-machine rules retired with the move to cloud work (2026-12-22) stay gone.

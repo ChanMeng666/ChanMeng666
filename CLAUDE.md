@@ -95,7 +95,8 @@ Area rules, loaded by path:
   `npm run lint:kb` checks references, `show:` leaks and metric provenance.
 - Not part of `npm run build`, run by hand when their inputs change:
   `npm run build:cards`, `npm run build:art`, `npm run build:distribution`,
-  `pwsh cv/build.ps1`, the platform syncs.
+  `pwsh cv/build.ps1`, the Suno and YouTube captures (X and LinkedIn are synced
+  only by Grok Bot, through the private ledger).
 - Multi-entry edits that need Chan's per-entry review are staged in
   `data/_intake/{topic}-wave-{N}-{YYYY-MM}.md` first.
 - **Hooks.** Project hooks in `.claude/settings.json` block edits to generated

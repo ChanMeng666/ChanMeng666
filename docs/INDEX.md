@@ -10,9 +10,9 @@ else (L2) is opened on demand, when its "read when" matches the task.
 
 | File | Lines | Read when |
 |---|---|---|
-| `CLAUDE.md` | 196 | always: the schema, hard rules and workflow |
+| `CLAUDE.md` | 197 | always: the schema, hard rules and workflow |
 | `docs/STATE.md` | 150 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 715 | to see what changed recently; append an entry after a change |
+| `docs/LOG.md` | 718 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -34,7 +34,7 @@ against `schema/profile.schema.json`. Find an entry with
 | `data/profile/40-skills.yaml` | 401 | skills (6), domains (5), languages (4), interests (3) | SKILLS — technical stack, problem domains, languages, interests … |
 | `data/profile/45-showcase.yaml` | 461 | showcaseCapabilities (7), showcase (11), productFilms (13) | SHOWCASE — craft evidence beyond code … |
 | `data/profile/46-films.yaml` | 773 | filmCollections (10), films (91) | FILMS — every finished film Chan has made, one row per film … |
-| `data/profile/47-agent-skills.yaml` | 527 | agentSkills (32) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
+| `data/profile/47-agent-skills.yaml` | 509 | agentSkills (30) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
 | `data/profile/50-references.yaml` | 577 | references (27) | REFERENCES — testimonials & recommendations … |
 | `data/profile/60-network.yaml` | 1265 | organizations (35), collaborators (15) | NETWORK — organizations roster, collaborator graph … |
 | `data/profile/70-linkedin.yaml` | 2018 | linkedin (14 keys) | LINKEDIN — curated snapshot of the live LinkedIn profile … |
@@ -87,11 +87,11 @@ Other knowledge files:
 | `docs/stories/narrative.md` | 144 | The threads through Chan Meng's engineering work | preparing an interview or cover letter: the threads across all projects |
 | `docs/stories/she-sharp.md` | 496 | Story. She Sharp: Senior Full Stack Engineer & Website Team Lead | preparing an interview or cover letter about this project |
 | `docs/stories/tam-ai-ti.md` | 374 | Story. Tam-AI-Ti: Sole developer (full-stack, AI, deployment and maintenance) | preparing an interview or cover letter about this project |
-| `linkedin/README.md` | 102 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
+| `linkedin/README.md` | 101 | linkedin/ — LinkedIn: account register, profile copy and visuals | anything about LinkedIn posts, profile copy or visuals |
 | `media-kit/README.md` | 29 | Speaker & Media Kit | rebuilding the speaker and media kit PDF |
 | `scripts/README.md` | 70 | scripts/ | finding which script does what, and how to run it |
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
-| `x/README.md` | 87 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
+| `x/README.md` | 86 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 533 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
 | `youtube/README.md` | 135 | youtube/ — Channel register, transcripts and banner | checking YouTube metadata, transcript scope, visibility, playlists or the banner |
 
@@ -102,9 +102,7 @@ Skills hold procedures and load when their description matches the task.
 | Skill | Lines | Use when | Also in the folder |
 |---|---|---|---|
 | `career-copy` (`.claude/skills/career-copy/SKILL.md`) | 87 | Use when a career fact changes and copy must change with it (new role, project, metric, title, date, award, recommendation), to strengthen or audit CV, ATS resume, LinkedIn profile or cover-letter copy, or to judge whether a claim is safe to make. Not for visuals or the code that renders surfaces. | references/surfaces.md (87) |
-| `linkedin-sync` (`.claude/skills/linkedin-sync/SKILL.md`) | 14 | Locate the LinkedIn profile and ArchCanvas page registers or refresh stale captures. | — |
 | `suno-sync` (`.claude/skills/suno-sync/SKILL.md`) | 39 | Use to sync or refresh Chan's Suno songs and playlists (@chanmeng666 and @chanmeng) into the suno/ register, or before answering anything about her songs or albums when the register is older than her latest song. Not for making or publishing songs, nor for the README Suno cards. | — |
-| `x-sync` (`.claude/skills/x-sync/SKILL.md`) | 13 | Locate the X (Twitter) register or refresh stale captures. | — |
 
 Rules in `.claude/rules/` load when a file matching their `paths:` is touched.
 

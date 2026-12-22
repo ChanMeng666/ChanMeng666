@@ -16,10 +16,9 @@ Read a page's folder in this order: `account.yaml` (reach, how the account has b
 `openItems`), `posts.yaml` (the `summary` block, then one line per post), `posts/<year>.yaml`
 (full text; `grep` the `id`), (`posts.private.yaml`, impressions, no longer exists here: impressions stay in the private ledger repo).
 
-To bring it up to date, use the **`linkedin-sync` skill** of the private repo `chanmeng-social-ledger`
-(the stub [`.claude/skills/linkedin-sync/`](../.claude/skills/linkedin-sync/SKILL.md) here points to it):
-it is the whole procedure, including adding a company page. Refresh after a posting session or
-before a review, no more often; never loop or schedule the capture.
+It is brought up to date only by Grok Bot, in the browser on its own virtual computer (Chan,
+2026-12-22), following the own-post capture procedure of the private repo `chanmeng-social-ledger`
+(including adding a company page). Other agents read the register and never refresh it.
 
 Rules:
 

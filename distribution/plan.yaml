@@ -208,7 +208,7 @@ posted:
 #   status: draft     text exists in chanmeng-marketing/drafts/, not yet approved
 #           approved  Chan approved that exact text
 #           posted    live; move the row to `posted` above once the register
-#                     has the post (run the x-sync / linkedin-sync skill)
+#                     has the post (X and LinkedIn registers: Grok Bot's sync)
 #           skipped   decided against; keep the row and say why in `note`
 #   asset:  file under distribution/_staging/ (see README for how it is filled)
 #   draft:  file under chanmeng-marketing/drafts/ and the key inside it

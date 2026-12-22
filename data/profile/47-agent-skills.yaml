@@ -427,24 +427,6 @@ agentSkills:
       - career-copy
     summary: Keeps the CV, LinkedIn and README copies in step when a career fact changes.
 
-  - id: linkedin-sync
-    scope: internal
-    repo: ChanMeng666/chanmeng-social-ledger
-    repoPublic: false
-    category: operations
-    skills:
-      - linkedin-sync
-    summary: Syncs her LinkedIn posts into the registers from her signed-in Chrome.
-
-  - id: x-sync
-    scope: internal
-    repo: ChanMeng666/chanmeng-social-ledger
-    repoPublic: false
-    category: operations
-    skills:
-      - x-sync
-    summary: Syncs her X posts into the register from her signed-in Chrome.
-
   - id: suno-sync
     scope: internal
     repo: ChanMeng666/ChanMeng666

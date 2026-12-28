@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
 import { loadProfile } from "./lib/load-profile.mjs";
+import { isProjectMusicVideo } from "./lib/films.mjs";
 import { GlyphSet } from "./lib/svg-card/glyphs.mjs";
 import { cover, footer, hero, strip } from "./readme-art/banners.mjs";
 import { films } from "./readme-art/films.mjs";
@@ -53,13 +54,13 @@ for (const [id, b] of Object.entries(art.banners)) {
 }
 if (art.films) {
   // One tile per film: each product's primary film, the brand and event films
-  // and the music videos (on the wall since 2026-10-10, Chan's call). Earlier
+  // and the earlier music videos with local posters. Independent editions, earlier
   // and alternative versions and demos are left out. Kinds are dealt out in
   // turn, so neighbouring tiles are not all one kind.
   const all = loadProfile().films ?? [];
   const product = all.filter((f) => f.kind === "product-film" && f.primary);
   const brand = all.filter((f) => f.kind === "brand-film" || f.kind === "event-promo");
-  const music = all.filter((f) => f.kind === "music-video" && f.source !== "youtube-only");
+  const music = all.filter(isProjectMusicVideo);
   const list = [];
   for (let i = 0; i < Math.max(product.length, brand.length, music.length); i++) for (const kind of [product, music, brand]) if (kind[i]) list.push(kind[i]);
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;

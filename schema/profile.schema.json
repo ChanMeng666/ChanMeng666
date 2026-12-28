@@ -341,7 +341,7 @@
     },
     "filmCollections": {
       "type": "array",
-      "description": "Music video editions, albums and series that group rows of `films` (data/profile/46-films.yaml). repo → a film repo in docs/ecosystem/lineage.yaml, projectId → projects[].id; enforced by scripts/check-ecosystem.mjs.",
+      "description": "Independent music video editions, albums and series group rows of `films` (data/profile/46-films.yaml). Editions omit repo and projectId. For other groups repo → a film repo in docs/ecosystem/lineage.yaml, projectId → projects[].id; enforced by scripts/check-ecosystem.mjs.",
       "items": {
         "type": "object",
         "required": [
@@ -350,22 +350,17 @@
           "title",
           "summary"
         ],
-        "if": { "required": ["source"] },
+        "if": { "properties": { "kind": { "const": "editions" } } },
         "then": {
           "required": ["credits"],
           "properties": {
-            "kind": { "const": "editions" },
             "credits": { "pattern": "\\S" },
             "repo": false, "repoPublic": false, "projectId": false
           }
         },
-        "else": {
-          "required": ["repo"],
-          "properties": { "kind": { "not": { "const": "editions" } } }
-        },
+        "else": { "required": ["repo"] },
         "additionalProperties": false,
         "properties": {
-          "source": { "const": "youtube-only" },
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
@@ -425,9 +420,11 @@
             "onFilmsPage": { "const": true },
             "date": { "format": "date" },
             "media": {
+              "required": ["poster", "hls"],
               "properties": {
-                "poster": { "pattern": "\\S" },
-                "mp4": false, "webm": false, "hls": false
+                "poster": { "pattern": "^/media/mv/[a-z0-9-]+/[a-z0-9-]+/poster[.]jpg$" },
+                "hls": { "pattern": "^/media/mv/[a-z0-9-]+/[a-z0-9-]+/master[.]m3u8$" },
+                "mp4": false, "webm": false
               }
             },
             "repo": false, "repoPublic": false, "projectId": false,
@@ -437,7 +434,7 @@
         "else": { "required": ["repo"] },
         "additionalProperties": false,
         "properties": {
-          "source": { "const": "youtube-only" },
+          "source": { "const": "independent" },
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9-]+$"

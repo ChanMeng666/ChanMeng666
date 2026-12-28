@@ -737,3 +737,6 @@ data/profile/20-projects-flagship.yaml, data/profile/45-showcase.yaml
 
 ## [2026-12-28] fix | Film distribution omits unknown YouTube views. Both Rising Tide watch pages reported one view each at 07:21 UTC (WatchAction userInteractionCount).
 scripts/build-distribution.mjs, scripts/capture-youtube.mjs, youtube/README.md, youtube/videos.yaml, distribution/status.yaml, distribution/calendar.md, .claude/rules/data-profile.md
+
+## [2026-12-28] change | Both independent Rising Tide editions use first-party HLS and posters on /films and keep their YouTube watch links
+data/profile/46-films.yaml, schema/profile.schema.json, scripts/, docs/STATE.md, .claude/rules/data-profile.md, tests/films.test.mjs, dist/

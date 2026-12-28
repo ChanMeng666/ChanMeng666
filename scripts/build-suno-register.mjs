@@ -42,6 +42,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
 import { loadProfile } from "./lib/load-profile.mjs";
+import { isProjectMusicVideo } from "./lib/films.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(repoRoot, "suno");
@@ -87,7 +88,7 @@ const curatedSongs = curation.songs ?? {};
 
 const profile = loadProfile();
 const projectIds = new Set(profile.projects.map((p) => p.id));
-const musicVideos = profile.films.filter((f) => f.kind === "music-video" && f.source !== "youtube-only" && f.titleZh);
+const musicVideos = profile.films.filter((f) => isProjectMusicVideo(f) && f.titleZh);
 
 const notes = [];
 const drift = [];

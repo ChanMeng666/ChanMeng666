@@ -731,3 +731,6 @@ AGENTS.md (from CLAUDE.md), CLAUDE.md, .claude/rules/*.md, .claude/skills/career
 
 ## [2026-12-28] add | Rising Tide (潮生), two public music video editions on YouTube and /films
 youtube/channel.yaml, youtube/videos.yaml, data/profile/46-films.yaml, docs/STATE.md, schema/profile.schema.json, scripts/, dist/
+
+## [2026-12-28] change | Reviewed Tam-AI-Ti and eight showcase entries. Removed the retired workflow link and authorship wording from Chan's AI Weekly (2026-12-22 decision).
+data/profile/20-projects-flagship.yaml, data/profile/45-showcase.yaml

@@ -85,7 +85,7 @@ showcase:
     relatedWorkId: she-sharp
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-09"
     summary: A 31-page funder report for a NZ women-in-STEM charity, typeset in Typst from the charity's own event register, member-platform database and booking exports — with a build gate that refuses to ship a figure not traced to a source.
     facts: ["31 pages", "Typst + CeTZ charts", "every figure source-traced"]
@@ -107,7 +107,7 @@ showcase:
     relatedProjectId: archcanvas
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-09"
     summary: A product film whose picture is a coded replica of the ArchCanvas studio, not a screen recording — four lengths by two aspect ratios, in two cuts, from one scene library.
     facts: ["15 / 30 / 60 / 120 s", "16:9 + 9:16", "coded UI replica"]
@@ -129,7 +129,7 @@ showcase:
     relatedWorkId: she-sharp
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-08"
     summary: A 30-second event promo rebuilt from photographs of the May 2024 Les Mills evening, rendered in Remotion to four aspect ratios with a Suno score cut on the beat.
     facts: ["30 s", "4 aspect ratios", "Remotion + Suno"]
@@ -150,7 +150,7 @@ showcase:
     relatedProjectId: portfolio-v2
     tier: primary
     recency: active
-    lastUpdated: "2026-09-28"
+    lastUpdated: "2026-12-28"
     date: "2026-09"
     summary: "A wordless 12-second sting for my own mark: one orange pixel left behind by the site's dither field circles the monkey, bursts, and swirls back into a disc as the monkey settles into the exact logo."
     facts: ["12 s", "p5.js + p5.brush + code-synthesised score", "every frame a pure function of t"]
@@ -209,7 +209,7 @@ showcase:
     relatedWorkId: she-sharp
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-08"
     summary: The 91-slide deck that ran two days of She Sharp's hackathon at AUT City Campus (7–8 August 2026), rendered in the browser from the event's own data — timers, team slides and the winners reveal included.
     facts: ["91 slides", "2 days", "12 teams"]
@@ -227,10 +227,10 @@ showcase:
     relatedProjectId: portfolio-v2
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-07"
-    summary: A weekly five-minute AI briefing, written with Claude Code against a house style guide and sent through Resend from chanmeng.org — with the whole workflow published at chanmeng.org/newsletter/how-its-made.
-    facts: ["weekly since 2026-07", "Resend + React Email", "how-it's-made page"]
+    summary: A weekly five-minute AI briefing sent through Resend from chanmeng.org.
+    facts: ["weekly since 2026-07", "Resend + React Email"]
     liveUrl: https://chanmeng.org/newsletter
     sources:
       - /evidence/src/newsletter/chanmeng-email-2026-09-21.jpg
@@ -243,7 +243,7 @@ showcase:
     relatedWorkId: she-sharp
     tier: primary
     recency: active
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-08"
     summary: She Sharp's monthly newsletter, moved off Mailchimp onto infrastructure the charity owns — a 1,549-person list cut over with 0 failures, 179 past issues recovered and served from the charity's own site.
     facts: ["1,549-person list", "0 failures", "179 past issues recovered"]
@@ -272,7 +272,7 @@ showcase:
     relatedProjectId: geo-markdown-mirror
     tier: flagship
     recency: recent
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-12-28"
     date: "2026-05"
     summary: When Engram founder Luka Madzarac asked Claude Code to find an AI architect, it surfaced Chan Meng, and he confirmed it publicly on LinkedIn. The public footprint it read is built for exactly that reader — llms.txt, JSON-LD and an open-source record, all generated from one data source.
     quote:

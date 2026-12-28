@@ -59,7 +59,7 @@ if (art.films) {
   const all = loadProfile().films ?? [];
   const product = all.filter((f) => f.kind === "product-film" && f.primary);
   const brand = all.filter((f) => f.kind === "brand-film" || f.kind === "event-promo");
-  const music = all.filter((f) => f.kind === "music-video");
+  const music = all.filter((f) => f.kind === "music-video" && f.source !== "youtube-only");
   const list = [];
   for (let i = 0; i < Math.max(product.length, brand.length, music.length); i++) for (const kind of [product, music, brand]) if (kind[i]) list.push(kind[i]);
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;

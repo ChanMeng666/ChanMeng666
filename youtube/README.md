@@ -16,6 +16,18 @@ the owner inventory, download recordings or index captions. Absence from a
 public list cannot establish deletion or silence. Keep non-public IDs, titles,
 links, text and local evidence out of public files, search indexes and build inputs.
 
+### Adding verified public uploads offline
+
+When the public channel is unreachable, first add only uploads confirmed Public
+in Studio and on playback to `channel.yaml`, including playlist membership and
+the public register count. Run `npm run capture:youtube -- --import-public`
+with a JSON object on stdin. Supply `asOf` (verification date, YYYY-MM-DD) and
+`videos`, a list of new regular uploads with `visibility` set to `Public`, `id`,
+`title`, `uploadedUtc` (YYYY-MM-DD), rounded `seconds` and the exact public
+`description`. Only these additions are dated anew. The generator preserves
+the previous full capture date and existing rows, rejects replacements and
+omits unobserved views. A full capture supersedes this update history.
+
 ## The channel register
 
 [`channel.yaml`](./channel.yaml) records what the channel publicly shows: description, links,
@@ -51,9 +63,10 @@ question about the channel.
   link. This repo has no YouTube Data API write access (`capture:youtube` reads
   with yt-dlp and no credentials; no OAuth client or token is kept), and a
   bulk edit by hand in Studio is not worth one visit a week. A Short's block starts with the
-  full film. A music video's block has the song on Suno and its album's anchor
+  full film. For the earlier Suno songs, a music video's block has the song on Suno and its album's anchor
   on chanmeng.org/films, and its credits link the style library; it carries no
-  lyrics, because the Suno link has the song and its lyrics. Hashtags stay
+  lyrics, because the Suno link has the song and its lyrics. Rising Tide credits
+  the published track and links each edition to the other. Hashtags stay
   on the last line. Never a private repo, a private or unlisted video, or a
   link the profile does not already carry; check that a URL resolves first.
 - **Reading the channel without Studio.** `npm run capture:youtube` (needs

@@ -475,9 +475,9 @@ if (fs.existsSync(FILMS)) {
   const f = JSON.parse(fs.readFileSync(FILMS, "utf8"));
   const mvCollections = (f.musicVideos ?? []).length;
   para(
-    `Every finished film I've made is on https://chanmeng.org/films: ${f.counts.films} films, about ${f.counts.minutes} minutes in all. ` +
+    `I show ${f.counts.films} films at https://chanmeng.org/films, about ${f.counts.minutes} minutes in all. ` +
       `${f.counts.productFilms} are product films, ${f.brandAndEvent.length} are brand and event films, and ${f.counts.musicVideos} are music videos in ${mvCollections} collections. ` +
-      "They are made in code: the product films in Remotion or HyperFrames, the brand films in p5.js, and the music videos for my own songs drawn frame by frame in code rather than with a video generation model."
+      "I use Remotion or HyperFrames for product films and p5.js for brand films. I drew the earlier videos for my own songs frame by frame in code. Both editions of Rising Tide use AI-assisted animation."
   );
   h3("Product films");
   for (const x of f.productFilms ?? []) { const t = scrubText(`${x.title} (${x.for}, ${x.duration})${x.madeWith ? `, made with ${x.madeWith}` : ""}.`); if (t) out.push(`- ${t}`); }

@@ -4,7 +4,7 @@
 # The complete filmography: product films, brand films, the event promo and the
 # music videos. It is the source of chanmeng.org/films (the page that shows all
 # of them): `npm run build:films-data` writes dist/films.json from the rows
-# marked `onFilmsPage: true`, and 2d-portfolio's `scripts/sync-films.mjs`
+# marked `onFilmsPage: true`, and 2d-portfolio's `npm run films:sync`
 # copies that file into the site. Edit a film here, never in the site.
 #
 # HOW THIS RELATES TO `productFilms` (45-showcase.yaml):
@@ -15,14 +15,18 @@
 #     `productFilms` displays; the others are earlier or alternative films.
 #
 # RULES
-#   - `repo` must be a promo-film, demo or music-video repo in
+#   - A collection of public music video editions and its rows may use
+#     `source: youtube-only`. Check both public registers, credit the music
+#     as published and use the upload's thumbnail as the only media field.
+#     These play on /films through YouTube and have no project or repo.
+#   - Otherwise `repo` must be a promo-film, demo, explainer or music-video repo in
 #     docs/ecosystem/lineage.yaml; `projectId` a projects[].id; `collection` a
 #     filmCollections[].id. Enforced by scripts/check-ecosystem.mjs. A film repo
 #     may be linked only when it is public (docs/STATE.md "Film repos", 2026-10-19).
-#     Every row carries `repoPublic` (true = https://github.com/<repo> may be
+#     Each repo row carries `repoPublic` (true = https://github.com/<repo> may be
 #     linked); check-ecosystem fails when it disagrees with the repo's visibility
 #     in lineage.yaml.
-#   - Music videos (Chan, 2026-10-09; the wall added 2026-10-10): shown on YouTube,
+#   - Earlier music videos (Chan, 2026-10-09; the wall added 2026-10-10): shown on YouTube,
 #     on chanmeng.org/films and as poster tiles on the README film wall
 #     (public/readme/films.svg), and nowhere else: not a project card, a CV,
 #     LinkedIn copy or another page of the site. Their copy says how each film is drawn and how it is made, not
@@ -36,7 +40,7 @@
 #     civil crews; say so, never "industry placement" or coursework wording.
 #     CORDE uses the app but does not endorse the film, and every name and
 #     place shown in the film is fictional.
-#   - `media` paths are site paths. `/work/films/*` are files in 2d-portfolio's
+#   - First-party `media` paths are site paths. `/work/films/*` are files in 2d-portfolio's
 #     public/; `/media/*` is the R2 bucket `chanmeng-media`, served by the
 #     site's Worker. `hls` is an adaptive stream (1080p / 720p / 360p),
 #     `mp4` one progressive 720p file. `seconds` is the length of what plays.
@@ -69,6 +73,14 @@ filmCollections:
     repoPublic: false
     projectId: archcanvas
     summary: Six 35 to 43 second shorts, one usage scenario each, cut from the ArchCanvas tutorial film and its designs made in the live product. Each exists in 16:9 and 9:16.
+
+  - id: rising-tide
+    kind: editions
+    source: youtube-only
+    title: Rising Tide
+    titleZh: 潮生
+    summary: In my animated memoir, each haircut marks a passage of time from childhood in China to a new life in New Zealand. Both editions use the same AI-assisted animation, with Chinese lyrics moving through the scenes.
+    credits: "Music — “Bao Chuan” (宝船) · DOUDOU / Where Winds Meet (燕云十六声)"
 
   - id: october-rain-february-line
     kind: songs
@@ -724,6 +736,34 @@ films:
     onFilmsPage: true
 
   # ── Music videos ───────────────────────────────────────────────────────────
+  - id: rising-tide-sound-design
+    kind: music-video
+    source: youtube-only
+    collection: rising-tide
+    order: 1
+    title: Rising Tide (Sound Design Edition)
+    titleZh: 潮生·声场版
+    date: "2026-12-28"
+    seconds: 233
+    summary: Listen for the two doors, then hear the song change as I dive underwater off Cebu. I recreated the sounds with AI assistance. Headphones recommended.
+    youtubeId: wRLjzl73Yq0
+    media: { poster: https://i.ytimg.com/vi/wRLjzl73Yq0/hqdefault.jpg }
+    onFilmsPage: true
+
+  - id: rising-tide-music-only
+    kind: music-video
+    source: youtube-only
+    collection: rising-tide
+    order: 2
+    title: Rising Tide (Music Only)
+    titleZh: 潮生·动态歌词版
+    date: "2026-12-28"
+    seconds: 233
+    summary: The song carries the film on its own. Follow the animated Chinese lyrics through the same scenes, without narration or added sound effects.
+    youtubeId: deKJTVJBx_I
+    media: { poster: https://i.ytimg.com/vi/deKJTVJBx_I/hqdefault.jpg }
+    onFilmsPage: true
+
   - { id: a-drizzle-in-october, kind: music-video, collection: october-rain-february-line, order: 1, title: A Drizzle in October, titleZh: 十月的微雨, repo: ChanMeng666/mv-october-rain-february-line, repoPublic: true, projectId: october-rain-february-line-mv, date: "2026-10", seconds: 325, drawnAs: "Hand-inked cel animation, the ink lines redrawn every second frame", youtubeId: X3nUfLHawq4, media: { poster: /media/mv/october-rain-february-line/a-drizzle-in-october/poster.jpg, hls: /media/mv/october-rain-february-line/a-drizzle-in-october/master.m3u8 }, onFilmsPage: true }
   - { id: february-on-an-extended-line, kind: music-video, collection: october-rain-february-line, order: 2, title: "February, on an Extended Line", titleZh: 二月的延长线, repo: ChanMeng666/mv-october-rain-february-line, repoPublic: true, projectId: october-rain-february-line-mv, date: "2026-10", seconds: 315, drawnAs: "One continuous line that draws a single day", youtubeId: B1q5akx2zPk, media: { poster: /media/mv/october-rain-february-line/february-on-an-extended-line/poster.jpg, hls: /media/mv/october-rain-february-line/february-on-an-extended-line/master.m3u8 }, onFilmsPage: true }
 

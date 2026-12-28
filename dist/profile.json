@@ -13477,6 +13477,15 @@
       "summary": "Six 35 to 43 second shorts, one usage scenario each, cut from the ArchCanvas tutorial film and its designs made in the live product. Each exists in 16:9 and 9:16."
     },
     {
+      "id": "rising-tide",
+      "kind": "editions",
+      "source": "youtube-only",
+      "title": "Rising Tide",
+      "titleZh": "潮生",
+      "summary": "In my animated memoir, each haircut marks a passage of time from childhood in China to a new life in New Zealand. Both editions use the same AI-assisted animation, with Chinese lyrics moving through the scenes.",
+      "credits": "Music — “Bao Chuan” (宝船) · DOUDOU / Where Winds Meet (燕云十六声)"
+    },
+    {
       "id": "october-rain-february-line",
       "kind": "songs",
       "title": "October Rain · February Line",
@@ -14741,6 +14750,40 @@
       "media": {
         "poster": "/media/films/chan-meng-motion-intro-53s.jpg",
         "mp4": "/media/films/chan-meng-motion-intro-53s.mp4"
+      },
+      "onFilmsPage": true
+    },
+    {
+      "id": "rising-tide-sound-design",
+      "kind": "music-video",
+      "source": "youtube-only",
+      "collection": "rising-tide",
+      "order": 1,
+      "title": "Rising Tide (Sound Design Edition)",
+      "titleZh": "潮生·声场版",
+      "date": "2026-12-28",
+      "seconds": 233,
+      "summary": "Listen for the two doors, then hear the song change as I dive underwater off Cebu. I recreated the sounds with AI assistance. Headphones recommended.",
+      "youtubeId": "wRLjzl73Yq0",
+      "media": {
+        "poster": "https://i.ytimg.com/vi/wRLjzl73Yq0/hqdefault.jpg"
+      },
+      "onFilmsPage": true
+    },
+    {
+      "id": "rising-tide-music-only",
+      "kind": "music-video",
+      "source": "youtube-only",
+      "collection": "rising-tide",
+      "order": 2,
+      "title": "Rising Tide (Music Only)",
+      "titleZh": "潮生·动态歌词版",
+      "date": "2026-12-28",
+      "seconds": 233,
+      "summary": "The song carries the film on its own. Follow the animated Chinese lyrics through the same scenes, without narration or added sound effects.",
+      "youtubeId": "deKJTVJBx_I",
+      "media": {
+        "poster": "https://i.ytimg.com/vi/deKJTVJBx_I/hqdefault.jpg"
       },
       "onFilmsPage": true
     },
@@ -18544,8 +18587,8 @@
   "meta": {
     "canonical": "https://chanmeng.org/",
     "version": "v1.0.0",
-    "lastModified": "2026-12-27",
+    "lastModified": "2026-12-28",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-27T21:14:26.787Z"
+    "buildTimestamp": "2026-12-28T07:25:16.888Z"
   }
 }

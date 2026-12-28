@@ -215,7 +215,7 @@ const SURF = ["readme", "site", "cv", "linkedin", "llms"];
 const xb = profile.meta?.x_brand ?? {};
 const bucketKeys = Object.keys(xb).filter((k) => /ProjectIds$/.test(k) && Array.isArray(xb[k]));
 const llmsOnly = new Set(xb.llmsOnlyOpenSourceIds ?? []);
-const onFilmWall = (f) => (f.kind === "product-film" && f.primary) || f.kind === "brand-film" || f.kind === "event-promo" || f.kind === "music-video";
+const onFilmWall = (f) => (f.kind === "product-film" && f.primary) || f.kind === "brand-film" || f.kind === "event-promo" || (f.kind === "music-video" && f.source !== "youtube-only");
 
 let declared = 0;
 let blogMentions = 0; // chanmeng.org blog posts: a dated record, counted, not checked

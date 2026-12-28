@@ -24,7 +24,8 @@ the public register count. Run `npm run capture:youtube -- --import-public`
 with a JSON object on stdin. Supply `asOf` (verification date, YYYY-MM-DD) and
 `videos`, a list of new regular uploads with `visibility` set to `Public`, `id`,
 `title`, `uploadedUtc` (YYYY-MM-DD), rounded `seconds` and the exact public
-`description`. Only these additions are dated anew. The generator preserves
+`description`. Supply `views` only for an observed count (a non-negative safe
+integer, including zero). Only these additions are dated anew. The generator preserves
 the previous full capture date and existing rows, rejects replacements and
 omits unobserved views. A full capture supersedes this update history.
 

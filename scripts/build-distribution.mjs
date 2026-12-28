@@ -176,7 +176,9 @@ const rows = films.map((film) => {
       if (id) {
         const v = ytById.get(id);
         if (!v) warn(`${film.id}: ${pid} id ${id} is not in youtube/videos.yaml (run npm run capture:youtube)`);
-        cell = { state: "published", id, url: pid === "youtube" ? `https://youtu.be/${id}` : `https://youtube.com/shorts/${id}`, ...(v ? { date: v.uploadedUtc, counts: { views: v.views ?? 0 } } : {}) };
+        cell = { state: "published", id, url: pid === "youtube" ? `https://youtu.be/${id}` : `https://youtube.com/shorts/${id}` };
+        if (v) cell.date = v.uploadedUtc;
+        if (Number.isSafeInteger(v?.views) && v.views >= 0) cell.counts = { views: v.views };
       }
     } else if (pid === "site") {
       if (film.onFilmsPage) cell = { state: "published", url: "https://chanmeng.org/films" };

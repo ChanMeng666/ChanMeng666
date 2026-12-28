@@ -73,14 +73,16 @@ function importPublic() {
   if (!previous || !date.test(asOf) || asOf < previous.asOf || !Array.isArray(videos) || !videos.length)
     throw new Error("Expected dated public additions to an existing capture");
   const seen = new Set(oldViews.keys());
-  const added = videos.map(({ id, visibility, title, uploadedUtc, seconds, description }) => {
+  const added = videos.map(({ id, visibility, title, uploadedUtc, seconds, description, views }) => {
     const row = register.videos.find((v) => v.id === id);
     if (visibility !== "Public" || !/^[\w-]{11}$/.test(id) || seen.has(id) || !row ||
         row.kind === "short" || row.title !== title || !date.test(uploadedUtc) || uploadedUtc > asOf ||
         !Number.isInteger(seconds) || seconds <= 0 || typeof description !== "string" || !description.trim())
       throw new Error("Expected a new public video matching channel.yaml");
+    if (views !== undefined && (!Number.isSafeInteger(views) || views < 0))
+      throw new Error("Expected views to be a non-negative safe integer when supplied");
     seen.add(id);
-    return record({ id, tab: "videos", title, uploadedUtc, seconds, description });
+    return record({ id, tab: "videos", title, uploadedUtc, seconds, description, views });
   });
   if (seen.size !== register.counts.public || seen.size !== register.videos.length ||
       register.videos.some((v) => !seen.has(v.id)))

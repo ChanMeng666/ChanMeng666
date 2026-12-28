@@ -734,3 +734,6 @@ youtube/channel.yaml, youtube/videos.yaml, data/profile/46-films.yaml, docs/STAT
 
 ## [2026-12-28] change | Reviewed Tam-AI-Ti and eight showcase entries. Removed the retired workflow link and authorship wording from Chan's AI Weekly (2026-12-22 decision).
 data/profile/20-projects-flagship.yaml, data/profile/45-showcase.yaml
+
+## [2026-12-28] fix | Film distribution omits unknown YouTube views. Both Rising Tide watch pages reported one view each at 07:21 UTC (WatchAction userInteractionCount).
+scripts/build-distribution.mjs, scripts/capture-youtube.mjs, youtube/README.md, youtube/videos.yaml, distribution/status.yaml, distribution/calendar.md, .claude/rules/data-profile.md

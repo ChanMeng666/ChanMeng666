@@ -15,6 +15,7 @@ test("Rising Tide keeps both first-party streams paired with their own public up
   const [published] = read("../dist/films.json").musicVideos;
   assert.equal(published.id, group.id);
   assert.equal(group.kind, "editions");
+  assert.equal(published.kind, group.kind);
   assert.equal(published.films.length, 2);
   for (const [i, slug, folder, youtubeId] of [
     [0, "sound-design", "01-sound-design-v1", "wRLjzl73Yq0"],

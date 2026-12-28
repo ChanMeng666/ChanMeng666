@@ -50,6 +50,7 @@ const group = (id) => {
   const items = films.filter((f) => f.collection === id).sort(byOrder);
   return {
     id: c.id,
+    ...(c.kind === "editions" && { kind: c.kind }),
     title: c.title,
     ...(c.titleZh && { titleZh: c.titleZh }),
     summary: c.summary,

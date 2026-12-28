@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { loadProfile } from "./lib/load-profile.mjs";
+import { hasMusicVideoMedia } from "./lib/films.mjs";
 import { privatePath } from "./lib/workspace.mjs";
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -170,8 +171,8 @@ for (const f of profile.productFilms ?? []) {
     else shownPerProduct.set(f.projectId, where);
   }
 }
-// filmography (data/profile/46-films.yaml `films` + `filmCollections`): films name a catalog repo
-// or a registered public YouTube upload, and the film a product shows (productFilms) is the one row marked primary.
+// Filmography: independent editions have no project or repo. All films on
+// /films need first-party playback. A product shows only its primary film.
 {
   const FILM_ROLES = ["promo-film", "demo", "music-video", "explainer"];
   const filmRepo = (key, where) => {
@@ -188,15 +189,15 @@ for (const f of profile.productFilms ?? []) {
   };
   const channel = yaml.load(fs.readFileSync(path.join(root, "youtube/channel.yaml"), "utf8"));
   const captures = yaml.load(fs.readFileSync(path.join(root, "youtube/videos.yaml"), "utf8"));
-  const youtubeCollections = new Set();
+  const editionCollections = new Set();
   const collectionIds = new Set();
   for (const c of profile.filmCollections ?? []) {
     if (collectionIds.has(c.id)) err(`filmCollections: duplicate id "${c.id}"`);
     collectionIds.add(c.id);
-    if (c.source === "youtube-only") {
-      youtubeCollections.add(c.id);
+    if (c.kind === "editions") {
+      editionCollections.add(c.id);
       if (!profile.films?.some((f) => f.collection === c.id))
-        err(`filmCollections "${c.id}": missing YouTube editions`);
+        err(`filmCollections "${c.id}": missing independent editions`);
     } else {
       filmRepo(c.repo, `collection "${c.id}"`);
       repoPublic(c, `collection "${c.id}"`);
@@ -209,10 +210,10 @@ for (const f of profile.productFilms ?? []) {
     const where = `"${f.id}"`;
     if (filmIds.has(f.id)) err(`films: duplicate id ${where}`);
     filmIds.add(f.id);
-    const youtubeOnly = f.source === "youtube-only";
-    if (youtubeOnly !== youtubeCollections.has(f.collection))
+    const independent = f.source === "independent";
+    if (independent !== editionCollections.has(f.collection))
       err(`films ${where}: source must match its collection`);
-    if (youtubeOnly) {
+    if (independent) {
       const id = f.youtubeId;
       const curated = channel.videos.filter((v) => v.id === id);
       const captured = captures.videos.filter((v) => v.id === id);
@@ -223,13 +224,13 @@ for (const f of profile.productFilms ?? []) {
         err(`films ${where}: expected one matching public music video in both YouTube registers`);
       if (profile.films.some((other) => other !== f && (other.youtubeId === id || other.shortYoutubeId === id)))
         err(`films ${where}: duplicate YouTube id`);
-      if (f.media?.poster !== `https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
-        err(`films ${where}: expected the public upload's thumbnail`);
     } else {
       filmRepo(f.repo, where);
       repoPublic(f, where);
-      if (f.onFilmsPage && !(f.media?.mp4 || f.media?.hls)) err(`films ${where}: onFilmsPage needs media.mp4 or media.hls`);
     }
+    if (f.onFilmsPage && !(f.media?.mp4 || f.media?.hls)) err(`films ${where}: onFilmsPage needs media.mp4 or media.hls`);
+    if (f.onFilmsPage && f.kind === "music-video" && !hasMusicVideoMedia(f))
+      err(`films ${where}: expected a first-party HLS master and matching poster under /media/mv/${f.collection}/`);
     if (f.projectId && !projectIds.has(f.projectId)) err(`films ${where}: projectId "${f.projectId}" not in data/profile projects`);
     if (f.showcaseId && !showcaseIds.has(f.showcaseId)) err(`films ${where}: showcaseId "${f.showcaseId}" not in showcase`);
     if (f.collection && !collectionIds.has(f.collection)) err(`films ${where}: collection "${f.collection}" not in filmCollections`);

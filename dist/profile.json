@@ -13478,7 +13478,6 @@
     {
       "id": "rising-tide",
       "kind": "editions",
-      "source": "youtube-only",
       "title": "Rising Tide",
       "titleZh": "潮生",
       "summary": "In my animated memoir, each haircut marks a passage of time from childhood in China to a new life in New Zealand. Both editions use the same AI-assisted animation, with Chinese lyrics moving through the scenes.",
@@ -14755,7 +14754,7 @@
     {
       "id": "rising-tide-sound-design",
       "kind": "music-video",
-      "source": "youtube-only",
+      "source": "independent",
       "collection": "rising-tide",
       "order": 1,
       "title": "Rising Tide (Sound Design Edition)",
@@ -14765,14 +14764,15 @@
       "summary": "Listen for the two doors, then hear the song change as I dive underwater off Cebu. I recreated the sounds with AI assistance. Headphones recommended.",
       "youtubeId": "wRLjzl73Yq0",
       "media": {
-        "poster": "https://i.ytimg.com/vi/wRLjzl73Yq0/hqdefault.jpg"
+        "poster": "/media/mv/rising-tide/01-sound-design-v1/poster.jpg",
+        "hls": "/media/mv/rising-tide/01-sound-design-v1/master.m3u8"
       },
       "onFilmsPage": true
     },
     {
       "id": "rising-tide-music-only",
       "kind": "music-video",
-      "source": "youtube-only",
+      "source": "independent",
       "collection": "rising-tide",
       "order": 2,
       "title": "Rising Tide (Music Only)",
@@ -14782,7 +14782,8 @@
       "summary": "The song carries the film on its own. Follow the animated Chinese lyrics through the same scenes, without narration or added sound effects.",
       "youtubeId": "deKJTVJBx_I",
       "media": {
-        "poster": "https://i.ytimg.com/vi/deKJTVJBx_I/hqdefault.jpg"
+        "poster": "/media/mv/rising-tide/02-music-only-v1/poster.jpg",
+        "hls": "/media/mv/rising-tide/02-music-only-v1/master.m3u8"
       },
       "onFilmsPage": true
     },
@@ -18588,6 +18589,6 @@
     "version": "v1.0.0",
     "lastModified": "2026-12-28",
     "buildYear": "2026",
-    "buildTimestamp": "2026-12-28T07:38:14.588Z"
+    "buildTimestamp": "2026-12-28T07:48:51.154Z"
   }
 }

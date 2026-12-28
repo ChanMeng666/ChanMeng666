@@ -61,6 +61,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { loadProfile } from "./lib/load-profile.mjs";
+import { isProjectMusicVideo } from "./lib/films.mjs";
 import { siblingDir } from "./lib/workspace.mjs";
 import { generatedOrgContext, orgRelatedEntry } from "./lib/org-context.mjs";
 
@@ -215,7 +216,7 @@ const SURF = ["readme", "site", "cv", "linkedin", "llms"];
 const xb = profile.meta?.x_brand ?? {};
 const bucketKeys = Object.keys(xb).filter((k) => /ProjectIds$/.test(k) && Array.isArray(xb[k]));
 const llmsOnly = new Set(xb.llmsOnlyOpenSourceIds ?? []);
-const onFilmWall = (f) => (f.kind === "product-film" && f.primary) || f.kind === "brand-film" || f.kind === "event-promo" || (f.kind === "music-video" && f.source !== "youtube-only");
+const onFilmWall = (f) => (f.kind === "product-film" && f.primary) || f.kind === "brand-film" || f.kind === "event-promo" || isProjectMusicVideo(f);
 
 let declared = 0;
 let blogMentions = 0; // chanmeng.org blog posts: a dated record, counted, not checked

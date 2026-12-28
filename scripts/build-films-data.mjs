@@ -3,7 +3,7 @@
 // data/profile/46-films.yaml is the complete filmography. This writes the
 // slice the site renders: the rows marked `onFilmsPage: true`, grouped the way
 // the page reads (product films, earlier and alternative versions, event and
-// brand films, then the music videos by album), with only the fields a visitor
+// brand films, then the music videos by collection), with only the fields a visitor
 // sees. 2d-portfolio copies the file in with `npm run films:sync` and
 // fails its own check when the copy is stale, the same way README.md is a
 // generated view of the shards.
@@ -29,7 +29,6 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStar
 
 const view = (f) => ({
   id: f.id,
-  ...(f.source && { source: f.source }),
   title: f.title,
   ...(f.titleZh && { titleZh: f.titleZh }),
   ...(f.for && { for: f.for }),
@@ -51,7 +50,6 @@ const group = (id) => {
   const items = films.filter((f) => f.collection === id).sort(byOrder);
   return {
     id: c.id,
-    ...(c.source && { source: c.source }),
     title: c.title,
     ...(c.titleZh && { titleZh: c.titleZh }),
     summary: c.summary,

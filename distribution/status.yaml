@@ -7,13 +7,13 @@ registersAsOf:
   linkedin-page: '2026-12-15'
 summary:
   films: 91
-  complete: 74
+  complete: 73
   cells:
     published: 207
-    planned: 1
+    planned: 3
     gap: 32
     skipped: 1
-    not-planned: 305
+    not-planned: 303
   byPlatform:
     youtube:
       published: 76
@@ -29,11 +29,11 @@ summary:
       gap: 0
     linkedin:
       published: 17
-      planned: 0
+      planned: 1
       gap: 16
     x:
       published: 14
-      planned: 1
+      planned: 2
       gap: 16
     linkedin-page:
       published: 1
@@ -1088,13 +1088,19 @@ films:
         state: published
         url: https://chanmeng.org/films
       linkedin:
-        state: not-planned
+        state: planned
+        date: '2026-12-29'
+        status: posted
+        cut: 91 s, 16:9
       x:
-        state: not-planned
+        state: planned
+        date: '2026-12-29'
+        status: posted
+        cut: 91 s, 16:9
       linkedin-page:
         state: not-planned
     reason: One film on show per product; earlier and alternative versions are on chanmeng.org/films only
-    complete: true
+    complete: false
   - film: archlang-drawing-stands-up
     title: 'ArchLang: The drawing stands up'
     kind: product-film

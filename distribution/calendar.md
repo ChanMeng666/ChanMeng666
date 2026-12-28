@@ -20,6 +20,13 @@ A post made after those dates is not known here until its register is synced.
 
 - GAVIGO IRE product film: Chan, 2026-12-17, not posted and never rescheduled
 
+### Week of 2026-12-28
+
+| Date | Day | Film | Platform | Cut | File to upload | Draft | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-29 | Tuesday | ArchLang explainer film | LinkedIn (personal) | 91 s, 16:9 | `_staging/13-archlang-explainer-film/explainer-1080p.mp4` | `drafts/archlang-explainer-film.yaml#linkedin` | posted |
+| 2026-12-29 | Tuesday | ArchLang explainer film | X | 91 s, 16:9 | `_staging/13-archlang-explainer-film/explainer-1080p.mp4` | `drafts/archlang-explainer-film.yaml#x` | posted |
+
 ## Not yet published and not scheduled here
 
 - ArchLang, the tutorial promo: LinkedIn (personal)
@@ -82,7 +89,7 @@ A post made after those dates is not known here until its register is synced.
 | echook, the first film | published 2026-10-19 | — | published | published 2026-02-13 | — | — |
 | a11y-loop, the narrated film | published 2026-07-28 | — | published | published 2026-08-11 | — | — |
 | ArchLang one-take film | published 2026-10-23 | — | published | published 2026-10-24 | published 2026-10-24 | — |
-| ArchLang explainer film | published 2026-11-07 | published 2026-11-07 | published | — | — | — |
+| ArchLang explainer film | published 2026-11-07 | published 2026-11-07 | published | planned 2026-12-29 | planned 2026-12-29 | — |
 | ArchLang: The drawing stands up | published 2026-11-07 | published 2026-11-07 | published | published 2026-12-15 | published 2026-12-15 | — |
 | ArchLang narrated demo | published 2026-11-06 | — | published | — | — | — |
 | ArchLang, the tutorial | published 2026-12-01 | — | — | — | — | — |

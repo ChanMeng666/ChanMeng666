@@ -222,6 +222,8 @@ posted:
 schedule:
   - {date: '2026-12-17', film: gavigo-ire-film, platform: linkedin, cut: '60 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_60s_16x9.mp4, draft: gavigo-ire-film.yaml#linkedin, status: skipped, note: 'Chan, 2026-12-17, not posted and never rescheduled'}
   - {date: '2026-12-17', film: gavigo-ire-film, platform: x, cut: '30 s, 16:9', asset: 08-gavigo-ire-film/gavigo-ire_30s_16x9.mp4, draft: gavigo-ire-film.yaml#x, status: posted}
+  - {date: '2026-12-29', film: archlang-explainer-film, platform: linkedin, cut: '91 s, 16:9', asset: 13-archlang-explainer-film/explainer-1080p.mp4, draft: archlang-explainer-film.yaml#linkedin, status: posted}
+  - {date: '2026-12-29', film: archlang-explainer-film, platform: x, cut: '91 s, 16:9', asset: 13-archlang-explainer-film/explainer-1080p.mp4, draft: archlang-explainer-film.yaml#x, status: posted}
 
 # Where each staged file comes from: path under distribution/_staging/ ->
 # path under the workspace root (CHANMENG_ROOT; the film repo's own render). The staged

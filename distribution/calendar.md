@@ -6,7 +6,7 @@ What to post, where, on which day. Chan posts by hand; nothing here is posted fo
 How to run it with Claude Code, and what each column means: [README.md](./README.md).
 Where every film stands on every platform: [status.yaml](./status.yaml).
 
-Registers read: YouTube 2026-12-07, X 2026-12-15, LinkedIn 2026-12-15, ArchCanvas page 2026-12-15.
+Registers read: YouTube 2026-12-28, X 2026-12-15, LinkedIn 2026-12-15, ArchCanvas page 2026-12-15.
 A post made after those dates is not known here until its register is synced.
 
 ## The schedule
@@ -117,6 +117,8 @@ A post made after those dates is not known here until its register is synced.
 | Chan Meng monkey, brand sting | published 2026-09-29 | — | published | published 2026-09-29 | published 2026-09-29 | — |
 | Chan Meng, showreel | published 2026-10-09 | — | published | published 2026-10-20 | published 2026-10-20 | — |
 | Chan Meng, motion intro | published 2026-10-31 | — | published | — | — | — |
+| Rising Tide (Sound Design Edition) | published 2026-12-28 | — | published | — | — | — |
+| Rising Tide (Music Only) | published 2026-12-28 | — | published | — | — | — |
 | A Drizzle in October | published 2026-10-07 | — | published | — | — | — |
 | February, on an Extended Line | published 2026-10-07 | — | published | — | — | — |
 | Warrior Ah Hua | published 2026-10-07 | — | published | — | — | — |

@@ -341,24 +341,38 @@
     },
     "filmCollections": {
       "type": "array",
-      "description": "Albums and series that group rows of `films` (data/profile/46-films.yaml). repo → a film repo in docs/ecosystem/lineage.yaml, projectId → projects[].id; enforced by scripts/check-ecosystem.mjs.",
+      "description": "Music video editions, albums and series that group rows of `films` (data/profile/46-films.yaml). repo → a film repo in docs/ecosystem/lineage.yaml, projectId → projects[].id; enforced by scripts/check-ecosystem.mjs.",
       "items": {
         "type": "object",
         "required": [
           "id",
           "kind",
           "title",
-          "repo",
           "summary"
         ],
+        "if": { "required": ["source"] },
+        "then": {
+          "required": ["credits"],
+          "properties": {
+            "kind": { "const": "editions" },
+            "credits": { "pattern": "\\S" },
+            "repo": false, "repoPublic": false, "projectId": false
+          }
+        },
+        "else": {
+          "required": ["repo"],
+          "properties": { "kind": { "not": { "const": "editions" } } }
+        },
         "additionalProperties": false,
         "properties": {
+          "source": { "const": "youtube-only" },
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
           "kind": {
             "enum": [
+              "editions",
               "album",
               "songs",
               "series",
@@ -399,13 +413,31 @@
           "id",
           "kind",
           "title",
-          "repo",
           "date",
           "seconds",
           "onFilmsPage"
         ],
+        "if": { "required": ["source"] },
+        "then": {
+          "required": ["collection", "order", "youtubeId", "media"],
+          "properties": {
+            "kind": { "const": "music-video" },
+            "onFilmsPage": { "const": true },
+            "date": { "format": "date" },
+            "media": {
+              "properties": {
+                "poster": { "pattern": "\\S" },
+                "mp4": false, "webm": false, "hls": false
+              }
+            },
+            "repo": false, "repoPublic": false, "projectId": false,
+            "primary": false, "showcaseId": false, "shortYoutubeId": false
+          }
+        },
+        "else": { "required": ["repo"] },
         "additionalProperties": false,
         "properties": {
+          "source": { "const": "youtube-only" },
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9-]+$"

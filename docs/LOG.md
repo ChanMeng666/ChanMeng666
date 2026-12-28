@@ -728,3 +728,12 @@ CLAUDE.md, .claude/rules/*.md, .claude/skills/, docs/STATE.md, docs/ecosystem/{R
 
 ## [2026-12-22] decide | Root AGENTS.md holds the shared agent instructions and CLAUDE.md only imports it (`@AGENTS.md`), overriding the 2026-10 single-CLAUDE.md decision: agent work runs in cloud sessions across several tools (Claude Code, Codex, Grok), and Codex and Grok read AGENTS.md (owner, 2026-12-22); the shared ArchLang family rules are rewritten for cloud work (sessions, attached repos, setup scripts, branch prefixes per platform) without the retired shared-clone, worktree-script, memory and kept-folder rules
 AGENTS.md (from CLAUDE.md), CLAUDE.md, .claude/rules/*.md, .claude/skills/career-copy/SKILL.md, scripts/lib/archlang-rules.mjs, scripts/build-kb-index.mjs, scripts/build-wiki.mjs, scripts/check-cv-sync.mjs, scripts/build-video-data.mjs, tests/archlang-context.test.mjs, docs/ecosystem/archlang-context.md, docs/INDEX.md
+
+## [2026-12-28] add | Rising Tide (潮生), two public music video editions on YouTube and /films
+youtube/channel.yaml, youtube/videos.yaml, data/profile/46-films.yaml, docs/STATE.md, schema/profile.schema.json, scripts/, dist/
+
+## [2026-12-28] change | Reviewed Tam-AI-Ti and eight showcase entries. Removed the retired workflow link and authorship wording from Chan's AI Weekly (2026-12-22 decision).
+data/profile/20-projects-flagship.yaml, data/profile/45-showcase.yaml
+
+## [2026-12-28] fix | Film distribution omits unknown YouTube views. Both Rising Tide watch pages reported one view each at 07:21 UTC (WatchAction userInteractionCount).
+scripts/build-distribution.mjs, scripts/capture-youtube.mjs, youtube/README.md, youtube/videos.yaml, distribution/status.yaml, distribution/calendar.md, .claude/rules/data-profile.md

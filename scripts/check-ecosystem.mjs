@@ -170,8 +170,8 @@ for (const f of profile.productFilms ?? []) {
     else shownPerProduct.set(f.projectId, where);
   }
 }
-// filmography (data/profile/46-films.yaml `films` + `filmCollections`): every film names a film repo in the
-// catalog, and the film a product shows (productFilms) is the one row marked primary.
+// filmography (data/profile/46-films.yaml `films` + `filmCollections`): films name a catalog repo
+// or a registered public YouTube upload, and the film a product shows (productFilms) is the one row marked primary.
 {
   const FILM_ROLES = ["promo-film", "demo", "music-video", "explainer"];
   const filmRepo = (key, where) => {
@@ -186,12 +186,21 @@ for (const f of profile.productFilms ?? []) {
     if (row.repoPublic !== (r.visibility === "public"))
       err(`films ${where}: repoPublic is ${row.repoPublic}, but ${row.repo} is ${r.visibility} in the lineage catalog`);
   };
+  const channel = yaml.load(fs.readFileSync(path.join(root, "youtube/channel.yaml"), "utf8"));
+  const captures = yaml.load(fs.readFileSync(path.join(root, "youtube/videos.yaml"), "utf8"));
+  const youtubeCollections = new Set();
   const collectionIds = new Set();
   for (const c of profile.filmCollections ?? []) {
     if (collectionIds.has(c.id)) err(`filmCollections: duplicate id "${c.id}"`);
     collectionIds.add(c.id);
-    filmRepo(c.repo, `collection "${c.id}"`);
-    repoPublic(c, `collection "${c.id}"`);
+    if (c.source === "youtube-only") {
+      youtubeCollections.add(c.id);
+      if (!profile.films?.some((f) => f.collection === c.id))
+        err(`filmCollections "${c.id}": missing YouTube editions`);
+    } else {
+      filmRepo(c.repo, `collection "${c.id}"`);
+      repoPublic(c, `collection "${c.id}"`);
+    }
     if (c.projectId && !projectIds.has(c.projectId)) err(`filmCollections "${c.id}": projectId "${c.projectId}" not in data/profile projects`);
   }
   const filmIds = new Set();
@@ -200,14 +209,32 @@ for (const f of profile.productFilms ?? []) {
     const where = `"${f.id}"`;
     if (filmIds.has(f.id)) err(`films: duplicate id ${where}`);
     filmIds.add(f.id);
-    filmRepo(f.repo, where);
-    repoPublic(f, where);
+    const youtubeOnly = f.source === "youtube-only";
+    if (youtubeOnly !== youtubeCollections.has(f.collection))
+      err(`films ${where}: source must match its collection`);
+    if (youtubeOnly) {
+      const id = f.youtubeId;
+      const curated = channel.videos.filter((v) => v.id === id);
+      const captured = captures.videos.filter((v) => v.id === id);
+      if (!id || curated.length !== 1 || curated[0].kind !== "music-video" ||
+          captured.length !== 1 || captured[0].tab !== "videos" ||
+          captured[0].title !== curated[0].title || captured[0].uploadedUtc !== f.date ||
+          Math.round(captured[0].seconds) !== f.seconds)
+        err(`films ${where}: expected one matching public music video in both YouTube registers`);
+      if (profile.films.some((other) => other !== f && (other.youtubeId === id || other.shortYoutubeId === id)))
+        err(`films ${where}: duplicate YouTube id`);
+      if (f.media?.poster !== `https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
+        err(`films ${where}: expected the public upload's thumbnail`);
+    } else {
+      filmRepo(f.repo, where);
+      repoPublic(f, where);
+      if (f.onFilmsPage && !(f.media?.mp4 || f.media?.hls)) err(`films ${where}: onFilmsPage needs media.mp4 or media.hls`);
+    }
     if (f.projectId && !projectIds.has(f.projectId)) err(`films ${where}: projectId "${f.projectId}" not in data/profile projects`);
     if (f.showcaseId && !showcaseIds.has(f.showcaseId)) err(`films ${where}: showcaseId "${f.showcaseId}" not in showcase`);
     if (f.collection && !collectionIds.has(f.collection)) err(`films ${where}: collection "${f.collection}" not in filmCollections`);
     if (f.kind === "music-video" && !f.collection) err(`films ${where}: a music video needs a collection`);
     if (f.kind === "explainer" && !f.collection) err(`films ${where}: an explainer film needs a collection`);
-    if (f.onFilmsPage && !(f.media?.mp4 || f.media?.hls)) err(`films ${where}: onFilmsPage needs media.mp4 or media.hls`);
     if (!f.onFilmsPage && !f.notShownReason) err(`films ${where}: a film kept off /films needs notShownReason`);
     if (f.primary) {
       if (f.kind !== "product-film" || !f.projectId) err(`films ${where}: primary is for a product-film with a projectId`);

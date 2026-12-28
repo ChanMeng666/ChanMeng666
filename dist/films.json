@@ -1,11 +1,11 @@
 {
   "source": "data/profile/46-films.yaml",
   "counts": {
-    "films": 72,
+    "films": 74,
     "productFilms": 26,
-    "musicVideos": 15,
+    "musicVideos": 17,
     "explainers": 25,
-    "minutes": 168
+    "minutes": 176
   },
   "productFilms": [
     {
@@ -642,6 +642,45 @@
     }
   ],
   "musicVideos": [
+    {
+      "id": "rising-tide",
+      "source": "youtube-only",
+      "title": "Rising Tide",
+      "titleZh": "潮生",
+      "summary": "In my animated memoir, each haircut marks a passage of time from childhood in China to a new life in New Zealand. Both editions use the same AI-assisted animation, with Chinese lyrics moving through the scenes.",
+      "credits": "Music — “Bao Chuan” (宝船) · DOUDOU / Where Winds Meet (燕云十六声)",
+      "seconds": 466,
+      "films": [
+        {
+          "id": "rising-tide-sound-design",
+          "source": "youtube-only",
+          "title": "Rising Tide (Sound Design Edition)",
+          "titleZh": "潮生·声场版",
+          "date": "2026-12-28",
+          "seconds": 233,
+          "duration": "3:53",
+          "summary": "Listen for the two doors, then hear the song change as I dive underwater off Cebu. I recreated the sounds with AI assistance. Headphones recommended.",
+          "youtube": "https://youtu.be/wRLjzl73Yq0",
+          "media": {
+            "poster": "https://i.ytimg.com/vi/wRLjzl73Yq0/hqdefault.jpg"
+          }
+        },
+        {
+          "id": "rising-tide-music-only",
+          "source": "youtube-only",
+          "title": "Rising Tide (Music Only)",
+          "titleZh": "潮生·动态歌词版",
+          "date": "2026-12-28",
+          "seconds": 233,
+          "duration": "3:53",
+          "summary": "The song carries the film on its own. Follow the animated Chinese lyrics through the same scenes, without narration or added sound effects.",
+          "youtube": "https://youtu.be/deKJTVJBx_I",
+          "media": {
+            "poster": "https://i.ytimg.com/vi/deKJTVJBx_I/hqdefault.jpg"
+          }
+        }
+      ]
+    },
     {
       "id": "october-rain-february-line",
       "title": "October Rain · February Line",

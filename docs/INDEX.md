@@ -11,8 +11,8 @@ else (L2) is opened on demand, when its "read when" matches the task.
 | File | Lines | Read when |
 |---|---|---|
 | `AGENTS.md` | 231 | always: the schema, hard rules and workflow (CLAUDE.md imports it) |
-| `docs/STATE.md` | 151 | always: Chan's decisions and display rules, before any edit |
-| `docs/LOG.md` | 730 | to see what changed recently; append an entry after a change |
+| `docs/STATE.md` | 152 | always: Chan's decisions and display rules, before any edit |
+| `docs/LOG.md` | 739 | to see what changed recently; append an entry after a change |
 | `docs/INDEX.md` | this file | always: to find which file to read next |
 
 ## Data
@@ -33,7 +33,7 @@ against `schema/profile.schema.json`. Find an entry with
 | `data/profile/30-recognition.yaml` | 1927 | awards (8), certificates (53), publications (78) | RECOGNITION — awards, certificates, publications & media … |
 | `data/profile/40-skills.yaml` | 401 | skills (6), domains (5), languages (4), interests (3) | SKILLS — technical stack, problem domains, languages, interests … |
 | `data/profile/45-showcase.yaml` | 461 | showcaseCapabilities (7), showcase (11), productFilms (13) | SHOWCASE — craft evidence beyond code … |
-| `data/profile/46-films.yaml` | 773 | filmCollections (10), films (91) | FILMS — every finished film Chan has made, one row per film … |
+| `data/profile/46-films.yaml` | 813 | filmCollections (11), films (93) | FILMS — every finished film Chan has made, one row per film … |
 | `data/profile/47-agent-skills.yaml` | 509 | agentSkills (30) | AGENT SKILLS — every agent skill Chan has made, one row per repo or product … |
 | `data/profile/50-references.yaml` | 577 | references (27) | REFERENCES — testimonials & recommendations … |
 | `data/profile/60-network.yaml` | 1265 | organizations (35), collaborators (15) | NETWORK — organizations roster, collaborator graph … |
@@ -49,7 +49,7 @@ Other knowledge files:
 | `data/voice.yaml` | 432 | VOICE — how the chanmeng.org digital twin sounds, and what it will not say … |
 | `docs/ecosystem/lineage.yaml` | 1269 | Repo lineage catalog - topology only (NOT career copy; not loaded by load-profile). |
 | `schema/brand.schema.json` | 474 | ChanMeng666 Brand System Schema … |
-| `schema/profile.schema.json` | 1469 | ChanMeng666 Profile Data Schema … |
+| `schema/profile.schema.json` | 1501 | ChanMeng666 Profile Data Schema … |
 
 ## Guidance docs
 
@@ -93,7 +93,7 @@ Other knowledge files:
 | `suno/README.md` | 64 | suno/ — Suno: the register of both accounts | anything about Chan's Suno songs, playlists or the register |
 | `x/README.md` | 86 | x/ — X (Twitter): account register and brand package | anything about the X account, its register or its brand package |
 | `x/x-strategy.md` | 527 | X (Twitter) Build-in-Public Strategy — @chanmeng666 | planning X content or running the monthly X review |
-| `youtube/README.md` | 135 | youtube/ — Channel register, transcripts and banner | checking YouTube metadata, transcript scope, visibility, playlists or the banner |
+| `youtube/README.md` | 149 | youtube/ — Channel register, transcripts and banner | checking YouTube metadata, transcript scope, visibility, playlists or the banner |
 
 ## Skills and rules
 

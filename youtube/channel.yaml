@@ -28,7 +28,7 @@ channel:
   handle: "@ChanMeng666"
   id: UCNfqqzosj2J6bBRVgz7qbJQ
   url: https://www.youtube.com/@ChanMeng666
-  asOf: "2026-12-01"
+  asOf: "2026-12-28"      # Two public additions only. Channel stats were not refreshed.
   subscribers: 48          # historical maximum; never lower it (48 read on the watch page, 2026-11-23)
   # Applied in Studio by hand on 2026-11-19 and read back on the public channel
   # (capture:youtube, About page): the description's and the "Portfolio & CV"
@@ -74,9 +74,9 @@ channel:
   linksInDescriptions: true
 
 counts:
-  asOf: "2026-10-09"
+  asOf: "2026-10-09"      # Studio inventory snapshot. Public register count dated separately below.
   total: 340               # 332 on the Videos tab (Studio's visibility filters) plus the 8 public Shorts
-  public: 141              # 89 videos + 52 Shorts (2026-11-23: +1 podcast cut, +5 Shorts of the Liwa Gu episode; 2026-12-01: +1 ArchLang chat-story Short, then +20 guide films: 4 videos and 16 Shorts), all in `videos` below
+  public: 143              # 91 videos + 52 Shorts in this register, including two additions verified 2026-12-28
   unlisted: 60             # +1 uploaded 2026-10-12, seen in Studio 2026-10-19; -1 when the ArchLang demo went public, 2026-11-07 (channel.private.yaml)
   private: 236             # 180 of them are raw screen recordings titled by timestamp
   # 2026-10-17: the public count was read again, signed out: 73 (65 videos
@@ -95,6 +95,11 @@ counts:
 # lives on YouTube, the wording rules in youtube/README.md.
 # -----------------------------------------------------------------------------
 videos:
+  # Public in Studio and on playback, 2026-12-28. Regular uploads in Music,
+  # Chinese audio and animated lyrics, English title and description language.
+  - { id: wRLjzl73Yq0, kind: music-video, published: "2026-12-28", duration: "3:53", title: "Rising Tide | An Animated Memoir (Sound Design Edition) | 宝船·潮生·声场版·动态歌词", playlists: [Music videos], described: true }
+  - { id: deKJTVJBx_I, kind: music-video, published: "2026-12-28", duration: "3:53", title: "Rising Tide | An Animated Memoir (Music Only) | 宝船·潮生·动态歌词版", playlists: [Music videos], described: true }
+
   # Registered 2026-12-01 (Chan: twenty uploads approved, public): the ArchLang and
   # ArchCanvas guide films, uploaded by Chan by hand and filled in by Claude
   # (title, description, playlist; youtube/README.md § Publishing a draft), published
@@ -405,7 +410,7 @@ playlists:
     # Today followed on 2026-10-16. A new film is added at
     # the end of its album ("Move to top" / "Move to bottom" in the row menu on
     # youtube.com).
-    videos: [TCNJ5v6AoOw, al6Ybmsnn2A, YKRB3VnDDqo, Cs4LGUjyDqI, UTnIN2npW14, 2RXDQgN8HMQ, Y20RZOOACys, XCRbi0YCIz0, GS_eawacEVs, btSFv9OVoDc, V5X91IMEmiw, X3nUfLHawq4, B1q5akx2zPk, ZZGf4xiduVI, fgIGrYIczxc]
+    videos: [TCNJ5v6AoOw, al6Ybmsnn2A, YKRB3VnDDqo, Cs4LGUjyDqI, UTnIN2npW14, 2RXDQgN8HMQ, Y20RZOOACys, XCRbi0YCIz0, GS_eawacEVs, btSFv9OVoDc, V5X91IMEmiw, X3nUfLHawq4, B1q5akx2zPk, ZZGf4xiduVI, fgIGrYIczxc, wRLjzl73Yq0, deKJTVJBx_I]
 
   # The three below were created on 2026-10-17 at Chan's request, so that
   # every public video sits in exactly one public playlist (checked signed

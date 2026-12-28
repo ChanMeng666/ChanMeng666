@@ -87,7 +87,7 @@ const curatedSongs = curation.songs ?? {};
 
 const profile = loadProfile();
 const projectIds = new Set(profile.projects.map((p) => p.id));
-const musicVideos = profile.films.filter((f) => f.kind === "music-video" && f.titleZh);
+const musicVideos = profile.films.filter((f) => f.kind === "music-video" && f.source !== "youtube-only" && f.titleZh);
 
 const notes = [];
 const drift = [];

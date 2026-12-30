@@ -152,6 +152,16 @@ filmCollections:
     summary: Eleven animated map documentaries in three series, This Land (the East Asian mainland), The Republic (the People's Republic) and The World, that retell history as Liu Zhongjing reads it in ten to twelve chapters with Traditional Chinese captions. Every captioned quotation is verbatim and names its source on screen. A WebGL and Canvas globe built from Natural Earth data flies between regions, colours historical polities and draws campaigns, trade streams, walls and fronts; headless Chrome captures every frame and ffmpeg adds the score.
     credits: "Ideas and quotations: Liu Zhongjing. Concept, map renderer, animation and scores by Chan Meng, built with Claude Code. Map data from Natural Earth (public domain), drawn with d3-geo and topojson (ISC); present-day borders are a stage for historical regions, not a claim about sovereignty. Scores played back from recorded instruments (VSCO 2 Community Edition, Salamander Grand Piano, VCSL, Karoryfer) with a sampler adapted from the Lemo-Opuscar library (MIT); fonts LXGW WenKai TC and Noto Serif TC (SIL OFL). No image or video generation model, no photograph and no footage is used for the picture."
 
+  - id: brand-as-code
+    kind: explainer-series
+    title: "Design systems × AI"
+    titleZh: 设计系统 × AI
+    repo: ChanMeng666/femtech-weekend-tutorial-video
+    repoPublic: false
+    projectId: femtech-weekend-website
+    summary: A 13-minute edit of a class Chan taught to the FemTech Weekend team, in Chinese with Chinese and English subtitles. It shows how one design system, written as code, lets AI make a brand's websites, videos, documents and posters.
+    credits: "Taught by Chan Meng, in her own recorded voice. Edited with Claude Code and the Femtech Weekend video toolkit."
+
 films:
   # ── Product films: the one each product shows (productFilms) ───────────────
   - id: archcanvas-studio-film
@@ -812,3 +822,26 @@ films:
   - { id: liu-zhongjing-the-inner-asian-ocean, kind: explainer, collection: liu-zhongjing-history-in-maps, order: 9, title: "The Inner Asian Ocean", titleZh: 內亞海洋, repo: ChanMeng666/explainer-lzj-history-maps, repoPublic: true, projectId: lzj-history-maps, date: "2026-10", seconds: 139, drawnAs: "The World, 800 BC to AD 1500: Rome and Han, the Xiongnu, Sogdian caravans and the Sasanians, the Turks and the Mongols crossing a sea of grass, and the return of the sea route", youtubeId: RnMtqdJTSk4, media: { poster: /media/explainers/liu-zhongjing-history-in-maps/09-the-inner-asian-ocean/poster.jpg, hls: /media/explainers/liu-zhongjing-history-in-maps/09-the-inner-asian-ocean/master.m3u8 }, onFilmsPage: true }
   - { id: liu-zhongjing-the-seed-bank, kind: explainer, collection: liu-zhongjing-history-in-maps, order: 10, title: "The Seed Bank", titleZh: 種子銀行, repo: ChanMeng666/explainer-lzj-history-maps, repoPublic: true, projectId: lzj-history-maps, date: "2026-10", seconds: 146, drawnAs: "The World, 376 to 1789: a church that would not die, the many-centred Latin world, Roman law spreading from Bologna, England as a seed of Germanic feudalism, and America as England's own seed", youtubeId: J7JfhzHmBos, media: { poster: /media/explainers/liu-zhongjing-history-in-maps/10-the-seed-bank/poster.jpg, hls: /media/explainers/liu-zhongjing-history-in-maps/10-the-seed-bank/master.m3u8 }, onFilmsPage: true }
   - { id: liu-zhongjing-two-bulls-and-a-frog, kind: explainer, collection: liu-zhongjing-history-in-maps, order: 11, title: "Two Bulls and a Frog", titleZh: 兩頭牛與青蛙, repo: ChanMeng666/explainer-lzj-history-maps, repoPublic: true, projectId: lzj-history-maps, date: "2026-10", seconds: 161, drawnAs: "The World, 1842 to today: the British gold standard, two world wars, the dollar cycle and the Cold War, with two bulls fighting while a frog is trampled", youtubeId: gZBkrnX34X4, media: { poster: /media/explainers/liu-zhongjing-history-in-maps/11-two-bulls-and-a-frog/poster.jpg, hls: /media/explainers/liu-zhongjing-history-in-maps/11-two-bulls-and-a-frog/master.m3u8 }, onFilmsPage: true }
+
+  # ── Brand as Code (Chan, 2026-12-30) ───────────────────────────────────────
+  # The edited class for the Femtech Weekend team. On /films in the Explainer
+  # films section. The repo is private: never link it. Its seven Shorts are on
+  # YouTube only (youtube/channel.yaml) and have no rows here.
+  - id: brand-as-code-tutorial
+    kind: explainer
+    collection: brand-as-code
+    order: 1
+    title: "Brand as Code"
+    titleZh: 用代码定义品牌
+    for: FemTech Weekend
+    projectId: femtech-weekend-website
+    repo: ChanMeng666/femtech-weekend-tutorial-video
+    repoPublic: false
+    date: "2026-12-30"
+    seconds: 769.2
+    cuts: ["12 min 49 s", "16:9", "12 chapters, Chinese and English subtitles"]
+    madeWith: "A recorded class, HTML scenes and the Femtech Weekend video toolkit, ffmpeg"
+    summary: What a design system is, why to write a brand as code, a three-step way to update a site with AI, turning a logo into code, and previewing, reviewing and publishing the result.
+    youtubeId: z7Ui_MiWjLo
+    media: { poster: /media/explainers/brand-as-code/01-tutorial/poster.jpg, hls: /media/explainers/brand-as-code/01-tutorial/master.m3u8 }
+    onFilmsPage: true

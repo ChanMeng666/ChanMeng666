@@ -743,3 +743,6 @@ data/profile/46-films.yaml, schema/profile.schema.json, scripts/, docs/STATE.md,
 
 ## [2026-12-30] add | Brand as Code (用代码定义品牌), a design system and AI tutorial for Femtech Weekend, and seven Shorts, public on YouTube
 youtube/channel.yaml, youtube/videos.yaml
+
+## [2026-12-30] add | Brand as Code goes on chanmeng.org/films, and its eight videos get their own YouTube playlist (Chan)
+data/profile/46-films.yaml, docs/STATE.md, docs/film-masters.md, docs/ecosystem/lineage.yaml, youtube/channel.yaml, youtube/videos.yaml, dist/

@@ -1,11 +1,11 @@
 {
   "source": "data/profile/46-films.yaml",
   "counts": {
-    "films": 74,
+    "films": 75,
     "productFilms": 26,
     "musicVideos": 17,
-    "explainers": 25,
-    "minutes": 176
+    "explainers": 26,
+    "minutes": 189
   },
   "productFilms": [
     {
@@ -1308,6 +1308,37 @@
           "media": {
             "poster": "/media/explainers/liu-zhongjing-history-in-maps/11-two-bulls-and-a-frog/poster.jpg",
             "hls": "/media/explainers/liu-zhongjing-history-in-maps/11-two-bulls-and-a-frog/master.m3u8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brand-as-code",
+      "title": "Design systems × AI",
+      "titleZh": "设计系统 × AI",
+      "summary": "A 13-minute edit of a class Chan taught to the FemTech Weekend team, in Chinese with Chinese and English subtitles. It shows how one design system, written as code, lets AI make a brand's websites, videos, documents and posters.",
+      "credits": "Taught by Chan Meng, in her own recorded voice. Edited with Claude Code and the Femtech Weekend video toolkit.",
+      "seconds": 769.2,
+      "films": [
+        {
+          "id": "brand-as-code-tutorial",
+          "title": "Brand as Code",
+          "titleZh": "用代码定义品牌",
+          "for": "FemTech Weekend",
+          "date": "2026-12-30",
+          "seconds": 769.2,
+          "duration": "12:49",
+          "cuts": [
+            "12 min 49 s",
+            "16:9",
+            "12 chapters, Chinese and English subtitles"
+          ],
+          "madeWith": "A recorded class, HTML scenes and the Femtech Weekend video toolkit, ffmpeg",
+          "summary": "What a design system is, why to write a brand as code, a three-step way to update a site with AI, turning a logo into code, and previewing, reviewing and publishing the result.",
+          "youtube": "https://youtu.be/z7Ui_MiWjLo",
+          "media": {
+            "poster": "/media/explainers/brand-as-code/01-tutorial/poster.jpg",
+            "hls": "/media/explainers/brand-as-code/01-tutorial/master.m3u8"
           }
         }
       ]

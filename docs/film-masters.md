@@ -499,3 +499,11 @@ The ArchCanvas tutorial (`long.mp4`, 6:22, with `long.srt`), shorts S1 to S6 and
 | `out/masters/tam-ai-ti_30s_vertical_1080x1920.mp4` | 17 | release `masters-2026-10` › `tam-ai-ti_30s_vertical_1080x1920.mp4` |
 | `out/masters/tam-ai-ti_60s_landscape_1920x1080.mp4` | 26 | release `masters-2026-10` › `tam-ai-ti_60s_landscape_1920x1080.mp4` (also the README video) |
 | `out/masters/tam-ai-ti_60s_vertical_1080x1920.mp4` | 27 | release `masters-2026-10` › `tam-ai-ti_60s_vertical_1080x1920.mp4` |
+
+## ChanMeng666/femtech-weekend-tutorial-video (private)
+
+Film id in `46-films.yaml`: `brand-as-code-tutorial`. The seven Shorts are in release `v1.1.0`.
+
+| Rendered to | MB | On GitHub |
+|---|---|---|
+| `out/tutorial.mp4` | 154 | release `v1.2.0` › `femtech-weekend-design-system-tutorial-1080p.mp4` (with cover and `zh` and `en` subtitles) |

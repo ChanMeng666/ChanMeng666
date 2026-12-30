@@ -740,3 +740,6 @@ scripts/build-distribution.mjs, scripts/capture-youtube.mjs, youtube/README.md, 
 
 ## [2026-12-28] change | Both independent Rising Tide editions use first-party HLS and posters on /films and keep their YouTube watch links
 data/profile/46-films.yaml, schema/profile.schema.json, scripts/, docs/STATE.md, .claude/rules/data-profile.md, tests/films.test.mjs, dist/
+
+## [2026-12-30] add | Brand as Code (用代码定义品牌), a design system and AI tutorial for Femtech Weekend, and seven Shorts, public on YouTube
+youtube/channel.yaml, youtube/videos.yaml

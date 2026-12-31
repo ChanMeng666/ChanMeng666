@@ -149,5 +149,5 @@ values already used for repos of the same role; she is not asked to sort them. `
 | X pinned image, by hand | Chan: swap the image on the pinned "What I build" post for `x/media/pinned-products.png` if she wants the new one (a published post is hers to change) |
 | Media-kit proof cards | Chan: two proof cards still read "351 solo commits / 4 mo" and "86.6% of 748 commits"; the README rule bars commit counts and solo shares, and she may want the kit to follow it |
 | Newsletter count | Chan: the media kit used to say 1,103 newsletter subscribers; `00-basics` says 1,098 (her report of 2026-09-24). If 1,103 was a real reading, it is the historical maximum and the shard should carry it |
-| README project cards | Eleven cards keep the frame they were last built with until their input repos are on this machine (`npm run build:cards`); `archlang` also fails its own stale-3D check until `archlang-3d-frames.mjs` is re-run |
+| README project cards | Eleven cards keep the frame they were last built with until their input repos are on this machine (`npm run build:cards`); `archlang` was rebuilt on 2027-01-01 |
 | Card kit in the skill | Port `scripts/lib/svg-card/shell.mjs` (v3 tokens, Geist) and the segmented-control clip technique to the `chanmeng-svg-product-card` skill (`.claude/rules/readme-art.md`) |

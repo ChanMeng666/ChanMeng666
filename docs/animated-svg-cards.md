@@ -29,10 +29,14 @@ owner delegated that decision on 2026-12-19, and ArchLang's delegated ruling RM-
 records it: every other card keeps its panel. The card is also
 the hero of ArchLang's own README, which GitHub shows about 823 px wide, so 0.63 of its
 size. A static panel took a third of the width there, and its 10 px code lines rendered
-at about 6 px. The editor and the sheet now share the width, the wordmark signs the
-sheet's foot, and the still frame's foot carries the old panel's tagline and licence in
-one quiet line. No text on it is set below 16 px, which renders at about 10 px in that
-README.
+at about 6 px. Since 2027-01-01 the left side holds one line in large type (38 px, still
+readable on a phone) over the editor, and the sheet takes the right. That line is
+ArchLang's headline on the still frame and says what is happening in every other scene,
+so a person who does not write code can follow the card without reading the editor. The
+wordmark signs the sheet's foot, and the still frame's foot carries the tagline and the
+licence in one quiet line. No text on it is set below 16 px, which renders at about 10 px
+in that README; room labels, dimensions and service tags that would fall under it in the
+smaller drawings are left out.
 
 The stage is the whole idea. An animated name with drifting confetti is a
 business card. A card earns its place when the motion carries information: source
@@ -41,7 +45,7 @@ a phone scrolls a feed and an orchestrator's log reacts.
 
 | Card | What the stage shows | Size | Loop |
 |---|---|---|---|
-| ArchLang | A gallery brief becomes a dimensioned studio. Electrical switching links, then water and drainage runs, draw over the same plan with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. One number changes, a lint finding clears, and the studio rises and turns a full circle beside a small copy of its plan and the 3D package's own label and limits lines. | 608.6 KiB | 43.0 s |
+| ArchLang | One story in the first ten seconds: a short text file is typed and becomes a dimensioned floor plan, one number changes and the plan redraws, ArchLang's own lint names a room with no way in, and the missing door is added. Then electrical switching and water and drainage runs over a studio with an enlarged detail alongside. These preliminary sheets come from bytesCaleb’s independent community package `archlang-mep`; ArchLang’s maintainers have not reviewed it, and it is not a compliance check. Last, the studio rises and turns a full circle beside its plan, with the 3D package's own label and limits lines | 517.4 KiB | 27.0 s |
 | ArchCanvas | One studio session: brief, draft in passes, an edit in plain words, the agent's own advisory, a still of the product's 3D preview, and export | 179 KB | 29.2 s |
 | GAVIGO IRE | A phone playing the feed’s real videos and gameplay beside the orchestration log, each reacting to the other | 466 KB | 21.0 s |
 | She Sharp | A Slack sync, the visitor assistant's tool call, mentor matching, the mailing list's first send, the agent skills | 180 KB | 27.0 s |
@@ -69,7 +73,7 @@ profile on 2026-10-07, light and dark:
 | A nested `<svg>` with its own `viewBox` | Hover or click interaction |
 | `<image href="data:image/jpeg;base64,…">` | |
 | `@media (prefers-reduced-motion: reduce)` | |
-| Files up to the verified 619 KiB ceiling (ArchLang is 608.6 KiB) | |
+| Files up to the verified 619 KiB ceiling (the ArchLang card was 608.6 KiB until 2027-01-01, 517.4 KiB since) | |
 
 `data:image/webp` is not yet in the table: the ArchLang card's 3D scene is the
 first card to use it (frames rendered by `scripts/cards/archlang-3d-frames.mjs`
@@ -130,11 +134,11 @@ What this caught in practice:
 The stage is evidence, so it is produced from the real thing at build time, and the
 build fails when the real thing stops agreeing.
 
-- **Compile it.** ArchLang's eight drawings are example plans from the published npm
-  package, compiled by the real compiler inside the card's build. A plan that stops
+- **Compile it.** ArchLang's drawings are plans from its own repository, compiled by
+  the real compiler inside the card's build. A plan that stops
   compiling fails the build instead of shipping a stale picture.
 - **Quote it.** The code beside each drawing is cut from that same source file by
-  pattern (`[/furniture piano/, 1]`), so it cannot drift from what was compiled.
+  pattern (`/^ {2}(room|walls|door|window) /`), so it cannot drift from what was compiled.
 - **Ask it.** Figures such as room counts, areas and lint findings come from the
   compiler's own `describe()` and `lint()` calls during the build, and the build
   asserts the count it expects.
@@ -326,20 +330,21 @@ the few pictures a card keeps; an interface is redrawn, not captured.
 
 ## 7. Motion and time
 
-The ArchLang loop keeps the studio in place between the area table and the two
-services sheets. Both sheet views use the same vectors at different scales.
+The ArchLang loop opens and closes on one frame, so the loop has no seam and every reader
+who does not see the motion gets the same picture. The story ends at ten seconds, not
+five: at five a stranger could not read the four lines and look at the plan as well.
 
 | Seconds | Stage |
 |---|---|
-| 0–3 | Agent-gallery brief |
-| 3–10 | Source streams in and the studio draws |
-| 10–12.5 | Computed room areas |
-| 12.5–15.5 | Electrical sheet E-01 and kitchenette detail |
-| 15.5–18.5 | Plumbing sheet P-01 and bathroom detail |
-| 18.5–22.5 | Change one dimension |
-| 22.5–27 | Raise and clear a lint finding |
-| 27–39 | Raise the studio and turn it 360°, beside a small copy of the plan and the 3D package's label and limits lines |
-| 39–43 | Output formats; the stage switches back to Plan and shows the studio's drawing; the tagline and licence in the foot (also the reduced-motion still) |
+| 0–1.2 | The headline, the finished text file and its floor plan, with the tagline and licence in the foot (also the still frame) |
+| 1.2–4.2 | The text is typed, under the headline until 2.4; the plan is drawn from it, floors to dimensions |
+| 4.2–6 | One number changes from 2600 to 3600 in six compiled states; the text, the dimension and the areas follow |
+| 6–8 | The room with no way in is marked, with ArchLang's own message under the plan |
+| 8–10 | The missing door line is typed, the door is drawn, no problem is left |
+| 10–13 | Community package: electrical sheet and kitchenette detail |
+| 13–16 | Community package: plumbing sheet and bathroom detail |
+| 16–24 | The studio rises and turns 360° beside its plan and the 3D package's label and limits lines |
+| 24–27 | The opening frame again |
 
 - Two or three animations on screen at once. Everything else is still.
 - A scene holds for 4 to 6 seconds. A reader needs about a second to find the
@@ -348,7 +353,12 @@ services sheets. Both sheet views use the same vectors at different scales.
   says something; ten seconds of decoration is too long.
 - Entrances are 0.2 to 0.45 s. Nothing bounces.
 - The still frame is chosen, not accidental: the scene you would pick if the card
-  could show only one.
+  could show only one. Make the first frame of the loop the same picture: an animation
+  paused at its start shows time 0, reduced motion shows the resting state, and a renderer
+  that runs no CSS (a link preview) shows the bare attributes.
+- Give a hidden or moved element its resting state in **attributes** (`opacity`,
+  `transform`), not only in CSS. The ArchLang card's typing covers rested on a CSS
+  `transform`; browsers were right, and resvg drew every cover over its line of text.
 
 ## 8. Weight
 
@@ -380,20 +390,20 @@ sources, a film master, a system font.
 
 For the ArchLang card, `ARCHLANG_ROOT` defaults to the sibling `../archlang`, and
 both the card and `scripts/cards/archlang-3d-frames.mjs` read it. What the card prints
-about the plans comes from that one checkout at build time: the gallery pair and its
-model, the two examples, the compiler that draws, describes and lints them (its built
-`dist/`, not this repo's installed copy), the 3D package's label and limits lines, and
+about the plans comes from that one checkout at build time: the story's plan
+(`docs/lessons/jobs/home-plan.arch`, the one on the first screen of ArchLang's docs home),
+the gallery's studio, the headline (`site-shared/doors.json`), the compiler that draws,
+describes and lints them (its built `dist/`, not this repo's installed copy), the 3D package's label and limits lines, and
 the community package's author and note (`site-shared/community.json`). The rest is
 typed in the generator, each string from an ArchLang surface that already says it: the
-`COPY` table (the brief and status lines, the scene labels, the formats line and its
-caption, the clean-lint verdict, the Plan | 3D switch, the tagline and licence), the
-"Community package: MEP" and "OUTPUT" labels, the room table's column heads, and the
+`COPY` table (the story's lines, which say ArchLang's canonical line in steps, the clear
+verdict, the Plan | 3D switch, the tagline and licence), the package note's sentences and the
 facts line's template. The committed card and 3D strip match
-ArchLang commit `b223a5b8d` (core 1.74.1) and `packages/archlang-3d` version 0.12.0
+ArchLang commit `8abed08db` (core 1.86.0) and `packages/archlang-3d` version 0.20.3
 with its built CLI. `ARCHLANG_MEP_ROOT` defaults to `../archlang-mep`; the services
 scene is drawn by `archlang-mep` 0.2.2 (its release commit `3674add`), with that same
 ArchLang build as its peer. `npm run build:cards -- archlang` renders both services
-sheets from the same studio source. The card omits the sheet legends and schedules
+sheets from the same studio source. The card omits the sheet legends, schedules and tags
 and uses eight of the eleven rise poses to fit the vectors. The full 5° turn is
 retained. The 3D scene's words are the package's `PREVIEW_LABEL` and
 `PREVIEW_LIMITS`, read from that checkout's built `packages/archlang-3d/dist/browser.js`
@@ -409,14 +419,15 @@ Looking at one frame in a browser is not verification.
    scene, the transitions, and the last second before the loop. Read the pictures.
 2. **Both canvases.** White and `#0d1117`. A card with its own plate survives both;
    ink on transparency does not.
-3. **Reduced motion.** Browser emulation of `prefers-reduced-motion` did **not**
+3. **No CSS at all.** Render the file once with resvg and compare it with the still frame.
+4. **Reduced motion.** Browser emulation of `prefers-reduced-motion` did **not**
    reach an SVG loaded through `<img>` in our harness: the animation kept running.
    Load the SVG as a top-level document with the emulation on, take two captures
    three seconds apart, and require them to be identical.
-4. **The real host.** Push, open the profile, confirm each image decoded
+5. **The real host.** Push, open the profile, confirm each image decoded
    (`naturalWidth` is 1300) and capture it playing.
-5. **The project's own gates.** Schema, asset audit, copy lint.
-6. **Text at the width it is shown.** A card shown narrower than 1300 px is scaled
+6. **The project's own gates.** Schema, asset audit, copy lint.
+7. **Text at the width it is shown.** A card shown narrower than 1300 px is scaled
    down with all its text: ArchLang's README shows its card at about 823 px, 0.63 of
    its size. Measure each glyph run's rendered size there, and set nothing that lands
    below 10 px; for that README the floor is 16 px in the file.

@@ -746,3 +746,6 @@ youtube/channel.yaml, youtube/videos.yaml
 
 ## [2026-12-30] add | Brand as Code goes on chanmeng.org/films, and its eight videos get their own YouTube playlist (Chan)
 data/profile/46-films.yaml, docs/STATE.md, docs/film-masters.md, docs/ecosystem/lineage.yaml, youtube/channel.yaml, youtube/videos.yaml, dist/
+
+## [2027-01-01] change | ArchLang card (ArchLang RM9.878): the loop is 27 s instead of 43 s and opens with one story in ten seconds (a short text file, its floor plan, one number changed, a room with no way in found and put right), under one line in large type; the first, last and still frames are one picture with ArchLang's headline, the text file, its plan, the tagline and the licence; the community services scene and the 3D scene stay, shorter; 3D strip re-rendered from archlang-3d 0.20.3
+scripts/cards/archlang.mjs, scripts/cards/assets/archlang-3d/*, public/cards/archlang.svg, README.md, docs/animated-svg-cards.md, docs/STATE.md

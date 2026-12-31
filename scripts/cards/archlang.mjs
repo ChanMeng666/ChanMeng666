@@ -833,7 +833,7 @@ export async function buildArchlangCard({ glyphs, root }) {
     title:
       `${headline} A short text file for a two-room flat becomes a floor plan with its dimensions. One number changes and the plan redraws. ` +
       "ArchLang points out that the bedroom has no door, the missing line is added, and no problem is left. " +
-      `Then electrical and plumbing sheets for a studio, drawn by archlang-mep, an independent community package by ${mepEntry.author}: ArchLang's maintainers have not reviewed it, and it is not a compliance check. ` +
+      `Then electrical and plumbing sheets for a studio, drawn by archlang-mep, an independent community package by ${mepEntry.author} (MIT): ArchLang's maintainers have not reviewed it, and it is not a compliance check. ` +
       "Last, the studio's 3D preview turns beside its plan.",
     css,
     defs: `${relativeGlyphs(glyphs.defs())}${[...alias.values()].map((a) => `<use id="${a.id}" href="#${a.glyph}" transform="scale(${COL} ${-COL})"/>`).join("")}${defs.join("")}`,
